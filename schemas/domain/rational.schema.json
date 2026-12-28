@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Measurement exact rational (development)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "numerator",
+    "denominator"
+  ],
+  "properties": {
+    "numerator": {
+      "type": "string",
+      "pattern": "^(?:0|-?[1-9][0-9]*)(?![\\s\\S])"
+    },
+    "denominator": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*(?![\\s\\S])"
+    }
+  },
+  "$comment": "Require coprimality in semantic validation. The reader's magnitude budget is a capability, not a schema bound."
+}
