@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1d2a9391bf774023b7252877572e2f59",
+      "dependency": {
+        "id": "vim-nominal-property-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-28T23:51:40Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "vim-nominal-property-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM hosts the JCGM edition. The numbered English entry matches its section and adjacent notes in the extracted text. The definition separates magnitude from possession of a value. Note 1 allows codes and Note 2 distinguishes nominal quantity values. A country code illustrates that label syntax cannot establish magnitude."
+    }
+  ],
+  "claim": {
+    "id": "vim-nominal-property",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "203ff3bb604ac0f0797ef3ce289d4cc2200291598b574b1537b39f56dbdbf862",
+  "conclusion": "supported",
+  "id": "vim-nominal-property-research",
+  "kind": "verification",
+  "limitations": [
+    "This concerns a property, not the nominal value of a quantity or an instrument range.",
+    "Web text inspection only. No original byte hash or claim about later editions."
+  ],
+  "phase": "research",
+  "reasoning": "The definition separates magnitude from possession of a value. Note 1 allows codes and Note 2 distinguishes nominal quantity values. A country code illustrates that label syntax cannot establish magnitude. The conclusion is descriptive and confined to this edition.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-28T23:53:42Z",
+    "execution": "01a2bf10-8483-7253-aeba-c57d46da3e62",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-28T23:51:04Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/vim-research-1.jsonl",
+      "sha256": "ecc9f2d43a73c2a4ca52e6ec395aceb23fcf42e5e2c6dbaa5c09f1d7acde5c24"
+    }
+  }
+}

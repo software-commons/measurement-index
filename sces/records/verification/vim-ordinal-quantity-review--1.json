@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_202ac245a12c4789b6cdfb3984e07963",
+      "dependency": {
+        "id": "vim-ordinal-quantity-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-28T23:54:55Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "vim-ordinal-quantity-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover identifies the corrected third edition of JCGM 200:2012. Printed page numbers, English entry sequence and notes match the citation. On p. 15, 1.26 defines the quantity through a convention and allows total ordering by magnitude within a kind. Notes 1–2 limit interpretation of arithmetic and identify the ordinal scale."
+    }
+  ],
+  "challenge": {
+    "method": "Searched for adverse readings with “site:bipm.org VIM3 ordinal quantity 1.26 differences ratios algebra corrections”. Compared 1.26 with 1.28. Tested equally spaced rank codes 1, 2, 3 against the order-preserving recoding 1, 2, 8 and considered ties.",
+    "results": "The last gap changes from 1 to 6 and the last ratio from 1.5 to 4 while order survives. Ties share a value. The procedure defines the quantity and the same-kind values admit total ordering. A later draft comparison is outside scope.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "vim-ordinal-quantity",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "bd837d7a2b1cdc6c6dc9b19fd1c3340cf3e3fb002e30da196554d0d83ccfd7e9",
+  "conclusion": "supported",
+  "id": "vim-ordinal-quantity-review",
+  "kind": "verification",
+  "limitations": [
+    "Orderability does not guarantee distinct ranks for tied objects, a ready-made ordering across procedures or a common scale across kinds.",
+    "Controlled inspection of English PDF text only. The web reader supplied no original byte digest. The search did not establish an exhaustive correction history."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The order refers to comparable values under the convention. Arithmetic on their printed codes cannot by itself establish physical differences or ratios.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-28T23:56:06Z",
+    "execution": "01a2bf13-7599-7a21-a34e-dfc508e1ca54",
+    "harness": "Codex desktop subagent (functions.exec / tools.web__run)",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-28T23:54:13Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/vim-review-1.jsonl",
+      "sha256": "6760a202104ac53752decd718bbb8f4d40627d3b9cb207dd283bcebdffb0abf5"
+    }
+  }
+}

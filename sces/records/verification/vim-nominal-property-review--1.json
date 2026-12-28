@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_202ac245a12c4789b6cdfb3984e07963",
+      "dependency": {
+        "id": "vim-nominal-property-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-28T23:54:55Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "vim-nominal-property-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover identifies the corrected third edition of JCGM 200:2012. Printed page numbers, English entry sequence and notes match the citation. Entry 1.30 on p. 16 denies magnitude to the property. Note 1 permits code-based representation and Note 2 distinguishes nominal quantity values."
+    }
+  ],
+  "challenge": {
+    "method": "Searched for adverse readings with “site:bipm.org VIM3 1.30 nominal property magnitude nominal quantity value errata”. Tested whether a numeric identifier establishes magnitude by swapping two paint class codes. Considered replacing the colour class with a wavelength.",
+    "results": "Swapping code assignments reverses numerical order without altering classification. Wavelength changes the target. Informative commentary on colour is a scope warning and supplies no competing definition in this edition.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "vim-nominal-property",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "203ff3bb604ac0f0797ef3ce289d4cc2200291598b574b1537b39f56dbdbf862",
+  "conclusion": "supported",
+  "id": "vim-nominal-property-review",
+  "kind": "verification",
+  "limitations": [
+    "The definition concerns the selected property. A different property of the same object can carry magnitude.",
+    "Controlled inspection of English PDF text only. The web reader supplied no original byte digest. The search did not establish an exhaustive correction history."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The country-code example demonstrates that a value can identify a class without expressing its size.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-28T23:56:06Z",
+    "execution": "01a2bf13-7599-7a21-a34e-dfc508e1ca54",
+    "harness": "Codex desktop subagent (functions.exec / tools.web__run)",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-28T23:54:13Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/vim-review-1.jsonl",
+      "sha256": "6760a202104ac53752decd718bbb8f4d40627d3b9cb207dd283bcebdffb0abf5"
+    }
+  }
+}

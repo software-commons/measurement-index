@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1d2a9391bf774023b7252877572e2f59",
+      "dependency": {
+        "id": "vim-measurement-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-28T23:51:40Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "vim-measurement-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM hosts the JCGM edition. The numbered English entry matches its section and adjacent notes in the extracted text. The entry specifies an experimental process. Note 1 limits its scope and Note 2 admits counts. Counting members of a category targets a number, whereas examining the category alone does not. A later draft cannot revise the cited edition."
+    }
+  ],
+  "claim": {
+    "id": "vim-measurement",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "0ff922f2551f9190ed3487d9a0fa3b02dd49a0af7f1ad3fdb535e3b9d86fa43c",
+  "conclusion": "supported",
+  "id": "vim-measurement-research",
+  "kind": "verification",
+  "limitations": [
+    "Terminology in this edition does not decide how other disciplines classify qualitative assessment.",
+    "Web text inspection only. No original byte hash or claim about later editions."
+  ],
+  "phase": "research",
+  "reasoning": "The entry specifies an experimental process. Note 1 limits its scope and Note 2 admits counts. Counting members of a category targets a number, whereas examining the category alone does not. A later draft cannot revise the cited edition. The conclusion is descriptive and confined to this edition.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-28T23:53:42Z",
+    "execution": "01a2bf10-8483-7253-aeba-c57d46da3e62",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-28T23:51:04Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/vim-research-1.jsonl",
+      "sha256": "ecc9f2d43a73c2a4ca52e6ec395aceb23fcf42e5e2c6dbaa5c09f1d7acde5c24"
+    }
+  }
+}

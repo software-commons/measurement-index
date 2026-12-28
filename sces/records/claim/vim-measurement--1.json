@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "vim-measurement",
+  "revision": 1,
+  "subject": "measurement",
+  "predicate": "terminology",
+  "statement": "VIM3 uses measurement for experimental attribution of quantity values. It excludes nominal properties from that term and allows counting entities.",
+  "value": "quantity-attribution",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "measurement"
+  },
+  "conditions": [
+    "Interpret the English entry in JCGM 200:2012 only."
+  ],
+  "limitations": [
+    "Terminology in this edition does not decide how other disciplines classify qualitative assessment."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "JCGM correction, withdrawal, successor or changed access terms",
+      "Changed wording, cited passage, interpretation or intended scope"
+    ]
+  }
+}

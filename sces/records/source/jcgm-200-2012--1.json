@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "jcgm-200-2012",
+  "revision": 1,
+  "title": "International vocabulary of metrology — Basic and general concepts and associated terms (VIM)",
+  "publisher": "Joint Committee for Guides in Metrology, hosted by BIPM",
+  "release": "JCGM 200:2012 (E/F), third edition",
+  "published": "2012",
+  "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+  "role": "governing",
+  "origin": "jcgm-vim",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "200-2012",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "See the publisher's Reproduction notice on PDF page 2. Link and paraphrase only. No permission to reproduce obtained.",
+  "preservation_limit": "The publisher requires written permission for reproduction. Reopen the publisher PDF by the specified edition and printed sections. The web reader supplies extracted text, not original PDF bytes.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "JCGM correction, withdrawal, successor or changed access terms",
+      "Changed wording, cited passage, interpretation or intended scope"
+    ]
+  }
+}
