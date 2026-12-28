@@ -4,6 +4,8 @@ Measurement Index is intended to make numerical and qualitative comparisons inte
 
 ## Development status
 
+Start with the [investigation charter](research/charter.md) and the [independent discovery questions](research/reconciliation.md). For a working synthetic demonstration see the [offline comparison probe](docs/probe.md).
+
 This repository is under development. See [scope and publication controls](docs/governance.md). The descriptions and examples below describe intended scope; they do not assert that a dataset, implementation, research result, qualification process, or release exists.
 
 ## Purpose
