@@ -1,0 +1,244 @@
+{
+  "policy": "SCES-1.0",
+  "policy_sha256": "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce",
+  "repository": "software-commons/measurement-index",
+  "mode": "index",
+  "predicates": {
+    "identity-boundary": {
+      "scope_dimensions": [
+        "authority",
+        "edition"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "terminology": {
+      "scope_dimensions": [
+        "authority",
+        "edition"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": false
+    },
+    "scientific-principle": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "measurement-scale": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "quantity-kind": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "unit-definition": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "conversion": {
+      "scope_dimensions": [
+        "edition",
+        "source-unit",
+        "target-unit"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "operation": {
+      "scope_dimensions": [
+        "edition",
+        "operation"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "method": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "statistic": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": false
+    },
+    "denominator": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": false
+    },
+    "applicability": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "comparison": {
+      "scope_dimensions": [
+        "edition",
+        "operation",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "uncertainty": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "evidence-limit": {
+      "scope_dimensions": [
+        "edition",
+        "target"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    },
+    "derivation": {
+      "scope_dimensions": [
+        "edition",
+        "method"
+      ],
+      "categories": [
+        "derived"
+      ],
+      "targeted_review": true
+    },
+    "cross-index": {
+      "scope_dimensions": [
+        "edition",
+        "owner"
+      ],
+      "categories": [
+        "documented",
+        "normative",
+        "descriptive",
+        "derived",
+        "reported"
+      ],
+      "targeted_review": true
+    }
+  }
+}

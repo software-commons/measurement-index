@@ -4,7 +4,7 @@ Measurement Index is intended to make numerical and qualitative comparisons inte
 
 ## Development status
 
-This repository is in preparation for development. The descriptions and examples below describe intended scope; they do not assert that a dataset, implementation, research result, qualification process, or release exists.
+This repository is under development. See [scope and publication controls](docs/governance.md). The descriptions and examples below describe intended scope; they do not assert that a dataset, implementation, research result, qualification process, or release exists.
 
 ## Purpose
 
@@ -23,7 +23,7 @@ These are illustrative modeling examples, not qualified research findings:
 
 ## Scope and ownership boundaries
 
-Own the definition and method. Workload owns parameter sets, Observation owns results, and Atlas owns user thresholds and preferences. References to entities governed elsewhere should identify the owner and immutable release or revision; they do not transfer authority. Distinguish an external source citation from a cross-index data dependency.
+Measurement owns shared principles, the specification and its finite reference collection. Domain owners independently define and qualify specialized methods, formulas, measurements and comparison rules. Context owns reusable population definitions. Workload owns parameter sets, Observation owns results, and Atlas owns user thresholds and preferences. References to entities governed elsewhere should identify the owner and immutable release or revision; they do not transfer authority. Distinguish an external source citation from a cross-index data dependency.
 
 ## Dependencies
 
@@ -41,7 +41,7 @@ None.
 
 Measurement standards, study instruments, published benchmark specifications and versioned method protocols.
 
-### Direct downstream consumers
+### Illustrative downstream consumers
 
 - [language-index](https://github.com/software-commons/language-index) — adoption and performance metric definitions.
 - [capability-index](https://github.com/software-commons/capability-index) — measurable acceptance conditions.
@@ -53,7 +53,7 @@ Measurement standards, study instruments, published benchmark specifications and
 
 Future work should identify authoritative primary sources for each kind of claim, inspect exact editions and relevant passages, and record provenance, scope, conditions and reuse restrictions. Claims need stable identities and revisions, explicit evidence and independent verification; preserve conflicting evidence and distinguish unknown, untested and inapplicable from negative results. Explain discovery methods, coverage, exclusions and remaining gaps without implying completeness. Publish reproducible versioned outputs with immutable references and qualification evidence only when applicable gates have been satisfied.
 
-The [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md), [index repository standard](https://github.com/software-commons/.github/blob/main/docs/standards/INDEX_REPOSITORY_STANDARD.md), and [evidence standard](https://github.com/software-commons/.github/blob/main/docs/standards/EVIDENCE_STANDARD.md) govern future work. SCES adoption is required before substantive research. This charter does not claim those controls have already been implemented or passed.
+The [index policy](https://github.com/software-commons/.github/blob/main/docs/INDEX_POLICY.md), [index repository standard](https://github.com/software-commons/.github/blob/main/docs/standards/SCIRS_2_0.md), and [evidence standard](https://github.com/software-commons/.github/blob/main/docs/standards/EVIDENCE_STANDARD.md) govern future work. SCES adoption is required before substantive research. This charter does not claim those controls have already been implemented or passed.
 
 ## Relationship to Software Atlas
 
