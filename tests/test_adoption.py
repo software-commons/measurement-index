@@ -8,6 +8,13 @@ DIGEST = "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce"
 
 
 class Adoption(unittest.TestCase):
+    def test_reader_pin(self):
+        from commons_engine import VERSION
+        self.assertEqual(VERSION, "1.1.1")
+        workflow = (ROOT / ".github/workflows/domain.yml").read_text()
+        self.assertIn("repository: software-commons/commons-engine\n"
+                      "          ref: a86b40ced8a6c064b47033a14bcfcbd16f16a35f\n", workflow)
+
     def test_pins(self):
         caller = (ROOT / ".github/workflows/sces-ci.yml").read_text()
         self.assertIn("sces-validate.yml@" + POLICY, caller)
