@@ -2,7 +2,11 @@
 
 Apply the [charter](charter.md), its independent reconciliation and both inventories in this directory as one scope. The ledger generator expands each listed member independently. Control changes require a reviewed rationale, changed denominator, impact assessment and renewed checks. An open row cannot confer authority.
 
-Run `python -B -m research.ledger` to inspect the initial requirements. There are 38 subjects, 70 operations, 420 initial branch obligations and seven references. These 535 entries are a starting denominator. Their reviews remain open until reconciled with verified decisions. The branch rows inherit the operation's adverse example as a starting point. Each branch needs its own concrete expectation. This inventory excludes separate publication, engineering and downstream gates.
+Run `python -B -m research.ledger` to inspect the initial requirements. There are 38 subjects, 70 operations, 420 initial branch obligations and seven references. Pre-extraction review of 8725a59 found missing links to discovery and insufficiently specific branch outcomes. The corrected inventory adds 13 independent challenges and 36 searches to the original 535 entries for a starting denominator of 584. Every review remains open until reconciled with verified decisions. The branch rows inherit the operation's adverse example and specify the expected disposition. Supply concrete vectors and specific refusal reasons during formalization. This inventory excludes separate publication, engineering and downstream gates.
+
+## Reproducible discovery
+
+Use [the search table](search.psv) with the charter's date and language limits. For domain rows run the public web query `site:<repository> <query>` with the listed strings. For OpenAlex run the literal works search with the edition date limit. Record result order, first 20 records or exhaustion, any unavailable index, actual query variants and disposition per lead. The result window bounds only the starting search. Independently visit every named lead from the charter and inventory, trace all material controlling references, check corrections and follow the citation and contrary searches even when no starting result matches. Log instrument manuals, domain protocols and counterevidence for each actual use. Keep downstream evidence outside foundation selection. Use publicly accessible sources and existing authorized access only. No new purchases. An inaccessible necessary source remains a blocker.
 
 ## Classes and required branches
 

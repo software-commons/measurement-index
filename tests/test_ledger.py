@@ -11,7 +11,13 @@ class Ledger(unittest.TestCase):
     def test_scope(self):
         ledger = build()
         self.assertEqual(len(SUBJECTS), 38)
-        self.assertEqual(len(ledger), 535)
+        self.assertEqual(len(ledger), 584)
+        self.assertEqual(ledger["H"]["premises"], ["06", "15", "16"])
+        self.assertEqual(ledger["gap/12"]["premises"], ["11", "23"])
+        self.assertIn("R", ledger["search/lineage"]["premises"])
+        self.assertIn("E", ledger["search/cost"]["premises"])
+        self.assertEqual(len({row["required"] for key, row in ledger.items()
+                              if key.startswith("op/convert/")}), 6)
         operations = {k for k in ledger if k.startswith("op/") and k.count("/") == 1}
         self.assertEqual(len(operations), 70)
         self.assertEqual({k for k in ledger if k.startswith("ref/")}, {
@@ -25,7 +31,8 @@ class Ledger(unittest.TestCase):
     def test_invalid_edges(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
-            for name in ("charter.md", "operations.psv", "references.psv"):
+            for name in ("charter.md", "operations.psv", "references.psv",
+                         "reconciliation.md", "independent-scope.md", "search.psv"):
                 copyfile(ROOT / name, root / name)
             path = root / "operations.psv"
             original = path.read_text(encoding="utf-8")
