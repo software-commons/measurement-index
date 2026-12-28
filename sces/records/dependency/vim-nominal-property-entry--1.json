@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "vim-nominal-property-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "vim-nominal-property",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-200-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "JCGM 200:2012, English entry 1.30 including Notes 1–2, printed p. 16",
+    "modality": "descriptive"
+  }
+}

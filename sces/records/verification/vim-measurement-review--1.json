@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_202ac245a12c4789b6cdfb3984e07963",
+      "dependency": {
+        "id": "vim-measurement-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-28T23:54:55Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "vim-measurement-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover identifies the corrected third edition of JCGM 200:2012. Printed page numbers, English entry sequence and notes match the citation. On p. 16, 2.1 requires experimental acquisition of reasonably attributable quantity values. Notes 1 and 2 exclude nominal classification and include counting as a possible operation."
+    }
+  ],
+  "challenge": {
+    "method": "Searched for adverse readings with “site:bipm.org JCGM 200:2012 errata 2.1 counting nominal properties measurement”. Compared coding each paint sample by colour with counting samples assigned to one class. Checked the stronger reading that any tally suffices against Note 3.",
+    "results": "The count concerns how many samples qualify. The class label still carries no magnitude. Note 3 defeats automatic qualification of a tally. No contrary correction surfaced.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "vim-measurement",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "0ff922f2551f9190ed3487d9a0fa3b02dd49a0af7f1ad3fdb535e3b9d86fa43c",
+  "conclusion": "supported",
+  "id": "vim-measurement-review",
+  "kind": "verification",
+  "limitations": [
+    "Note 3 also presupposes a fit description, procedure, calibrated system and specified conditions. The claim supplies no validation of a particular count.",
+    "Controlled inspection of English PDF text only. The web reader supplied no original byte digest. The search did not establish an exhaustive correction history."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The claim describes a possible route to a quantity value. It makes no sufficiency claim about counts.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-28T23:56:06Z",
+    "execution": "01a2bf13-7599-7a21-a34e-dfc508e1ca54",
+    "harness": "Codex desktop subagent (functions.exec / tools.web__run)",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-28T23:54:13Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/vim-review-1.jsonl",
+      "sha256": "6760a202104ac53752decd718bbb8f4d40627d3b9cb207dd283bcebdffb0abf5"
+    }
+  }
+}

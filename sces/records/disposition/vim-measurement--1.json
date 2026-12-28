@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "vim-measurement",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "vim-measurement",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both assessments distinguish examining a category from counting its instances. No tally is automatically qualified. Both inspections support the English 2012 terminology only. The wider scientific investigation remains open.",
+  "finding": "none",
+  "recorded": "2026-12-28T23:56:51Z",
+  "research": {
+    "kind": "verification",
+    "id": "vim-measurement-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "vim-measurement-review",
+    "revision": 1
+  }
+}

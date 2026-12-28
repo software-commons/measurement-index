@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "vim-ordinal-quantity",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "vim-ordinal-quantity",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "The independent monotone recoding preserves order while changing distances and ratios. No empirical model is inferred. Both inspections support the English 2012 terminology only. The wider scientific investigation remains open.",
+  "finding": "none",
+  "recorded": "2026-12-28T23:56:51Z",
+  "research": {
+    "kind": "verification",
+    "id": "vim-ordinal-quantity-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "vim-ordinal-quantity-review",
+    "revision": 1
+  }
+}

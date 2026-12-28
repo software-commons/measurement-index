@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "vim-nominal-property",
+  "revision": 1,
+  "subject": "nominal-property",
+  "predicate": "terminology",
+  "statement": "Under VIM3 a nominal property can have a coded value without a magnitude.",
+  "value": "code-without-magnitude",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "nominal-property"
+  },
+  "conditions": [
+    "Interpret the English entry in JCGM 200:2012 only."
+  ],
+  "limitations": [
+    "This concerns a property, not the nominal value of a quantity or an instrument range."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "JCGM correction, withdrawal, successor or changed access terms",
+      "Changed wording, cited passage, interpretation or intended scope"
+    ]
+  }
+}

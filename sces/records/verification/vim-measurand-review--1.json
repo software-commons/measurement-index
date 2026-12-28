@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_202ac245a12c4789b6cdfb3984e07963",
+      "dependency": {
+        "id": "vim-measurand-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-28T23:54:55Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "vim-measurand-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover identifies the corrected third edition of JCGM 200:2012. Printed page numbers, English entry sequence and notes match the citation. On p. 17, 2.3 and Notes 1–3 distinguish the intended quantity from what the system encounters. Kind and carrier state enter specification. The earlier definition appears explicitly as history."
+    }
+  ],
+  "challenge": {
+    "method": "Searched for adverse readings with “site:bipm.org JCGM 200:2012 corrigendum measurand 2.3 quantity subject intended measurement”. Tested the older reading that whatever the meter measures defines the target. Compared a rod at 23 °C with its specified length at 20 °C.",
+    "results": "Units and rod identity survive the change, but the specified state does not. Note 3 requires correction in this example. The older usage cannot override the 2012 definition. No contrary amendment surfaced.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "vim-measurand",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "4b9921e2cea61937e6ae6804494ddc3453fa28fb33d8b12bb988549cd7c43ab7",
+  "conclusion": "supported",
+  "id": "vim-measurand-review",
+  "kind": "verification",
+  "limitations": [
+    "The list of specification details is partial. Relevant components and chemical entities also matter. A disturbance that changes the measured quantity calls for correction.",
+    "Controlled inspection of English PDF text only. The web reader supplied no original byte digest. The search did not establish an exhaustive correction history."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The loaded battery example shows how the procedure can change the quantity observed while the intended open-circuit target stays fixed.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-28T23:56:06Z",
+    "execution": "01a2bf13-7599-7a21-a34e-dfc508e1ca54",
+    "harness": "Codex desktop subagent (functions.exec / tools.web__run)",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-28T23:54:13Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/vim-review-1.jsonl",
+      "sha256": "6760a202104ac53752decd718bbb8f4d40627d3b9cb207dd283bcebdffb0abf5"
+    }
+  }
+}
