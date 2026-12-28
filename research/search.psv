@@ -1,0 +1,37 @@
+id|premises|repository|query
+vocabulary|01 02 03 14|bipm.org|JCGM 200 VIM vocabulary ordinal nominal measurand
+model|01 09 16 24|bipm.org|JCGM 100 101 102 GUM-6 covariance measurement model
+conformity|25|bipm.org|JCGM 106 conformity decision rule guard bands
+unit|04 05|bipm.org|SI Brochure ninth edition prefix power temperature difference
+trace|10 12|nist.gov|metrological traceability calibration chain
+scale|01 03 05 18|elsevier.com|9780124254015 Foundations of Measurement additive polynomial representations
+invariance|03 05|OpenAlex|representational measurement permissible transformations meaningfulness invariance
+statistic|06 07 08|itl.nist.gov|handbook percentiles outliers distributions estimators
+quantile|07|OpenAlex|sample quantiles statistical packages Hyndman Fan
+design|10 13 M|itl.nist.gov|handbook measurement process characterization experimental design blocking
+sample|08 D I|unstats.un.org|designing household survey samples frame weighting
+missing|08 19 C|nationalacademies.org|12955 missing data sensitivity assumptions
+instrument|11 17 23 V|testingstandards.net|Standards for Educational and Psychological Testing validity linking fairness
+replication|12|nationalacademies.org|25303 reproducibility replicability definitions
+precision|10 12|iso.org|ISO 5725 accuracy precision reproducibility
+index|06 15 16 P|oecd.org|9789264043466 composite indicators normalization sensitivity
+process|01 20 21|iso.org|15939 systems software measurement process
+governance|20 21 R|github.com/software-commons|SCES SCIRS interpretation contract measurement
+pair|13 M|itl.nist.gov|prc311 paired observations
+repeat|08 I|pmc.ncbi.nlm.nih.gov|PMC5762161 units of analysis repeated observations
+censor|19 22 C|itl.nist.gov|apr131 censoring failure time
+detection|08 S|itl.nist.gov|prc232 sample size detection
+cost|06 E A|gao.gov|GAO-20-195G estimating costs reconciliation boundaries
+lineage|20 R B|w3.org|PROV-DM revision derivation generation
+longitudinal|13 I L|OpenAlex|longitudinal repeated measurements dependence estimating equations
+equivalence|08 14 S|OpenAlex|equivalence two one-sided tests margins
+allocation|06 A E|OpenAlex|shared cost allocation joint costs double counting
+nonresponse|08 19 C|OpenAlex|inference missing data mechanisms ignorability
+power|08 I S|OpenAlex|power cluster randomized trial intracluster correlation design effect
+causal|08 13 M|OpenAlex|causal estimands experimental treatment assignment confounding
+prior|08 24|OpenAlex|Bayesian prior sensitivity posterior robustness
+clock|10 22|OpenAlex|software timing measurement overhead clock resolution benchmarking
+dependence|09 15 16|OpenAlex|composite indicators dependence uncertainty sensitivity analysis
+judgment|11 17 23|OpenAlex|ordinal rubric validation interrater reliability differential item functioning
+history|14 B|OpenAlex|measurement invariance longitudinal instrument drift linking
+resource|02 H E|OpenAlex|overlapping intervals elapsed time resource accounting

@@ -1,0 +1,25 @@
+family|route|members|requires|positive|adverse
+identity|common|get search|02 21|recover exact owner and all alias matches|ambiguous aliases and changed edition bytes
+relations|common|traverse dependencies|15 20 21|resolve the exact target and order local edges|missing external import and transitive cycle
+selection|common|compare filter rule|03 05 14|compare recorded fields and retain unknowns|field equality substituted for scientific compatibility
+access|composition|discover describe open_product|20 21|verify approved artifacts and capability descriptions offline|adjacent approval substitution or missing attachment
+explanation|composition|explain coverage release-diff|01 20 21|explain exact rules and trace differences|withdrawn evidence, conflicting editions and stale rule
+binding|domain|validate-method applicability|01 02 11 13 14 19 23 M V|validate exact method and shared context|shared omission, unknown essential guard and invalid proxy
+comparison|domain|assess|03 12 14 18 25 B M S|direct and converted comparisons, true and false conditions|misleading denominator, conflicting methodology and ceiling
+composition|domain|derive parameter literal dependency|05 15 21 H R|reconstruct derivation with exact inputs|cycle, substituted input and unused invalid branch
+additive|domain|add subtract abs|03 04 05 A E|combine compatible differences|adding two origin-dependent levels or duplicate charges
+multiplicative|domain|multiply divide power|04 05 24|derive dimensions with signed integer exponents|zero divisor, undefined power and impermissible scale
+unit|domain|convert|02 04 10 14|invert rational affine map for levels and differences|singular map, inconsistent cycle and kind substitution
+relation|domain|eq lt le gt ge in-range|03 05 18 22|evaluate exact endpoints and preserve open bounds|overlapping intervals, unknown order and rounded tie
+logic|domain|and or not if|05 19 25|three-valued guards and lazy selected branch|unknown condition and ill-typed unselected branch
+mapping|domain|lookup ordinal-map|03 05 17|use exact keys and declared order|unknown key, duplicate key and order reversal
+membership|domain|union intersection difference partition|02 06 08 A D I|reconcile opportunity sets by identity|overlap, incomplete partition and repeats posing as replication
+history|domain|sequence interval delta|02 13 19 22 C L|order bounded events with state links|fork, broken baseline and censored end treated as exact
+totals|domain|sum count min max|03 06 07 A D E|count eligible events and combine disjoint quantities|empty extrema, nested subtotal and shared allocation
+averages|domain|mean weighted-mean|05 06 07 08 I|reconstruct pooled value by weights|zero total weight, omitted stratum and scale violation
+order|domain|median quantile|03 07 08 22|empirical order statistic with ties and endpoints|empty sample, wrong interpolation and averaged percentiles
+components|domain|component zip dot matmul|04 15 16 24 H|named axes with compatible units and exact contraction|transposed labels, inconsistent units and shape mismatch
+uncertainty|domain|covariance propagate|09 10 12 16 24|exact linear propagation including shared inputs|asymmetric or indefinite covariance and false independence
+tradeoff|domain|pareto guard|15 16 18 25 P|separate dominance, tie and trade-off|unknown guardrail and direction as desirability
+external|description|fit optimize simulate transcendental prove specialized-test|08 11 13 20 24|preserve typed method, assumptions and output contract|decline execution without erasing interpretable metadata
+limits|domain|budget precision|05 21 24|at-bound success and exact arithmetic|one over each bound, truncation and unsupported irrational result

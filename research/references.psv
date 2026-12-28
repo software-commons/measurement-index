@@ -1,0 +1,8 @@
+key|premises|operations|settings|challenge
+duration|02 04 10 22 C|subtract convert|response interval and task interval|incompatible clocks or reversed events
+eligible-count|02 06 D I|intersection count|eligible requests and scored items|one event repeated across sources
+proportion|02 06 08 D|count divide|successful requests and retained requirements|zero denominator or numerator outside eligible set
+exposure-rate|02 04 06 D E|count divide|transactions per hour and events per device-day|mismatched exposure window
+sample-mean|03 05 06 07|mean|completion duration and transaction expenditure|mixed units or unweighted group summaries
+empirical-quantile|03 07 08|quantile|completion duration and transaction expenditure|wrong estimator or unknown sample boundary
+ordered-judgment|03 11 12 17 23|ordinal-map|usability assessment and inspection rubric|unlinked instrument revisions or ordinal averages
