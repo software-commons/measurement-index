@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "operational-procedure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "timing-origin",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "timing-origin-procedure",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

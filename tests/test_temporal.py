@@ -3,7 +3,7 @@ from fractions import Fraction
 from itertools import combinations, product
 
 from commons_engine import DataError, UnsupportedOperation, digest, encode
-from measurement.exact import render
+from measurement.exact import Arithmetic, render
 from measurement.temporal import PROFILE, coverage
 
 
@@ -71,3 +71,43 @@ class Temporal(unittest.TestCase):
                 check(example(row))
         with self.assertRaises(UnsupportedOperation):
             check(example(*([event("a", 0, 1)] * 4097)))
+
+
+class ProcedureEvidence(unittest.TestCase):
+    """Counterexamples for the synthetic timing-procedure-1 models."""
+
+    def span(self, start, end):
+        doc = example(event("pair", start, end))
+        doc["basis"].update(unit="ms", clock="ideal", activity="elapsed")
+        # A recorded interval can be zero. Occupancy requires positive support.
+        result = render(Arithmetic().apply("subtract", Fraction(end), Fraction(start)))
+        if start == end:
+            with self.assertRaisesRegex(DataError, "positive duration"):
+                check(doc)
+        else:
+            self.assertEqual(check(doc)["known"]["span"], result)
+        return result
+
+    def test_equal_readings_are_not_procedure_identity(self):
+        first = self.span(5, 105)
+        self.assertEqual(first, self.span(45, 145))
+        self.assertNotEqual(first, self.span(45, 146))
+
+    def test_affine_origin_and_scale(self):
+        for x, y, a, s in product((-2, 0), (0, 3), (Fraction(1, 2), Fraction(2)),
+                                  (Fraction(1, 3), Fraction(1))):
+            ideal = self.span(s*x, s*y)
+            for b, c in ((-3, -3), (3, 3), (3, 5)):
+                recoded = self.span((a*x+b)*s/a, (a*y+c)*s/a)
+                self.assertEqual(ideal == recoded, b == c)
+
+    def test_floor_resolution(self):
+        for h in (Fraction(1, 3), Fraction(1), Fraction(3, 2)):
+            for x, y in combinations([Fraction(i, 4) for i in range(-8, 9)], 2):
+                start, end = (x//h)*h, (y//h)*h
+                self.assertEqual(self.span(start, end), q(end-start))
+                self.assertLess(abs((end-start)-(y-x)), h)
+            for denominator in (2, 100, 1000000):
+                end = h*(1-Fraction(1, denominator))
+                self.assertEqual(self.span(0, (end//h)*h), q(0))
+                self.assertNotEqual(self.span(0, end), q(0))

@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_cb26acaec7bb4083a8d71c761f7c5003",
+      "dependency": {
+        "id": "timing-resolution-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:41:35Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "timing-resolution-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM PDF cover and printed p. 18 match the corrected JCGM third edition. English 2.6 includes the calculation and model. Note 1 describes usual documentation. No contrary correction found in the BIPM search or working group description. This supplies vocabulary only. Cells k indices apart imply a separation strictly between (k-1)h and (k+1)h by their excluded upper edges. A positive separation can fit inside one cell."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "timing-resolution-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The supported, independently reviewed operational-procedure revision matches 2.6 for this edition, language and target. A single principle is allowed. The procedure specifies the calculation. The local model supplies its assumptions. Cells k indices apart imply a separation strictly between (k-1)h and (k+1)h by their excluded upper edges. A positive separation can fit inside one cell."
+    }
+  ],
+  "challenge": {
+    "method": "Used negative and positive times, exact boundaries and ties on three grids. Approached a grid edge from below on both sides of the error comparison.",
+    "results": "For each grid 2664 positive durations among 11175 tested pairs displayed zero. Signed extremes were plus and minus 36/37 step. The two limiting families show sharpness.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "timing-resolution",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "65b55942eec6f65cbd488ef7fd87f93c32b4534be5dcbd4b22a7d20ad46490a4",
+  "conclusion": "supported",
+  "id": "timing-resolution-review",
+  "kind": "verification",
+  "limitations": [
+    "Common zero-origin floor grid only. No statistical model or instrument accuracy inferred.",
+    "Exact rational synthetic traces only. Context and premise share one source inspected via extracted text without original PDF bytes."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Cells k indices apart imply a separation strictly between (k-1)h and (k+1)h by their excluded upper edges. A positive separation can fit inside one cell.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/timing-1.md",
+      "sha256": "f65e12cfe7d88729c6f530ea1a24fe864a8d3b4fce21cdbcb496a0c065c83885"
+    },
+    "reason": "For each grid 2664 positive durations among 11175 tested pairs displayed zero. Signed extremes were plus and minus 36/37 step. The two limiting families show sharpness.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:43:03Z",
+    "execution": "01a2c051-0077-7dd3-8c7d-4cdd61ac2adb",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:41:03Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/timing-independent.jsonl",
+      "sha256": "1aa34a737afdc76c29839cda40624a9bee9bf8b854d194b04b55fce79f39388a"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Synthetic ordered traces and exact rational arithmetic under the corresponding model in timing-procedure-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "For ticks (5,45,105,145) the first-to-third and second-to-fourth differences both equal 100. Changing only the fourth reading to 146 preserves event order and changes only the second result, to 101. With one millisecond per tick, observed equality therefore fails to identify either the pair or equality of the two functions.",
+  "id": "timing-events",
+  "kind": "claim",
+  "limitations": [
+    "No empirical accuracy claim, general equivalence test or inference about a real clock."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/timing-procedure-1.md",
+    "sha256": "a7b7630a79c66a0668e35a97d9b7abaa14a0f3bf1bf0bda77ad81dbe4e9c0743"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "JCGM correction, withdrawal, successor or changed access terms",
+      "Changed wording, cited passage, interpretation or intended scope"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "events",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Equal elapsed results for two event pairs do not, in general, establish identical timing procedures or equal results on all admissible traces.",
+  "subject": "timing-procedure",
+  "value": "events"
+}

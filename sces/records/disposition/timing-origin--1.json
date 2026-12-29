@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "timing-origin",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "timing-origin",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent cancellation proof and ordered checks reproduce the identity. Reversed readings remain outside this model.",
+  "finding": "none",
+  "recorded": "2026-12-29T05:43:21Z",
+  "research": {
+    "kind": "verification",
+    "id": "timing-origin-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "timing-origin-review",
+    "revision": 1
+  }
+}
