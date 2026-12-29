@@ -6,6 +6,29 @@ from research.check_eligibility import EDITION_LIMIT, date_state, edition_report
 
 
 class Editions(unittest.TestCase):
+    def test_discovery_is_not_decision_support(self):
+        from research.check_eligibility import DISCOVERY_ONLY
+        from research.coverage import coverage
+
+        links = coverage()
+        self.assertEqual(len(DISCOVERY_ONLY), 4)
+        for key in DISCOVERY_ONLY:
+            assigned = [name for name, row in links.items()
+                        if any((item["kind"], item["id"], item["revision"]) == key
+                               for item in row.get("claim_links", []))]
+            self.assertTrue(assigned)
+            self.assertTrue(all(name.startswith("search/") for name in assigned))
+            a = ("claim", "derived", 1)
+            b = ("claim", "independent", 1)
+            source = ("source", "dated", 1)
+            records = {a: {}, b: {}, key: {}, source: {"published": "2018"}}
+            graph = {a: {key, source}, key: {source}, b: {source}}
+            report = edition_report(SimpleNamespace(records=records, graph=graph), [a, b, key])
+            require_editions(report, [b])
+            for item in (key, a):
+                with self.assertRaisesRegex(ValueError, "discovery-only"):
+                    require_editions(report, [item])
+
     def test_precision_and_boundary(self):
         charter = (Path(__file__).resolve().parents[1] / "research/charter.md").read_text(encoding="utf-8")
         self.assertIn(f"Discovery frame through {EDITION_LIMIT}.", charter)
