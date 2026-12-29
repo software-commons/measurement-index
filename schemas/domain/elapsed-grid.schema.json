@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Elapsed support on an ideal floor grid",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "stage", "step", "ticks", "clock", "unit", "window", "protocol", "receipt", "alignment"],
+  "properties": {
+    "profile": {"const": "measurement/elapsed-grid/1"},
+    "stage": {"enum": ["floor-duration", "floor-endpoints"]},
+    "step": {"$ref": "rational.schema.json"},
+    "ticks": {"$ref": "rational.schema.json"},
+    "clock": {"$ref": "observation-limits.schema.json#/$defs/pin"},
+    "unit": {"$ref": "observation-limits.schema.json#/$defs/pin"},
+    "window": {"$ref": "observation-limits.schema.json#/$defs/pin"},
+    "protocol": {"$ref": "observation-limits.schema.json#/$defs/pin"},
+    "receipt": {"$ref": "observation-limits.schema.json#/$defs/pin"},
+    "alignment": {"$ref": "observation-limits.schema.json#/$defs/pin"}
+  }
+}

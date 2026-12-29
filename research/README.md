@@ -257,6 +257,22 @@ with an explicit uncertainty ceiling.
 led to a correction preserving unknown controls when a mate is missing.
 The [independent recheck](decisions/M-addendum.md) also covers 13 and I.
 
+**17 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[instrument decision](decisions/17.md) and [independent review](decisions/17-review.md)
+test disagreement, recoding and changes to the scoring manual.
+
+**19 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[missingness decision](decisions/19.md) and [independent review](decisions/19-review.md)
+separate membership, available information and the inference model.
+
+**22 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[resolution decision](decisions/22.md) and [independent review](decisions/22-review.md)
+bound elapsed time under two [floor rules](../docs/elapsed-grid.md).
+
+**C closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[censoring decision](decisions/C.md) and [independent review](decisions/C-review.md)
+use 19 and 22 together to test event bounds after interrupted follow-up.
+
 **R closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [reanalysis decision](decisions/R.md) and [independent review](decisions/R-review.md)
 distinguish formula revisions from changed evidence in a
