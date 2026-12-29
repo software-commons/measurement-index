@@ -3,7 +3,7 @@
 from commons_engine import UnsupportedOperation, digest, encode, parse
 
 from .expression import STATES, fields, name, pointer, require
-from .method import check_ref
+from .method import check_ref, consistent_pins
 from .scales import labels, recoding
 
 PROFILE = "measurement/judgment/1"
@@ -76,7 +76,8 @@ def _ratings(row, rubric, path):
     return out
 
 
-def compare(raw, expected_digest, left_bytes, right_bytes, *, mapping_bytes=None):
+def compare(raw, expected_digest, left_bytes, right_bytes, *, mapping_bytes=None,
+            supported_links=frozenset()):
     doc = parse(raw)
     pin = digest(encode(doc))
     require(pin == expected_digest, "", "unexpected judgment digest")
@@ -96,6 +97,11 @@ def compare(raw, expected_digest, left_bytes, right_bytes, *, mapping_bytes=None
         rubrics[side] = rubric
     left, right = rubrics["left"], rubrics["right"]
     a, b = doc["left"], doc["right"]
+    refs = [v for rubric in (left, right) for k, v in rubric.items()
+            if type(v) is dict and k != "anchors"]
+    for row in (a, b):
+        refs.extend([row["observation"], row["population"], row["administration"],
+                     *row["panel"].values()])
     if (a["observation"]["id"], a["observation"]["revision"]) == (
             b["observation"]["id"], b["observation"]["revision"]):
         require(a == b, "/right", "conflicting observation identity")
@@ -115,6 +121,7 @@ def compare(raw, expected_digest, left_bytes, right_bytes, *, mapping_bytes=None
         fields(link, ("status", "mapping", "warrant", "uncertainty"), "/link")
         check_ref(link["warrant"], "/link/warrant")
         check_ref(link["uncertainty"], "/link/uncertainty")
+        refs.extend([link["warrant"], link["uncertainty"]])
         decision = recoding(mapping_bytes, link["mapping"])
         mapping = parse(mapping_bytes)
         require(mapping["scale"] == left["scale"] == right["scale"] and
@@ -128,14 +135,23 @@ def compare(raw, expected_digest, left_bytes, right_bytes, *, mapping_bytes=None
         name(link["reason"], "/link/reason")
         if status == "incompatible":
             check_ref(link["evidence"], "/link/evidence")
+            refs.append(link["evidence"])
+    if status in ("mapped", "incompatible"):
+        report["link_binding"] = digest(encode(dict(profile=PROFILE, left=a["rubric"],
+                                                    right=b["rubric"], use=use,
+                                                    operation=op, link=link)))
+    consistent_pins(refs)
+    require(type(supported_links) in (set, frozenset), "/links", "expected host-resolved pins")
     if op not in ("equality", "order", "mean"):
         return dict(report, outcome="unsupported-interpretation", reason="unknown operation")
     if any(op not in rubric["operations"] for rubric in (left, right)):
         return dict(report, outcome="invalid-comparison", reason="operation excluded")
-    if status == "incompatible":
-        return dict(report, outcome="invalid-comparison", reason=link["reason"])
+    if "link_binding" in report and report["link_binding"] not in supported_links:
+        return dict(report, outcome="insufficient-evidence", reason="unverified link")
     if any(r["use"] != use for r in (left, right)) or any(r["mismatches"] for r in sides.values()):
         return dict(report, outcome="insufficient-evidence", reason="outside validated scope")
+    if status == "incompatible":
+        return dict(report, outcome="invalid-comparison", reason=link["reason"])
     if status == "unresolved" or any("category" not in r for r in sides.values()):
         return dict(report, outcome="insufficient-evidence", reason="unresolved link or ratings")
     x, y = sides["left"]["category"], sides["right"]["category"]

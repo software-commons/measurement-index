@@ -1,6 +1,6 @@
 # Anchored single-item judgments
 
-Development operation `measurement.judgment.compare(raw, expected_digest, left_bytes, right_bytes, mapping_bytes=None)`
+Development operation `measurement.judgment.compare(raw, expected_digest, left_bytes, right_bytes, mapping_bytes=None, supported_links=frozenset())`
 takes a [request](../schemas/domain/judgment.schema.json) pinned by its canonical
 Commons Engine digest, two [rubrics](../schemas/domain/rubric.schema.json)
 and an optional directional [recoding](../schemas/domain/scale-change.schema.json).
@@ -40,6 +40,15 @@ the map and its digest. Numeric sorting, reversing an ordered mapping or
 silently reusing the same labels across versions cannot substitute for that
 link. The profile does not compute psychometric equating. Unsupported mappings
 require their own evidence and interpretation capability.
+
+Mapped and incompatible links require an independent host decision. The
+first call returns a link binding computed over the profile, ordered left
+and right rubric digests, operation, use and full link record. The host
+checks the exact evidence and passes only independently supported binding
+digests in `supported_links`. A binding by itself is never approval.
+Changing either rubric or the link inputs invalidates that support. Use
+fully qualified identifiers throughout. The same record identity and
+revision must resolve consistently across both panels and their rubrics.
 
 For example, if observers using the same manual assign the first category to
 one response and the second to another, the first is lower under that rubric.

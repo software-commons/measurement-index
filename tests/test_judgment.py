@@ -31,9 +31,10 @@ class Judgments(unittest.TestCase):
                         left=side("a", "9", self.a), right=side("b", "1", self.b),
                         link=dict(status="same"))
 
-    def run_case(self, mapping=None):
+    def run_case(self, mapping=None, links=frozenset()):
         raw = encode(self.doc)
-        return compare(raw, digest(raw), encode(self.a), encode(self.b), mapping_bytes=mapping)
+        return compare(raw, digest(raw), encode(self.a), encode(self.b), mapping_bytes=mapping,
+                       supported_links=links)
 
     def test_order_by_anchors(self):
         self.assertEqual(self.run_case()["relation"], "lower")
@@ -76,7 +77,13 @@ class Judgments(unittest.TestCase):
             self.doc["link"] = dict(status="mapped", mapping=digest(change), warrant=ref("link"),
                                     uncertainty=ref("budget"))
             if target == "xyz":
-                self.assertEqual(self.run_case(change)["relation"], "lower")
+                pending = self.run_case(change)
+                self.assertNotIn("relation", pending)
+                links = {pending["link_binding"]}
+                self.assertEqual(self.run_case(change, links)["relation"], "lower")
+                self.b["language"] = "fr"
+                self.doc["right"] = side("b", "y", self.b)
+                self.assertNotIn("relation", self.run_case(change, links))
             else:
                 with self.assertRaisesRegex(DataError, "inadmissible"):
                     self.run_case(change)
@@ -86,6 +93,11 @@ class Judgments(unittest.TestCase):
         self.assertEqual(self.run_case()["outcome"], "insufficient-evidence")
         self.doc["left"]["observation"] = self.doc["right"]["observation"]
         with self.assertRaisesRegex(DataError, "conflicting observation"):
+            self.run_case()
+
+    def test_pin_conflict(self):
+        self.doc["right"]["panel"]["one"]["sha256"] = "0"*64
+        with self.assertRaisesRegex(DataError, "conflicting identity"):
             self.run_case()
 
     def test_nominal(self):
