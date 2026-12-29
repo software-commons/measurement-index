@@ -4,7 +4,7 @@ import unittest
 
 from commons_engine import DataError, UnsupportedOperation, encode
 from measurement.exact import render
-from measurement.expression import B, Q, PROFILE, STATES, evaluate
+from measurement.expression import B, Q, PROFILE, STATES, Compiler, Evaluation, bind, evaluate
 
 
 def q(n, d=1):
@@ -39,6 +39,11 @@ class Expressions(unittest.TestCase):
         for value in (UNKNOWN, q(1)["literal"]):
             with self.assertRaisesRegex(UnsupportedOperation, "power-exponent"):
                 run(expr, {"x": Q}, {"x": value})
+            compiled = Compiler(program(too_large, {"x": Q}))
+            execution = Evaluation(bind(compiled.parameters, {"x": value}))
+            with self.assertRaisesRegex(UnsupportedOperation, "power-exponent"):
+                execution.visit(compiled.root)
+            self.assertEqual(execution.arithmetic.used, 1)
         skipped = run(op("if", b(True), q(1), too_large), {"x": Q}, {"x": UNKNOWN})
         self.assertEqual(skipped["value"], q(1)["literal"])
         for expr in ({"op": "future", "args": {}}, {"op": "future", "args": [], "mode": "x"}):

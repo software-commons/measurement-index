@@ -188,6 +188,7 @@ class Evaluation:
             return self.visit(node.args[1 if guard else 2])
         args = tuple(self.visit(arg) for arg in node.args)
         if op == "power" and abs(args[1].numerator) > EXPONENT:
+            self.arithmetic.charge()
             raise UnsupportedOperation(f"{node.path}: power-exponent")
         gap = next((arg for arg in args if isinstance(arg, Missing)), None)
         if gap is not None or op in LOGIC:
