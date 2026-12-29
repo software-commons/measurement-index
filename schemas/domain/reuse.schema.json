@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Directional historical assessment (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "operation",
+    "use",
+    "profile",
+    "left",
+    "right",
+    "rule",
+    "dimensions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "operation": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "use": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "profile": {
+      "const": "measurement/historical-reuse/1"
+    },
+    "left": {
+      "type": "object",
+      "required": [
+        "history",
+        "state",
+        "observation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "history": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "state": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "observation": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "right": {
+      "type": "object",
+      "required": [
+        "history",
+        "state",
+        "observation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "history": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "state": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "observation": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "rule": {
+      "$ref": "#/$defs/pin"
+    },
+    "dimensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "required": [
+        "subject",
+        "method",
+        "implementation",
+        "instrument",
+        "calibration",
+        "protocol",
+        "clock",
+        "enrollment",
+        "input-task",
+        "workload",
+        "population",
+        "environment",
+        "judgments",
+        "exclusions",
+        "bounds",
+        "missingness",
+        "allocation",
+        "analysis"
+      ],
+      "maxProperties": 4096,
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "status",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "const": "unresolved"
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "status",
+              "reason",
+              "evidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "equal",
+                  "different",
+                  "irrelevant"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "evidence": {
+                "$ref": "#/$defs/pin"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "status",
+              "reason",
+              "evidence",
+              "bridge",
+              "uncertainty"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "const": "bridged"
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "evidence": {
+                "$ref": "#/$defs/pin"
+              },
+              "bridge": {
+                "$ref": "#/$defs/pin"
+              },
+              "uncertainty": {
+                "$ref": "#/$defs/pin"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

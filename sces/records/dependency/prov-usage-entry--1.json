@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "prov-usage-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "prov-usage",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "w3c-prov-dm-2013",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "§5.1.4 Usage, definition and parenthetical note",
+    "modality": "descriptive"
+  }
+}

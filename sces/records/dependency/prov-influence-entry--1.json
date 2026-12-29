@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "prov-influence-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "prov-influence",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "w3c-prov-dm-2013",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "§2.1.2, paragraphs on unused paint and influence, and §5.2.1 Derivation",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_035c51ef02c14e7ca4610865eaa7baf5",
+      "dependency": {
+        "id": "prov-revision-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "retrieved_at": "2026-12-29T01:19:06Z",
+      "source": {
+        "id": "w3c-prov-dm-2013",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "prov-revision-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The dated W3C edition identifies itself as the 30 April recommendation. The numbered sections agree with the visible headings. The PROV-DM erratum on the XML Schema namespace does not affect this passage. The relation goes from successor to predecessor. A fresh summary may be derived without retaining substantial original content. The text sets no numerical threshold."
+    }
+  ],
+  "claim": {
+    "id": "prov-revision",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "4c1cc8606769a50d6802d57c6fc13a76e969e81281baf585a99345194d488cd8",
+  "conclusion": "supported",
+  "id": "prov-revision-research",
+  "kind": "verification",
+  "limitations": [
+    "Terminology within the stated edition. Web reader supplied text without an original byte digest."
+  ],
+  "phase": "research",
+  "reasoning": "The relation goes from successor to predecessor. A fresh summary may be derived without retaining substantial original content. The text sets no numerical threshold.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:20:22Z",
+    "execution": "01a2bf60-9d31-7e21-9900-18a87e718754",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:18:49Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/prov-research.jsonl",
+      "sha256": "06448fd51af09bf3e95cb0143b87e97b46a6600040cdde1bfb90550d4c0443cf"
+    }
+  }
+}

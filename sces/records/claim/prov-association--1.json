@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "prov-association",
+  "revision": 1,
+  "subject": "provenance",
+  "predicate": "terminology",
+  "statement": "PROV-DM connects responsibility for an activity to an agent through association, which can also identify an intended plan.",
+  "value": "activity-responsibility",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "w3c",
+    "edition": "prov-dm-20130430",
+    "language": "en",
+    "target": "association"
+  },
+  "conditions": [
+    "Use the English PROV-DM recommendation dated 30 April 2013."
+  ],
+  "limitations": [
+    "Terminology only. No claim of implementation conformance, validated lineage or scientific comparability."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed recommendation, withdrawal, correction, access or reuse conditions",
+      "Revised interpretation, scope or mapping"
+    ]
+  }
+}

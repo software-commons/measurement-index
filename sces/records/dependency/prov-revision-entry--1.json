@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "prov-revision-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "prov-revision",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "w3c-prov-dm-2013",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "§5.2.2 Revision, definition and paragraph preceding Example 31",
+    "modality": "descriptive"
+  }
+}

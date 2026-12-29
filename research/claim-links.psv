@@ -26,3 +26,8 @@ hf-inverse|1|07 search/quantile|Inverse empirical rank at and between jumps
 hf-jump|1|07 search/quantile|Average at interior jumps
 hf-linear|1|07 search/quantile|Interpolation on evenly spaced rank positions
 hf-median|1|07 search/quantile|Central pair and odd median convention
+prov-generation|1|20 R search/lineage|Generation instant versus activity duration
+prov-usage|1|20 R search/lineage|Repeated uses of an input
+prov-influence|1|20 R B search/lineage|Use versus influence in derivation
+prov-revision|1|20 R B search/lineage|Revision as a subtype of derivation
+prov-association|1|20 L search/lineage|Responsible agent and intended plan
