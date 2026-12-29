@@ -53,8 +53,15 @@ jobs:
             python -I -B .action-policy/tools/qualification/knowledge.py "$out/$pass.previous.zip" research/second-cases.json --fixture > "$out/$pass.previous.check"
             python -I -B .action-policy/tools/qualification/knowledge.py "$out/$pass.zip" research/third-cases.json --fixture > "$out/$pass.check"
             python -B -m research.scoped_review "$out/$pass.zip" > "$out/$pass.review"
+            python -B -m research.consumer_kit "$out/$pass.zip" .engine "$out/$pass.reader.zip" > "$out/$pass.reader-pin"
+            (
+              cd "$out"
+              echo "a5ef96efb6f4ffa499ee966a9423f184d91cb971df079143ffc4b7db5997fbd2  $pass.reader.zip" | sha256sum -c -
+              python -I -B -S "$pass.reader.zip" "$pass.zip" > "$pass.replay"
+              echo "ff86732309cde3e26569947db264434b1d2139bf5cdd6d57acdc687f53b50fd2  $pass.replay" | sha256sum -c -
+            )
           done
-          for suffix in zip previous.zip build check previous.check review; do
+          for suffix in zip previous.zip build check previous.check review reader.zip reader-pin replay; do
             cmp "$out/1.$suffix" "$out/2.$suffix"
           done
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
