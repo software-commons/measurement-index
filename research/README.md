@@ -1,5 +1,8 @@
 # Measurement research
 
+See the [isolated selection and withdrawal exercise](selection-rehearsal.md)
+for the local SCES history, common interpretation checks and their limits.
+
 ## Reproduce the independent operation-plan check
 
 Build the [scoped package](scoped-package.md). From the repository root
