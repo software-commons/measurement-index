@@ -55,16 +55,22 @@ jobs:
             python -I -B .action-policy/tools/qualification/knowledge.py "$out/$pass.zip" research/third-cases.json --fixture > "$out/$pass.check"
             python -B -m research.scoped_review "$out/$pass.zip" > "$out/$pass.review"
             python -B -m research.consumer_kit "$out/$pass.zip" .engine "$out/$pass.reader.zip" > "$out/$pass.reader-pin"
+            python -B -m research.extended_kit "$out/$pass.reader.zip" "$out/$pass.zip" "$out/$pass.extended.zip" > "$out/$pass.extended-pin"
             (
               cd "$out"
+              echo "4b70fdd97f0c961a5db3bf30324ecc3cef0cd60bbdf22bfb64250b9f4bb708ec  $pass.extended.zip" | sha256sum -c -
+              python -I -B -S "$pass.extended.zip" "$pass.zip" > "$pass.examples"
+              echo "439c362db1f823bbb1282e1edd4e37c86d68eb6d5fb59da9139a15fbf660303f  $pass.examples" | sha256sum -c -
               echo "a5ef96efb6f4ffa499ee966a9423f184d91cb971df079143ffc4b7db5997fbd2  $pass.reader.zip" | sha256sum -c -
               python -I -B -S "$pass.reader.zip" "$pass.zip" > "$pass.replay"
               echo "ff86732309cde3e26569947db264434b1d2139bf5cdd6d57acdc687f53b50fd2  $pass.replay" | sha256sum -c -
             )
           done
-          for suffix in zip previous.zip build check previous.check review reader.zip reader-pin replay rows.json; do
+          for suffix in zip previous.zip build check previous.check review reader.zip reader-pin replay rows.json extended.zip extended-pin examples; do
             cmp "$out/1.$suffix" "$out/2.$suffix"
           done
+          python -I -B -S research/extended_replay.py "$out/1.extended.zip" "$out/1.reader.zip" "$out/1.zip" "$out/1.rows.json" > "$out/extended.json"
+          echo "f27f756155bbb14b70a368e787ba6a50910f8d3e9100d103005e96c530aa87c7  $out/extended.json" | sha256sum -c -
           python -I -B -S research/reader_replay.py "$out/1.reader.zip" "$out/1.zip" "$out/1.rows.json" > "$out/controls.json"
           echo "23b4cb921a93d9668688c7ef763c1aeffd5496d527c8ae8e348c06c4461630bb  $out/controls.json" | sha256sum -c -
           python -B -m research.design_checks "$out/1.zip" "$out/1.rows.json" > "$out/design.json"

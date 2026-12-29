@@ -10,6 +10,8 @@ preserves reviewed evidence restrictions and has no release authority.
 The [offline reader kit](research/consumer-kit.md) demonstrates how a
 separate owner can depend on a shared reference. Run the
 [isolated example](consumer/README.md) without installing project packages.
+The [extended reader](research/extended-kit.md) also runs synthetic
+calculations and design checks for all seven references offline.
 
 Inspect the [seven draft reference measurements](docs/definitions.md) and their [worked examples](research/reference-cases.md). Their scientific qualification remains open.
 Use the [strict design adapter](docs/reference-design.md) to check
