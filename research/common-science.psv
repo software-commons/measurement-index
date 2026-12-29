@@ -1,0 +1,50 @@
+control|decision|reason
+op/compare/conflict|accept|fields - Disputed fixture blocks affirmation and trace retains conflicting.
+op/compare/counterexample|accept|fields - Shared differs and d revision is unresolved in retained field_order.
+op/compare/malformed|accept|fields - Extraneous argument violates exact input set. No result envelope.
+op/compare/missing|accept|fields - Insufficient evidence blocks affirmation despite complete arguments.
+op/compare/supported|accept|fields - Shared and revision both equal in retained field_order.
+op/compare/unauthorized|accept|fields - Withdrawal blocks affirmation. Receipt and refresh duties are conditional only.
+op/compare/unsupported|accept|fields - Unfamiliar required capability blocks opening before evaluation.
+op/dependencies/conflict|accept|closure - Disputed fixture blocks affirmation and trace retains conflicting.
+op/dependencies/counterexample|accept|closure - The path a to d to b to a closes a cycle and is rejected.
+op/dependencies/malformed|accept|closure - Extraneous argument violates exact input set. No result envelope.
+op/dependencies/missing|accept|closure - Insufficient evidence blocks affirmation despite complete arguments.
+op/dependencies/supported|accept|closure - Sorted traversal from d emits a once before b and c.
+op/dependencies/unauthorized|accept|closure - Withdrawal blocks affirmation. Receipt and refresh duties are conditional only.
+op/dependencies/unsupported|accept|closure - Unfamiliar required capability blocks opening before evaluation.
+op/filter/conflict|accept|select - Disputed fixture blocks affirmation and trace retains conflicting.
+op/filter/counterexample|accept|select - Minimum 3 excludes all known revisions and leaves d unresolved.
+op/filter/malformed|accept|select - Extraneous argument violates exact input set. No result envelope.
+op/filter/missing|accept|select - Insufficient evidence blocks affirmation despite complete arguments.
+op/filter/supported|accept|select - Equality includes a and c. Exclude b and preserve d as unknown.
+op/filter/unauthorized|accept|select - Withdrawal blocks affirmation. Receipt and refresh duties are conditional only.
+op/filter/unsupported|accept|select - Unfamiliar required capability blocks opening before evaluation.
+op/get/conflict|accept|read - Disputed fixture blocks affirmation and trace retains conflicting.
+op/get/counterexample|accept|read - Duration is not unique across b and c. No selection.
+op/get/malformed|accept|read - Extraneous argument violates exact input set. No result envelope.
+op/get/missing|accept|read - Insufficient evidence blocks affirmation despite complete arguments.
+op/get/supported|accept|read - Exact a outranks the alias and preserves the entire Basis record.
+op/get/unauthorized|accept|read - Withdrawal blocks affirmation. Receipt and refresh duties are conditional only.
+op/get/unsupported|accept|read - Unfamiliar required capability blocks opening before evaluation.
+op/rule/conflict|accept|check - Disputed fixture blocks affirmation and trace retains conflicting.
+op/rule/counterexample|accept|check - Shared false controls despite missing d revision retained in unknown.
+op/rule/malformed|accept|check - Extraneous argument violates exact input set. No result envelope.
+op/rule/missing|accept|check - Insufficient evidence blocks affirmation despite complete arguments.
+op/rule/supported|narrow|check - True is reproducible but predicate-conjunction only covers false and unknown. Limit to observed truth pending all-true support.
+op/rule/unauthorized|accept|check - Withdrawal blocks affirmation. Receipt and refresh duties are conditional only.
+op/rule/unsupported|accept|check - Unfamiliar required capability blocks opening before evaluation.
+op/search/conflict|accept|find - Disputed fixture blocks affirmation and trace retains conflicting.
+op/search/counterexample|accept|find - Literal star gives no matches in this document.
+op/search/malformed|accept|find - Extraneous argument violates exact input set. No result envelope.
+op/search/missing|accept|find - Insufficient evidence blocks affirmation despite complete arguments.
+op/search/supported|accept|find - Folded label tie returns b then c.
+op/search/unauthorized|accept|find - Withdrawal blocks affirmation. Receipt and refresh duties are conditional only.
+op/search/unsupported|accept|find - Unfamiliar required capability blocks opening before evaluation.
+op/traverse/conflict|accept|direct - Disputed fixture blocks affirmation and trace retains conflicting.
+op/traverse/counterexample|accept|direct - Only remote a is relevant and local a cannot satisfy the external pin.
+op/traverse/malformed|accept|direct - Extraneous argument violates exact input set. No result envelope.
+op/traverse/missing|accept|direct - Insufficient evidence blocks affirmation despite complete arguments.
+op/traverse/supported|accept|direct - The needs edge from b resolves a with fixture evidence.
+op/traverse/unauthorized|accept|direct - Withdrawal blocks affirmation. Receipt and refresh duties are conditional only.
+op/traverse/unsupported|accept|direct - Unfamiliar required capability blocks opening before evaluation.
