@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_22149d179db345afb7f02d71dcbc34df",
+      "dependency": {
+        "id": "gum-matrix-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:49:39Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-matrix-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The official BIPM PDF identifies JCGM 102, October 2011. English text, running edition and section numbering agree. Section 3.20 defines the real estimate matrix. Notes 4 and 5 separately discuss numerical repair and stricter requirements for particular operations."
+    }
+  ],
+  "challenge": {
+    "method": "Compared the two by two all-ones matrix with the matrix obtained by raising both off-diagonals to 2.",
+    "results": "The first quadratic form is (a+b) squared and vanishes at (1,-1). The modified form there is -2. Symmetry alone fails the test.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "gum-matrix",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "704c910afb23961c7b35e70cdbb622bc73c6e1ad3f91ea878de737becf0ba18b",
+  "conclusion": "supported",
+  "id": "gum-matrix-review",
+  "kind": "verification",
+  "limitations": [
+    "The limitation concerns what the definition requires. Note 4 does describe an eigenvalue adjustment.",
+    "Inspection used the publisher PDF through the web reader without a file digest. A BIPM search for errata, corrigenda and revisions surfaced no applicable correction."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The defining properties allow a singular matrix. The example repair in note 4 does not impose a universal repair rule.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:50:18Z",
+    "execution": "01a2bf44-f172-7e41-8aea-62b72c712e10",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:48:16Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-independent.jsonl",
+      "sha256": "eea3fdff186a885ea365328b11d9b96a66338d38a01cca00b6fa811f6ab8a798"
+    }
+  }
+}

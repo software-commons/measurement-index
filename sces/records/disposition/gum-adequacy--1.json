@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "gum-adequacy",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "gum-adequacy",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both inspections confirm the two cautions in the introduction. Neither certifies a particular model or fallback.",
+  "finding": "none",
+  "recorded": "2026-12-29T00:54:58Z",
+  "research": {
+    "kind": "verification",
+    "id": "gum-adequacy-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "gum-adequacy-formal",
+    "revision": 1
+  }
+}

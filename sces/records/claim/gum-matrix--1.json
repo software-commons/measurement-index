@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "gum-matrix",
+  "revision": 1,
+  "subject": "measurement-covariance",
+  "predicate": "uncertainty",
+  "statement": "JCGM 102 defines the measurement covariance matrix for a real vector estimate as symmetric and positive semidefinite.",
+  "value": "symmetric-positive-semidefinite",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "102-2011",
+    "language": "en",
+    "target": "matrix"
+  },
+  "conditions": [
+    "Report the cited English JCGM 102:2011 passage within its stated framework."
+  ],
+  "limitations": [
+    "The definition does not imply positive definiteness or prescribe how to repair rounding errors."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, withdrawal, change of access or competing edition",
+      "Change in measurement model, interpretation or scope"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_e0530713e7f74da2bf9664d5ee47ff1c",
+      "dependency": {
+        "id": "gum-adequacy-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:53:53Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-adequacy-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF identifies JCGM WG 1 and October 2011. English pagination and section numbering agree across the cited pages. The Introduction on PDF page 8 names either inadequate linearization or appreciable departure of the output law from Gaussian form. It includes vector outputs and treats appropriate Monte Carlo use as an expectation."
+    }
+  ],
+  "challenge": {
+    "method": "Compared the identity and square functions on four equally weighted inputs -1, 0, 0, 1. Checked whether non-Gaussianity alone defeats linear propagation. Searched BIPM for JCGM 102:2011 errata and corrections.",
+    "results": "Identity preserves variance 1/2 exactly despite a discrete output. Squaring gives mean 1/2 and variance 1/4 while the derivative at zero predicts zero variance. The search revealed no applicable correction.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "gum-adequacy",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "cf0e5fde72013a92a5ab6d1f4a1d5dbf8e19a0a533985fd43a8a542df6ecb4a4",
+  "conclusion": "supported",
+  "id": "gum-adequacy-formal",
+  "kind": "verification",
+  "limitations": [
+    "No quantitative threshold for appreciable departure is inferred.",
+    "The publisher PDF was inspected through the web text view without a byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The wording preserves the disjunction and the caution about applicability. Neither failure in every case nor a guarantee for Monte Carlo follows.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:54:26Z",
+    "execution": "01a2bf48-6203-7111-b21e-c2ec96813646",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:52:02Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-formal.jsonl",
+      "sha256": "c3ce5a3effc6a76040d66e370a8e3458b373a5363240a0816e823dd1ff1cdf90"
+    }
+  }
+}

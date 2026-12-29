@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "jcgm-102-2011",
+  "revision": 1,
+  "title": "Evaluation of measurement data — Supplement 2 to the Guide to the expression of uncertainty in measurement — Extension to any number of output quantities",
+  "publisher": "Joint Committee for Guides in Metrology, hosted by BIPM",
+  "release": "JCGM 102:2011",
+  "published": "2011",
+  "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+  "role": "governing",
+  "origin": "jcgm-gum",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "102-2011",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "All rights reserved. Link and paraphrase only.",
+  "preservation_limit": "Reopen the English publisher PDF by edition and section. No redistribution permission established or PDF byte digest available from the web text view.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, withdrawal, change of access or competing edition",
+      "Change in measurement model, interpretation or scope"
+    ]
+  }
+}

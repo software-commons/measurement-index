@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1fd2f5cffd43419ca30d514d2cfa7aaf",
+      "dependency": {
+        "id": "gum-propagation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:47:04Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-propagation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Publisher BIPM serves the identified English JCGM 102 PDF with matching pagination. The inspected passages are legible despite matrix layout loss in extraction. Section 6.1.3 fixes real coordinates. Equation (3) uses an m by N Jacobian at the estimate. Multiplying by U and the transposed matrix yields m by m. For one input of variance 2 and slopes 1 and -2 the output entries are 2, -4, -4, 8. This is the explicit model rule, not an implicit solver or nonlinear accuracy guarantee."
+    }
+  ],
+  "claim": {
+    "id": "gum-propagation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "e6cf78bee3d2b3ea650c866733dd560f698519815d88f8eeabb00faf2dbee86f",
+  "conclusion": "supported",
+  "id": "gum-propagation-research",
+  "kind": "verification",
+  "limitations": [
+    "No assertion of exact nonlinear propagation, coverage probability or adequacy for a particular model.",
+    "Descriptive only. No original PDF bytes supplied by web reader."
+  ],
+  "phase": "research",
+  "reasoning": "Section 6.1.3 fixes real coordinates. Equation (3) uses an m by N Jacobian at the estimate. Multiplying by U and the transposed matrix yields m by m. For one input of variance 2 and slopes 1 and -2 the output entries are 2, -4, -4, 8. This is the explicit model rule, not an implicit solver or nonlinear accuracy guarantee.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:48:43Z",
+    "execution": "01a2bf43-57c2-7f83-8226-01cd882fed06",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:46:41Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-research.jsonl",
+      "sha256": "ace32cfc96a12fec05fa4d1b7f1da00254db18d8942ed5a8e40cf8e818b9fc7e"
+    }
+  }
+}

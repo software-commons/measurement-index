@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "gum-entries",
+  "revision": 1,
+  "subject": "measurement-covariance",
+  "predicate": "uncertainty",
+  "statement": "In JCGM 102 the diagonal entries are squared standard uncertainties, and each off-diagonal entry gives the covariance of the corresponding pair of estimate components.",
+  "value": "variances-and-covariances",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "102-2011",
+    "language": "en",
+    "target": "entries"
+  },
+  "conditions": [
+    "Report the cited English JCGM 102:2011 passage within its stated framework."
+  ],
+  "limitations": [
+    "A missing covariance is not evidence of zero covariance or independence."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, withdrawal, change of access or competing edition",
+      "Change in measurement model, interpretation or scope"
+    ]
+  }
+}

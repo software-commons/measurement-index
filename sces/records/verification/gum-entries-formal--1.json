@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_e0530713e7f74da2bf9664d5ee47ff1c",
+      "dependency": {
+        "id": "gum-entries-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:53:53Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-entries-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF identifies JCGM WG 1 and October 2011. English pagination and section numbering agree across the cited pages. Section 3.20 on printed page 5 identifies the real estimate components. Note 2 on page 6 displays the diagonal equivalence and the pair indices. Section 3.21 separately defines correlation."
+    }
+  ],
+  "challenge": {
+    "method": "Averaged centered products of four equally weighted pairs (-2,-2), (-2,4), (2,2), (2,-4). Compared with the pair X and X squared for X taking -1,0,0,1 equally often. Searched BIPM for JCGM 102:2011 errata and corrections.",
+    "results": "The first matrix has diagonal 4 and 10 and both off-diagonals -2. These entries cannot be correlations. The second pair has zero covariance despite deterministic dependence. The search revealed no applicable correction.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "gum-entries",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "056ffb7883336687750dcca6e50c68bb31db99b4be07598e82797ebe4121d6b5",
+  "conclusion": "supported",
+  "id": "gum-entries-formal",
+  "kind": "verification",
+  "limitations": [
+    "The matrix context is material. Unreported terms cannot be set to zero by this definition.",
+    "The publisher PDF was inspected through the web text view without a byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Both the definition and component notation support the description of measurement covariance entries.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:54:26Z",
+    "execution": "01a2bf48-6203-7111-b21e-c2ec96813646",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:52:02Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-formal.jsonl",
+      "sha256": "c3ce5a3effc6a76040d66e370a8e3458b373a5363240a0816e823dd1ff1cdf90"
+    }
+  }
+}

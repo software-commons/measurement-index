@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "gum-adequacy",
+  "revision": 1,
+  "subject": "measurement-covariance",
+  "predicate": "uncertainty",
+  "statement": "The introduction to JCGM 102 questions the applicability of the GUM uncertainty framework when the linearization represents the model inadequately or the output distribution departs appreciably from Gaussian form.",
+  "value": "framework-caveat",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "102-2011",
+    "language": "en",
+    "target": "adequacy"
+  },
+  "conditions": [
+    "Report the cited English JCGM 102:2011 passage within its stated framework."
+  ],
+  "limitations": [
+    "This caution does not invalidate linear covariance identities or certify an alternative algorithm."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, withdrawal, change of access or competing edition",
+      "Change in measurement model, interpretation or scope"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_e0530713e7f74da2bf9664d5ee47ff1c",
+      "dependency": {
+        "id": "gum-propagation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:53:53Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "fail",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "fail",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-propagation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "insufficient",
+      "reasoning": "The BIPM PDF identifies JCGM WG 1 and October 2011. English pagination and section numbering agree across the cited pages. Section 6.1.3 covers both real model classes. Page 15 equation (3) in section 6.2.1.3 applies to explicit models. On page 17 section 6.3.1.3 uses both estimates for implicit models and excludes singular output sensitivity. Sections 6.3.1.4–5 give a formal congruence but discourage direct evaluation."
+    }
+  ],
+  "challenge": {
+    "method": "Compared the explicit output 2A-B using variances 4 and 10 and covariance -2 with the implicit relation y squared minus x equals zero at (x,y)=(4,2) and (0,0), with input variance 4. Searched BIPM for JCGM 102:2011 errata and corrections.",
+    "results": "Explicit propagation yields 16+8+10=34, matching the variance of -2,-8,2,8. In the implicit example equation (8) gives 16 times output variance equal to 4, hence 1/4. Using the input partial alone gives 4. At the origin output sensitivity vanishes and equation (8) cannot supply the variance. The search revealed no applicable correction.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "gum-propagation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "e6cf78bee3d2b3ea650c866733dd560f698519815d88f8eeabb00faf2dbee86f",
+  "conclusion": "rejected",
+  "id": "gum-propagation-formal",
+  "kind": "verification",
+  "limitations": [
+    "The formal identity in equation (9) survives for regular implicit models using the effective matrix of equation (10). This finding concerns the omitted conditions.",
+    "The publisher PDF was inspected through the web text view without a byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The citation does not justify the real-model scope as stated. Restrict equation (3) and the input-only evaluation point to explicit real models with defined sensitivities.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:54:26Z",
+    "execution": "01a2bf48-6203-7111-b21e-c2ec96813646",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:52:02Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-formal.jsonl",
+      "sha256": "c3ce5a3effc6a76040d66e370a8e3458b373a5363240a0816e823dd1ff1cdf90"
+    }
+  }
+}
