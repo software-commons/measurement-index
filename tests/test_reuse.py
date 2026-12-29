@@ -2,7 +2,8 @@ import unittest
 
 from commons_engine import DataError, digest, encode
 from measurement.history import PROFILE as HISTORY
-from measurement.reuse import CORE, PROFILE, assess
+from measurement.reuse import CORE, PROFILE, assess, review
+from tests.test_history import history
 
 
 def ref(k):
@@ -18,7 +19,8 @@ def snapshot(key):
 
 
 def binding(x):
-    return dict(history=digest(encode(x)), state=x["end"], observation=x["states"][0]["observation"])
+    state = next(row for row in x["states"] if row["id"] == x["end"])
+    return dict(history=digest(encode(x)), state=x["end"], observation=state["observation"])
 
 
 def decision(status):
@@ -38,11 +40,13 @@ class Reuse(unittest.TestCase):
         self.doc = dict(profile=PROFILE, operation="delta", use="inspection",
                         dimensions={k: decision("equal") for k in CORE})
 
-    def invoke(self, reverse=False, understood=frozenset(CORE)):
+    def invoke(self, reverse=False, understood=frozenset(CORE), decisions=None):
         policy = encode(self.policy)
         rule = dict(id="contrast", revision=1, sha256=digest(policy))
         raw = encode(dict(self.doc, left=binding(self.a), right=binding(self.b), rule=rule))
         a, b = encode(self.a), encode(self.b)
+        if decisions is not None:
+            return review(raw, digest(raw), a, b, policy, understood=understood, decisions=decisions)
         return assess(raw, digest(raw), b if reverse else a, a if reverse else b, policy,
                       understood=understood)
 
@@ -96,3 +100,54 @@ class Reuse(unittest.TestCase):
         del self.doc["dimensions"]["environment"]
         with self.assertRaises(DataError):
             self.invoke()
+
+    def test_nonendpoint_conflicts(self):
+        for key in ("observation", "transition", "actor", "intervention", "revision"):
+            self.a, self.b = history(), history()
+            for doc in (self.a, self.b):
+                doc["states"][1]["interventions"] = [ref("event")]
+            for state in self.b["states"]:
+                refs = (state["interventions"] if key == "intervention" and "actor" in state
+                        else [state[key]] if key in state else [])
+                for record in refs:
+                    if record["id"] == ("original" if key == "actor" else
+                                       "event" if key == "intervention" else
+                                       self.a["states"][1][key]["id"]):
+                        record["sha256"] = "b"*64
+                if key == "revision" and "b" in state["parents"]:
+                    state["parents"]["b"]["sha256"] = "b"*64
+            with self.assertRaisesRegex(DataError, "conflicting identity"):
+                self.invoke()
+
+    def test_conflicting_mapping(self):
+        self.doc["dimensions"]["clock"] = decision("bridged")
+        self.doc["dimensions"]["clock"]["bridge"] = dict(ref("basis"), sha256="0"*64)
+        with self.assertRaisesRegex(DataError, "conflicting identity"):
+            self.invoke()
+
+    def test_reviewed_reuse(self):
+        self.doc["dimensions"]["instrument"] = decision("bridged")
+        result = self.invoke(decisions={})
+        self.assertEqual(result["outcome"], "insufficient-evidence")
+        self.assertEqual(result["inspection"]["outcome"], "valid-comparison")
+        host = dict.fromkeys(result["bindings"].values(), "supported")
+        self.assertEqual(self.invoke(decisions=host)["outcome"], "valid-comparison")
+        for key in host:
+            for state in ("excluded", "conflicting", "unresolved"):
+                self.assertEqual(self.invoke(decisions=host | {key: state})["outcome"],
+                                 "insufficient-evidence")
+        self.a, self.b = self.b, self.a
+        self.assertEqual(self.invoke(decisions=host)["outcome"], "insufficient-evidence")
+
+    def test_negative_requires_supported_prerequisites(self):
+        self.doc["dimensions"]["instrument"] = decision("bridged")
+        self.doc["dimensions"]["population"] = decision("different")
+        self.policy["dimensions"]["population"]["requires"] = ["instrument"]
+        keys = self.invoke(decisions={})["bindings"]
+        host = dict.fromkeys(keys.values(), "supported")
+        for path, key in keys.items():
+            result = self.invoke(decisions=host | {key: "conflicting"})
+            needed = path == "/rule" or path.split("/")[2] in ("instrument", "population")
+            self.assertEqual(result["exclusions"], [] if needed else ["population"])
+            self.assertEqual(result["outcome"], "insufficient-evidence" if needed
+                             else "invalid-comparison")

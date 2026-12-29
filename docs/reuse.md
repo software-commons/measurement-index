@@ -15,6 +15,35 @@ the ordered endpoints of the pinned assessment. A reverse comparison needs
 a separately warranted assessment. Matching measurement bytes alone cannot
 supply one.
 
+Across both complete histories require one digest per reference kind,
+identifier and revision. This includes earlier states, other branches,
+interventions and transitions. Evidence, bridge and uncertainty pins
+in the assessment share a reference namespace. Use fully qualified
+identifiers to avoid ambiguity.
+
+## Evidence review
+
+Call `measurement.reuse.review` with the same inputs plus the host's
+`decisions` dictionary for a warranted conditional result. Read its
+top-level outcome. The nested inspection is the structural assessment
+only. Each binding commits to the ordered request digest, escaped role
+path and exact reference. Verify the rule's authority, scope, identities
+and complete condition inventory under /rule. Review each comparison
+against both histories. For a bridge verify the mapping, direction,
+target domain and uncertainty separately from the supporting evidence.
+Withhold a positive outcome until even the irrelevance judgments have
+support. Assess freshness and withdrawals outside the supplied document.
+
+An excluded or disputed warrant removes support for that assertion.
+It cannot establish the opposite assertion. A scientific exclusion needs
+an affirmative warrant for a material difference and the rule, plus all
+the required direct matches and their bridge evidence. Unrelated evidence
+gaps cannot reverse that finding. Unknown rule meanings prevent interpretation
+of the inventory. Otherwise an unsupported warrant prevents a decision
+when no exclusion is established. Report absent, conflicting or rejected
+support as insufficient. Retain the numerical conversion and its
+qualification separately. This review cannot execute an unfamiliar bridge.
+
 The rule declares meanings and relevance for subject, method, implementation,
 instrument, calibration, protocol, clock, enrollment, input task, workload,
 population, environment, judgments, exclusions, bounds, missingness,
