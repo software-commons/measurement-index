@@ -139,3 +139,18 @@ baseline. Apply this disposition only to 01 after checking the decision
 basis. The shared searches remain open for their other subjects. In
 particular the acknowledgment of an affine bridge here cannot qualify
 the conversion operator or authorize substitution of actual observations.
+
+**02 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** See the
+[target decision](decisions/02.md), [discovery record](discovery/target.md),
+[independent assessment](decisions/02-review.md) and [typed target](../docs/target.md).
+The strict check depends on host resolution of the referenced meanings.
+It supplies no authority for observation reuse. The decision reuses 01
+within its reviewed limits. Retain both checks together.
+
+Run `python -B -m research.decision_basis ../sces` for the current reconciled
+view after registry validation on a clean checkout. The command checks
+all recorded decisions against the same eligibility assessment, includes
+only reviewed rows, and reports the remaining open count. A failed check
+withholds the report. Reassess changes to a shared basis before relying
+on any dependent decision. Search and challenge rows require separate
+dispositions even where individual investigations use their findings.

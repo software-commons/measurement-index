@@ -25,14 +25,31 @@ REALIZATION = (
     "sces/adoption.json", "AGENTS.md", "docs/governance.md", "research/scope-disposition.md",
 )
 
+TARGET = (
+    "research/decisions/02-review.md",
+    "research/decisions/02.md", "research/discovery/target.md",
+    "research/discovery/unit.md", "research/discovery/resource.md",
+    "research/discovery/inference.md", "research/discovery/vocabulary.md",
+    "research/discovery/vocabulary-comparison.md", "research/discovery/realization.md",
+    "docs/target.md", "docs/context.md", "schemas/domain/target.schema.json",
+    "measurement/target.py", "measurement/method.py", "measurement/context.py",
+    "measurement/expression.py", "tests/test_target.py", "sces/adoption.json",
+    "AGENTS.md", "docs/governance.md", "research/scope-disposition.md",
+)
+
 
 def capture(subject, inputs, root=ROOT.parent):
     """Preserve all direct assignments and their premise, conflict and receipt history."""
-    ledger = coverage(root / "research")
+    return _snapshot(subject, inputs, root, coverage(root / "research"), ReviewBasis(root))
+
+
+def _snapshot(subject, inputs, root, ledger, basis):
     question = ledger[subject]
     links = question["claim_links"]
-    basis = ReviewBasis(root)
     entries = basis.collect(key(link) for link in links)
+    for link in links:
+        if entries[basis.identity(link)]["sha256"] != link["sha256"]:
+            raise ValueError("claim changed during reconciliation")
     controls = [f"research/{name}" for name in CONTROLS]
     files = {}
     for name in (*controls, *inputs):
@@ -63,11 +80,32 @@ def check(snapshot, expected, eligible, editions):
     return sorted(claims)
 
 
+DECISIONS = {
+    "01": (REALIZATION, REALIZATION_PIN),
+    "02": (TARGET, "1f9569745d352608d2e2b4a3554b290d2f8dafb81bc3bd303eca4d550d387c29"),
+}
+
+
+def reconciled(policy, root=ROOT.parent):
+    """Produce one current view without altering the independently audited baseline."""
+    eligibility = assess(root, policy)
+    ledger = coverage(root / "research")
+    basis = ReviewBasis(root)
+    for subject, (files, pin) in DECISIONS.items():
+        snapshot = _snapshot(subject, files, root, ledger, basis)
+        claims = check(snapshot, pin, *eligibility)
+        row = ledger[subject]
+        del row["blocker"]
+        row.update(review="closed-within-scope", basis=pin, eligible_links=len(claims))
+    return ledger
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit("supply a pinned SCES checkout")
-    snapshot = capture("01", REALIZATION)
-    print(fingerprint(snapshot))
-    claims = check(snapshot, REALIZATION_PIN, *assess(ROOT.parent, Path(sys.argv[1])))
-    print("01 closed within scope at the reviewed baseline.", len(claims),
-          "eligible links. No operation or release decision.")
+    current = reconciled(Path(sys.argv[1]))
+    for subject in DECISIONS:
+        row = current[subject]
+        print(subject, row["review"], row["basis"], row["eligible_links"], "eligible links")
+    print(sum(row["review"] == "open" for row in current.values()),
+          "open obligations. No operation or release decision.")

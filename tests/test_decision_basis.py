@@ -1,7 +1,10 @@
 from copy import deepcopy
 import unittest
+from unittest.mock import patch
 
-from research.decision_basis import capture, check, fingerprint, REALIZATION, REALIZATION_PIN
+from research.decision_basis import (capture, check, fingerprint, REALIZATION, REALIZATION_PIN,
+                                     DECISIONS, reconciled)
+from research.ledger import build
 
 
 class DecisionBasis(unittest.TestCase):
@@ -27,6 +30,29 @@ class DecisionBasis(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "editions"):
             check(self.snapshot, REALIZATION_PIN, self.claims,
                   [dict(self.editions[0], pending=True), *self.editions[1:]])
+
+    def test_scoped_overlay_does_not_close_related_rows(self):
+        eligible = set()
+        for subject, (files, pin) in DECISIONS.items():
+            snapshot = capture(subject, files)
+            self.assertEqual(fingerprint(snapshot), pin)
+            eligible.update(("claim", link["id"], link["revision"])
+                            for link in snapshot["question"]["claim_links"])
+        editions = [dict(claim=x, pending=False) for x in eligible]
+        with patch("research.decision_basis.assess", return_value=(eligible, editions)) as assess:
+            current = reconciled(None)
+            assess.assert_called_once()
+        initial = build()
+        self.assertEqual(set(initial), set(current))
+        for key, row in current.items():
+            self.assertEqual(initial[key]["review"], "open")
+            if key in DECISIONS:
+                self.assertEqual(row["review"], "closed-within-scope")
+                self.assertNotIn("blocker", row)
+                self.assertEqual(row["basis"], DECISIONS[key][1])
+            else:
+                self.assertEqual(row["review"], "open")
+                self.assertIn("blocker", row)
 
     def test_replaced_or_incomplete_material(self):
         for field in ("assignments", "records", "files", "artifacts"):
