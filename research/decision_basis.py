@@ -125,6 +125,22 @@ DESCRIPTIVE = (
 )
 
 
+INFERENCE = (
+    "research/decisions/08.md", "research/decisions/08-review.md",
+    "research/decisions/08-addendum.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "inference", "inference-scope", "survey", "design", "sampling", "sampling-citations",
+        "limits", "sensitivity", "summaries", "summary-pass", "distribution")),
+    "docs/inference.md", "docs/discrimination.md", "docs/specialist.md",
+    "schemas/domain/inference.schema.json", "measurement/inference.py",
+    "measurement/method.py", "measurement/proxy.py", "measurement/expression.py",
+    "research/inference_example.py", "research/limits_example.py", "tests/test_inference.py",
+    "measurement/discrimination.py", "measurement/specialist.py",
+    "tests/test_discrimination.py", "tests/test_specialist.py",
+    "sces/adoption.json", "AGENTS.md", "docs/governance.md", "research/scope-disposition.md",
+)
+
+
 def capture(subject, inputs, root=ROOT.parent):
     """Preserve all direct assignments and their premise, conflict and receipt history."""
     return _snapshot(subject, inputs, root, coverage(root / "research"), ReviewBasis(root))
@@ -211,6 +227,7 @@ DECISIONS = {
     "03": (SCALE, "ab505d16ce8b40f7bdc7bd9e4f85449118985bd1c491089e8bc06d2a2b394eba"),
     "04": (UNITS, "33894e8a17a3238b3225a63209ca52416b4cfe94923ba0d39c556d4be0acd576"),
     "07": (DESCRIPTIVE, "cede194f6579bf0d21c93cda6bdf85801bde985c2379ad576b320250f9081a63"),
+    "08": (INFERENCE, "f2f9d64f5b24dea96f4a89442d7815f62b34950a02540d4c6636cf64fe8e03d7"),
     "11": (VALIDITY, "6d59576e1a2d6ebb43b3072ab72bc215d0936bfbbecb0e3ca0a3a761bc2c3e52"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
     "23": (TRANSFER, "5709e46580c58b5eea7aa7caf465ae01079e39fe706d106e89b3e302538e81e0"),
