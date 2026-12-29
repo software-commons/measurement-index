@@ -22,7 +22,8 @@ def request_pins(family, expected_digest, operations, extra=(), *, results=False
     return pins
 
 
-def reviewed_replay(family, oracle, operations, request, execute, inputs, outputs, fingerprint):
+def reviewed_replay(family, oracle, operations, request, execute, inputs, outputs, fingerprint,
+                    *, additional=None):
     """Check exact independently reviewed examples alongside prospective expectations."""
     before = request_pins(family, inputs, operations)
     after = request_pins(family, outputs, operations, results=True)
@@ -31,7 +32,8 @@ def reviewed_replay(family, oracle, operations, request, execute, inputs, output
         raise ValueError("changed " + family + " request")
 
     def matches(k, case, actual):
-        return fingerprint(case) == before[k] and fingerprint(actual) == after[k]
+        return (fingerprint(case) == before[k] and fingerprint(actual) == after[k]
+                and (additional is None or additional(k, case, actual) is True))
 
     return replay(family, oracle, operations, cases.__getitem__, execute, matches)
 

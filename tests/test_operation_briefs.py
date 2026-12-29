@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (473, 443, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (489, 459, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 90)
+        self.assertEqual(len(r["ungraded"]), 78)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 65)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 67)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -69,6 +69,73 @@ class Briefs(unittest.TestCase):
                     row["actual"][stage]["inspection"] = {}
                 self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
+    def test_trace_status_and_evidence(self):
+        cases = self.receipt["trace"]["controls"]
+        for i in range(1, 5):
+            row = cases["trace-E" + str(i)]
+            result = row["actual"]["result"]
+            self.assertEqual(result["status"], "unresolved" if i in (2, 4) else "unqualified")
+            self.assertEqual(result["trace"][0]["identity"], result["identity"])
+            self.assertEqual(result["trace"][0]["evidence"], row["request"]["documents"][0]["evidence"])
+        answer = cases["trace-E2"]["actual"]["result"]
+        self.assertIs(answer["value"], False)
+        self.assertEqual(answer["unknown"], [{"id": "d", "field": "revision"}])
+        self.assertIsNone(cases["trace-E4"]["actual"]["result"]["value"]["revision"]["equal"])
+
+    def test_trace_order_and_host_guards(self):
+        from research import trace_controls as tc
+        with patch.object(tc, "Engine", side_effect=AssertionError):
+            for k in ("C7", "E7", "C8", "E8"):
+                case = tc.request(k)
+                self.assertEqual(tc.execute(k, case)["phase"], "host")
+                if k == "C8":
+                    case["documents"].reverse()
+                    self.assertEqual(tc.gate(case), "conflicting-edition")
+                elif k == "E8":
+                    rule = case["documents"][0]["rules"]["operations"]["check"]
+                    case["host"]["expected"] = tc.fingerprint(rule)
+                    self.assertIsNone(tc.gate(case))
+                else:
+                    host = case["host"]
+                    host["current"].append(host["cached"])
+                    self.assertEqual(tc.gate(case), "withdrawn")
+                    host["withdrawn"].clear()
+                    self.assertIsNone(tc.gate(case))
+        execute = tc.execute
+
+        def reorder(k, case):
+            out = execute(k, case)
+            if k == "E4":
+                value = out["result"]["value"]
+                out["result"]["value"] = dict(reversed(list(value.items())))
+            return out
+
+        with patch.object(tc, "execute", side_effect=reorder):
+            self.assertFalse(tc.report()["controls"]["trace-E4"]["matched"])
+
+    def test_withdrawn_rule_evidence_is_visible_even_with_known_fields(self):
+        from research import trace_controls as tc
+        case = tc.request("E1")
+        doc = case["documents"][0]
+        doc["evidence"]["basis"] = dict(doc["evidence"]["fixture"], status="withdrawn")
+        doc["rules"]["operations"]["check"]["evidence"] = ["basis"]
+        result = tc.execute("E1", case)["result"]
+        self.assertEqual(result["status"], "unresolved")
+        self.assertEqual(result["trace"][0]["evidence"]["basis"]["status"], "withdrawn")
+        self.assertIsNone(result["value"])
+        self.assertIsNone(result["identity"]["approval"])
+
+    def test_coverage_metadata_and_profiles(self):
+        rows = self.receipt["trace"]["controls"]
+        base, revised, limited = [rows["trace-C" + i]["actual"]["result"] for i in "123"]
+        self.assertEqual(base["operations"], revised["operations"])
+        self.assertNotEqual(base["sha256"], revised["sha256"])
+        self.assertEqual(base["source"], revised["source"])
+        self.assertEqual(set(base["operations"]) - set(limited["operations"]), {"check"})
+        self.assertIn("rule", limited["coverage"]["exclusions"])
+        for i in "456":
+            self.assertEqual(rows["trace-C" + i]["actual"]["phase"], "open")
 
     def test_release_pair_impacts(self):
         cases = self.receipt["diff"]["controls"]

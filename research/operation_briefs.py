@@ -16,6 +16,7 @@ from . import quantity_controls as quantity
 from . import sample_controls as sample
 from . import scalar_controls as scalar
 from . import specialist_controls as specialist
+from . import trace_controls as trace
 from .coverage import coverage
 from .ledger import ROOT, BRANCHES
 from .review_basis import inventory
@@ -108,7 +109,7 @@ def report():
         brief["branches"][row["branch"]]["controls"].append(
             dict(id=key, origin="independent-answer", matched=row["matched"]))
     series = dict(quantity=quantity.report(), membership=membership.report(), access=access.report(),
-                  diff=diff.report())
+                  diff=diff.report(), trace=trace.report())
     series.update({name: module.report() for name, module in SCOPED.items()})
     for family, run in series.items():
         for key, row in run["controls"].items():
@@ -128,6 +129,8 @@ def report():
                 control["boundary"] = access.boundary(answer["id"])
             if family == "diff":
                 control["boundary"] = "inspection-only"
+            if family == "trace":
+                control["boundary"] = row["actual"]["phase"]
             target.append(control)
     missing, failed, independent, tested = [], [], 0, 0
     for op, brief in briefs.items():
@@ -174,6 +177,7 @@ def report():
     files.extend(["docs/product.md", "schemas/domain/product.schema.json", "research/access-requests.psv"])
     files.extend(["docs/release-diff.md", "measurement/release_diff.py",
                   "research/diff-requests.psv", "research/diff-results.psv"])
+    files.extend(["research/trace-requests.psv", "research/trace-results.psv"])
     files.extend(membership.FILES + ["research/scope_probe.py", "measurement/admission.py",
                   "research/admission_example.py", "docs/operation-admission.md"])
     for module in SCOPED.values():
