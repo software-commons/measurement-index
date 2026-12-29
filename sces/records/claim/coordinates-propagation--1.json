@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the propagation model and its stated scope in coordinates-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Each product of inputs is integrable by twice its absolute value being bounded by the sum of their squares. Expand E[Y_j Y_k] by linearity into the finite sum of C_ji V_ih C_kh. The factors s_i s_h on V cancel the input denominators on the coefficients, leaving s_j s_k. Every output quadratic form is the expectation of the square of a real linear combination. Copying one centered variance-one input twice gives all ones and zero variance for their difference. Dropping cross terms would give two.",
+  "id": "coordinates-propagation",
+  "kind": "claim",
+  "limitations": [
+    "No empirical adequacy, applicability, independence or numerical capacity follows."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/coordinates-1.md",
+    "sha256": "60bfea6977b376df2ff361c542e33486fe100c62bad4fdf235399b2b409d6907"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "propagation",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "The output covariance is C V C transpose, positive semidefinite even when singular. Each cell scales as the product of its two output factors.",
+  "subject": "finite-procedure",
+  "value": "propagation"
+}
