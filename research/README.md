@@ -215,12 +215,32 @@ authority and qualification of the convert operation remain separate.
 and [independent assessment](decisions/11-review.md) separate direct
 observations from interpretations. A new use requires its own evidence.
 
+**20 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[authority decision](decisions/20.md), [citation pass](discovery/authority-pass.md)
+and [independent review](decisions/20-review.md) distinguish shared
+origins from independent verification. Run
+`python -B -m research.origins ../sces 20` to inspect the pairs.
+
+**B closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[historical decision](decisions/B.md) and [independent review](decisions/B-review.md)
+require [release-specific warrants](../docs/historical.md) for both sides.
+
 **23 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [transfer decision](decisions/23.md) and [discovery pass](discovery/transfer.md)
 received a [conditional assessment](decisions/23-review.md). The
 [survey citation record](discovery/sampling-citations.md) and independent
 [addendum](decisions/23-addendum.md) resolve the outstanding condition.
 The [reader](../docs/transfer.md) evaluates a directional argument only.
+
+**25 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[guard decision](decisions/25.md), [competing conventions](discovery/guard.md)
+and [independent review](decisions/25-review.md) cover one upper rule
+with an explicit uncertainty ceiling.
+
+**M closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[paired decision](decisions/M.md) and [initial challenge](decisions/M-review.md)
+led to a correction preserving unknown controls when a mate is missing.
+The [independent recheck](decisions/M-addendum.md) also covers 13 and I.
 
 **V closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [indicator assessment](decisions/V-review.md) depends on the acceptance
