@@ -10,6 +10,9 @@ exceptions and retained third-party terms.
 
 ## Archive boundaries
 
+The [inspection scope](inspection-scope.md) maps each record to its
+review status and identifies the reader paths for operations and references.
+
 The [disconnected rebuild record](../research/disconnected.md) binds
 the inspection archives and both offline reader runs to exact inputs.
 

@@ -108,6 +108,8 @@ jobs:
           python -B -m research.distribution_inventory .engine "$out/1.zip" "$out/1.reader.zip" "$out/1.extended.zip" "$out/premises.json" > "$out/distribution.json"
           echo "6dd2a5ce48fd5440759afcab6dad660febdc755731967f7b62c7ce5772ec263f  $out/distribution.json" | sha256sum -c -
           echo "e27cacbba27eeb393116650a0124448542dedd52ed24e505d5f27b328f794d50  $out/dispositions.json" | sha256sum -c -
+          python -B -m research.release.scope "$out/1.zip" "$out/1.extended.zip" "$out/1.rows.json" > "$out/scope.json"
+          echo "673283939a5458d07c66ad6edbafd14baeaff5be2f18503f8efb1064155a3c49  $out/scope.json" | sha256sum -c -
           python -B -m research.operation_decisions "$out/1.zip" "$out/1.rows.json" "$out/controls.json" > "$out/trace.json"
           echo "9c5485453df63244d95d5b9e1c39c284431685c4e7a68673a9c8748370e29764  $out/trace.json" | sha256sum -c -
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
