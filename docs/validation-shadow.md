@@ -6,6 +6,10 @@ The [warm and history experiments](shadow-paths.md) add seeded rejections,
 a stale graph control and consecutive changes of the trusted base.
 The [integrated comparison](integrated-shadow.md) follows both paths
 through the offline archives, inspection reports and consumer replay.
+The [pinned active selection](../research/selection_checks/README.md)
+and [synthetic transitions](../research/selection_checks/transitions.md)
+extend the experiment to active evidence. Only the explicit selection
+entry point accepts a pinned publication file.
 
 ## Investigation read inventory
 
@@ -58,7 +62,8 @@ The two JSON lines are cold and warm observations. Store them outside the reposi
 | Research | Charter and independent inventory, operations, searches, references, all link rows and claims | Rebuild the entire ledger and compare the canonical coverage bytes. |
 | Scoped investigation snapshots | Declared files, question, incoming assignments, parents, policy and complete evidence namespace | Compare the clean snapshot body against rebuilt and restored bodies, including file, artifact and record pins. |
 | Scoped review decisions | Current eligibility, editions, snapshot pins, ordered parent decisions, assignment tables, attachments and query counts | Always recheck and compare the complete resulting ledger. |
-| Domain tests, schemas and examples, independent reviews, external authority, operational decisions, release selection and reproducible builds | All code, dependencies, external inputs, review context, artifacts and relevant decisions | Outside this optimization. Run in full. Active selection stops the experiment. |
+| Active selection | Explicit digest, adoption, current and previous selection, source provenance, selected identities, generated claims and report, advisories and live assessment time | Default preselection command refuses a selection. With a pin, always rerun publication validation and compare successful builds with actual files. A different pin changes the entire reuse context. |
+| Domain tests, schemas and examples, independent reviews, external authority, operational decisions and reproducible builds | All code, dependencies, external inputs, review context, artifacts and relevant decisions | Outside this optimization. Run in full. |
 
 The schema decision only depends on the individual record, its schema and execution context. A changed source can invalidate a dependent claim even if the claim remains well formed. Dependency, freshness and eligibility checks always run again. Never infer a semantic decision from a retained structural pass.
 
