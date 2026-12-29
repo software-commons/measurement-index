@@ -16,9 +16,14 @@ BODIES = "b7b6811521bd59124e03d8eab641ea5d514bfe56d75140b3a3808c6724820399"
 
 
 def reconstruct(policy, historical=None):
+    return reconstruction(policy, historical)[1]
+
+
+def reconstruction(policy, historical=None):
+    """Retain the exact ledger used for the build when reconciling decisions."""
     eligibility = ci.assess(ci.ROOT.parent, policy)
     ledger = ci.decision_basis._resolve(ci.ROOT.parent, eligibility, ci.coverage(), ci.decision_basis._snapshot)
-    return from_decisions(eligibility, ledger, historical)
+    return ledger, from_decisions(eligibility, ledger, historical)
 
 
 def from_decisions(eligibility, ledger, historical=None):
@@ -64,12 +69,21 @@ def package(inputs, resolution, branches, references):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (3, 4):
-        raise SystemExit("expected policy checkout, new ZIP and optional historical ZIP output")
-    policy, output, *history = map(Path, sys.argv[1:])
+    if len(sys.argv) not in (3, 4, 5):
+        raise SystemExit("expected policy checkout, new ZIP, optional historical ZIP and review JSON")
+    policy, output, *history = map(Path, sys.argv[1:4])
+    review = Path(sys.argv[4]) if len(sys.argv) == 5 else None
+    if review and (review.suffix != ".json" or review.exists()):
+        raise SystemExit("expected new review JSON")
     if output in history or any(p.suffix != ".zip" or p.exists() for p in (output, *history)):
         raise SystemExit("expected distinct new ZIP paths")
-    data, receipt = package(*reconstruct(policy, *history))
+    ledger, reports = reconstruction(policy, *history)
+    data, receipt = package(*reports)
+    if review:
+        from .obligation_review import reconcile
+        result = reconcile(ledger, reports, data)
+        with review.open("xb") as stream:
+            stream.write(encode(result))
     with output.open("xb") as stream:
         stream.write(data)
     sys.stdout.buffer.write(encode(receipt))

@@ -11,7 +11,7 @@ ARCHIVE = "45f986294e01b33db1fa7cfb76a4e341aa0ae08cfb940d811ab429dd8ad15f9c"
 DOCUMENT = "ff886310b7ca1dba48d89ba1dc0756085555a2774f260adbb150ded19d70db3a"
 
 
-def check_package(test, manifest, register, reports):
+def check_package(test, manifest, register, reports, ledger):
     """Reuse the complete candidate replay assembled in the joint test."""
     inventory = identities.inventory()
     entries = identities.verify(manifest, inventory)
@@ -85,7 +85,7 @@ def check_package(test, manifest, register, reports):
         test.assertIsNone(combined["approval"])
         from research import reference_assessment
         references = reference_assessment.join(manifest, combined)
-        check_resolution(test, manifest, combined, references, assessments)
+        check_resolution(test, manifest, combined, references, assessments, ledger)
         test.assertEqual(digest(encode(references)),
                          "edbd620e691bf7f6e1a832adde110fc2e024e411719f557e29ba9d9c24158e46")
         test.assertEqual(references["decisions"], {"accept": 17, "narrow": 20})
@@ -309,10 +309,10 @@ def check_answers(test, engine, doc):
     test.assertEqual(digest(encode(doc)), DOCUMENT)
 
 
-def check_resolution(test, manifest, combined, references, assessments):
+def check_resolution(test, manifest, combined, references, assessments, ledger):
     from research import use_resolution
     resolution = use_resolution.resolve(manifest, combined, references, assessments)
-    check_bodies(test, manifest, resolution, combined, references)
+    check_bodies(test, manifest, resolution, combined, references, ledger)
     test.assertEqual(digest(encode(resolution)),
                      "78244d15a2bdb1569f90d833f254c148fa0bff68e47a72063191cb98673a6e09")
     test.assertEqual(sum(map(len, resolution["slots"].values())), 1107)
@@ -348,11 +348,13 @@ def check_resolution(test, manifest, combined, references, assessments):
         use_resolution.resolve(manifest, combined, references, dict(assessments, common={}))
 
 
-def check_bodies(test, manifest, resolution, combined, references):
+def check_bodies(test, manifest, resolution, combined, references, ledger):
     from commons_engine import DataError
     from measurement import reviewed
     from research import reviewed_bodies, scoped_package, scoped_review
     raw, receipt = scoped_package.package(manifest, resolution, combined, references)
+    from tests.test_obligation_review import check_obligations
+    check_obligations(test, ledger, (manifest, resolution, combined, references), raw)
     test.assertEqual(receipt["archive"], scoped_review.ARCHIVE)
     test.assertEqual(receipt["knowledge"], scoped_review.DOCUMENT)
     test.assertFalse(receipt["published"])

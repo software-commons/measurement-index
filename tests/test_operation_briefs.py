@@ -107,7 +107,7 @@ class Briefs(unittest.TestCase):
         refs = ci.reference_replay.replay()
         result = ci.assemble(ledger, register, refs, eligibility)
         from tests.test_foundation import check_package
-        check_package(self, result, register, reports)
+        check_package(self, result, register, reports, ledger)
         self.assertEqual(ci.fingerprint(result),
                          "1bbe1bd43ace400e41e416259bef41c74aaaff497d821ba42520412a539595ad")
         self.assertEqual(result["counts"], dict(claim=222, disposition=222, dependency=256,
