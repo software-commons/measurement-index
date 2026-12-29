@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "sampling-base-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "sampling-base",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "un-f98-2008",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "6.3, paragraphs 6–8, equation 6.1",
+    "modality": "descriptive"
+  }
+}

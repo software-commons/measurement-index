@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "sampling-replay-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "sampling-replay",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nas-replication-2019",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Executive Summary, opening definitions, paragraph beginning We define reproducibility",
+    "modality": "descriptive"
+  }
+}

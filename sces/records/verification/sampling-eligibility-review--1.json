@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_c677e2cd302049c1bb2c64739ee7926e",
+      "dependency": {
+        "id": "sampling-eligibility-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://unstats.un.org/unsd/demographic/meetings/wshops/Jordan_21Nov10/Manuals/UN_DesigningHouseholdSurveys_E.pdf",
+      "retrieved_at": "2026-12-29T03:07:56Z",
+      "source": {
+        "id": "un-f98-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sampling-eligibility-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The Statistics Division PDF title page identifies Series F 98, New York 2008. Section 6.3.1 paragraph 10 warns against inferring vacancy from unsuccessful visits, separating occupied nonrespondents from vacant units."
+    }
+  ],
+  "challenge": {
+    "method": "Compared repeated absence, independent confirmation of occupancy and confirmed vacancy. Searched by publication identifier for corrections and competing readings (call_aee4b7f826354796adf57333a550181b).",
+    "results": "Visits alone leave occupancy unresolved. Only the vacant case is clearly outside this example’s scope, while confirmed occupancy with no contact yields nonresponse. No relevant correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sampling-eligibility",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "b1ac7f8c3755c7a329e05c30905ac2856a965be70ff184596b04679b398e2b26",
+  "conclusion": "supported",
+  "id": "sampling-eligibility-review",
+  "kind": "verification",
+  "limitations": [
+    "No general rule for all forms of ineligibility follows.",
+    "The web reader supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Section 6.3.1 paragraph 10 warns against inferring vacancy from unsuccessful visits, separating occupied nonrespondents from vacant units.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:08:49Z",
+    "execution": "01a2bfc4-1fbd-7160-968a-b77bf985e6b9",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:07:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sampling-independent.jsonl",
+      "sha256": "815e0eb89f3d7cddb3e90ec5eae0eccb120800393791409c5d642102a6041b40"
+    }
+  }
+}

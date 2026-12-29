@@ -36,3 +36,4 @@ The coverage view locates exact query mentions in these logs by file digest and 
 - [Detectability and equivalence](discovery/sensitivity.md)
 - [Composite construction and multi-objective comparison](discovery/composite.md)
 - [Calibration, precision and scientific decision rules](discovery/metrology.md)
+- [Sampling and independent replication](discovery/sampling.md)

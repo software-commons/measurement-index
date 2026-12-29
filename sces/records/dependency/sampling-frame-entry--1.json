@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "sampling-frame-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "sampling-frame",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "un-f98-2008",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "4.1.1, paragraph 3",
+    "modality": "descriptive"
+  }
+}

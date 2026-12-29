@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "sampling-base",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "sampling-base",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the scoped attribution. Inverting 1/50 gives 50 as in the example. This is a base weight, not necessarily the final analysis weight.",
+  "finding": "none",
+  "recorded": "2026-12-29T03:09:18Z",
+  "research": {
+    "kind": "verification",
+    "id": "sampling-base-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "sampling-base-review",
+    "revision": 1
+  }
+}

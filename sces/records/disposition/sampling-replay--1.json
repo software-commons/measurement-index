@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "sampling-replay",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "sampling-replay",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the scoped attribution. This uses the committee's vocabulary. It specifies consistency and does not require a universal bitwise criterion or assess independent data.",
+  "finding": "none",
+  "recorded": "2026-12-29T03:09:18Z",
+  "research": {
+    "kind": "verification",
+    "id": "sampling-replay-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "sampling-replay-review",
+    "revision": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "nas-replication-2019",
+  "revision": 1,
+  "title": "Reproducibility and Replicability in Science",
+  "publisher": "The National Academies Press",
+  "release": "2019, DOI 10.17226/25303, Executive Summary",
+  "published": "2019",
+  "locator": "https://www.nationalacademies.org/read/25303/chapter/2",
+  "role": "official-documentation",
+  "origin": "nas-replication-2019",
+  "scope": {
+    "edition": "nas-replication-2019",
+    "language": "en",
+    "authority": "nasem"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

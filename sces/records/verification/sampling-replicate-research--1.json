@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_61e17d62e94b4d6283a379fa07e23d2a",
+      "dependency": {
+        "id": "sampling-replicate-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nationalacademies.org/read/25303/chapter/2",
+      "retrieved_at": "2026-12-29T03:05:43Z",
+      "source": {
+        "id": "nas-replication-2019",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sampling-replicate-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Publisher reader identifies DOI 10.17226/25303 and 2019. The summary warns of different vocabularies. No contrary amendment to the committee attribution surfaced in the publisher results. Own data and a common question distinguish this concept from replay. A second dataset alone proves neither independence nor consistency."
+    }
+  ],
+  "claim": {
+    "id": "sampling-replicate",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "24c733cc5c5b4dec1c6f4b12a69b5dc7dfe3db60179d351385023fc25e453336",
+  "conclusion": "supported",
+  "id": "sampling-replicate-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Own data and a common question distinguish this concept from replay. A second dataset alone proves neither independence nor consistency.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:07:00Z",
+    "execution": "01a2bfc2-2a58-7710-975e-50ef4efe15e8",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:05:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sampling-research.jsonl",
+      "sha256": "4e5c7f24df7d0f2f78e2aa7b235d2c067f30e5b1c53158a7e6280aabf70b9529"
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Comparison of repeat designs (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    },
+    "side": {
+      "type": "object",
+      "required": [
+        "execution",
+        "study",
+        "inputs",
+        "steps",
+        "method",
+        "code",
+        "analysis_conditions",
+        "procedure",
+        "operating_conditions",
+        "location",
+        "operators",
+        "system",
+        "events"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "execution": {
+          "$ref": "#/$defs/pin"
+        },
+        "study": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputs": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "steps": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "code": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "analysis_conditions": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "procedure": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operating_conditions": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operators": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "system": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/pin"
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "mode",
+    "scope",
+    "left",
+    "right"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/replication/1"
+    },
+    "mode": {
+      "enum": [
+        "computational-replay",
+        "independent-replication",
+        "repeatability",
+        "measurement-reproducibility"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "question",
+        "criterion",
+        "uncertainty",
+        "identity_basis",
+        "design"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/pin"
+        },
+        "criterion": {
+          "$ref": "#/$defs/pin"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/pin"
+        },
+        "identity_basis": {
+          "$ref": "#/$defs/pin"
+        },
+        "design": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "left": {
+      "$ref": "#/$defs/side"
+    },
+    "right": {
+      "$ref": "#/$defs/side"
+    }
+  }
+}

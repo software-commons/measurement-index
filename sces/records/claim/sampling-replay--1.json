@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "sampling-replay",
+  "revision": 1,
+  "subject": "replication-terminology",
+  "predicate": "method",
+  "statement": "The committee defines computational reproducibility in terms of consistent computational results with the same data inputs, steps, methods, code and analytical conditions.",
+  "value": "computational-reproducibility",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "nas-replication-2019",
+    "language": "en",
+    "authority": "nasem",
+    "target": "replay"
+  },
+  "conditions": [
+    "Description limited to 2019, DOI 10.17226/25303, Executive Summary."
+  ],
+  "limitations": [
+    "No universal terminology, independence check or empirical replication finding."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}
