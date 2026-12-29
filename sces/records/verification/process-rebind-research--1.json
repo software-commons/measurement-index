@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_ab252ba136ba4f05a543ef53f26a6044",
+      "dependency": {
+        "id": "process-rebind-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/SCIRS_2_0.md",
+      "retrieved_at": "2026-12-29T03:31:19Z",
+      "sha256": "a54b42f065ed0f88b642298eb1517ee6553d81d8fd99a336c28404a6539b4db0",
+      "source": {
+        "id": "commons-scirs-2",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-rebind-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Read exact adopted Git blob from the organization checkout. SHA-256 covers original bytes. The accompanying policy and review instructions do not contradict this pinned interpretation. Retaining a previous edition preserves replay, not automatic authorization under a different interpretation."
+    }
+  ],
+  "claim": {
+    "id": "process-rebind",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "0c4033dc79ed3c1221bcc5a5f1979fd1318f22229a16e8555b4135d898d55d24",
+  "conclusion": "supported",
+  "id": "process-rebind-research",
+  "kind": "verification",
+  "limitations": [
+    "Applies only to the inspected policy revision."
+  ],
+  "phase": "research",
+  "reasoning": "Retaining a previous edition preserves replay, not automatic authorization under a different interpretation.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:32:22Z",
+    "execution": "01a2bfd9-4696-7e20-a12a-ba3b5c0bd7ec",
+    "harness": "Codex desktop, functions.exec web reader and local Git blob inspection",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:30:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/process-research.jsonl",
+      "sha256": "77e08494a4da7bfe1d2a62e6330992aae1315031e9f73c3d86a7be679758d429"
+    }
+  }
+}

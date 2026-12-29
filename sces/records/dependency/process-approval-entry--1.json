@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "process-approval-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "process-approval",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "commons-action-1",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "SCES gate E, Publication",
+    "modality": "descriptive"
+  }
+}

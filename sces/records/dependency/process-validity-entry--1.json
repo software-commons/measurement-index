@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "process-validity-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "process-validity",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "iso-process-2017",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Public summary, first paragraph",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "source",
+  "id": "commons-scirs-2",
+  "revision": 1,
+  "title": "Software Commons Index Repository Standard 2.0",
+  "publisher": "Software Commons",
+  "release": "Software Commons Index Repository Standard 2.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3",
+  "published": "2026-12-26",
+  "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/SCIRS_2_0.md",
+  "role": "official-documentation",
+  "origin": "commons-governance",
+  "scope": {
+    "edition": "commons-scirs-2",
+    "language": "en",
+    "authority": "software-commons"
+  },
+  "access": "public",
+  "captured_sha256": "a54b42f065ed0f88b642298eb1517ee6553d81d8fd99a336c28404a6539b4db0",
+  "reuse": "Repository under Apache-2.0. Link and paraphrase only here.",
+  "preservation_limit": "Retain exact source commit and verify the original UTF-8 Git blob digest.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

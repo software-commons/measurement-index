@@ -1,0 +1,29 @@
+{
+  "kind": "source",
+  "id": "commons-interpretation-1",
+  "revision": 1,
+  "title": "Common interpretation contract 1.0",
+  "publisher": "Software Commons",
+  "release": "Common interpretation contract 1.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3",
+  "published": "2026-12-26",
+  "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+  "role": "official-documentation",
+  "origin": "commons-governance",
+  "scope": {
+    "edition": "commons-interpretation-1",
+    "language": "en",
+    "authority": "software-commons"
+  },
+  "access": "public",
+  "captured_sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+  "reuse": "Repository under Apache-2.0. Link and paraphrase only here.",
+  "preservation_limit": "Retain exact source commit and verify the original UTF-8 Git blob digest.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

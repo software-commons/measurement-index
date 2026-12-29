@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_78991fe57b5d423a93b3fdb104850880",
+      "dependency": {
+        "id": "process-extension-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/SCIRS_2_0.md",
+      "retrieved_at": "2026-12-29T03:33:23Z",
+      "sha256": "a54b42f065ed0f88b642298eb1517ee6553d81d8fd99a336c28404a6539b4db0",
+      "source": {
+        "id": "commons-scirs-2",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-extension-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The adopted Software Commons commit and raw Git blob hash match the registered English source. The product boundary explicitly imposes all four controls on extensions and forbids package data from choosing code to import."
+    }
+  ],
+  "challenge": {
+    "method": "Compared an extension named for import in a package with a declared operation handled by a preinstalled interpreter. Checked available Git history for corrections in call_6659b790f9914518b36ffad91f1a272c.",
+    "results": "Choosing an import violates the boundary. Declaring an operation remains permitted. No later standards edits surfaced in local refs.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "process-extension",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "f512baf25c0b0372d5e8e02182d79af84b0705eaa95355ccaea4c09b02857f7b",
+  "conclusion": "supported",
+  "id": "process-extension-review",
+  "kind": "verification",
+  "limitations": [
+    "Code selection here refers specifically to imports. The claim cannot exclude dispatch among supported operations.",
+    "Pinned text only. No operational compliance tested."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The product boundary explicitly imposes all four controls on extensions and forbids package data from choosing code to import.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:34:33Z",
+    "execution": "01a2bfdb-53cf-7f63-9f44-63d00a19c4c0",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:32:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/process-independent.jsonl",
+      "sha256": "58542bf19f1b5fb15976c23f48a7a8007d81cf9f10beacd1b722b822138fafe3"
+    }
+  }
+}

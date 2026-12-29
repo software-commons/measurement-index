@@ -32,6 +32,8 @@ An empty computation list adds no execution capability. The caller must check wh
 
 ## Worked check
 
+See [comparing two pinned releases](release-diff.md) for change inventories and downstream review impact.
+
 The synthetic unit publisher supplies a unit system. A different owner publishes a two-axis formula pinned to those unit bytes. The test reopens both packages and passes the resolved definitions to the existing quantity reader for the coordinates 8 and 2 on ranges 0 to 10. Equal weights yield 1/2. Another publisher can repeat this without changing the first ZIP. No preference or validity follows from the calculation. The example's claim IDs and feature pins are synthetic, and the evidence is provisional. This test cannot count as an independent post-freeze exercise.
 
 Run `python -B -m unittest discover -s tests -p test_product.py` with the pinned Commons Engine available. Run `python -B -m research.check_examples` with the repository schema dependencies to check both example manifests.

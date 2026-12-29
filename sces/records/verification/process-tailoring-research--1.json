@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_821499f8cf9a4f638b19e235cf4e85eb",
+      "dependency": {
+        "id": "process-tailoring-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.iso.org/standard/71197.html",
+      "retrieved_at": "2026-12-29T03:30:49Z",
+      "source": {
+        "id": "iso-process-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-tailoring-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The publisher's public 2017 summary identifies the edition. The separately listed DIS does not alter the historical wording. No contrary correction surfaced. Process adaptability does not waive a chosen assurance requirement."
+    }
+  ],
+  "claim": {
+    "id": "process-tailoring",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a5abde5e4d57dbed812d4e2368433d02f601c885effc7160091f9b9102e012d9",
+  "conclusion": "supported",
+  "id": "process-tailoring-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Process adaptability does not waive a chosen assurance requirement.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:32:22Z",
+    "execution": "01a2bfd9-4696-7e20-a12a-ba3b5c0bd7ec",
+    "harness": "Codex desktop, functions.exec web reader and local Git blob inspection",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:30:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/process-research.jsonl",
+      "sha256": "77e08494a4da7bfe1d2a62e6330992aae1315031e9f73c3d86a7be679758d429"
+    }
+  }
+}

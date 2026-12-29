@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "process-extension",
+  "revision": 1,
+  "subject": "governed-interpretation",
+  "predicate": "method",
+  "statement": "SCIRS 2.0 requires specialized extensions to be identified, separately installed, pinned and reviewed, and disallows data-driven code selection.",
+  "value": "extension-boundary",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "commons-scirs-2",
+    "language": "en",
+    "authority": "software-commons",
+    "target": "extension"
+  },
+  "conditions": [
+    "Description limited to Software Commons Index Repository Standard 2.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3."
+  ],
+  "limitations": [
+    "No assertion of implementation conformance, protected approval or validity of a specific product."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

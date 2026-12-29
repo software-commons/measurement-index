@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "iso-process-2017",
+  "revision": 1,
+  "title": "ISO/IEC/IEEE 15939:2017 Systems and software engineering — Measurement process",
+  "publisher": "International Organization for Standardization",
+  "release": "ISO/IEC/IEEE 15939:2017 public summary",
+  "published": "2017-05",
+  "locator": "https://www.iso.org/standard/71197.html",
+  "role": "official-documentation",
+  "origin": "iso-process-2017",
+  "scope": {
+    "edition": "iso-process-2017",
+    "language": "en",
+    "authority": "iso"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only.",
+  "preservation_limit": "Web reader supplies no original byte digest. Reopen by edition.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

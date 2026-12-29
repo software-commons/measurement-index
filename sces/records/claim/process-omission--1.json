@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "process-omission",
+  "revision": 1,
+  "subject": "governed-interpretation",
+  "predicate": "method",
+  "statement": "The actionable evidence supplement requires tracing material output omissions as well as other consequential decisions to the scoped supporting claims and prerequisites.",
+  "value": "omission-basis",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "commons-action-1",
+    "language": "en",
+    "authority": "software-commons",
+    "target": "omission"
+  },
+  "conditions": [
+    "Description limited to Evidence supplement for actionable knowledge 1.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3."
+  ],
+  "limitations": [
+    "No assertion of implementation conformance, protected approval or validity of a specific product."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

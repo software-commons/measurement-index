@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_6ebca0fe1c4d4e4281120073de467e63",
+      "dependency": {
+        "id": "process-withdrawal-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/ACTION_EVIDENCE_1.md",
+      "retrieved_at": "2026-12-29T03:31:23Z",
+      "sha256": "2a38cce69430c67996b4ad6c04e53b528ab786927dd67af734afa16baeb8ec9a",
+      "source": {
+        "id": "commons-action-1",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-withdrawal-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Read exact adopted Git blob from the organization checkout. SHA-256 covers original bytes. The accompanying policy and review instructions do not contradict this pinned interpretation. Only affected authority is withdrawn. Replaying an old decision cannot restore it."
+    }
+  ],
+  "claim": {
+    "id": "process-withdrawal",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "94e034d82518f50ac0d6855510bbc8fac5677018e06c9469dedd47d0c9e91c4c",
+  "conclusion": "supported",
+  "id": "process-withdrawal-research",
+  "kind": "verification",
+  "limitations": [
+    "Applies only to the inspected policy revision."
+  ],
+  "phase": "research",
+  "reasoning": "Only affected authority is withdrawn. Replaying an old decision cannot restore it.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:32:22Z",
+    "execution": "01a2bfd9-4696-7e20-a12a-ba3b5c0bd7ec",
+    "harness": "Codex desktop, functions.exec web reader and local Git blob inspection",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:30:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/process-research.jsonl",
+      "sha256": "77e08494a4da7bfe1d2a62e6330992aae1315031e9f73c3d86a7be679758d429"
+    }
+  }
+}

@@ -73,7 +73,7 @@ def _body(files, key, record, row, ledger, pins):
     fields(record["evidence"], body, path + "/evidence")
     for field, claims in record["evidence"].items():
         for claim, revision in _mapping(claims, path + "/evidence").items():
-            require(claim in row["evidence"] and ledger[claim]["revision"] == revision,
+            require(claim in row["evidence"] and encode(ledger[claim]["revision"]) == encode(revision),
                     path + "/" + field, "unbound claim revision")
     for kind in ("schema", "rule"):
         check_ref(record[kind], path + "/" + kind)
@@ -175,12 +175,9 @@ def _features(values):
     return frozenset(values)
 
 
-def inspect(inputs, key, operation, *, semantics=(), computations=()):
-    """Inspect one entry in the final package. Caller supplies the foundation first."""
+def _catalog(inputs):
+    """Resolve the entire pinned inventory in a single read per input."""
     require(type(inputs) in (tuple, list) and inputs, FILE, "missing package inputs")
-    name(key, "/id")
-    name(operation, "/operation")
-    semantics, computations = _features(semantics), _features(computations)
     engines, records, owners, identities, pins = [], {}, {}, {}, []
     editions, logical = set(), {}
     foundation = None
@@ -235,7 +232,16 @@ def inspect(inputs, key, operation, *, semantics=(), computations=()):
         depths[node] = 1 + max((depths[p] for p in graph[node]), default=0)
         if depths[node] > LIMITS["depth"]:
             raise UnsupportedOperation("derivation depth")
-    root = engines[-1].identity["sha256"], key
+    return records, order, graph, owners, identities, packages
+
+
+def inspect(inputs, key, operation, *, semantics=(), computations=()):
+    """Inspect one entry in the final package. Caller supplies the foundation first."""
+    name(key, "/id")
+    name(operation, "/operation")
+    semantics, computations = _features(semantics), _features(computations)
+    records, order, graph, owners, identities, _ = _catalog(inputs)
+    root = next(reversed(identities)), key
     require(root in records, "/id", "unknown exact id")
     needed = {root}
     for node in reversed(order):

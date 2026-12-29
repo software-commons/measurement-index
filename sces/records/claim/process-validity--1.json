@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "process-validity",
+  "revision": 1,
+  "subject": "measurement-process",
+  "predicate": "method",
+  "statement": "The ISO summary describes measurement process activities addressing the information needed, how measures and analysis results will be used and how the validity of analysis results will be determined.",
+  "value": "use-and-validity",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "iso-process-2017",
+    "language": "en",
+    "authority": "iso",
+    "target": "validity"
+  },
+  "conditions": [
+    "Description limited to ISO/IEC/IEEE 15939:2017 public summary."
+  ],
+  "limitations": [
+    "Public summary only. No claim of full-text review or conformance."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

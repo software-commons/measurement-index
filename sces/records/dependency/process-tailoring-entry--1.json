@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "process-tailoring-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "process-tailoring",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "iso-process-2017",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Public summary, second paragraph",
+    "modality": "descriptive"
+  }
+}
