@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_caf9bcee35e5426b9a36bdd7ca7ab7f6",
+      "dependency": {
+        "id": "stevens-ordinal-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://static1.1.sqspcdn.com/static/f/221758/26986815/1461271683467/Stevens1946ScalesOfMeasurement.pdf",
+      "retrieved_at": "2026-12-29T06:18:15Z",
+      "source": {
+        "id": "stevens-1946",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "stevens-ordinal-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The public scan has the Science issue, author, date, pagination and stable article number matching the university copy metadata. Inspected surrounding prose rather than distorted table text. Later criticism limits transfer without changing the historical attribution. The rank-ordering passage does not assert equal spacing."
+    }
+  ],
+  "claim": {
+    "id": "stevens-ordinal",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2e85374d4eade509a18b0593d94de2cca0fc4e92b20b1ae5e65c5526f277a693",
+  "conclusion": "supported",
+  "id": "stevens-ordinal-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The rank-ordering passage does not assert equal spacing.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:18:52Z",
+    "execution": "01a2c072-6cdd-7d32-883a-0299a08deb22",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:17:42Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/stevens-research.jsonl",
+      "sha256": "c581cd5d4d6b2c81dbd893b6a230f8f9260482bee7292081dfc27d0cffbf1741"
+    }
+  }
+}

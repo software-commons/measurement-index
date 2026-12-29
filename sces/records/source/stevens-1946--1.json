@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "stevens-1946",
+  "revision": 1,
+  "title": "On the Theory of Scales of Measurement",
+  "publisher": "American Association for the Advancement of Science, public scan of Science",
+  "release": "Science 103(2684), 677–680, JSTOR 1671815",
+  "published": "1946-06-07",
+  "locator": "https://static1.1.sqspcdn.com/static/f/221758/26986815/1461271683467/Stevens1946ScalesOfMeasurement.pdf",
+  "role": "primary-study",
+  "origin": "stevens-1946",
+  "scope": {
+    "edition": "stevens-1946",
+    "language": "en",
+    "authority": "stevens"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

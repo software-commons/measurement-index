@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conditional orientation relative to an exact reference",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "measurement/orientation/1"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "measure": {
+          "$ref": "observation-limits.schema.json#/$defs/pin"
+        },
+        "unit": {
+          "$ref": "observation-limits.schema.json#/$defs/pin"
+        },
+        "interpretation": {
+          "$ref": "observation-limits.schema.json#/$defs/pin"
+        },
+        "region": {
+          "$ref": "observation-limits.schema.json#/$defs/pin"
+        },
+        "use": {
+          "$ref": "observation-limits.schema.json#/$defs/pin"
+        }
+      },
+      "required": [
+        "measure",
+        "unit",
+        "interpretation",
+        "region",
+        "use"
+      ],
+      "additionalProperties": false
+    },
+    "shape": {
+      "enum": [
+        "increasing",
+        "decreasing",
+        "peak",
+        "trough"
+      ]
+    },
+    "anchor": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "exact"
+        },
+        "value": {
+          "$ref": "rational.schema.json"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "band": {
+      "$ref": "observation-limits.schema.json#/$defs/support"
+    },
+    "support": {
+      "$ref": "observation-limits.schema.json#/$defs/support"
+    }
+  },
+  "required": [
+    "profile",
+    "scope",
+    "shape",
+    "anchor",
+    "band",
+    "support"
+  ],
+  "additionalProperties": false
+}

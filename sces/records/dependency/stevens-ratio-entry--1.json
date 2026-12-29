@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "stevens-ratio-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "stevens-ratio",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "stevens-1946",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Printed pp. 679–680, Ratio Scale, opening paragraph",
+    "modality": "descriptive"
+  }
+}

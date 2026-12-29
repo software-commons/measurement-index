@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "stevens-ratio",
+  "revision": 1,
+  "subject": "historical-scale-convention",
+  "predicate": "measurement-scale",
+  "statement": "Stevens describes ratio scale changes by multiplication by a constant and associates the scale with an absolute zero.",
+  "value": "fixed-zero",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "stevens-1946",
+    "language": "en",
+    "authority": "stevens",
+    "target": "ratio"
+  },
+  "conditions": [
+    "Description limited to Science 103(2684), 677–680, JSTOR 1671815."
+  ],
+  "limitations": [
+    "Historical attribution only. No exhaustive taxonomy, universal statistical permission, or empirical instrument classification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

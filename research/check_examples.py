@@ -8,6 +8,8 @@ from jsonschema import Draft202012Validator, RefResolver
 
 from measurement.expression import evaluate
 from measurement.levels import compare as compare_levels, PROFILE as LEVELS
+from measurement.orientation import describe as describe_orientation
+from research.orientation_example import example as orientation_example
 from measurement.linear import calculate, PROFILE as LINEAR
 from measurement.covariance import propagate, PROFILE as COVARIANCE
 from measurement.sample import summarize, PROFILE as SAMPLE
@@ -74,6 +76,12 @@ def check(root):
         resolver = RefResolver(uri, resources[uri], store=resources,
                                handlers={scheme: offline for scheme in ("https", "http", "file")})
         Draft202012Validator(resources[uri], resolver=resolver).validate(example)
+    orientation = orientation_example()
+    validate("orientation", orientation)
+    raw = encode(orientation)
+    report = describe_orientation(raw, digest(raw), understood={digest(raw)})
+    if report["inside"] is not True or report["sign"] != 1:
+        raise ValueError("incorrect orientation example")
     levels = dict(profile=LEVELS, kind="power", unit="dB", basis=reference,
                   policy="rebase-right-to-left",
                   inputs=dict(left=q(2), leftReference=q(1), right=q(3), rightReference=q(10)))
