@@ -247,3 +247,9 @@ records the original timing error and successful retest. A subsequent
 test also preserves the reviewer's unrelated fitness control. The
 [reader](../docs/calibration.md) cannot certify an instrument or infer
 experimental effects.
+
+**12 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[decision](decisions/12.md) and [search reconciliation](discovery/reliability.md)
+use eight premises. The [review](decisions/12-review.md) and [retest](decisions/12-addendum.md)
+exclude an ISO abstract from support. The [rating summaries](../docs/paired-ratings.md)
+are conditional on the submitted roster.
