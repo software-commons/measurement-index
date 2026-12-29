@@ -1,5 +1,8 @@
 # Measurement research
 
+The [reference replay](reference-replay.md) compares 38 independent
+predictions with synthetic calculations across the seven candidates.
+
 Trace [scientific dependencies](impact.md) from each reference or
 operation to its research decisions and outstanding prerequisites.
 
