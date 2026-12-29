@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "ln-classification",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "p. 40, Definition 2.1",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "representation-symmetry",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "representation-symmetry-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 1
+}

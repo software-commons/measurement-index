@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "ln-classification",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "p. 39, section 1, first paragraph",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "representation-existence",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "representation-existence-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 1
+}

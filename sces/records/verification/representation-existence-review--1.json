@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_9d9a74d6f49543e9b83cd59c891e7439",
+      "dependency": {
+        "id": "representation-existence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://sites.socsci.uci.edu/~lnarens/1984/Luce%26Narens_Measurement_1984.pdf",
+      "retrieved_at": "2026-12-29T05:18:57Z",
+      "sha256": "c545d073d04e19c61ecb7d9fa053ae15bb0cf6304a1b7cf544712d2f3a7d7da4",
+      "source": {
+        "id": "ln-classification",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "representation-existence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I fetched the scan from Narens's UCI directory, verified its SHA-256 and matched the English title, byline and Measurement issue footer on p. 39. Page 39, first paragraph of the left column, starts with qualitative primitives and gives sufficient axioms for a map into a numerical structure."
+    }
+  ],
+  "challenge": {
+    "method": "Check for a converse, mandatory empirical interpretation and an onto requirement against the next paragraph.",
+    "results": "Necessity is occasional, empirical status is possible, and the onto qualification appears in the discussion of uniqueness.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "representation-existence",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "c500ac200143f885ac92e4df5c0c1ca1d2db42ae58b5c14c0a2e05796d3c03be",
+  "conclusion": "supported",
+  "id": "representation-existence-review",
+  "kind": "verification",
+  "limitations": [
+    "This is an account of the theorem's purpose. No particular axioms or empirical application were validated.",
+    "Title searches for erratum, corrigendum and correction surfaced no applicable notice. This search cannot exclude an unindexed correction."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The proposed wording preserves the direction and strength of the existence condition.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:20:33Z",
+    "execution": "01a2c03c-04cb-7a22-bddc-a57b7372fd0e",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:18:08Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/representation-independent.jsonl",
+      "sha256": "b1040311a8ab3ddafd987d3c2b95f43b6cebe97d1e885e2299260330c8dea33f"
+    }
+  }
+}

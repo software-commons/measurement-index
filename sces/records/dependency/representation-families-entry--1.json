@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "ln-classification",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "p. 40, section 2, opening paragraph",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "representation-families",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "representation-families-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 1
+}

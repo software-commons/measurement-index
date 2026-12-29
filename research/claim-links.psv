@@ -161,3 +161,10 @@ rank-ties|2|07 op/quantile ref/empirical-quantile|For an ordered finite real sam
 rank-pooling|2|06 07 op/quantile op/weighted-mean|Group sizes and group inverse empirical half quantiles do not in general determine the pooled inverse empirical half quantile.
 rank-tail|2|07 op/quantile ref/empirical-quantile|For nineteen zeros followed by 20 at p = 19/20, the inverse empirical, jump average and linear end knot quantiles are respectively 0, 10 and 1.
 rank-recoding|2|03 05 07 op/median op/quantile|Strictly increasing recoding commutes with inverse empirical selection. It can fail to commute with jump averaging and linear end knot interpolation.
+representation-existence|1|01 02 search/scale|Luce and Narens describe a representation theorem as giving axioms sufficient, and sometimes necessary, for a homomorphism from a qualitative structure to a numerical one.
+representation-uniqueness|1|01 03 05 search/scale|The corresponding uniqueness theorem in this account characterizes the possible homomorphisms into the same numerical structure.
+representation-statements|1|01 05 14 search/invariance|Luce and Narens associate meaningfulness in many cases with invariance of statements across alternative numerical representations.
+representation-families|1|03 05 search/scale|The traditional classification described by Luce and Narens associates ratio, interval and ordinal scales respectively with similarity, affine and increasing transformations, and is explicitly incomplete.
+representation-symmetry|1|03 05 search/invariance|Luce and Narens distinguish the ability to map ordered point tuples by an automorphism from the determination of an automorphism by its values on distinct points.
+representation-truth|1|01 05 14 search/invariance|In their exposition of representational measurement theory, Luce and Narens separate invariance of a statement's truth value from whether the statement is true.
+representation-sufficiency|1|01 05 11 14 search/invariance|In their critique of the representational account, Luce and Narens argue that its meaningfulness criterion is necessary but insufficient for empirical significance.

@@ -18,6 +18,37 @@ For the last test, ax is positive when a and x are positive, so nonnegative b su
 
 Preserving order does not preserve every conclusion. For x = 2 and y = 4, the statement y = 2x fails after adding one to both coordinates. The order and their difference survive. Under rescaling the numerical difference generally changes. The truth of a claim involving a reference value must be tested after transforming that reference consistently.
 
+## Testing a conclusion
+
+The [research record](../research/discovery/representation.md) separates
+three questions. Which structure does a measurement represent? What changes
+of coordinates are admissible? Does a particular conclusion survive them?
+For example, two strictly ordered points give the same answer to a less-than
+test after a common increasing change. If the original inequality is false,
+it remains false. This observation supplies no evidence that the instrument
+measured the intended property.
+
+The [development probe](../research/representation_example.py) applies one
+admissible affine map to all free coordinates of a scalar predicate. Each
+parameter must represent a coordinate on the same scale. Literals are fixed
+mathematical constants. Pass a moving reference level as another parameter.
+The program must return a Boolean. The caller must justify this interpretation
+before applying the probe. It is not a general test of empirical significance.
+
+Read both evaluation traces. A change in truth gives a counterexample
+under the declared assumptions. Agreement is limited to those inputs
+and that change. An inadmissible map cannot refute the conclusion.
+Missing coordinates or a gap on either evaluation prevent an affirmative
+finding. For example, shifting a nonzero denominator to zero makes a
+quotient undefined. A missing coordinate is retained even when the proposed
+map independently fails a scale restriction.
+
+The [test cases](../tests/test_representation.py) include y = 2x for
+x = 2 and y = 4. Doubling both coordinates preserves this equality,
+while adding one to each destroys it. The translation is a counterexample
+under the real interval profile and fails the origin condition under the
+ratio profile. No observation selects one of these profiles automatically.
+
 ## Finite maps
 
 List every source and target label exactly once. Require a total map on the source and reject undeclared targets. Require a bijection for these representation changes. Repeated observations of one label share one code. A many-to-one collapse would change the distinctions available, even when all retained values stay in the same order. Such a coarsening needs its own measurement definition.

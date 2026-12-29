@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_9d9a74d6f49543e9b83cd59c891e7439",
+      "dependency": {
+        "id": "representation-statements-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://sites.socsci.uci.edu/~lnarens/1984/Luce%26Narens_Measurement_1984.pdf",
+      "retrieved_at": "2026-12-29T05:18:57Z",
+      "sha256": "c545d073d04e19c61ecb7d9fa053ae15bb0cf6304a1b7cf544712d2f3a7d7da4",
+      "source": {
+        "id": "ln-classification",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "representation-statements-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I fetched the scan from Narens's UCI directory, verified its SHA-256 and matched the English title, byline and Measurement issue footer on p. 39. Page 39, left column, paragraph three, links statements to invariance over numerical representations and acknowledges controversy."
+    }
+  ],
+  "challenge": {
+    "method": "Check whether invariance always reduces to qualitative symmetry or guarantees empirical significance. Compare the 1994 critique on p. 229.",
+    "results": "The 1984 equivalence with qualitative invariance is restricted to some cases. The later criticism of sufficiency leaves the narrower association intact.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "representation-statements",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "63022bdae54f08e2e62fd3af3005fefe8e959d7b52671aa98e0772dbfd9430c8",
+  "conclusion": "supported",
+  "id": "representation-statements-review",
+  "kind": "verification",
+  "limitations": [
+    "This attribution supplies no universal criterion for significance.",
+    "Title searches for erratum, corrigendum and correction surfaced no applicable notice. This search cannot exclude an unindexed correction."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The qualification about many cases preserves the authors' limited commitment.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:20:33Z",
+    "execution": "01a2c03c-04cb-7a22-bddc-a57b7372fd0e",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:18:08Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/representation-independent.jsonl",
+      "sha256": "b1040311a8ab3ddafd987d3c2b95f43b6cebe97d1e885e2299260330c8dea33f"
+    }
+  }
+}

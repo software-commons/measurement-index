@@ -33,6 +33,7 @@ The coverage view locates exact query mentions in these logs by file digest and 
 - [Vocabulary and target identity](discovery/vocabulary.md)
 - [SI units and dimensions](discovery/unit.md)
 - [Scale and invariance](discovery/scale.md)
+- [Representation, uniqueness and empirical meaning](discovery/representation.md)
 - [Measurement models and covariance](discovery/model.md)
 - [Finite sample summaries](discovery/summaries.md)
 - [State, lineage and comparability](discovery/lineage.md)

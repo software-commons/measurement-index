@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_930157bacc5c4edeb83a1d686d5fabbf",
+      "dependency": {
+        "id": "representation-existence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://sites.socsci.uci.edu/~lnarens/1984/Luce%26Narens_Measurement_1984.pdf",
+      "retrieved_at": "2026-12-29T05:16:15Z",
+      "sha256": "c545d073d04e19c61ecb7d9fa053ae15bb0cf6304a1b7cf544712d2f3a7d7da4",
+      "source": {
+        "id": "ln-classification",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "representation-existence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Inspected the author-hosted scan at p. 39, section 1, first paragraph. The printed publication details identify the edition. Same authorship across both texts prevents independent corroboration. The source qualifies necessity. A list of numbers or fitted coordinates alone cannot supply those premises."
+    }
+  ],
+  "claim": {
+    "id": "representation-existence",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "c500ac200143f885ac92e4df5c0c1ca1d2db42ae58b5c14c0a2e05796d3c03be",
+  "conclusion": "supported",
+  "id": "representation-existence-research",
+  "kind": "verification",
+  "limitations": [
+    "Attribution only. No independent proof of a representation theorem, instrument validation, unique scale assignment or consensus across theories."
+  ],
+  "phase": "research",
+  "reasoning": "The source qualifies necessity. A list of numbers or fitted coordinates alone cannot supply those premises.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:18:01Z",
+    "execution": "01a2c039-ec9d-74c1-b317-2eac2a156691",
+    "harness": "Codex desktop PowerShell, pdftoppm, visual column inspection and web follow-up",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:15:58Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/representation-research.jsonl",
+      "sha256": "7fae47f6d535c3ac1d80e1c718c3232f7d91f3a9c7df0ca903ac553812127a77"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "representation-existence",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "representation-existence",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection confirms the scoped attribution. The source qualifies necessity. A list of numbers or fitted coordinates alone cannot supply those premises.",
+  "finding": "none",
+  "recorded": "2026-12-29T05:20:59Z",
+  "research": {
+    "kind": "verification",
+    "id": "representation-existence-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "representation-existence-review",
+    "revision": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "ln-problems",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "p. 229, section 3.3, read against p. 222 item 5",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "representation-sufficiency",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "representation-sufficiency-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 1
+}

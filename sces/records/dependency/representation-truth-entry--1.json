@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "ln-problems",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "p. 222, item 5, first two paragraphs",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "representation-truth",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "representation-truth-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 1
+}

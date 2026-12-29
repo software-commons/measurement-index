@@ -1,0 +1,28 @@
+{
+  "access": "public",
+  "captured_sha256": "5c1308429de99b184079e0f9f1b29ec6d714a3c2f3dd5fd1a31ae376a2c3f144",
+  "id": "ln-problems",
+  "kind": "source",
+  "locator": "https://sites.socsci.uci.edu/~lnarens/1994/Luce%26Narens_Book%20Chapter_1994.pdf",
+  "origin": "luce-narens",
+  "preservation_limit": "Reopen the author-hosted scan and verify its digest. Inspect printed page numbers and column order.",
+  "published": "1994",
+  "publisher": "Luce and Narens, Kluwer Academic Publishers",
+  "release": "Patrick Suppes: Scientific Philosopher, volume 2, 1994",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed source bytes, erratum, contrary interpretation or withdrawal",
+      "Use beyond the cited theory or extension to an empirical instrument"
+    ]
+  },
+  "revision": 1,
+  "role": "primary-study",
+  "scope": {
+    "edition": "ln-problems-1994",
+    "language": "en"
+  },
+  "title": "Fifteen Problems Concerning the Representational Theory of Measurement",
+  "upstream": []
+}

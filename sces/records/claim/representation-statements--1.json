@@ -1,0 +1,32 @@
+{
+  "category": "reported",
+  "conditions": [
+    "Within the exposition or argument in Volume 2 number 1, January to March 1984."
+  ],
+  "corroboration_required": false,
+  "id": "representation-statements",
+  "kind": "claim",
+  "limitations": [
+    "Attribution only. No independent proof of a representation theorem, instrument validation, unique scale assignment or consensus across theories."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "measurement-scale",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed source bytes, erratum, contrary interpretation or withdrawal",
+      "Use beyond the cited theory or extension to an empirical instrument"
+    ]
+  },
+  "revision": 1,
+  "risks": [],
+  "scope": {
+    "edition": "ln-classification-1984",
+    "language": "en",
+    "target": "statements"
+  },
+  "statement": "Luce and Narens associate meaningfulness in many cases with invariance of statements across alternative numerical representations.",
+  "subject": "representational-measurement",
+  "value": "invariance"
+}

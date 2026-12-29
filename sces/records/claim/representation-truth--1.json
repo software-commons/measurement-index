@@ -1,0 +1,32 @@
+{
+  "category": "reported",
+  "conditions": [
+    "Within the exposition or argument in Patrick Suppes: Scientific Philosopher, volume 2, 1994."
+  ],
+  "corroboration_required": false,
+  "id": "representation-truth",
+  "kind": "claim",
+  "limitations": [
+    "Attribution only. No independent proof of a representation theorem, instrument validation, unique scale assignment or consensus across theories."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "measurement-scale",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed source bytes, erratum, contrary interpretation or withdrawal",
+      "Use beyond the cited theory or extension to an empirical instrument"
+    ]
+  },
+  "revision": 1,
+  "risks": [],
+  "scope": {
+    "edition": "ln-problems-1994",
+    "language": "en",
+    "target": "truth"
+  },
+  "statement": "In their exposition of representational measurement theory, Luce and Narens separate invariance of a statement's truth value from whether the statement is true.",
+  "subject": "representational-measurement",
+  "value": "truth"
+}
