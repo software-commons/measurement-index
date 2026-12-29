@@ -13,6 +13,13 @@ the reading to the common coordinate system. An unavailable reading retains
 its state and reason. A repeated observation with the same projection cannot
 supply two different readings.
 
+Projections, continuity evidence, bridge and uncertainty references,
+exposure evidence and the assessment's evidence, bridges and uncertainty
+share one namespace. Use a single digest per fully qualified identifier
+and revision across these fields. Conflicts invalidate the whole request,
+including when a gap would otherwise prevent a numerical answer. History
+records retain their separate reference kinds.
+
 The continuity record covers the entire added ancestry, including merged
 contributions. Review interruptions, resets, population changes, protocol
 changes, interventions and calibration before declaring continuity. A

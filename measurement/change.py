@@ -5,7 +5,7 @@ from commons_engine import UnsupportedOperation, digest, encode, parse
 from .exact import Arithmetic, parse_rational, render
 from .expression import STATES, fields, name, require
 from .history import _ancestors
-from .method import check_ref
+from .method import check_ref, consistent_pins
 from .reuse import assess
 from .units import UnitSystem, ZERO
 
@@ -62,6 +62,10 @@ def change(raw, expected_digest, history_bytes, assessment_bytes, rule_bytes, sy
     a = _reading(doc["baseline"], "/baseline", result["left"]["observation"], gaps)
     b = _reading(doc["end"], "/end", result["right"]["observation"], gaps)
     projections = [doc[k]["projection"] for k in ("baseline", "end")]
+    # Evidence must agree across the assessment and its consuming request.
+    evidence = [*projections]
+    for row in parse(assessment_bytes)["dimensions"].values():
+        evidence.extend(row[k] for k in ("evidence", "bridge", "uncertainty") if k in row)
     if len({(r["id"], r["revision"]) for r in projections}) == 1:
         require(projections[0] == projections[1], "/end", "conflicting projection")
         if result["left"]["observation"] == result["right"]["observation"]:
@@ -91,6 +95,7 @@ def change(raw, expected_digest, history_bytes, assessment_bytes, rule_bytes, sy
         fields(continuity, ("status", *keys), "/continuity")
         for key in keys:
             check_ref(continuity[key], "/continuity")
+            evidence.append(continuity[key])
     if shifts and status == "continuous":
         gaps["/continuity"] = "population or method shift requires a bridge"
     units = {"difference": unit} if op != "relative-change" else {}
@@ -98,12 +103,14 @@ def change(raw, expected_digest, history_bytes, assessment_bytes, rule_bytes, sy
         exposure = doc["exposure"]
         fields(exposure, ("unit", "amount", "evidence"), "/exposure")
         check_ref(exposure["evidence"], "/exposure")
+        evidence.append(exposure["evidence"])
         denominator = name(exposure["unit"], "/exposure")
         require(denominator in system.units and system.units[denominator].origin == "absolute",
                 "/exposure", "unknown or shifted exposure unit")
         amount = parse_rational(exposure["amount"])
         require(amount > ZERO, "/exposure", "nonpositive exposure")
         units["per"] = denominator
+    consistent_pins(evidence)
     report = dict(request=pin, assessment=result, operation=op, units=units,
                   direction="end-minus-baseline", shifts=shifts, gaps=gaps, evidence_status="unverified")
     if result["outcome"] == "unsupported-interpretation":

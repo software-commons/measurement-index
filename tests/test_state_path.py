@@ -5,6 +5,20 @@ from tests.test_change import example, q, ref, run
 
 
 class StatePath(unittest.TestCase):
+    def test_conflicting_evidence_across_inputs(self):
+        for key in ("same", "e", "a", "mapping", "uncertainty"):
+            witness = ref(key)
+            exposure = dict(unit="s", amount=q(2), evidence=witness)
+            continuity = dict(status="bridged", evidence=ref("same"),
+                              bridge=ref("mapping"), uncertainty=ref("uncertainty"))
+            result = run("rate-of-change", continuity=continuity, exposure=exposure)
+            self.assertEqual(result["value"], q("-3/2"))
+            exposure["evidence"] = dict(witness, sha256="0"*64)
+            with self.assertRaisesRegex(DataError, "conflicting identity"):
+                run("rate-of-change", continuity=continuity, exposure=exposure)
+        with self.assertRaisesRegex(DataError, "conflicting identity"):
+            run(continuity=dict(status="break", evidence=dict(ref("e"), sha256="0"*64)))
+
     def test_break_with_unchanged_subject(self):
         h = example()
         del h["states"][1]
