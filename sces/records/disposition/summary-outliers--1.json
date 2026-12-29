@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "summary-outliers",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "summary-outliers",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the attributed handbook statement. The text allows correction or exclusion of established errors but cautions against simply deleting unusual values. The October 2021 HTML typo notice and current passage do not contradict this distinction.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:33:48Z",
+  "research": {
+    "kind": "verification",
+    "id": "summary-outliers-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "summary-outliers-review",
+    "revision": 1
+  }
+}

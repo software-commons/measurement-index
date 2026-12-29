@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "summary-deviation",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "summary-deviation",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the attributed handbook statement. Both the root and the restoration of units occur in the prose. This says nothing about which variance denominator to use.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:33:48Z",
+  "research": {
+    "kind": "verification",
+    "id": "summary-deviation-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "summary-deviation-review",
+    "revision": 1
+  }
+}

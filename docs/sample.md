@@ -66,6 +66,21 @@ For single-rank selections both IDs coincide and the weight is zero. ID
 ordering makes tied contributors reproducible. An ID tie break conveys
 no scientific distinction. Preserve the request for replay.
 
+## Counterexamples
+
+For 0, 1, 1, 10 the mean is 3, the median 1 and the range 10. Subtract
+the first quartile from the third with one estimator throughout. Inverse
+empirical gives 1, jump average gives 5 and linear end knots gives 5/2.
+The tail observation remains in the frame. The [research record](../research/discovery/summary-pass.md)
+explains the limits of outlier labeling and estimator choice.
+
+Compare groups (0,0,0) and (0,10,10) with groups (0,0,10) and (10,10,10).
+Both pairs report group medians 0 and 10 with equal group sizes. The pooled
+inverse empirical half quantile is the third ordered observation, respectively
+0 and 10. Group sizes cannot recover the missing ranks. A group quantile
+cannot stand in for an observation in this pooled calculation. A summary
+of groups as subjects needs its own separately qualified frame.
+
 ## Operational bounds
 
 Visit IDs in sorted order. Sort values by stable bottom-up merges, doubling

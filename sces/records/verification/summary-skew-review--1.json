@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_b78b86f4ad0f4f398e1e25da48eb5938",
+      "dependency": {
+        "id": "summary-skew-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/eda.pdf",
+      "retrieved_at": "2026-12-29T04:31:47Z",
+      "source": {
+        "id": "nist-eda-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "summary-skew-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST lists this English EDA PDF in its June 28, 2012 update. The June 27 page timestamps fit that release. The cited section and surrounding text agree. The second histogram on page 219 reports 1.001 for the mean and 0.684 for the median."
+    }
+  ],
+  "challenge": {
+    "method": "Checked the histogram label against the normal example and subtracted the printed decimals using Python Decimal in call_9baeabbcf2a0416b8d01aa787f043d8b. Checked the HTML change log in call_b2ebe41fdb464a04a75bb665579d8ea2.",
+    "results": "The difference is positive at 0.317. The mode of 0.254 plays no part. No conflicting revision of this PDF passage surfaced.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "summary-skew",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "4efc16c50410d797406c44972c490538dbf11688e9d7d53005f30ebd00104ae7",
+  "conclusion": "supported",
+  "id": "summary-skew-review",
+  "kind": "verification",
+  "limitations": [
+    "Only the printed estimates were compared. No raw draws were reconstructed or universal ordering inferred.",
+    "Publisher prose only. Web extraction lacks a PDF byte digest and omits some equations."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The second histogram on page 219 reports 1.001 for the mean and 0.684 for the median.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:32:45Z",
+    "execution": "01a2c011-206e-7d21-96df-9ea1d733a643",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:31:19Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/summary-independent.jsonl",
+      "sha256": "53ed250f77340e3b7449d5227fefa61039a772416a96e8ee2642a65110152634"
+    }
+  }
+}

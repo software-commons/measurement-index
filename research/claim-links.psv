@@ -145,3 +145,10 @@ metrological-magnitude|1|14 search/vocabulary|Separate magnitude matching from r
 metrological-pairs|1|14 09 search/vocabulary op/assess|Strict criterion for every pair
 metrological-correlation|1|09 14 search/vocabulary op/covariance|Covariance sign in a difference
 metrological-model|1|01 16 search/vocabulary search/model|Implicit and multiple-output model boundary
+summary-mean|1|06 07 op/mean ref/sample-mean search/statistic|Unweighted arithmetic mean over individual observations
+summary-skew|1|07 search/statistic|Sample-specific asymmetry example
+summary-tail|1|07 09 search/statistic|Tail influence on quadratic spread
+summary-deviation|1|04 07 09 search/statistic|Variance and standard deviation units
+summary-range|1|07 op/min op/max search/statistic|What the two extrema can determine
+summary-quartiles|1|07 op/quantile search/statistic|Estimator-dependent central spread
+summary-outliers|1|07 19 search/statistic|Investigation before exclusion

@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "summary-tail-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "summary-tail",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-eda-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "§1.3.5.6, PDF p. 243, item 1",
+    "modality": "descriptive"
+  }
+}

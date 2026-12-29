@@ -45,6 +45,40 @@ def quant(data, p, method="inverse-empirical", **kwargs):
 
 
 class Sample(unittest.TestCase):
+    def test_no_conflicting_pins_even_with_gaps(self):
+        for op, key in (("count", "frame"), ("sum", "additivity"),
+                        ("weighted-mean", "weighting"), ("mean", "method")):
+            x = doc(op, [1], closed=False)
+            if op == "weighted-mean":
+                x["weights"] = {"0": q(1)}
+            x[key] = dict(REF, sha256="b"*64)
+            with self.assertRaisesRegex(DataError, "conflicting identity"):
+                run(x)
+
+    def test_group_quantiles_destroy_information(self):
+        # Each group has size three. The pairs of group medians agree in both worlds.
+        for a, b, pooled in [([0, 0, 0], [0, 10, 10], 0), ([0, 0, 10], [10, 10, 10], 10)]:
+            medians = [value(quant(g, "1/2")) for g in (a, b)]
+            self.assertEqual(medians, [0, 10])
+            self.assertEqual(value(quant(a+b, "1/2")), pooled)
+            self.assertNotEqual(sum(medians)/2, pooled)
+            for op in ("mean", "weighted-mean", "median", "quantile"):
+                x = quant(medians, "1/2") if op == "quantile" else doc(op, medians)
+                if op == "weighted-mean":
+                    x["weights"] = {"0": q(3), "1": q(3)}
+                with self.assertRaisesRegex(DataError, "group quantiles"):
+                    run(dict(x, grain="group-quantile"))
+
+    def test_tied_spread_and_tail(self):
+        data = [0, 1, 1, 10]
+        for estimator, width in [("inverse-empirical", 1), ("jump-average", 5),
+                                 ("linear-end-knots", Fraction(5, 2))]:
+            spread = value(quant(data, "3/4", estimator)) - value(quant(data, "1/4", estimator))
+            self.assertEqual(spread, width)
+        self.assertEqual(value(doc("mean", data)), 3)
+        self.assertEqual(value(doc("median", data)), 1)
+        self.assertEqual(value(doc("max", data)) - value(doc("min", data)), 10)
+
     def test_empty_and_closed(self):
         for op in ("sum", "count"):
             self.assertEqual(value(doc(op)), 0)

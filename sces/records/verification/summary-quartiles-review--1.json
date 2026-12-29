@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1cc71a8ddfd04267905a56415093bcc4",
+      "dependency": {
+        "id": "summary-quartiles-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/eda.pdf",
+      "retrieved_at": "2026-12-29T04:31:42Z",
+      "source": {
+        "id": "nist-eda-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "summary-quartiles-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST lists this English EDA PDF in its June 28, 2012 update. The June 27 page timestamps fit that release. The cited section and surrounding text agree. Page 244 item 6 orders the subtraction as upper quartile less lower quartile."
+    }
+  ],
+  "challenge": {
+    "method": "Tested reversed subtraction and a possible factor of one half for quartiles 2 and 8. Checked the HTML change log in call_b2ebe41fdb464a04a75bb665579d8ea2.",
+    "results": "The stated operation yields 6. Neither negative 6 nor 3 follows. No conflicting revision of this PDF passage surfaced.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "summary-quartiles",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a0ca53776887c3e12699be8c594028412f7f1c1b85c3ff4cbf4e08d0f3817963",
+  "conclusion": "supported",
+  "id": "summary-quartiles-review",
+  "kind": "verification",
+  "limitations": [
+    "Calculating the input percentiles may require a separate interpolation convention.",
+    "Publisher prose only. Web extraction lacks a PDF byte digest and omits some equations."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Page 244 item 6 orders the subtraction as upper quartile less lower quartile.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:32:45Z",
+    "execution": "01a2c011-206e-7d21-96df-9ea1d733a643",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:31:19Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/summary-independent.jsonl",
+      "sha256": "53ed250f77340e3b7449d5227fefa61039a772416a96e8ee2642a65110152634"
+    }
+  }
+}

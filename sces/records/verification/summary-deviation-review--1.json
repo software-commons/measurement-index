@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1cc71a8ddfd04267905a56415093bcc4",
+      "dependency": {
+        "id": "summary-deviation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/eda.pdf",
+      "retrieved_at": "2026-12-29T04:31:42Z",
+      "source": {
+        "id": "nist-eda-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "summary-deviation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST lists this English EDA PDF in its June 28, 2012 update. The June 27 page timestamps fit that release. The cited section and surrounding text agree. Item 2 spans pages 243 and 244. The root operation appears before the break and the unit restoration follows it."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether the squared units refer to standard deviation. Checked the HTML change log in call_b2ebe41fdb464a04a75bb665579d8ea2.",
+    "results": "The parenthetical assigns squared units to variance. Taking its root restores the initial units. No conflicting revision of this PDF passage surfaced.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "summary-deviation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "f96915bcb885ed9877054bd8b9f7ca526b8ecb052fb8aa24881f16076b389576",
+  "conclusion": "supported",
+  "id": "summary-deviation-review",
+  "kind": "verification",
+  "limitations": [
+    "No variance denominator inferred.",
+    "Publisher prose only. Web extraction lacks a PDF byte digest and omits some equations."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Item 2 spans pages 243 and 244. The root operation appears before the break and the unit restoration follows it.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:32:45Z",
+    "execution": "01a2c011-206e-7d21-96df-9ea1d733a643",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:31:19Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/summary-independent.jsonl",
+      "sha256": "53ed250f77340e3b7449d5227fefa61039a772416a96e8ee2642a65110152634"
+    }
+  }
+}

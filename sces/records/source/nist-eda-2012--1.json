@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "nist-eda-2012",
+  "revision": 1,
+  "title": "1. Exploratory Data Analysis",
+  "publisher": "NIST/SEMATECH e-Handbook of Statistical Methods",
+  "release": "Printer-friendly EDA chapter, June 2012 edition dated by https://www.itl.nist.gov/div898/handbook/toolaids/pff/index.htm",
+  "published": "2012-06-28",
+  "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/eda.pdf",
+  "role": "official-documentation",
+  "origin": "nist-handbook",
+  "scope": {
+    "edition": "handbook-pdf-20120628",
+    "language": "en",
+    "authority": "nist-sematech"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

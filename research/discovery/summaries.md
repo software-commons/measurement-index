@@ -1,5 +1,7 @@
 # Finite sample summaries
 
+See the [dated chapter and citation follow-up](summary-pass.md).
+
 ## Statistic
 
 On 2026-12-29 at 01:08:12 UTC the web query `site:itl.nist.gov handbook percentiles outliers distributions estimators` returned these 18 entries. Metadata triage only.

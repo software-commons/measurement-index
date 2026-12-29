@@ -6,7 +6,7 @@ from commons_engine import UnsupportedOperation, digest, encode, parse
 
 from .exact import Arithmetic, parse_rational, render, stable_order
 from .expression import fields, name, pointer, require, STATES
-from .method import check_ref
+from .method import check_ref, consistent_pins
 from .units import ONE, ZERO, UnitSystem
 
 PROFILE = "measurement/sample/1"
@@ -103,8 +103,14 @@ def summarize(raw, expected_digest, system_bytes=None):
         extra += ("estimator", "probability")
     fields(doc, (*base, *extra), "")
     require(type(doc["closed"]) is bool, "/closed", "expected boolean")
-    for key in ("frame", "method"):
+    pin_fields = ["frame", "method"]
+    if op == "weighted-mean":
+        pin_fields.append("weighting")
+    if op == "sum":
+        pin_fields.append("additivity")
+    for key in pin_fields:
         check_ref(doc[key], "/" + key)
+    consistent_pins(doc[key] for key in pin_fields)
     gaps = {}
     report = dict(request=pin, op=op, listed=len(keys), closed=doc["closed"], gaps=gaps,
                   evidence_status="unverified")
@@ -124,6 +130,8 @@ def summarize(raw, expected_digest, system_bytes=None):
     if scale == "ratio":
         require(system.units[unit].origin == "absolute", "/unit", "shifted ratio unit")
     grain = name(doc["grain"], "/grain")
+    require(grain != "group-quantile", "/grain",
+            "group quantiles cannot replace observations in a pooled summary")
     if grain not in ("individual", "group-mean"):
         raise UnsupportedOperation("/grain: raw observations or means required")
     require(grain == "individual" or op == "weighted-mean", "/grain",
@@ -140,11 +148,8 @@ def summarize(raw, expected_digest, system_bytes=None):
             (op == "quantile" and estimator == "inverse-empirical"),
             "/scale", "ordinal codes permit selection only")
     require(op != "sum" or scale == "ratio", "/scale", "sum needs additive amounts")
-    if op == "sum":
-        check_ref(doc["additivity"], "/additivity")
     values = _read(doc["values"], keys, "/values", gaps)
     if op == "weighted-mean":
-        check_ref(doc["weighting"], "/weighting")
         if 2 * len(keys) > LIMIT:
             raise UnsupportedOperation("/weights: sample scalar limit")
         weights = _read(doc["weights"], keys, "/weights", gaps, weights=True)
