@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "aggregate-pooled-means",
+  "kind": "disposition",
+  "reason": "Reconstruction requires an exact partition with actual group sizes. Overlap or a change to equal group influence can change the target.",
+  "recorded": "2026-12-29T13:14:40Z",
+  "research": {
+    "id": "aggregate-pooled-means-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "aggregate-pooled-means-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "aggregate-pooled-means",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

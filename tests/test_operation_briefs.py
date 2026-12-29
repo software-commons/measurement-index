@@ -14,7 +14,8 @@ class Briefs(unittest.TestCase):
     def test_sample_dossiers(self):
         from research import sample_dossiers as sd
         # Simulated eligibility here only. The command obtains real SCES assessments.
-        names = ("authority-extension authority-historical authority-receipt finite-center "
+        names = ("aggregate-fixed-weights aggregate-pooled-means aggregate-allocation aggregate-extrema "
+                 "authority-extension authority-historical authority-receipt finite-center "
                  "finite-distinct finite-union guard-approval guard-exclusion guard-refresh hf-inverse "
                  "hf-jump hf-linear hf-median hf-three operational-procedure rank-pooling rank-recoding "
                  "rank-ties scale-method-choice scale-ordinal scale-ratio stevens-caution summary-mean "
@@ -26,6 +27,11 @@ class Briefs(unittest.TestCase):
                          (8, 48, 80, 0))
         self.assertEqual(set(r["evidence"]["index"]), set(names) - {"operational-procedure"})
         self.assertEqual(len(r["predictions"]), 60)
+        pooled = r["pooled"]
+        self.assertEqual(pooled["request"]["grouped"], sd.pin(r["receipts"]["w08"]["request"]))
+        self.assertEqual(pooled["actual"]["counts"], {"a": 1, "b": 4})
+        self.assertEqual(pooled["actual"]["value"], sd.sample.q("2"))
+        self.assertEqual(pooled["actual"]["evidence_status"], "unverified")
         seen = []
         for op, item in r["dossiers"].items():
             self.assertIsNone(item["selection"])
@@ -52,6 +58,20 @@ class Briefs(unittest.TestCase):
         median = r["dossiers"]["median"]["branches"]["supported"]["controls"]
         self.assertFalse(any(median["m07"]["proposed"].values()))
         self.assertEqual(median["m01"]["proposed"]["mathematical_context"], ["hf-median"])
+        weighted = r["dossiers"]["weighted-mean"]["branches"]["supported"]["controls"]
+        for key in ("w01", "w08", "w09"):
+            basis = weighted[key]["proposed"]["mathematical_context"]
+            self.assertIn("aggregate-fixed-weights", basis)
+            self.assertEqual("aggregate-pooled-means" in basis, key == "w08")
+        for op in ("min", "max", "sum"):
+            controls = r["dossiers"][op]["branches"]["supported"]["controls"]
+            for case in controls.values():
+                roles = case["proposed"]
+                if op == "sum":
+                    self.assertIn("aggregate-allocation", roles["limits"])
+                    self.assertNotIn("aggregate-allocation", roles["mathematical_context"])
+                else:
+                    self.assertIn("aggregate-extrema", roles["mathematical_context"])
         self.assertIn("hf-linear", quantiles["q03"]["proposed"]["mathematical_context"])
         self.assertEqual(r["conflicts"]["count"]["actual"]["population"]["sets"]["included"]
                          ["pending"], ["b"])

@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_fb7a55319345467bae4602acf4e1a841",
+      "dependency": {
+        "id": "aggregate-fixed-weights-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:12:21Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-fixed-weights-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM publisher PDF identifies JCGM 200:2012, third edition. English 2.6 on printed page 18 includes result calculations in the model-based procedure. Note 1 describes usual operator documentation and imposes no fixed-weights rule. The definition agrees with the premise within this terminology-only context."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-fixed-weights-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Checked the active operational-procedure revision 1 and its disposition against the English definition. A single principle suffices. Authority, edition, language and procedure target carry over unchanged. The fixed-weights restriction specifies a local calculation only. Divide each weight by the positive total. The resulting coefficients sum to one, so the common offset enters once while the slope distributes over the sum. Common positive weight scaling cancels within each coefficient."
+    }
+  ],
+  "challenge": {
+    "method": "Enumerate four-position frames including zero weights and tied values. Check a fractional affine map with negative intercept, fractional weight scaling, zero mass and altered relative weights.",
+    "results": "Both identities held in 6480 positive-mass cases. All zero-mass frames yielded no mean. On 0 and 6 doubling only the first weight moved 3 to 2.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "aggregate-fixed-weights",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "3c5e0ec8e6d7d04fb48b0d8ed6d33c12eba0b5ed099d464a5d166aed9bbacfe3",
+  "conclusion": "supported",
+  "id": "aggregate-fixed-weights-review",
+  "kind": "verification",
+  "limitations": [
+    "Requires compatible coordinates and a permitted map. An offset need not be permissible for a ratio scale.",
+    "Closed synthetic rational frames only. The premise and contextual citation share one source. Publisher text inspected without original bytes or digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Divide each weight by the positive total. The resulting coefficients sum to one, so the common offset enters once while the slope distributes over the sum. Common positive weight scaling cancels within each coefficient.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/aggregation-1.md",
+      "sha256": "a3e0cffad1255ff1ae490eba583ed64adb6ce7fe0c7f6c4a85abbc244c5fc839"
+    },
+    "reason": "Both identities held in 6480 positive-mass cases. All zero-mass frames yielded no mean. On 0 and 6 doubling only the first weight moved 3 to 2.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:14:04Z",
+    "execution": "01a2c1ed-a0d0-7252-a1aa-57cf7d73f2af",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:11:45Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/aggregation-independent.jsonl",
+      "sha256": "d54c387bf63612c6dff9f334ec8cdfac667e2a488a6061068bdbe54faeb37779"
+    }
+  }
+}

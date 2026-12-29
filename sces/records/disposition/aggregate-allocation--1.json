@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "aggregate-allocation",
+  "kind": "disposition",
+  "reason": "The column sums establish the stated identity for complete nonnegative allocations. A matching total alone does not establish a valid split.",
+  "recorded": "2026-12-29T13:14:40Z",
+  "research": {
+    "id": "aggregate-allocation-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "aggregate-allocation-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "aggregate-allocation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

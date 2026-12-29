@@ -41,7 +41,7 @@ A host obligation does not prescribe the message emitted by a local reader.
 | sum | Positive rescaling preserves addition. The interval-union example demonstrates a double-counting hazard. Neither ratio scale nor distinct IDs prove additivity. Require disjoint support or qualified allocation. |
 | min and max | Strict order preservation retains the extremal value. First ID among equals is a local trace convention. The range example concerns the two extremes only. |
 | mean | Divide the sum by the number of aligned readings. A common positive affine coordinate change commutes with this operation on a fixed nonempty sample. |
-| weighted-mean | The profile chooses a normalized weighted sum. In w08 one group contributes 6 and the other contributes 4 over five individuals. Equal group influence in w09 changes the target. The pooling counterexample limits extrapolation to quantiles. It supplies no positive proof of weighting. |
+| weighted-mean | Fixed weights of positive total normalize to unit mass. In w08 one group contributes 6 and the other contributes 4 over five individuals. Equal group influence in w09 changes the target. The quantile pooling counterexample only limits extrapolation. |
 | median | Apply the stated central convention. Averaging two central values cannot be justified by ordinal information alone. |
 | quantile | Use the exact interior estimator and declared probability. Endpoints and singletons are profile extensions. Tied values need not identify a unique contributor. The inverse selection argument applies only to that convention. |
 
@@ -50,6 +50,25 @@ method and estimator. These controls do not establish target suitability,
 independence, empirical additivity, a sampling design, uncertainty, or
 desirability. Unknown grains and future profiles preserve the unsupported
 boundary. A host must independently establish current authority.
+
+## Aggregation supplement
+
+The [four local models](../sces/artifacts/methods/aggregation-1.md)
+apply only under their explicit assumptions. In the report, pooled
+binds one possible synthetic roster to w08. The reader verifies exact
+group means, sizes and complete single assignment before comparing
+the sums, counts and values. A group mean alone cannot recover the
+roster. The relative weights in w01 and w09 supply no such partition.
+The allocation argument is a limit on the interpretation of a sum.
+The synthetic sample only supplies an additivity reference. The
+accounting reader independently checks balanced fractions even when a
+zero amount would hide an allocation error in the final total.
+
+The [reader probes](../tests/test_aggregate_methods.py) also check
+26 nonzero weight vectors with affine changes, rejection of overlapping
+strata and both extrema on 27 triples with reversed input order.
+These tests exercise exact synthetic inputs within arithmetic capacity.
+They neither certify all input domains nor adjudicate missing evidence.
 
 ## Independent trace observations
 

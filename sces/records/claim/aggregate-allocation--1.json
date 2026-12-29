@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the allocation model and its stated scope in aggregation-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Exchange the two finite sums. Each amount is multiplied by the sum of its fractions. Under complete allocation all coefficients are one. Raising one coefficient by d positive adds d times its charge, strictly positive for a positive charge. A charge 12 split by one third and two thirds contributes 4 and 8. Charging the full 12 twice adds 12 excess. A zero charge can hide an allocation error.",
+  "id": "aggregate-allocation",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/aggregation-1.md",
+    "sha256": "e2b4197851a5db29e1576ab61a59782c42e4fd1dc8a357c7fd1095465863ea99"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "allocation",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Summing fully allocated component amounts recovers the elementary total. With nonnegative amounts, overallocating a positive charge while allocating all others exactly once strictly inflates the total.",
+  "subject": "finite-procedure",
+  "value": "allocation"
+}

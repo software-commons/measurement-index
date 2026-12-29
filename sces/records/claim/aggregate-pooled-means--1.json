@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the pooled-means model and its stated scope in aggregation-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "For each group n_g m_g equals its individual sum. The partition includes every eligible individual exactly once, so adding these sums gives the individual total and adding sizes gives its count. For (6) and (1,1,1,1) the quotient is 10/5 instead of 7/2. For groups containing individuals (a,b) and (b,c) with readings a=0, b=6, c=0, the pooled quotient is 3 instead of 2.",
+  "id": "aggregate-pooled-means",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/aggregation-1.md",
+    "sha256": "e2b4197851a5db29e1576ab61a59782c42e4fd1dc8a357c7fd1095465863ea99"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "pooled-means",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Group sizes as weights on exact group means recover the unweighted individual mean on a partition. Equal group weights need not do so.",
+  "subject": "finite-procedure",
+  "value": "pooled-means"
+}

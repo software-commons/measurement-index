@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_fb7a55319345467bae4602acf4e1a841",
+      "dependency": {
+        "id": "aggregate-pooled-means-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:12:21Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-pooled-means-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM publisher PDF identifies JCGM 200:2012, third edition. English 2.6 on printed page 18 includes result calculations in the model-based procedure. Note 1 describes usual operator documentation and imposes no pooled-means rule. The definition agrees with the premise within this terminology-only context."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-pooled-means-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Checked the active operational-procedure revision 1 and its disposition against the English definition. A single principle suffices. Authority, edition, language and procedure target carry over unchanged. The pooled-means restriction specifies a local calculation only. Each individual in group g receives coefficient (n_g/N)/n_g = 1/N. Disjoint complete membership assigns that coefficient once to every eligible ID. Equal group weights instead give coefficients inversely proportional to group sizes."
+    }
+  ],
+  "challenge": {
+    "method": "Compare all nonempty binary splits of four distinct positions against direct averaging. Test unequal sizes and a repeated ID across groups.",
+    "results": "1134 partitions with readings matched. A singleton 6 and four ones give 2 versus 7/2 with equal group weights. Counting the middle ID of (0,6,0) twice yields 3 versus 2.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "aggregate-pooled-means",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "33ad25eb8640496f53c367e45ad048312984c94addb4ace5dd8aa81de285abc9",
+  "conclusion": "supported",
+  "id": "aggregate-pooled-means-review",
+  "kind": "verification",
+  "limitations": [
+    "Exact means and eligible counts are necessary inputs to this procedure. Group summaries alone cannot establish disjoint membership.",
+    "Closed synthetic rational frames only. The premise and contextual citation share one source. Publisher text inspected without original bytes or digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Each individual in group g receives coefficient (n_g/N)/n_g = 1/N. Disjoint complete membership assigns that coefficient once to every eligible ID. Equal group weights instead give coefficients inversely proportional to group sizes.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/aggregation-1.md",
+      "sha256": "a3e0cffad1255ff1ae490eba583ed64adb6ce7fe0c7f6c4a85abbc244c5fc839"
+    },
+    "reason": "1134 partitions with readings matched. A singleton 6 and four ones give 2 versus 7/2 with equal group weights. Counting the middle ID of (0,6,0) twice yields 3 versus 2.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:14:04Z",
+    "execution": "01a2c1ed-a0d0-7252-a1aa-57cf7d73f2af",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:11:45Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/aggregation-independent.jsonl",
+      "sha256": "d54c387bf63612c6dff9f334ec8cdfac667e2a488a6061068bdbe54faeb37779"
+    }
+  }
+}
