@@ -24,6 +24,35 @@ jobs:
           ref: a86b40ced8a6c064b47033a14bcfcbd16f16a35f
           path: .engine
           persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: software-commons/.github
+          ref: ab26f278422772f2d9e5d4dd016407d14372a710
+          path: .evidence-policy
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: software-commons/.github
+          ref: efaa64cf272f219f03ea78433f0db3d05182d8a3
+          path: .action-policy
+          persist-credentials: false
+      - name: Install the reviewed reader and policy dependencies
+        run: |
+          python -I -m pip install --disable-pip-version-check -r .evidence-policy/tools/sces/requirements.txt setuptools==80.9.0 wheel==0.45.1
+          python -I -m pip install --no-index --no-build-isolation --no-deps ./.engine
+          python -I -B .action-policy/tools/qualification/knowledge.py .action-policy/knowledge/v1/example .action-policy/knowledge/v1/example/cases.json --fixture
       - run: python -B -m unittest discover -s tests -v
-        env:
-          PYTHONPATH: .engine
+      - name: Rebuild and verify the pre-seal projection twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e sces/publication.json && test ! -L sces/publication.json || exit 1
+          out=$(mktemp -d "$RUNNER_TEMP/measurement.XXXXXXXX")
+          for pass in 1 2; do
+            python -B -m research.foundation .evidence-policy "$out/$pass.zip" > "$out/$pass.build"
+            python -I -B .action-policy/tools/qualification/knowledge.py "$out/$pass.zip" research/second-cases.json --fixture > "$out/$pass.check"
+          done
+          for suffix in zip build check; do
+            cmp "$out/1.$suffix" "$out/2.$suffix"
+          done
+          cat "$out/1.build" "$out/1.check"

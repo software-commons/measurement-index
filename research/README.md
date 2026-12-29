@@ -463,3 +463,5 @@ The [coordinate and specialist dossiers](coordinate-dossiers.md)
 separate finite arithmetic from inspection of external methods.
 The [offline foundation review](foundation-review.md) preserves both
 pre-seal builds and their independent answer sets.
+The [projection review](projection-review.md) joins the operation controls
+to the second ZIP and records the independent trace comparison.

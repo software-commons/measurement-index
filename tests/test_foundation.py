@@ -5,13 +5,13 @@ import unittest
 
 from commons_engine import Engine, digest, encode, parse
 from measurement.product import Input, inspect
-from research import foundation, identities
+from research import foundation, identities, projection_review
 
 ARCHIVE = "45f986294e01b33db1fa7cfb76a4e341aa0ae08cfb940d811ab429dd8ad15f9c"
 DOCUMENT = "ff886310b7ca1dba48d89ba1dc0756085555a2774f260adbb150ded19d70db3a"
 
 
-def check_package(test, manifest):
+def check_package(test, manifest, register):
     """Reuse the complete candidate replay assembled in the joint test."""
     inventory = identities.inventory()
     entries = identities.verify(manifest, inventory)
@@ -41,11 +41,40 @@ def check_package(test, manifest):
     with TemporaryDirectory() as directory:
         path = Path(directory) / "review.zip"
         path.write_bytes(raw)
+        report = projection_review.review(path, register)
+        test.assertEqual(digest(encode(report)),
+                         "916c7e456029cc98f61ea52efc609987500c8ad1c8a8052a945f93bb416379d7")
+        test.assertEqual(len(report["bindings"]), 70)
+        test.assertEqual(sum(v["supplemental_conflict"] is not None
+                             for v in report["bindings"].values()), 14)
+        test.assertEqual([len(r["population"]) for r in report["runs"] if r["population"]], [116]*4)
+        test.assertIsNone(report["approval"])
+        test.assertEqual(len(report["counterfactuals"]), 7)
+        for trials in report["counterfactuals"].values():
+            test.assertEqual(set(trials), {"conflicting", "withdrawn"})
+            for state, expected in (("conflicting", "conflicting"), ("withdrawn", "unresolved")):
+                response = trials[state]["response"]
+                test.assertIsNone(response["value"])
+                test.assertEqual(response["status"], expected)
+                key = trials[state]["authority"]
+                test.assertEqual(response["trace"][0]["evidence"][key]["status"], state)
         engine, files = Engine.open_product(path, sha256=DOCUMENT)
         from zipfile import ZipFile
         with ZipFile(path) as archive:
             doc = parse(archive.read("knowledge.json"))
         check_answers(test, engine, doc)
+        case = next(row for row in report["runs"] if row["case"]["operation"] == "find")
+        oracle = case["independent_trace"]
+        for field, value in (("explanation", "misleading"), ("unknown", ["false gap"]), ("evidence", [])):
+            with test.assertRaises(ValueError):
+                projection_review.replay(engine, doc, case["case"], dict(oracle, **{field: value}))
+        with test.assertRaisesRegex(ValueError, "population"):
+            projection_review.search_audit(doc["records"], case["case"]["inputs"]["query"], [])
+        altered = deepcopy(doc)
+        op = next(row for row in altered["records"] if "op/rule" in row["aliases"])
+        op["evidence"].remove("predicate-conjunction-input")
+        with test.assertRaisesRegex(ValueError, "incomplete operation evidence"):
+            projection_review.bind(altered, files, register, projection_review.conflict_replay.report())
         profile = parse(files[foundation.FILE])
         test.assertEqual(len(files), 117)
         test.assertEqual(engine.describe()["records"], len(entries))
@@ -132,19 +161,6 @@ def check_answers(test, engine, doc):
         op = case["operation"]
         actual = engine.run(op, **case["inputs"])
         test.assertEqual(encode({k: actual[k] for k in ("status", "value")}), encode(case["expect"]))
-        if case["case"] != "positive":
-            continue
-        # Counterfactual copy only. The original projection must remain byte-identical.
-        changed = deepcopy(doc)
-        rule = changed["rules"]["operations"][op]
-        authority = "authority-" + rule["kind"]
-        test.assertIn(authority, rule["evidence"])
-        for state, expected in (("conflicting", "conflicting"), ("withdrawn", "unresolved")):
-            changed["evidence"][authority]["status"] = state
-            result = Engine(changed).run(op, **case["inputs"])
-            test.assertIsNone(result["value"])
-            test.assertEqual(result["status"], expected)
-            test.assertEqual(result["trace"][0]["evidence"][authority]["status"], state)
     test.assertEqual(digest(encode(doc)), DOCUMENT)
 
 
