@@ -83,3 +83,23 @@ Further qualification requires warm and compound variants, independently
 checked fault provenance, full-history comparisons at integrated milestones
 and the independent sign-off specified in the delivery plan. Keep the full
 uncached path authoritative throughout.
+
+## Retained observation
+
+The [compact audit](../research/shadow-trials-b5ae156.json) records
+case outcomes, assessment digests and evaluation durations for the
+trial commit. The raw local stream had 192,676,232 bytes and SHA-256
+`c281626cf706d9de941b8cdf16ce821c2156cc739312774e0e717e95e2f529b3`.
+An independent streaming check and the auditor at
+`7a560abcbfef0b0ee7bbcc30be5f3f5cc0b06a4a` agreed on all 43 cases.
+All 34 ordinary pairs matched, with 17 acceptances and 17 rejections.
+Seven guard stops and two deliberate divergences behaved as predicted.
+The reviewer verified ordered rebuilds, retained snapshots, clean
+recovery and the precise injected differences. No material discrepancy
+was found in those pairs.
+
+Only related, add, expired and compound among the ordinary rejections
+used schema witnesses. Only related and compound reused snapshots.
+The cold and warm observations each checked 584 obligations and 211
+eligible claims. The warm path witnessed 1,222 schema checks and 37
+snapshots. These figures describe the measured scope only.
