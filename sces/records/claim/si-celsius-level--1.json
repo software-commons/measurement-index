@@ -1,0 +1,35 @@
+{
+  "kind": "claim",
+  "id": "si-celsius-level",
+  "revision": 1,
+  "subject": "celsius-level",
+  "predicate": "conversion",
+  "statement": "For a thermodynamic temperature expressed in kelvins, the corresponding Celsius reading in degrees Celsius is the kelvin reading minus 273.15.",
+  "value": "subtract-273.15",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "bipm",
+    "edition": "si-9-v4.01",
+    "language": "en",
+    "target": "celsius-level",
+    "source-unit": "kelvin",
+    "target-unit": "degree-celsius"
+  },
+  "conditions": [
+    "Apply the English SI Brochure ninth edition, version 4.01, within its physical quantity conventions."
+  ],
+  "limitations": [
+    "A temperature level is required. This does not determine a sensor calibration or the conversion of a difference."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Edition change or BIPM correction, withdrawal or reuse notice",
+      "Revised claim, interpretation, operational scope or source digest"
+    ]
+  }
+}

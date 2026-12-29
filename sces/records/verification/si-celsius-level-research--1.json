@@ -1,0 +1,67 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_fbfffb9e3cae466182011efe68222f50",
+      "dependency": {
+        "id": "si-celsius-level-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+      "retrieved_at": "2026-12-29T00:11:49Z",
+      "sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a",
+      "source": {
+        "id": "bipm-si-9-401",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "si-celsius-level-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM publisher PDF identifies version 4.01. The digest and compressed content object for printed page 129 bind this English passage. The displayed numerical relation includes the reference temperature. Treating equal unit sizes as identical origins would erase this term. The adjacent discussion confines equality of numerical differences to intervals."
+    }
+  ],
+  "claim": {
+    "id": "si-celsius-level",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "15f1900149dd88d384e395339a13231d5fde906ed6adf955fc3b46d29d21fc0d",
+  "conclusion": "supported",
+  "id": "si-celsius-level-research",
+  "kind": "verification",
+  "limitations": [
+    "A temperature level is required. This does not determine a sensor calibration or the conversion of a difference.",
+    "No applicability to another edition or an unexamined instrument is asserted."
+  ],
+  "phase": "research",
+  "reasoning": "The displayed numerical relation includes the reference temperature. Treating equal unit sizes as identical origins would erase this term. The adjacent discussion confines equality of numerical differences to intervals. The edition supports this descriptive claim within the stated conditions.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:12:48Z",
+    "execution": "01a2bf22-1185-75c0-95cd-f3f662f4f042",
+    "harness": "Codex desktop, functions.exec with pypdf 7.4.2",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:10:20Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/si-research-1.jsonl",
+      "sha256": "df6ae6ea78800434452009fed8d08c27f722d2c1dedf3c7993e104b01d4c25a1"
+    }
+  }
+}

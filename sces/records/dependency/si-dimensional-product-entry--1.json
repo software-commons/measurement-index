@@ -1,0 +1,23 @@
+{
+  "kind": "dependency",
+  "id": "si-dimensional-product-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "si-dimensional-product",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "bipm-si-9-401",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "English printed page 132, §2.3.3, text after Table 3. PDF page content object 334 0.",
+    "modality": "descriptive",
+    "start": 1945811,
+    "end": 1952829,
+    "sha256": "74c66c9d7efa5a0c97dd16250cce3ba7275e45715d9b3c7c7e31860ddcaae51d"
+  }
+}

@@ -14,3 +14,4 @@ Start with [MI-1](charter.md), the [scope boundary](boundary.md) and [independen
 ## Search log
 
 - [Vocabulary and target identity](discovery/vocabulary.md)
+- [SI units and dimensions](discovery/unit.md)

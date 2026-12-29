@@ -1,0 +1,23 @@
+{
+  "kind": "dependency",
+  "id": "si-celsius-difference-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "si-celsius-difference",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "bipm-si-9-401",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "English printed page 129, The kelvin, interval convention. PDF page content object 328 0.",
+    "modality": "descriptive",
+    "start": 1923249,
+    "end": 1930897,
+    "sha256": "cca9ceb7d71a35683771d3af7a543c70404cc33fe91ec037cc86744434360a27"
+  }
+}

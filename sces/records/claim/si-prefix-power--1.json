@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "si-prefix-power",
+  "revision": 1,
+  "subject": "prefix-power",
+  "predicate": "scientific-principle",
+  "statement": "A power applied to an SI unit symbol carrying a prefix acts on the complete prefixed symbol, including for negative exponents.",
+  "value": "power-includes-prefix",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "bipm",
+    "edition": "si-9-v4.01",
+    "language": "en",
+    "target": "prefix-power"
+  },
+  "conditions": [
+    "Apply the English SI Brochure ninth edition, version 4.01, within its physical quantity conventions."
+  ],
+  "limitations": [
+    "Requires an admissible prefix and unit pairing. No license for double prefixes or arbitrary prefixing of the kilogram."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Edition change or BIPM correction, withdrawal or reuse notice",
+      "Revised claim, interpretation, operational scope or source digest"
+    ]
+  }
+}

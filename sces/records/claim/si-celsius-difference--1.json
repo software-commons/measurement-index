@@ -1,0 +1,35 @@
+{
+  "kind": "claim",
+  "id": "si-celsius-difference",
+  "revision": 1,
+  "subject": "celsius-difference",
+  "predicate": "conversion",
+  "statement": "A temperature difference has the same numerical value in kelvins and degrees Celsius.",
+  "value": "same-difference",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "bipm",
+    "edition": "si-9-v4.01",
+    "language": "en",
+    "target": "celsius-difference",
+    "source-unit": "kelvin",
+    "target-unit": "degree-celsius"
+  },
+  "conditions": [
+    "Apply the English SI Brochure ninth edition, version 4.01, within its physical quantity conventions."
+  ],
+  "limitations": [
+    "This applies to differences between temperatures. It does not equate the numeric origins of the two scales."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Edition change or BIPM correction, withdrawal or reuse notice",
+      "Revised claim, interpretation, operational scope or source digest"
+    ]
+  }
+}

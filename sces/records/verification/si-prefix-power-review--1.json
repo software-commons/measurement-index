@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_be8ee918251548d8b358e792053ccf0f",
+      "dependency": {
+        "id": "si-prefix-power-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+      "retrieved_at": "2026-12-29T00:13:55Z",
+      "sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a",
+      "source": {
+        "id": "bipm-si-9-401",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "si-prefix-power-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM catalogue (https://www.bipm.org/en/publications/si-brochure), publisher PDF and retained English title page agree on the ninth edition and DOI 10.59161/AUEZ1291. Both PDFs identify June 2026 v4.01. I verified the retained file digest and the cited object 349 0 digest and mapped the stream to its page with pypdf. Section 3 on page 138 joins an allowed prefix and symbol before exponentiation. Its inverse example rules out leaving the prefix outside. The gram convention on page 139 affects which combinations are valid."
+    }
+  ],
+  "challenge": {
+    "method": "Recompute the cubic and reciprocal examples using fractions. Test a negative square and check the mass exception.",
+    "results": "2.3 times (1/100)^3 gives 23/10000000 cubic metres. (1/100)^-1 gives 100 per metre and (1/1000)^-2 gives 1000000 per square metre. Applying the prefix once fails. The gram rule changes spelling without changing the exponent rule.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "si-prefix-power",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "0799eb8f91c0c4a83b8b2523212507bf83c375c65d1f79257c764c898dac947e",
+  "conclusion": "supported",
+  "id": "si-prefix-power-review",
+  "kind": "verification",
+  "limitations": [
+    "Only valid SI combinations are covered. Compound prefixes and adding a prefix to kg are excluded."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Both signs of the exponent operate on the grouped unit and its decimal factor.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:15:14Z",
+    "execution": "01a2bf25-035f-7f33-963f-0a7009c1a734",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:13:23Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/si-review-1.jsonl",
+      "sha256": "193adea933617d0612a108909449cc06db2080770d4b83f65ef7a60b6394f967"
+    }
+  }
+}

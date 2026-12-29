@@ -1,0 +1,67 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_fbfffb9e3cae466182011efe68222f50",
+      "dependency": {
+        "id": "si-torque-energy-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+      "retrieved_at": "2026-12-29T00:11:49Z",
+      "sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a",
+      "source": {
+        "id": "bipm-si-9-401",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "si-torque-energy-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM publisher PDF identifies version 4.01. The digest and compressed content object for printed page 136 bind this English passage. The example names both quantities and distinguishes the expression of torque. Its cross-product description supplies the target distinction. Unit expansion by itself cannot refute that distinction."
+    }
+  ],
+  "claim": {
+    "id": "si-torque-energy",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "beae925192728a26fe380aa95655aa2ee81185c0032ca99ae5bb3a5265aa8437",
+  "conclusion": "supported",
+  "id": "si-torque-energy-research",
+  "kind": "verification",
+  "limitations": [
+    "Neither equal dimensions nor shared base-unit expressions establish interchangeable meanings.",
+    "No applicability to another edition or an unexamined instrument is asserted."
+  ],
+  "phase": "research",
+  "reasoning": "The example names both quantities and distinguishes the expression of torque. Its cross-product description supplies the target distinction. Unit expansion by itself cannot refute that distinction. The edition supports this descriptive claim within the stated conditions.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:12:48Z",
+    "execution": "01a2bf22-1185-75c0-95cd-f3f662f4f042",
+    "harness": "Codex desktop, functions.exec with pypdf 7.4.2",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:10:20Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/si-research-1.jsonl",
+      "sha256": "df6ae6ea78800434452009fed8d08c27f722d2c1dedf3c7993e104b01d4c25a1"
+    }
+  }
+}

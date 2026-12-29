@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_be8ee918251548d8b358e792053ccf0f",
+      "dependency": {
+        "id": "si-torque-energy-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+      "retrieved_at": "2026-12-29T00:13:55Z",
+      "sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a",
+      "source": {
+        "id": "bipm-si-9-401",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "si-torque-energy-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM catalogue (https://www.bipm.org/en/publications/si-brochure), publisher PDF and retained English title page agree on the ninth edition and DOI 10.59161/AUEZ1291. Both PDFs identify June 2026 v4.01. I verified the retained file digest and the cited object 345 0 digest and mapped the stream to its page with pypdf. Section 2.3.4 on page 136 describes torque as a vector product and assigns newton metre to torque and joule to energy despite their equal dimension. The preceding discussion explicitly warns against identification by unit."
+    }
+  ],
+  "challenge": {
+    "method": "Reduce both units to mass, length and time exponents. Challenge interchangeability with a force parallel to both a position vector and a displacement.",
+    "results": "Force times length gives (1,1,-2)+(0,1,0)=(1,2,-2) in each case. For 2 N along a 3 m radius the torque magnitude is zero. The same force along a 3 m displacement does 6 J of work. Matching dimensions cannot identify the quantities.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "si-torque-energy",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "beae925192728a26fe380aa95655aa2ee81185c0032ca99ae5bb3a5265aa8437",
+  "conclusion": "supported",
+  "id": "si-torque-energy-review",
+  "kind": "verification",
+  "limitations": [
+    "This describes the brochure conventions. Base-unit reduction alone cannot establish substitutability."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The names preserve the distinction between the physical targets even when their base expressions coincide.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:15:14Z",
+    "execution": "01a2bf25-035f-7f33-963f-0a7009c1a734",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:13:23Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/si-review-1.jsonl",
+      "sha256": "193adea933617d0612a108909449cc06db2080770d4b83f65ef7a60b6394f967"
+    }
+  }
+}
