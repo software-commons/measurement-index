@@ -14,10 +14,10 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (513, 483, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (528, 498, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 60)
-        self.assertIn("op/add/unauthorized", r["ungraded"])
+        self.assertEqual(len(r["ungraded"]), 45)
+        self.assertNotIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertNotIn("op/assess/supported", r["ungraded"])
@@ -69,6 +69,37 @@ class Briefs(unittest.TestCase):
                     row["actual"][stage]["inspection"] = {}
                 self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
+    def test_scalar_replacements_reuse_verified_cases(self):
+        from research import scalar_grants as sg
+        from research.scalar_controls import SCOPE
+        originals = {row["id"]: row for row in self.receipt["scalar"]["controls"]}
+        controls = self.receipt["scalar_grants"]["controls"]
+        self.assertEqual(set(controls), set(SCOPE))
+        for op, row in controls.items():
+            pair = row["pair"]
+            for side, expected in (("original", "expected"), ("replacement", "alternate")):
+                scalar = originals[pair["answer"][side]]
+                self.assertEqual(scalar["operation"], op)
+                self.assertEqual(scalar["actual"]["status"], "known")
+                self.assertEqual(scalar["actual"]["gaps"], [])
+                self.assertEqual(wire(pair[side]), wire({k: scalar[k] for k in ("program", "inputs")}))
+                self.assertEqual(wire(pair[expected]), wire(scalar["actual"]))
+            actual = deepcopy(row["actual"])
+            self.assertTrue(sg.matches(op, pair, actual))
+            actual["visits"].append(actual["replay"]["after"]["inputs"])
+            self.assertFalse(sg.matches(op, pair, actual))
+            actual["visits"].pop()
+            actual["replay"]["crossed"]["value"] = False
+            self.assertFalse(sg.matches(op, pair, actual))
+
+    def test_scalar_grant_receipt_drift(self):
+        from research import scalar_grants as sg
+        changed = deepcopy(self.receipt["scalar_grants"])
+        changed["controls"]["if"]["pair"]["alternate"]["value"] = True
+        with patch.object(sg, "report", return_value=changed):
+            with self.assertRaisesRegex(ValueError, "changed scalar grant replay"):
+                report()
 
     def test_method_rejection_precedes_execution(self):
         from research import binding_controls as bc
