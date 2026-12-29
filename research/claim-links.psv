@@ -152,3 +152,7 @@ summary-deviation|1|04 07 09 search/statistic|Variance and standard deviation un
 summary-range|1|07 op/min op/max search/statistic|What the two extrema can determine
 summary-quartiles|1|07 op/quantile search/statistic|Estimator-dependent central spread
 summary-outliers|1|07 19 search/statistic|Investigation before exclusion
+rank-ties|1|07 op/quantile ref/empirical-quantile|For an ordered finite real sample, the inverse empirical selection at interior probability p has fewer than np observations strictly below it and at least np at or below it. The latter count can exceed the selected rank.
+rank-pooling|1|06 07 op/quantile op/weighted-mean|Group sizes and group inverse empirical half quantiles do not in general determine the pooled inverse empirical half quantile.
+rank-tail|1|07 op/quantile ref/empirical-quantile|For nineteen zeros followed by 20 at p = 19/20, the inverse empirical, jump average and linear end knot quantiles are respectively 0, 10 and 1.
+rank-recoding|1|03 05 07 op/median op/quantile|Strictly increasing recoding commutes with inverse empirical selection. It can fail to commute with jump averaging and linear end knot interpolation.

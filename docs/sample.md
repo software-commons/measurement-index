@@ -68,6 +68,16 @@ no scientific distinction. Preserve the request for replay.
 
 ## Counterexamples
 
+The [finite rank derivation](../sces/artifacts/methods/finite-quantiles-1.md)
+and [method selection record](../research/discovery/quantile-challenges.md)
+explain how the intended question constrains the estimator. The first
+four derived rank records failed premise scope checks and cannot qualify
+the [reference candidate](../registry/candidates/reference/empirical-quantile.json).
+For a finite sample a rank selects
+one observation. The count of observations at or below that value can be
+larger. Interpolation and averaging can also change under a nonlinear
+recoding that preserves every rank.
+
 For 0, 1, 1, 10 the mean is 3, the median 1 and the range 10. Subtract
 the first quartile from the third with one estimator throughout. Inverse
 empirical gives 1, jump average gives 5 and linear end knots gives 5/2.

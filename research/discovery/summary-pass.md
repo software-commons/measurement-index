@@ -28,6 +28,9 @@ the finite summary question.
 
 ## Quantile
 
+The [subsequent selection review](quantile-challenges.md) disposes of the
+five open leads below for the finite calculation question.
+
 The [author corrections](https://robjhyndman.com/publications/quantiles/)
 through October 2026 limit claims about estimator properties. A new text
 lookup for Parzen in the scan failed. Keep the prior visual inspection.

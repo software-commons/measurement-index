@@ -145,6 +145,29 @@ class Sample(unittest.TestCase):
         with self.assertRaises(UnsupportedOperation):
             run(quant([2], "1/2", "automatic"))
 
+    def test_extreme_jump(self):
+        data = [0]*19 + [20]
+        jump = Fraction(19, 20)
+        offset = Fraction(1, 10**30)
+        for method, result in (("inverse-empirical", 0), ("jump-average", 10),
+                               ("linear-end-knots", 1)):
+            self.assertEqual(value(quant(data, jump, method)), result)
+            self.assertEqual(value(quant(data, "9/10", method)), 0)
+            for sign in (-1, 1):
+                near = jump + sign*offset
+                expected = 1 + 380*sign*offset if method == "linear-end-knots" else (0 if sign < 0 else 20)
+                self.assertEqual(value(quant(data, near, method)), expected)
+
+    def test_monotone_recoding(self):
+        for method in ("inverse-empirical", "jump-average", "linear-end-knots"):
+            original = value(quant([1, 3], "1/2", method))
+            transformed = value(quant([1, 27], "1/2", method))
+            self.assertEqual(value(quant([2, 4], "1/2", method)), original + 1)
+            if method == "inverse-empirical":
+                self.assertEqual(transformed, original**3)
+            else:
+                self.assertEqual((original**3, transformed), (8, 14))
+
     def test_inverse_by_counting(self):
         for n in range(1, 6):
             for data in combinations_with_replacement(range(3), n):
@@ -153,3 +176,24 @@ class Sample(unittest.TestCase):
                     p = Fraction(i, 2*n)
                     expected = min(x for x in data if sum(y <= x for y in data) >= n*p)
                     self.assertEqual(value(quant(data, p)), expected)
+                    self.assertLess(sum(y < expected for y in data), n*p)
+
+    def test_independent_rank_grid(self):
+        # Match the separate cumulative-crossing review on its complete grid.
+        cases = excess = 0
+        for n in range(2, 8):
+            for data in combinations_with_replacement([-1, 0, 2], n):
+                cubes = [v**3 for v in data]
+                for i in range(1, 2*n):
+                    p = Fraction(i, 2*n)
+                    result = run(quant(data, p))
+                    rank = (i + 1)//2
+                    self.assertEqual(result["ranks"], [rank, rank])
+                    selected = parse_rational(result["value"])
+                    weak = sum(v <= selected for v in data)
+                    self.assertLess(sum(v < selected for v in data), n*p)
+                    self.assertGreaterEqual(weak, n*p)
+                    self.assertEqual(value(quant(cubes, p)), selected**3)
+                    excess += weak > rank
+                    cases += 1
+        self.assertEqual((cases, excess), (1138, 756))

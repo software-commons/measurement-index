@@ -1,0 +1,25 @@
+{
+  "evidence": "insufficient",
+  "finding": "inapplicable",
+  "id": "rank-ties",
+  "kind": "disposition",
+  "reason": "Exclude this revision. The mathematical checks passed but the claim scope omits the English language and replaces the estimator target required by its premise. Reassess under matching scope. The independent crossing argument confirms both bounds. Replaying the grid through the reader gives the same 756 excess weak counts across 1,138 tests.",
+  "recorded": "2026-12-29T05:04:51Z",
+  "research": {
+    "id": "rank-ties-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "rank-ties-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "rank-ties",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

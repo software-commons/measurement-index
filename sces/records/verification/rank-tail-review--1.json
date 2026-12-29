@@ -1,0 +1,131 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_cdf30517edec4a57a228c78fce311388",
+      "dependency": {
+        "id": "rank-tail-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T05:01:17Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-tail-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The author-hosted scan matches the registered digest, byline and November 1996 issue. Equation (1) and Definitions 1 and 2 on p. 362 and Definition 7 on p. 363 supply the interior order rules. The errata restrict frequency equalities to distinct data and leave these rules intact. This context shares the premise origin. The empirical mass at zero reaches exactly 19/20. Its next strict crossing is at 20. The linear fraction between 18/19 and 1 is 1/20, giving 1."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-tail-inverse",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The supported and independently reviewed revision matches the printed rule for this edition, sample size and interior probability. Definition 1 sets the upper weight to zero at integral np and one otherwise, selecting the first cumulative crossing. The empirical mass at zero reaches exactly 19/20. Its next strict crossing is at 20. The linear fraction between 18/19 and 1 is 1/20, giving 1."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-tail-jump",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The supported and independently reviewed revision matches the printed rule for this edition, sample size and interior probability. Definition 2 changes that zero to one half, which averages adjacent ranks exactly at an integral np. The empirical mass at zero reaches exactly 19/20. Its next strict crossing is at 20. The linear fraction between 18/19 and 1 is 1/20, giving 1."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-tail-linear",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The supported and independently reviewed revision matches the printed rule for this edition, sample size and interior probability. Definition 7 places ranks at (k-1)/(n-1). The interpolation in section 3 yields the weighted value between neighboring knots. The empirical mass at zero reaches exactly 19/20. Its next strict crossing is at 20. The linear fraction between 18/19 and 1 is 1/20, giving 1."
+    }
+  ],
+  "challenge": {
+    "method": "Moved p to 90%, 94% and 96% to test an earlier jump, a point below the target jump and a point above it.",
+    "results": "Results in inverse, jump and linear order are (0,10,1) at 95%, (0,0,0) at both lower probes and (20,20,24/5) at 96%.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "rank-tail",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2addc3036d1cbbfd91db7fd09d3ccbe9f8ab1bd7890959c99f99e14e923fa174",
+  "conclusion": "supported",
+  "id": "rank-tail-review",
+  "kind": "verification",
+  "limitations": [
+    "Exact finite samples with repetitions retained and rational interior probabilities only. No population inference, software rounding claims or estimator recommendation.",
+    "One primary origin shared by context and premises. The scan was inspected privately."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The empirical mass at zero reaches exactly 19/20. Its next strict crossing is at 20. The linear fraction between 18/19 and 1 is 1/20, giving 1.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/rank-1.md",
+      "sha256": "d55dc75e5884b468125c66dfa033842422db1b8c6ab4fad4445a3983de9adeaa"
+    },
+    "reason": "Results in inverse, jump and linear order are (0,10,1) at 95%, (0,0,0) at both lower probes and (20,20,24/5) at 96%.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:02:56Z",
+    "execution": "01a2c02b-aa66-7771-8374-4d2583115639",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:00:16Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/rank-independent.jsonl",
+      "sha256": "dc59ada0dce87a23a9f7527c82f1ebdd637cee97052d40c312fe1b79f071079d"
+    }
+  }
+}

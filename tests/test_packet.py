@@ -4,12 +4,25 @@ from tempfile import TemporaryDirectory
 import json
 import unittest
 
-from research.packet import assemble, check_artifact, write_new
+from research.packet import assemble, check_artifact, require_premise_scope, write_new
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 class Packet(unittest.TestCase):
+    def test_premise_scope(self):
+        for label in ("pooling", "ties", "tail", "recoding"):
+            claim = json.loads((ROOT / f"sces/records/claim/rank-{label}--1.json").read_bytes())
+            for rule in (["inverse"] if label in ("pooling", "ties") else ["inverse", "jump", "linear"]):
+                premise = json.loads((ROOT / f"sces/records/claim/hf-{rule}--1.json").read_bytes())
+                with self.assertRaisesRegex(ValueError, "language, target"):
+                    require_premise_scope(claim, premise)
+                narrow = dict(claim, scope=dict(premise["scope"], calculation=label))
+                require_premise_scope(narrow, premise)
+                narrow["scope"]["edition"] = "other"
+                with self.assertRaisesRegex(ValueError, "edition"):
+                    require_premise_scope(narrow, premise)
+
     def setUp(self):
         # Rebuild only in memory using already inspected inputs. Never mint receipts.
         self.files = sorted((ROOT / "sces/records/verification").glob("vim-*-research--1.json"))

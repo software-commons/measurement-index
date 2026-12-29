@@ -1,0 +1,38 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Finite real samples with repetitions retained, n at least two, exact arithmetic, interior rational probability and the stated order conventions."
+  ],
+  "corroboration_required": false,
+  "derivation": "For k = ceiling(np), at most k−1 observations are strictly below the selected value, and k−1 < np. At least k are at or below it and k ≥ np. For (1,2,2) and p = 1/2, rank 2 has counts 1 and 3. With distinct values (1,2,3), the counts are 1 and 2.",
+  "id": "rank-ties",
+  "kind": "claim",
+  "limitations": [
+    "No population inference, universal estimator choice or authorization for use of a specific instrument."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/finite-quantiles-1.md",
+    "sha256": "614436534d7cb978cabb16ed61c2b50f3c12daa98d5529353d52ca92d3e544d9"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "statistic",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Author correction, withdrawal, changed scan or reuse conditions",
+      "Method, endpoint, population, tie or interpretation change"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "edition": "american-statistician-50-4-1996",
+    "target": "ties"
+  },
+  "statement": "For an ordered finite real sample, the inverse empirical selection at interior probability p has fewer than np observations strictly below it and at least np at or below it. The latter count can exceed the selected rank.",
+  "subject": "sample-quantile",
+  "value": "ties"
+}

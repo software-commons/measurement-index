@@ -1,0 +1,25 @@
+{
+  "evidence": "insufficient",
+  "finding": "inapplicable",
+  "id": "rank-tail",
+  "kind": "disposition",
+  "reason": "Exclude this revision. The mathematical checks passed but the claim scope omits the English language and replaces the estimator target required by its premise. Reassess under matching scope. Independent interpolation and exact perturbations confirm all three answers at the specified interior probability. There is no universal estimator preference.",
+  "recorded": "2026-12-29T05:04:51Z",
+  "research": {
+    "id": "rank-tail-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "rank-tail-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "rank-tail",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}
