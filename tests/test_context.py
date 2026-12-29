@@ -83,3 +83,36 @@ class Context(unittest.TestCase):
         for value in ("", " ", True, None, 0, {"status": "unknown"}):
             with self.assertRaises(DataError):
                 check(self.rule, self.left, dict(self.left, load=value))
+
+class TimingProcedures(unittest.TestCase):
+    def setUp(self):
+        self.a = dict(start="client-submit", stop="client-first-byte",
+                      clock="monotone-a", model="exact-1-ms-per-tick")
+        self.b = dict(self.a, start="server-receive", stop="server-last-byte")
+        self.rule = rule_for(*self.a)
+
+    def test_identical_results_different_events(self):
+        # Synthetic ticks on one time base. The intervals partly overlap.
+        events = dict(zip(("client-submit", "server-receive", "client-first-byte",
+                           "server-last-byte"), (5, 45, 105, 145), strict=True))
+        for p in (self.a, self.b):
+            self.assertEqual(events[p["stop"]] - events[p["start"]], 100)
+        result = check(self.rule, self.a, self.b)
+        self.assertEqual(result["outcome"], "invalid-comparison")
+        self.assertCountEqual(result["exclusions"], ["start", "stop"])
+
+    def test_model_cannot_be_inferred_from_tick_count(self):
+        for model, expected in (
+            (self.a["model"], "valid-comparison"),
+            ("exact-2-ms-per-tick", "invalid-comparison"),
+            ({"status": "unknown", "reason": "scale lost"}, "insufficient-evidence"),
+        ):
+            with self.subTest(model=model):
+                result = check(self.rule, self.a, dict(self.a, model=model))
+                self.assertEqual(result["authority"], "conditional")
+                self.assertEqual(result["outcome"], expected)
+
+    def test_unrecognized_event_meanings(self):
+        understood = {"demo/v1/clock", "demo/v1/model"}
+        result = check(self.rule, self.a, self.a, understood)
+        self.assertEqual(result["outcome"], "unsupported-interpretation")

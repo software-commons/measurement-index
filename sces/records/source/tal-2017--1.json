@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "tal-2017",
+  "revision": 1,
+  "title": "Calibration: Modelling the measurement process",
+  "publisher": "Eran Tal, abstract indexed by PubMed",
+  "release": "DOI 10.1016/j.shpsa.2017.09.001, indexed abstract",
+  "published": "2017",
+  "locator": "https://pubmed.ncbi.nlm.nih.gov/29195647/",
+  "role": "primary-study",
+  "origin": "tal-2017",
+  "scope": {
+    "edition": "tal-2017",
+    "language": "en",
+    "authority": "tal"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

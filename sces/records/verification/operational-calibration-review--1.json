@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_bcf2949324ba4191a9dfdfcb27eee33e",
+      "dependency": {
+        "id": "operational-calibration-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/29195647/",
+      "retrieved_at": "2026-12-29T05:30:24Z",
+      "source": {
+        "id": "tal-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "operational-calibration-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "PubMed identifies Tal, the 2017 article, its DOI and PMID. The English abstract is continuous across the cited argument. The abstract first relates indications to outcomes and then explains calibration through model construction, prediction and testing for both types of model."
+    }
+  ],
+  "challenge": {
+    "method": "Checked the closing discussion of measurement standards for a competing account. Searched for corrections and contrary readings in call_05269acdc7ab4fc68de1d30fa29d50a5.",
+    "results": "Tal questions the necessity of standards while recognizing their usefulness for coherence. That position is consistent with his account of modelling. No material correction surfaced in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "operational-calibration",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "1cb5d04bb7e6c27628ba7ee88c1cf333210c34d435dc73f5721f1d698d59f5cb",
+  "conclusion": "supported",
+  "id": "operational-calibration-review",
+  "kind": "verification",
+  "limitations": [
+    "Attribution to the indexed abstract alone. No instrument validation or permission to dispense with required standards.",
+    "Web extraction supplied no original byte digest. Reopen the cited passage for review."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The abstract first relates indications to outcomes and then explains calibration through model construction, prediction and testing for both types of model.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:31:40Z",
+    "execution": "01a2c046-9684-7931-b3b9-94d818cadb2b",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:29:41Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/operational-independent.jsonl",
+      "sha256": "415bd00ca8efc23cc6bc1d8bc6556a2fae2f575f46e0bd9102c21d8fc8dd582f"
+    }
+  }
+}

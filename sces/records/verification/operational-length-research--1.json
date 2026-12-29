@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_45d594cc151341198d99b65f3337ef04",
+      "dependency": {
+        "id": "operational-length-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.marxists.org/reference/subject/philosophy/works/us/bridgman.htm",
+      "retrieved_at": "2026-12-29T05:26:23Z",
+      "source": {
+        "id": "bridgman-excerpt",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "operational-length-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Host identifies the 1927 source. Adjacent paragraphs and Stanford operationalism discussion corroborate the reading. Only this transcription is attributed, without certifying the original printing or later position. The text makes the practical naming argument conditional on then detectable differences. This is no equivalence proof."
+    }
+  ],
+  "claim": {
+    "id": "operational-length",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9663792811400a3fc5e9d6a190b5b7c50d0ed2642349222ed9eaa2f5bc405b11",
+  "conclusion": "supported",
+  "id": "operational-length-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The text makes the practical naming argument conditional on then detectable differences. This is no equivalence proof.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:29:32Z",
+    "execution": "01a2c042-70bc-7db1-90e7-f75fd3c7355a",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:25:17Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/operational-research.jsonl",
+      "sha256": "983e93c245be6cde34b4ac34b887569f74d12cbc3f37004abb65683549e999a5"
+    }
+  }
+}

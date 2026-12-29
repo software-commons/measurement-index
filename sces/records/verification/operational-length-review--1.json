@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_9159b986e62b420f939d3468fe11c806",
+      "dependency": {
+        "id": "operational-length-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.marxists.org/reference/subject/philosophy/works/us/bridgman.htm",
+      "retrieved_at": "2026-12-29T05:30:28Z",
+      "source": {
+        "id": "bridgman-excerpt",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "operational-length-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The archive credits Bridgman and identifies the 1927 MacMillan edition. The adjacent English paragraphs preserve the argument in sequence. The two cited paragraphs distinguish the operations and explain shared terminology by the experimental limits of the terrestrial comparison."
+    }
+  ],
+  "challenge": {
+    "method": "Read the strict naming objection and the following discussion of stellar distances. Searched for corrections and contrary readings in call_05269acdc7ab4fc68de1d30fa29d50a5.",
+    "results": "The objection coexists with the practical reason for a common name. The stellar case lacks a direct comparison and limits extrapolation. No material correction surfaced in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "operational-length",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9663792811400a3fc5e9d6a190b5b7c50d0ed2642349222ed9eaa2f5bc405b11",
+  "conclusion": "supported",
+  "id": "operational-length-review",
+  "kind": "verification",
+  "limitations": [
+    "Noncritical excerpt. Lack of detected difference in the terrestrial example cannot establish equivalence.",
+    "Web extraction supplied no original byte digest. Reopen the cited passage for review."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The two cited paragraphs distinguish the operations and explain shared terminology by the experimental limits of the terrestrial comparison.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:31:40Z",
+    "execution": "01a2c046-9684-7931-b3b9-94d818cadb2b",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:29:41Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/operational-independent.jsonl",
+      "sha256": "415bd00ca8efc23cc6bc1d8bc6556a2fae2f575f46e0bd9102c21d8fc8dd582f"
+    }
+  }
+}

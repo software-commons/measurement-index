@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_6c1a118355254d0ca553c77713c30656",
+      "dependency": {
+        "id": "operational-indication-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:28:47Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "operational-indication-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM English entries in the joint edition match the numbered vocabulary. Checked adjacent distinctions and notes. No contrary passage identified for this specific definition. Note 2 allows different kinds without requiring a difference in every case."
+    }
+  ],
+  "claim": {
+    "id": "operational-indication",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ba482e1d88861e1d7eccb2a01a2d7f8c94ab8c8e84fe2a7bf9b833a51cf80990",
+  "conclusion": "supported",
+  "id": "operational-indication-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Note 2 allows different kinds without requiring a difference in every case.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:29:32Z",
+    "execution": "01a2c042-70bc-7db1-90e7-f75fd3c7355a",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:25:17Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/operational-research.jsonl",
+      "sha256": "983e93c245be6cde34b4ac34b887569f74d12cbc3f37004abb65683549e999a5"
+    }
+  }
+}

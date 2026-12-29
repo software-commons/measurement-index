@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_6c1a118355254d0ca553c77713c30656",
+      "dependency": {
+        "id": "operational-procedure-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:28:47Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "operational-procedure-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM English entries in the joint edition match the numbered vocabulary. Checked adjacent distinctions and notes. No contrary passage identified for this specific definition. The definition includes the calculation. Note 1 qualifies the usual extent of operator documentation."
+    }
+  ],
+  "claim": {
+    "id": "operational-procedure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "eded5fa50ab990a85f1bcac6f2832655275d46f252902ebe8792443a51b400ca",
+  "conclusion": "supported",
+  "id": "operational-procedure-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The definition includes the calculation. Note 1 qualifies the usual extent of operator documentation.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:29:32Z",
+    "execution": "01a2c042-70bc-7db1-90e7-f75fd3c7355a",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:25:17Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/operational-research.jsonl",
+      "sha256": "983e93c245be6cde34b4ac34b887569f74d12cbc3f37004abb65683549e999a5"
+    }
+  }
+}

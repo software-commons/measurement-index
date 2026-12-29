@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "operational-length",
+  "revision": 1,
+  "subject": "operational-account",
+  "predicate": "method",
+  "statement": "The transmitted Bridgman excerpt distinguishes tactual and optical length operations while justifying a common name by lack of detectable numerical disagreement within experimental limits.",
+  "value": "pragmatic-naming",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "bridgman-excerpt",
+    "language": "en",
+    "authority": "bridgman",
+    "target": "length"
+  },
+  "conditions": [
+    "Description limited to 1927 text as transmitted in the public excerpt."
+  ],
+  "limitations": [
+    "Noncritical transcription only. No claim about later work, actual agreement or interchangeability."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

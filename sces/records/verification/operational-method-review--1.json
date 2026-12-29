@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_fef83399a24247cea545a380ef4ff2a4",
+      "dependency": {
+        "id": "operational-method-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:30:41Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "operational-method-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM hosts the corrected third edition of JCGM 200:2012. English entry numbers and printed pagination match the citation. Section 2.5 concerns the generic logical arrangement of measurement operations."
+    }
+  ],
+  "challenge": {
+    "method": "Compared direct and indirect methods in the note with the detailed procedure in 2.6. Searched for corrections and contrary readings in call_05269acdc7ab4fc68de1d30fa29d50a5.",
+    "results": "The examples classify methods without prescribing individual steps. Arrangement here means logical organization. No material correction surfaced in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "operational-method",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "dc9f48eb7f5d265b4c86be6932e48ff2fbb293d87376360cb9e3f9136a536f3f",
+  "conclusion": "supported",
+  "id": "operational-method-review",
+  "kind": "verification",
+  "limitations": [
+    "No specific sequence or physical configuration is prescribed.",
+    "Web extraction supplied no original byte digest. Reopen the cited passage for review."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Section 2.5 concerns the generic logical arrangement of measurement operations.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:31:40Z",
+    "execution": "01a2c046-9684-7931-b3b9-94d818cadb2b",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:29:41Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/operational-independent.jsonl",
+      "sha256": "415bd00ca8efc23cc6bc1d8bc6556a2fae2f575f46e0bd9102c21d8fc8dd582f"
+    }
+  }
+}
