@@ -9,7 +9,7 @@ A [definition](../schemas/domain/definition.schema.json) states what the owner i
 | [Elapsed duration](../registry/candidates/reference/duration.json) | A recorded zero at finite resolution differs from missing timing. |
 | [Eligible event count](../registry/candidates/reference/eligible-count.json) | Event identity determines cardinality regardless of repeated records. |
 | [Eligible proportion](../registry/candidates/reference/proportion.json) | Every numerator ID must occur in the denominator and every denominator ID in the frame. |
-| [Exposure rate](../registry/candidates/reference/exposure-rate.json) | Union intervals per subject before summing exposure across subjects. |
+| [Exposure rate](../registry/candidates/reference/exposure-rate.json) | [Union intervals per subject](exposure.md) before summing exposure across subjects. |
 | [Finite sample mean](../registry/candidates/reference/sample-mean.json) | Preserve observation grain and equal weighting. |
 | [Empirical quantile](../registry/candidates/reference/empirical-quantile.json) | Specify the inverse empirical rank and local endpoint conventions. |
 | [Ordered judgment](../registry/candidates/reference/ordered-judgment.json) | Require complete unanimity and preserve disagreements. |

@@ -10,6 +10,8 @@ from measurement.expression import evaluate
 from measurement.linear import calculate, PROFILE as LINEAR
 from measurement.covariance import propagate, PROFILE as COVARIANCE
 from measurement.sample import summarize, PROFILE as SAMPLE
+from measurement.exposure import rate
+from research.exposure_example import service, devices, q
 from measurement.method import PROFILE, derive
 from measurement.units import PROFILE as UNITS
 from research.matched_example import example as matched_example
@@ -72,6 +74,11 @@ def check(root):
         Draft202012Validator(resources[uri], resolver=resolver).validate(example)
     for path in sorted((root / "registry/candidates/reference").glob("*.json")):
         validate("definition", parse(path.read_bytes()))
+    for example in (service(), devices()):
+        validate("exposure", example)
+        raw = encode(example)
+        if rate(raw, digest(raw))["value"] != q(2):
+            raise ValueError("incorrect exposure example")
     validate("matched", matched_example())
     validate("observation-limits", bounded_example())
     validate("observation-limits", missing())

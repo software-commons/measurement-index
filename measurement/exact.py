@@ -115,3 +115,27 @@ class Arithmetic:
             if n:
                 base = self.apply("multiply", base, base)
         return result
+
+
+def stable_order(pairs, compare):
+    """Fixed merge schedule. Equal values keep input order."""
+    width = 1
+    n = len(pairs)
+    while width < n:
+        merged = []
+        for start in range(0, n, width * 2):
+            i = start
+            mid = j = min(start + width, n)
+            end = min(start + 2*width, n)
+            while i < mid and j < end:
+                if compare(pairs[i], pairs[j]) <= 0:
+                    merged.append(pairs[i])
+                    i += 1
+                else:
+                    merged.append(pairs[j])
+                    j += 1
+            merged.extend(pairs[i:mid])
+            merged.extend(pairs[j:end])
+        pairs = merged
+        width *= 2
+    return pairs
