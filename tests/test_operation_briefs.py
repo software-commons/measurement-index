@@ -11,6 +11,76 @@ class Briefs(unittest.TestCase):
     def setUpClass(cls):
         cls.receipt = report()
 
+    def test_sample_dossiers(self):
+        from research import sample_dossiers as sd
+        # Simulated eligibility here only. The command obtains real SCES assessments.
+        names = ("authority-extension authority-historical authority-receipt finite-center "
+                 "finite-distinct finite-union guard-approval guard-exclusion guard-refresh hf-inverse "
+                 "hf-jump hf-linear hf-median hf-three operational-procedure rank-pooling rank-recoding "
+                 "rank-ties scale-method-choice scale-ordinal scale-ratio stevens-caution summary-mean "
+                 "summary-range").split()
+        claims = {("claim", name, 2 if name in sd.SECOND else 1) for name in names}
+        editions = [dict(claim=k, pending=False) for k in sorted(claims)]
+        r = sd.assemble(self.receipt, (claims, editions))
+        self.assertEqual((len(r["dossiers"]), r["branches"], r["tested"], r["selected_branches"]),
+                         (8, 48, 80, 0))
+        self.assertEqual(set(r["evidence"]["index"]), set(names) - {"operational-procedure"})
+        self.assertEqual(len(r["predictions"]), 60)
+        seen = []
+        for op, item in r["dossiers"].items():
+            self.assertIsNone(item["selection"])
+            self.assertIsNone(item["protected_decision"])
+            self.assertEqual(set(item["branches"]), set(sd.BRANCHES))
+            for branch, entry in item["branches"].items():
+                self.assertEqual(entry["requirement"]["decision"], op + " / " + branch)
+                for key, control in entry["controls"].items():
+                    seen.append(key)
+                    self.assertEqual(sd.pin(r["receipts"][key]), control["receipt"])
+                    for group in control["proposed"].values():
+                        self.assertLessEqual(set(group), set(r["evidence"]["index"]))
+            self.assertEqual(r["conflicts"][op]["status"], "matched")
+            self.assertNotIn("value", r["conflicts"][op]["actual"])
+        self.assertCountEqual(seen, list(r["receipts"]))
+        quantiles = r["dossiers"]["quantile"]["branches"]["supported"]["controls"]
+        for key in ("q08", "q09", "q10"):
+            self.assertFalse(quantiles[key]["proposed"]["mathematical_context"])
+            self.assertFalse(quantiles[key]["proposed"]["limits"])
+        self.assertEqual({key for key, row in quantiles.items() if "rank-ties" in
+                          row["proposed"]["limits"]}, {"q01", "q07"})
+        self.assertEqual({key for key, row in quantiles.items() if "rank-pooling" in
+                          row["proposed"]["limits"]}, {"q07"})
+        median = r["dossiers"]["median"]["branches"]["supported"]["controls"]
+        self.assertFalse(any(median["m07"]["proposed"].values()))
+        self.assertEqual(median["m01"]["proposed"]["mathematical_context"], ["hf-median"])
+        self.assertIn("hf-linear", quantiles["q03"]["proposed"]["mathematical_context"])
+        self.assertEqual(r["conflicts"]["count"]["actual"]["population"]["sets"]["included"]
+                         ["pending"], ["b"])
+        with self.assertRaisesRegex(ValueError, "ineligible sample premise"):
+            sd.assemble(self.receipt, (claims - {("claim", "operational-procedure", 1)}, editions))
+        with self.assertRaisesRegex(ValueError, "unresolved"):
+            sd.assemble(self.receipt, (claims, editions[1:]))
+
+    def test_sample_trace_false_agreement(self):
+        from research import sample_dossiers as sd
+        answers = sd.predictions()
+        for key, field, value in [("l01", "contributor", "c"), ("q07", "contributors", ["c", "c"]),
+                                  ("q03", "upper_weight", sd.sample.q("1/4")),
+                                  ("w01", "denominator", sd.sample.q("5")),
+                                  ("a01", "numerator", sd.sample.q("0")),
+                                  ("m01", "ranks", [True, 3]), ("w06", "numerator", sd.sample.q("2")),
+                                  ("c04", "value", sd.sample.q("0"))]:
+            row = deepcopy(self.receipt["sample"]["controls"][key])
+            row["actual"][field] = value
+            with self.assertRaisesRegex(ValueError, "trace"):
+                sd.compare(row, answers[key])
+
+    def test_wrong_sample_binding(self):
+        from research import sample_dossiers as sd
+        branches = deepcopy(self.receipt["briefs"])
+        branches["op/count"]["branches"]["supported"]["controls"][0]["id"] = "s01"
+        with self.assertRaisesRegex(ValueError, "incorrect sample binding"):
+            sd.assemble(dict(self.receipt, briefs=branches), ([], []))
+
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
