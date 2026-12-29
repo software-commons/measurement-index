@@ -1,5 +1,8 @@
 # Reproduce the reviewed offline candidate
 
+The [obligation reconciliation](obligation-review.md) adds an optional
+external report covering all 584 review obligations from the same build.
+
 Candidate 3 is a pre-seal inspection product. Its source snapshot
 `e8ccc98af946806019e345fcdf40100d31c72f14` contains the reading rule,
 body compiler and all governing inputs. Use the build tooling from this

@@ -49,7 +49,8 @@ jobs:
           test ! -e sces/publication.json && test ! -L sces/publication.json || exit 1
           out=$(mktemp -d "$RUNNER_TEMP/measurement.XXXXXXXX")
           for pass in 1 2; do
-            python -B -m research.scoped_package .evidence-policy "$out/$pass.zip" "$out/$pass.previous.zip" > "$out/$pass.build"
+            python -B -m research.scoped_package .evidence-policy "$out/$pass.zip" "$out/$pass.previous.zip" "$out/$pass.rows.json" > "$out/$pass.build"
+            echo "e963c4ff53fc4e725c4ef73778d5146348300558d6f57e4bd53383b0dcf143ba  $out/$pass.rows.json" | sha256sum -c -
             python -I -B .action-policy/tools/qualification/knowledge.py "$out/$pass.previous.zip" research/second-cases.json --fixture > "$out/$pass.previous.check"
             python -I -B .action-policy/tools/qualification/knowledge.py "$out/$pass.zip" research/third-cases.json --fixture > "$out/$pass.check"
             python -B -m research.scoped_review "$out/$pass.zip" > "$out/$pass.review"
@@ -61,7 +62,7 @@ jobs:
               echo "ff86732309cde3e26569947db264434b1d2139bf5cdd6d57acdc687f53b50fd2  $pass.replay" | sha256sum -c -
             )
           done
-          for suffix in zip previous.zip build check previous.check review reader.zip reader-pin replay; do
+          for suffix in zip previous.zip build check previous.check review reader.zip reader-pin replay rows.json; do
             cmp "$out/1.$suffix" "$out/2.$suffix"
           done
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
