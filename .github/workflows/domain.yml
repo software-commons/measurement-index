@@ -110,6 +110,7 @@ jobs:
           echo "e27cacbba27eeb393116650a0124448542dedd52ed24e505d5f27b328f794d50  $out/dispositions.json" | sha256sum -c -
           python -B -m research.release.scope "$out/1.zip" "$out/1.extended.zip" "$out/1.rows.json" > "$out/scope.json"
           echo "673283939a5458d07c66ad6edbafd14baeaff5be2f18503f8efb1064155a3c49  $out/scope.json" | sha256sum -c -
+          python -B -m research.release.coverage_snapshot "$out/scope.json" "$out/1.rows.json" "$out/premises.json"
           python -B -m research.operation_decisions "$out/1.zip" "$out/1.rows.json" "$out/controls.json" > "$out/trace.json"
           echo "9c5485453df63244d95d5b9e1c39c284431685c4e7a68673a9c8748370e29764  $out/trace.json" | sha256sum -c -
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
