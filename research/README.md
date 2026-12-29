@@ -2,6 +2,8 @@
 
 Start with [MI-1](charter.md), the [scope boundary](boundary.md) and [independent discovery](reconciliation.md). The ledger defines the initial obligations. A vocabulary definition can inform multiple decisions. It cannot independently qualify one of them.
 
+Run `python -B -m research.coverage` after the official registry validation to attach [claim links](claim-links.psv) to the ledger. Each link records a proposed use, the current claim byte digest and the recorded evidence and verification states. Retain adverse findings and older revisions. The report does not decide eligibility, validate source authority, or close an investigation. An unsupported reading remains visible as a lead for correction.
+
 ## Evidence workflow
 
 1. Record searches and actual access separately. Distinguish editions and common origin. Preserve authorized bytes or record the precise inspection route and preservation limit.
@@ -15,3 +17,4 @@ Start with [MI-1](charter.md), the [scope boundary](boundary.md) and [independen
 
 - [Vocabulary and target identity](discovery/vocabulary.md)
 - [SI units and dimensions](discovery/unit.md)
+- [Scale and invariance](discovery/scale.md)

@@ -1,0 +1,27 @@
+{
+  "kind": "source",
+  "id": "mahadev-1998",
+  "revision": 1,
+  "title": "On the Meaningfulness of Optimal Solutions to Scheduling Problems: Can an Optimal Solution Be Nonoptimal?",
+  "publisher": "N. V. R. Mahadev, Aleksandar Pekeč and Fred S. Roberts. Operations Research, INFORMS.",
+  "release": "46(3 Supplement 1), S120–S134, DOI 10.1287/opre.46.3.s120",
+  "published": "1998",
+  "locator": "https://archive.dimacs.rutgers.edu/People/Staff/froberts/MeaningfulnessOfOptSolnsSchedulingOperResVol46-1998.pdf",
+  "role": "primary-study",
+  "origin": "mahadev-1998",
+  "scope": {
+    "edition": "opre-46-s120",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "The journal article remains under its publisher's terms. Link and paraphrase only.",
+  "preservation_limit": "No permission to redistribute the full article established. Reopen the journal scan at the cited printed page on the university host. Web text inspection exposes no original byte digest.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2028-12-28T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed source or reuse status",
+      "Reinterpretation, revised scope or contrary reading of the cited passage"
+    ]
+  }
+}

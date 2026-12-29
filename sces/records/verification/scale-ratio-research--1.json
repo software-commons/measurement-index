@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_6c9454169e6b460ca5b1568bce894f41",
+      "dependency": {
+        "id": "scale-ratio-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://archive.dimacs.rutgers.edu/People/Staff/froberts/MeaningfulnessOfOptSolnsSchedulingOperResVol46-1998.pdf",
+      "retrieved_at": "2026-12-29T00:26:53Z",
+      "source": {
+        "id": "mahadev-1998",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scale-ratio-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The DIMACS archive at Rutgers hosts the authors' article with matching byline, journal pagination and §1. Printed S122 gives their working definitions. The authors specify multiplication by positive constants as the entire admissible family. The adjacent temperature discussion places arbitrary origin shifts in a different family. The claim relies on the prose, not a damaged numerical conversion in the scan."
+    }
+  ],
+  "claim": {
+    "id": "scale-ratio",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "d8a8fae366ffeab24ba3d3160fe3635bf1f26f37ca2f29cddfcd6741acbebcc9",
+  "conclusion": "supported",
+  "id": "scale-ratio-research",
+  "kind": "verification",
+  "limitations": [
+    "No claim that a measured quantity possesses a true zero simply because its readings are positive.",
+    "University-hosted scan inspected through web text. No source bytes or independent corroboration asserted."
+  ],
+  "phase": "research",
+  "reasoning": "The authors specify multiplication by positive constants as the entire admissible family. The adjacent temperature discussion places arbitrary origin shifts in a different family. The claim relies on the prose, not a damaged numerical conversion in the scan.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:27:56Z",
+    "execution": "01a2bf2b-4d51-7ff2-a9cc-5f9b75a2f590",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:24:35Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scale-research-1.jsonl",
+      "sha256": "05d57106c6bc8330759d464113b89eebae454a3772a40544b059cb6159636112"
+    }
+  }
+}

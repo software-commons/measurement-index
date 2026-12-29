@@ -1,0 +1,15 @@
+claim|revision|obligations|use
+vim-measurand|1|01 02 search/vocabulary|Distinguish intended target and observed quantity
+vim-measurement|1|01 02 search/vocabulary|Examination and counting boundary in this vocabulary
+vim-ordinal-quantity|1|03 05 gap/1 search/vocabulary|Test order separately from physical differences
+vim-nominal-property|1|02 03 gap/1 search/vocabulary|Label codes and magnitude
+si-dimensional-product|1|04 op/multiply op/divide search/unit|Motivation for exponent vectors under SI conventions
+si-torque-energy|1|02 04 gap/1 search/unit|Counterexample to identifying kind by dimension
+si-prefix-power|1|04 gap/2 op/power search/unit|Apply powers to the entire unit
+si-celsius-level|1|04 gap/2 op/convert search/unit|Temperature level offset
+si-celsius-difference|1|04 gap/2 op/subtract op/convert search/unit|Difference conversion without offset
+scale-interval|1|03 05 search/invariance|Challenged scope of affine transformations under positive weights
+scale-ordinal|1|03 05 gap/1 search/invariance|Challenged scope of ordered recoding under positive weights
+scale-ratio|1|03 05 search/invariance|Positive multiplicative changes of representation
+scale-meaningfulness|1|03 05 14 search/invariance|Truth of a conclusion under admissible transformations
+scale-method-choice|1|03 05 07 search/scale|Limit on automatic statistical method selection

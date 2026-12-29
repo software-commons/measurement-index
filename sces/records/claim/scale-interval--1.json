@@ -1,0 +1,32 @@
+{
+  "kind": "claim",
+  "id": "scale-interval",
+  "revision": 1,
+  "subject": "interval",
+  "predicate": "measurement-scale",
+  "statement": "The paper's interval scale admits exactly the changes of representation with a positive slope and any additive constant.",
+  "value": "positive-affine",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "opre-46-s120",
+    "language": "en",
+    "target": "interval"
+  },
+  "conditions": [
+    "Attribute the formulation to the cited authors and article only."
+  ],
+  "limitations": [
+    "This is the paper's scale convention. It does not classify every use of a particular temperature reading."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2028-12-28T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed source or reuse status",
+      "Reinterpretation, revised scope or contrary reading of the cited passage"
+    ]
+  }
+}

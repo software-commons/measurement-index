@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_b207089994654f5abcdf29a850c40886",
+      "dependency": {
+        "id": "scale-method-choice-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%208/Velleman%20and%20Wilkinson%201993.pdf",
+      "retrieved_at": "2026-12-29T00:29:02Z",
+      "source": {
+        "id": "velleman-1993",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scale-method-choice-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "UC Merced hosts a JSTOR scan identifying both authors and The American Statistician 47(1), February 1993, pp. 65-72. The debate continues from p. 67 into the cited passage. On p. 68 in section 4, the first-person paragraph between the historical dispute and the Tukey discussion states the authors’ own objection to choosing exclusions by scale. The methodological counterposition immediately above is being reported."
+    }
+  ],
+  "challenge": {
+    "method": "Web searches on 2026-12-29 included \"10.1080/00031305.1993.10475938\" correction retraction Velleman and Velleman Wilkinson reply criticism Stevens proscribe methods ordinal statistical tests. Distinguish the cited critics from the authors. Test an ordinal mean comparison under recoding.",
+    "results": "Samples (1,4) and (3,3) have means 2.5 and 3. Recode 4 as 10 while preserving order and the means become 5.5 and 3. This warns against an invariant interpretation but does not reverse the authors’ stated view of blanket rules. No applicable correction surfaced in the bounded searches.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "scale-method-choice",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "bf30315d6f6f29229c39065942f2974bd5fc18ba7c2399f679fd51c7650b443a",
+  "conclusion": "supported",
+  "id": "scale-method-choice-review",
+  "kind": "verification",
+  "limitations": [
+    "English article attribution only. Controlled web inspection provided no original PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The authors oppose automatic exclusions. This attribution settles no general controversy and grants no blanket permission to interpret a numerical result.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:30:34Z",
+    "execution": "01a2bf32-d9ed-7663-a6bf-a38dfd1b15fc",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:28:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scale-review-1.jsonl",
+      "sha256": "94780e3b0fb4874567aacd1ff6e98db86cdd7723fef6e82c9edbfee7d52abbbc"
+    }
+  }
+}
