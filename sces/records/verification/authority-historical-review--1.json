@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_32bbef02fceb446fbb0eca5f41c12a8a",
+      "dependency": {
+        "id": "authority-historical-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-29T04:11:15Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "authority-historical-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English Git blob matches revision 2 at the Software Commons origin and adopted commit. SCIRS 2.0 incorporates this contract (call_2fd3187de4fc4134842bfa5b5c317357). Line 35 restricts the status from a supplied historical evaluation time to historical use in the local opening process."
+    }
+  ],
+  "challenge": {
+    "method": "Considered replay within a formerly valid receipt interval after withdrawal.",
+    "results": "A prior in-window time cannot establish current authorization. Current status requires refresh.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "authority-historical",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9a81ae44f8022bc8f13be8d9914f527bed96e4312010c358095d2858e2ef1ab2",
+  "conclusion": "supported",
+  "id": "authority-historical-review",
+  "kind": "verification",
+  "limitations": [
+    "Only the adopted English 1.0 contract when applicable. No engine execution, scientific applicability or release authorization assessed. Correction search limited to local Git refs (call_17536ffe478e451f8546f635fae46221).",
+    "open_product is a local composition in research/operations.psv. The contract does not require an operation of that name."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Line 35 restricts the status from a supplied historical evaluation time to historical use in the local opening process.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:12:04Z",
+    "execution": "01a2bffe-0ef6-7910-9650-54a27bc99082",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:10:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/authority-independent.jsonl",
+      "sha256": "2c9e1598814fed826b626e91dce028639b8f35eb80d9e60dbb866f428fcf45af"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "authority-filter",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "authority-filter",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenge confirms the scoped obligation at contract line 25. Unknown is neither an exclusion nor a match. Identifier order differs from the label order of search.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:12:19Z",
+  "research": {
+    "kind": "verification",
+    "id": "authority-filter-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "authority-filter-review",
+    "revision": 1
+  }
+}

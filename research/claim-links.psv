@@ -118,3 +118,17 @@ process-replay|1|20 R search/governance|Separate historical and current authorit
 translation-difference|1|03 04 05 op/subtract op/convert|Cancellation of a shared level offset
 translation-midpoint|1|03 05 06 op/mean op/convert|Commutation for a normalized equal-weight pair
 translation-quotient|1|03 05 op/divide op/convert|Origin sensitivity and an excluded transformed denominator
+authority-get|1|op/get 21|Resolve an exact record ID first and otherwise use a unique case-folded label or alias.
+authority-search|1|op/search 21|Match a literal case-folded substring against labels, aliases and IDs and order returned IDs by folded label then ID.
+authority-compare|1|op/compare 21|Report the two field values and true, false or unknown equality in declared comparison order.
+authority-traverse|1|op/traverse 21|For the declared relation report direct targets with resolution status and evidence.
+authority-dependencies|1|op/dependencies 21|Visit the local prerequisite relation in sorted depth-first order, report prerequisites first, exclude the root and reject cycles.
+authority-rule|1|op/rule 21|Use typed inputs and an expression with a declared output type for a rule operation.
+authority-filter|1|op/filter 21|Separate matches, exclusions and unresolved IDs in identifier order using a Boolean expression with typed inputs.
+authority-capability|1|op/open_product 21|Before evaluation require support for the common contract and every required operation kind.
+authority-external|1|op/traverse 21|Keep an unavailable external target unresolved and never substitute the current edition.
+authority-gaps|1|op/explain 21|Preserve material gaps even when a Boolean outcome is decisive.
+authority-receipt|1|op/open_product 21|For current certification the host must pin the raw receipt digest from an independent authenticated current release list.
+authority-historical|1|op/open_product 21|A supplied historical evaluation time yields historical status only.
+authority-extension|1|op/discover 21|Report an unsupported operation explicitly and issue no decision.
+authority-projection|1|op/coverage 21|Disclose information lost by the common projection.

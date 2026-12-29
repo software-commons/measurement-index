@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_32bbef02fceb446fbb0eca5f41c12a8a",
+      "dependency": {
+        "id": "authority-rule-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-29T04:11:15Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "authority-rule-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English Git blob matches revision 2 at the Software Commons origin and adopted commit. SCIRS 2.0 incorporates this contract (call_2fd3187de4fc4134842bfa5b5c317357). Line 24 specifies typed inputs, an expression and declared output type for the rule profile."
+    }
+  ],
+  "challenge": {
+    "method": "Considered an expression with an obvious Boolean result and no output declaration.",
+    "results": "Inferability gives no exception to the declaration requirement. Line 29 also limits the expression language.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "authority-rule",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "e9a765acc302d1d8f6b19a96051d278af8fa50352c9acff40cc0531ef9d26707",
+  "conclusion": "supported",
+  "id": "authority-rule-review",
+  "kind": "verification",
+  "limitations": [
+    "Only the adopted English 1.0 contract when applicable. No engine execution, scientific applicability or release authorization assessed. Correction search limited to local Git refs (call_17536ffe478e451f8546f635fae46221)."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Line 24 specifies typed inputs, an expression and declared output type for the rule profile.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:12:04Z",
+    "execution": "01a2bffe-0ef6-7910-9650-54a27bc99082",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:10:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/authority-independent.jsonl",
+      "sha256": "2c9e1598814fed826b626e91dce028639b8f35eb80d9e60dbb866f428fcf45af"
+    }
+  }
+}
