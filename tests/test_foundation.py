@@ -83,6 +83,21 @@ def check_package(test, manifest, register, reports):
                          {"op/filter/supported", "op/rule/counterexample"})
         test.assertEqual(len(combined["diagnostics"]), 30)
         test.assertIsNone(combined["approval"])
+        from research import reference_assessment
+        references = reference_assessment.join(manifest, combined)
+        test.assertEqual(digest(encode(references)),
+                         "edbd620e691bf7f6e1a832adde110fc2e024e411719f557e29ba9d9c24158e46")
+        test.assertEqual(references["decisions"], {"accept": 17, "narrow": 20})
+        test.assertIsNone(references["approval"])
+        test.assertIsNone(references["selection"])
+        duration = references["references"]["ref/duration"]
+        test.assertEqual(duration["cases"]["d6"]["observed"], "invalid")
+        test.assertFalse(duration["cases"]["d6"]["match"])
+        test.assertEqual(duration["cases"]["d6"]["predicted"], "insufficient")
+        with test.assertRaisesRegex(ValueError, "different assessment basis"):
+            reference_assessment.join(manifest, dict(combined, omitted_roles={}))
+        with test.assertRaisesRegex(ValueError, "different assessment basis"):
+            reference_assessment.join(dict(manifest, selection=True), combined)
         with test.assertRaisesRegex(ValueError, "different assessment"):
             decisions.join(register, report, dict(assessments, series=dict(assessments["series"], approval=True)))
         case = next(row for row in report["runs"] if row["case"]["operation"] == "find")
