@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "uncertainty-coverage",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "uncertainty-coverage",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "The two inspections agree on this scoped reading. The notes distinguish the statistical concept and allow asymmetric coverage.",
+  "finding": "none",
+  "recorded": "2026-12-29T07:26:37Z",
+  "research": {
+    "kind": "verification",
+    "id": "uncertainty-coverage-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "uncertainty-coverage-review",
+    "revision": 1
+  }
+}

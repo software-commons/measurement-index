@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "uncertainty-systematic",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "uncertainty-systematic",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "The two inspections agree on this scoped reading. Repeatability alone need not remove a stable displacement.",
+  "finding": "none",
+  "recorded": "2026-12-29T07:26:37Z",
+  "research": {
+    "kind": "verification",
+    "id": "uncertainty-systematic-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "uncertainty-systematic-review",
+    "revision": 1
+  }
+}

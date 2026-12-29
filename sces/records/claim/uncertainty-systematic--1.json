@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "uncertainty-systematic",
+  "revision": 1,
+  "subject": "measurement-terminology",
+  "predicate": "method",
+  "statement": "VIM characterizes the systematic component of measurement error as constant or predictably varying over replicates.",
+  "value": "vim-systematic",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "200-2012",
+    "language": "en",
+    "authority": "jcgm",
+    "target": "systematic"
+  },
+  "conditions": [
+    "Description limited to JCGM 200:2012 third edition, English terminology."
+  ],
+  "limitations": [
+    "Scoped metrological usage only. No actual calibration, correction, coverage guarantee or instrument qualification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

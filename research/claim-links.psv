@@ -206,3 +206,13 @@ survey-effect|1|08 I search/sample|Identify design variance and matching referen
 survey-variation|1|08 I search/sample|Reject blanket design effects
 survey-family|1|08 R search/statistic|Preserve the planned family before selection
 survey-coverage|1|08 R search/statistic|Distinguish individual from simultaneous coverage
+uncertainty-accuracy|1|09 search/model|The note prevents equating the term with a scalar error statistic.
+uncertainty-trueness|1|09 search/model|The ideal average in the definition is not a finite sample average.
+uncertainty-precision|1|09 12 search/model|The comparison is among readings. Agreement with a true value is a different requirement.
+uncertainty-systematic|1|09 10 search/model|Repeatability alone need not remove a stable displacement.
+uncertainty-bias|1|09 10 search/model|This is an estimate, not necessarily the actual systematic component.
+uncertainty-dispersion|1|09 search/model|The note includes systematic effects. Restriction to the spread of repeated readings would omit these.
+uncertainty-standard|1|09 search/model|The note also names other representations. It does not prescribe a normal distribution.
+uncertainty-budget|1|09 16 search/model|The note advises what to include. A single number is not an account of how the components were combined.
+uncertainty-expanded|1|09 search/model|The definition does not set a universally correct multiplier.
+uncertainty-coverage|1|09 14 search/model|The notes distinguish the statistical concept and allow asymmetric coverage.

@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_04be166ea3eb416f96077353870b049f",
+      "dependency": {
+        "id": "uncertainty-standard-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T07:25:03Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-standard-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover (call_9a238711f0734cc49d28a4c45a047fef) identifies JCGM 200:2012, third edition with minor corrections. English entry numbering and surrounding notes match the registered edition. 2.26 Note 2 identifies the standard deviation example as standard uncertainty. The dedicated definition in 2.30 confirms that reading (call_1ab316e7d2bc48f6b65a190274c7a68e)."
+    }
+  ],
+  "challenge": {
+    "method": "Tested whether the adjacent interval half-width example also defines standard uncertainty.",
+    "results": "The examples illustrate uncertainty generally. Only the standard deviation form defines standard uncertainty under 2.30.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "uncertainty-standard",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "5731ab3c9d69f30d1e39e18735e6a06b36bfc550b47bbc3d9009e7ff258eb66c",
+  "conclusion": "supported",
+  "id": "uncertainty-standard-review",
+  "kind": "verification",
+  "limitations": [
+    "The example supplies no alternative definition of standard uncertainty.",
+    "Descriptive vocabulary review only. The publisher web reader exposed text without original PDF bytes for hashing."
+  ],
+  "phase": "independent-review",
+  "reasoning": "2.26 Note 2 identifies the standard deviation example as standard uncertainty. The dedicated definition in 2.30 confirms that reading (call_1ab316e7d2bc48f6b65a190274c7a68e).",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:26:28Z",
+    "execution": "01a2c0af-59a1-7d70-a90c-d789acd2f242",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:24:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/uncertainty-independent.jsonl",
+      "sha256": "95d3cf182fe9c75a1d09abd1f7bbd449822ed3a026ac58b2ab1d39ac84617933"
+    }
+  }
+}

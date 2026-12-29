@@ -232,3 +232,10 @@ identified a superseded HTML premise. The [addendum](decisions/08-addendum.md)
 confirms selection of the dated PDF revision. Thirty active links inform
 the [plan check](../docs/inference.md). The reader cannot authorize a
 statistical procedure or compute a result.
+
+**09 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[uncertainty decision](decisions/09.md) and [budget](../docs/uncertainty.md)
+use 22 active links. See the [edition check](discovery/uncertainty.md)
+and [independent review](decisions/09-review.md). The [citation pass](discovery/propagation.md)
+and [addendum](decisions/09-addendum.md) resolve the attribution question.
+Approval of any particular model or interval requires separate evidence.

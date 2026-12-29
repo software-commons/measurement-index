@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "uncertainty-coverage",
+  "revision": 1,
+  "subject": "measurement-terminology",
+  "predicate": "method",
+  "statement": "VIM associates a coverage interval for the true values of a measurand with a stated probability given available information. It need not be centered on the measured value and VIM advises against calling it a confidence interval.",
+  "value": "vim-coverage",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "200-2012",
+    "language": "en",
+    "authority": "jcgm",
+    "target": "coverage"
+  },
+  "conditions": [
+    "Description limited to JCGM 200:2012 third edition, English terminology."
+  ],
+  "limitations": [
+    "Scoped metrological usage only. No actual calibration, correction, coverage guarantee or instrument qualification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

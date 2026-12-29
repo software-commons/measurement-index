@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "uncertainty-expanded",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "uncertainty-expanded",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "The two inspections agree on this scoped reading. The definition does not set a universally correct multiplier.",
+  "finding": "none",
+  "recorded": "2026-12-29T07:26:37Z",
+  "research": {
+    "kind": "verification",
+    "id": "uncertainty-expanded-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "uncertainty-expanded-review",
+    "revision": 1
+  }
+}

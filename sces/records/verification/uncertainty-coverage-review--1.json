@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_04be166ea3eb416f96077353870b049f",
+      "dependency": {
+        "id": "uncertainty-coverage-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T07:25:03Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-coverage-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover (call_9a238711f0734cc49d28a4c45a047fef) identifies JCGM 200:2012, third edition with minor corrections. English entry numbering and surrounding notes match the registered edition. 2.36 ties containment of the true values to available information and a stated probability. Notes 1 and 2 address centering and terminology."
+    }
+  ],
+  "challenge": {
+    "method": "Compared asymmetric intervals with Note 1 and checked whether the confidence language in 2.37 Note 2 reverses 2.36 Note 2.",
+    "results": "Centering is optional. An alternative name for the probability leaves the separate advice about naming the interval intact.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "uncertainty-coverage",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "3311e8a877433e864ad0dabbba075f1a730efaae61ec93b0e77cc69109d2a543",
+  "conclusion": "supported",
+  "id": "uncertainty-coverage-review",
+  "kind": "verification",
+  "limitations": [
+    "No frequentist performance or achieved coverage is established.",
+    "Descriptive vocabulary review only. The publisher web reader exposed text without original PDF bytes for hashing."
+  ],
+  "phase": "independent-review",
+  "reasoning": "2.36 ties containment of the true values to available information and a stated probability. Notes 1 and 2 address centering and terminology.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:26:28Z",
+    "execution": "01a2c0af-59a1-7d70-a90c-d789acd2f242",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:24:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/uncertainty-independent.jsonl",
+      "sha256": "95d3cf182fe9c75a1d09abd1f7bbd449822ed3a026ac58b2ab1d39ac84617933"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+operation|scenario|expected|reason
+covariance|baseline|4,1,1,9|Positive leading variance and determinant 36-1=35 allow the identity map to preserve every entry.
+covariance|singular|4,6,6,9|The outer product of (2,3) with itself is positive semidefinite and the identity preserves it.
+covariance|missing|missing|Both cross entries lack values so even the identity cannot return a full numerical covariance.
+covariance|asymmetric|DataError|Cov(a,b)=2 contradicts Cov(b,a)=1.
+covariance|indefinite|DataError|The determinant 36-49=-13 violates positive semidefiniteness.
+covariance|profile|UnsupportedOperation|An unknown profile has no supported evaluation rule even for the identity.
+propagate|baseline|29,-2,-2,11|Expanding the variances gives 16+4+9 and 4-2+9 with shared cross term 8-1-9.
+propagate|singular|49,-7,-7,1|The map sends the input factor (2,3) to (7,-1) whose outer product gives the result.
+propagate|missing|missing|The unknown covariance t enters both variances as 25+4t and 13-2t so no numerical result is justified.
+propagate|asymmetric|DataError|The two cross entries 2 and 1 disagree before applying the map.
+propagate|indefinite|DataError|The proposed difference has variance 4+9-14=-1 which is impossible.
+propagate|profile|UnsupportedOperation|The unrecognized profile prevents applying the declared map.

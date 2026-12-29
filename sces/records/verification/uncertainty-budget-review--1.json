@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_04be166ea3eb416f96077353870b049f",
+      "dependency": {
+        "id": "uncertainty-budget-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T07:25:03Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-budget-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover (call_9a238711f0734cc49d28a4c45a047fef) identifies JCGM 200:2012, third edition with minor corrections. English entry numbering and surrounding notes match the registered edition. 2.33 includes component calculation and combination. Its note recommends the listed model inputs, uncertainties, covariances, probability density types, degrees of freedom, evaluation types and any applicable factor."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether the list mandates expansion or permits ignoring covariance.",
+    "results": "The note recommends reporting any factor used and includes covariances. It imposes no universal expansion requirement.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "uncertainty-budget",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "6d9001f525ee82685c6d86ffbdf392e93ab141a867cd2996ce043fc389b239bb",
+  "conclusion": "supported",
+  "id": "uncertainty-budget-review",
+  "kind": "verification",
+  "limitations": [
+    "This is a partial description of the budget, with distribution types referring to the applied probability densities.",
+    "Descriptive vocabulary review only. The publisher web reader exposed text without original PDF bytes for hashing."
+  ],
+  "phase": "independent-review",
+  "reasoning": "2.33 includes component calculation and combination. Its note recommends the listed model inputs, uncertainties, covariances, probability density types, degrees of freedom, evaluation types and any applicable factor.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:26:28Z",
+    "execution": "01a2c0af-59a1-7d70-a90c-d789acd2f242",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:24:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/uncertainty-independent.jsonl",
+      "sha256": "95d3cf182fe9c75a1d09abd1f7bbd449822ed3a026ac58b2ab1d39ac84617933"
+    }
+  }
+}

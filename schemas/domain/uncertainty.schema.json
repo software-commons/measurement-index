@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Linear uncertainty budget (development)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "model",
+    "inputs",
+    "output",
+    "unit",
+    "standard",
+    "expansion",
+    "coverage",
+    "measurand",
+    "conditions",
+    "joint_law",
+    "adequacy",
+    "limits"
+  ],
+  "properties": {
+    "profile": {
+      "const": "measurement/uncertainty/1"
+    },
+    "model": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "inputs": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "unit",
+          "estimate",
+          "evaluation",
+          "estimate_basis",
+          "distribution",
+          "degrees_of_freedom",
+          "calibration",
+          "correction",
+          "residual"
+        ],
+        "properties": {
+          "unit": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "estimate": {
+            "$ref": "rational.schema.json"
+          },
+          "evaluation": {
+            "enum": [
+              "A",
+              "B",
+              "mixed"
+            ]
+          },
+          "estimate_basis": {
+            "anyOf": [
+              {
+                "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "distribution": {
+            "anyOf": [
+              {
+                "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "degrees_of_freedom": {
+            "anyOf": [
+              {
+                "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "calibration": {
+            "anyOf": [
+              {
+                "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "correction": {
+            "anyOf": [
+              {
+                "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "residual": {
+            "anyOf": [
+              {
+                "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "unit": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "standard": {
+      "anyOf": [
+        {
+          "$ref": "rational.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expansion": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "factor",
+            "expanded",
+            "basis"
+          ],
+          "properties": {
+            "factor": {
+              "$ref": "rational.schema.json"
+            },
+            "expanded": {
+              "$ref": "rational.schema.json"
+            },
+            "basis": {
+              "anyOf": [
+                {
+                  "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "coverage": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "high",
+            "probability",
+            "basis"
+          ],
+          "properties": {
+            "low": {
+              "$ref": "rational.schema.json"
+            },
+            "high": {
+              "$ref": "rational.schema.json"
+            },
+            "probability": {
+              "$ref": "rational.schema.json"
+            },
+            "basis": {
+              "anyOf": [
+                {
+                  "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "measurand": {
+      "anyOf": [
+        {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "conditions": {
+      "anyOf": [
+        {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "joint_law": {
+      "anyOf": [
+        {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "adequacy": {
+      "anyOf": [
+        {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "limits": {
+      "anyOf": [
+        {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

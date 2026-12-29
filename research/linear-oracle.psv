@@ -1,0 +1,25 @@
+operation|scenario|expected|reason
+component|baseline|3|The selected t coordinate holds 3 seconds.
+component|missing|missing|The selected t coordinate has a missing reason and no value.
+component|malformed|DataError|Validation requires x even though only t is selected.
+component|transposed|DataError|The t entry declares metres where the axis requires seconds.
+component|limit|UnsupportedOperation|Selecting one key still requires an axis map within the 64-entry budget.
+component|zero|0|The selected t coordinate holds an explicit zero seconds.
+zip|baseline|2,7|Subtracting by name gives 3-1 seconds and 5-(-2) metres.
+zip|missing|missing|The missing left t prevents a complete difference vector.
+zip|malformed|DataError|The left vector lacks x required by both the axes and the right vector.
+zip|transposed|DataError|The left entries in metres for t and seconds for x violate both declared units.
+zip|limit|UnsupportedOperation|The paired vectors each span 65 coordinates and exceed the 64-axis budget.
+zip|zero|-1,2|Subtracting w from zero gives 0-1 seconds and 0-(-2) metres.
+dot|baseline|1|The z sum in kilograms is 2*3-5.
+dot|missing|missing|The t contribution to z needs the unavailable v.t.
+dot|malformed|DataError|The vector lacks x required by the z row.
+dot|transposed|DataError|Metres at t cannot cancel the seconds denominator of the z,t coefficient.
+dot|limit|UnsupportedOperation|The z row contracts over 65 axes even though the added terms are zero.
+dot|zero|0|The z sum in kilograms is 2*0-0.
+matmul|baseline|7,4|The z row gives 2*4-1 in kg/kg and 2*3-2 in kg/s.
+matmul|missing|missing|The z,a sum requires right t,a so the full map is unavailable.
+matmul|malformed|DataError|The right map lacks row x required by the left columns.
+matmul|transposed|DataError|Right t,a requires seconds over kilograms and supplies kilograms over seconds.
+matmul|limit|UnsupportedOperation|The shared dimension of 65 exceeds 64 despite only two result cells.
+matmul|zero|0,0|Each right column contributes 2*0-0 to its z cell.

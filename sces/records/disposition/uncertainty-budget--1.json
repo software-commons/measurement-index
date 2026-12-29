@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "uncertainty-budget",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "uncertainty-budget",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "The two inspections agree on this scoped reading. The note advises what to include. A single number is not an account of how the components were combined.",
+  "finding": "none",
+  "recorded": "2026-12-29T07:26:37Z",
+  "research": {
+    "kind": "verification",
+    "id": "uncertainty-budget-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "uncertainty-budget-review",
+    "revision": 1
+  }
+}
