@@ -18,6 +18,8 @@ from measurement.linear import calculate, PROFILE as LINEAR
 from measurement.covariance import propagate, PROFILE as COVARIANCE
 from measurement.uncertainty import assess as assess_budget
 from research.uncertainty_example import example as budget_example
+from measurement.calibration import assess as assess_chain
+from research.calibration_example import example as calibration_example
 from measurement.sample import summarize, PROFILE as SAMPLE
 from measurement.exposure import rate
 from research.agreement_example import example as agreement_example
@@ -160,6 +162,11 @@ def check(root):
     model = dict(profile=COVARIANCE, inputs=axis, outputs=axis, covariance=matrix,
                  linear=matrix, model_evidence=reference, covariance_evidence=reference, **binding)
     validate("linear-covariance", model)
+    chain = calibration_example()
+    validate("calibration", chain)
+    chain_bytes = encode(chain)
+    if assess_chain(chain_bytes, digest(chain_bytes), decisions={})["use"] != "insufficient-evidence":
+        raise ValueError("unexpected calibration authority")
     budget = budget_example(model)
     validate("uncertainty", budget)
     request = encode(budget)
