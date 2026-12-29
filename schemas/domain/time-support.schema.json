@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Half-open interval support (development)",
+  "type": "object",
+  "required": [
+    "profile",
+    "basis",
+    "events",
+    "missing"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/time-support/1"
+    },
+    "basis": {
+      "type": "object",
+      "required": [
+        "clock",
+        "unit",
+        "scope",
+        "period",
+        "activity",
+        "resource_kind",
+        "identity_rule",
+        "effort_rule",
+        "coverage_evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "clock": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "period": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "activity": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "resource_kind": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "identity_rule": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "effort_rule": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "coverage_evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "required": [
+          "event",
+          "revision",
+          "resource",
+          "start",
+          "end"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "resource": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "start": {
+            "$ref": "rational.schema.json"
+          },
+          "end": {
+            "$ref": "rational.schema.json"
+          }
+        }
+      }
+    },
+    "missing": {
+      "type": "object",
+      "maxProperties": 4096,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    }
+  }
+}
