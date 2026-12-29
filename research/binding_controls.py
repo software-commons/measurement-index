@@ -15,6 +15,8 @@ from .series import request_pins, reviewed_replay
 
 ORACLE = "4f1c967a508ffa72c6a1bc76441d86a7ccccf7197986c53771a5c28208e4ddcd"
 OPS = dict(M="validate-method", A="applicability", C="assess")
+REQUESTS = "c0e2be8c8c1ab4d090bef5aac111197237b4d33adb65336c5cc517f06e9c456f"
+RESULTS = "4729544cdecb7cacfe1d427731fd48e30e8a99444b7cd05fc4ca43b443cd75b0"
 COMMON = ["measurement/exact.py", "measurement/expression.py", "schemas/domain/rational.schema.json"]
 CONTEXT = COMMON + ["measurement/context.py", "docs/context.md", "schemas/domain/context-rule.schema.json"]
 UNITS = ["measurement/units.py", "docs/units.md", "schemas/domain/unit-system.schema.json"]
@@ -132,3 +134,27 @@ def execute(k, case):
         return dict(error="unsupported", reason=str(err))
     except DataError as err:
         return dict(error="invalid", reason=str(err))
+
+
+def boundary(k):
+    if k.endswith("7"):
+        return "historical-scope"
+    if k == "A3":
+        return "proxy-applicability"
+    return {"M": "quantity-method", "A": "context", "C": "context-and-units"}[k[0]]
+
+
+def check_scope(k, case, actual):
+    return not k.endswith("7") or verified(contract(k[0]), case["original"], case["replacement"], actual)
+
+
+def matches(k, case, actual):
+    inputs = request_pins("binding", REQUESTS, OPS)
+    outputs = request_pins("binding", RESULTS, OPS, results=True)
+    return (fingerprint(case) == inputs[k] and fingerprint(actual) == outputs[k]
+            and check_scope(k, case, actual))
+
+
+def report():
+    return reviewed_replay("binding", ORACLE, OPS, request, execute, REQUESTS, RESULTS,
+                           fingerprint, additional=check_scope)

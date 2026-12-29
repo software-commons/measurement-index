@@ -4,6 +4,7 @@ from hashlib import sha256
 import sys
 
 from . import access_controls as access
+from . import binding_controls as binding
 from . import bounds_controls as bounds
 from . import common_controls as common
 from . import diff_controls as diff
@@ -23,7 +24,7 @@ from .review_basis import inventory
 
 ORACLE = "da32005194afffa6800b1605fd8e7fc12c7454029cee0d0d7500e1bb814d3eaa"
 POLICY = "efaa64cf272f219f03ea78433f0db3d05182d8a3"
-SCOPED = dict(history=history, order=order, mapping=mapping, bounds=bounds)
+SCOPED = dict(history=history, order=order, mapping=mapping, bounds=bounds, binding=binding)
 
 
 def checked_scalar(report):
@@ -131,6 +132,8 @@ def report():
                 control["boundary"] = "inspection-only"
             if family == "trace":
                 control["boundary"] = row["actual"]["phase"]
+            if family == "binding":
+                control["boundary"] = binding.boundary(answer["id"])
             target.append(control)
     missing, failed, independent, tested = [], [], 0, 0
     for op, brief in briefs.items():
@@ -178,6 +181,7 @@ def report():
     files.extend(["docs/release-diff.md", "measurement/release_diff.py",
                   "research/diff-requests.psv", "research/diff-results.psv"])
     files.extend(["research/trace-requests.psv", "research/trace-results.psv"])
+    files.extend(["research/binding-requests.psv", "research/binding-results.psv"])
     files.extend(membership.FILES + ["research/scope_probe.py", "measurement/admission.py",
                   "research/admission_example.py", "docs/operation-admission.md"])
     for module in SCOPED.values():
