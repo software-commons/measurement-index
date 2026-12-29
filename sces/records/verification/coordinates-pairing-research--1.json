@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_550bc8cb70fd474887492e1b5b663ef2",
+      "dependency": {
+        "id": "coordinates-pairing-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:48:01Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "coordinates-pairing-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Both operational-procedure v1 verifications match the premise digest and its supported, independently reviewed disposition. The JCGM English 200-2012 procedure scope is unchanged except for the calculation. The definition agrees with this use. A matched difference calculation fits this account without licensing any particular alignment. The proof uses the pinned coordinates-1 model."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "coordinates-pairing-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "insufficient",
+      "reasoning": "Checked the BIPM publisher PDF cover, corrected third edition and English 2.6 on printed page 18. A procedure specifies measurement under principles, method and model with the calculations needed for a result. Note 1 describes customary detail for the operator without requiring it. This agrees with the premise and shares its origin. It provides no independent proof of pairing. Inspected extracted text only. Link and paraphrase retained under the reproduction restriction, no PDF bytes."
+    }
+  ],
+  "claim": {
+    "id": "coordinates-pairing",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "c7c0108462dbea0e69868525113d4575abce5c7204221d65d824b61db3fef1e4",
+  "conclusion": "supported",
+  "id": "coordinates-pairing-research",
+  "kind": "verification",
+  "limitations": [
+    "Matching meanings, kinds and units are assumed. A missing or duplicated key cannot supply a unique pair. No assertion for absolute levels with offsets."
+  ],
+  "phase": "research",
+  "reasoning": "For a common bijection f, extraction at f(i) gives s_i x_i. Distributivity then gives s_i(x_i +/- y_i) at that same key. Exact fractions for x=(a:2,b:-3), y=(b:7,a:4) and scales (3,1/2) gave extraction (6,-3/2), sum (18,2), difference (-6,-5) in a,b order. Positional addition gives 9 at a before scaling instead of 6. Scaling only x gives 10 there instead of 18.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:49:20Z",
+    "execution": "01a2c20e-2b34-76a3-a149-a1b295cc8003",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:47:18Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/coordinates-research.jsonl",
+      "sha256": "3870256ae7fe17a94c6326090eb8d232bc11cf6faed8b578614a76d8c531ac1d"
+    }
+  }
+}

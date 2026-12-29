@@ -54,6 +54,25 @@ class Packet(unittest.TestCase):
         self.packet = dict(id="vim-research-1", run=run, phase="research",
                            receipts=receipts, decisions=decisions)
 
+    def test_review_preflight(self):
+        from research.packet import require_separate_runs
+        research = dict(phase="research", id="a", receipts=[dict(capture="one")],
+                        run=dict(execution="first", started="2026-01-01T01:00:00Z",
+                                 completed="2026-01-01T01:15:00Z"))
+        review = dict(phase="independent-review", id="b", receipts=[dict(capture="two")],
+                      run=dict(execution="second", started="2026-01-01T02:15:00+01:00",
+                               completed="2026-01-01T02:30:00+01:00"))
+        require_separate_runs(research, review)
+        with self.assertRaisesRegex(ValueError, "wrong assessment order"):
+            require_separate_runs(review, research)
+        for change in (dict(started="2026-01-01T02:14:59+01:00"),
+                       dict(started="2026-01-01T01:16:00"), dict(execution="first")):
+            with self.assertRaises(ValueError):
+                require_separate_runs(research, dict(review, run=dict(review["run"], **change)))
+        for change in (dict(id="a"), dict(receipts=research["receipts"])):
+            with self.assertRaisesRegex(ValueError, "reused assessment"):
+                require_separate_runs(research, dict(review, **change))
+
     def test_exact_replay(self):
         files = assemble(ROOT, self.packet)
         self.assertEqual(len(files), 5)

@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_4620abe0daf0471084c2566add9bd39a",
+      "dependency": {
+        "id": "coordinates-contraction-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:52:10Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "coordinates-contraction-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF identifies the corrected third edition of JCGM 200:2012. The English entry 2.6 on printed page 18 gives the detailed procedure, consistent with the broader method in 2.5. A procedure includes calculations for the result. Note 1 describes customary documentation for an operator. Neither supplies a mathematical requirement for contraction."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "coordinates-contraction-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I checked the frozen operational-procedure revision 1 and its supported independent disposition against the English entry. One or more principles, the method, model and calculations agree with the premise. Authority, edition, language and procedure target remain fixed. Only the local calculation is specialized. Write T for the invertible reindexing and diagonal scaling at each space. The coefficient rule gives C'=T_out C T_mid inverse because the inverse divides at the old input key. Thus C' T_mid x=T_out C x. In C'B' the adjacent middle factors cancel, leaving T_out CB T_in inverse. Each intermediate key occurs exactly once in each finite sum."
+    }
+  ],
+  "challenge": {
+    "method": "Reverse shared key order between a column and a row. Change input, intermediate and output scales, check successive application and freeze coefficients as a control.",
+    "results": "The row result changed from 4 to 28 and the composed coefficient from 2 to 14/5. Successive and composed evaluation agreed. Changing only the intermediate vector gave -18 instead of 4.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "coordinates-contraction",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "d4e9f8c0c3dd4592990669a1a6fc87fbaaac7dac25eb28677a15d8056f55bb1f",
+  "conclusion": "supported",
+  "id": "coordinates-contraction-review",
+  "kind": "verification",
+  "limitations": [
+    "Each shared name must identify the same coordinate with a common scale. No unit or model choice is validated.",
+    "Both bindings share the same vocabulary origin. The web reader provided text only, so there is no PDF byte digest. This review establishes no empirical suitability or reader behavior."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Write T for the invertible reindexing and diagonal scaling at each space. The coefficient rule gives C'=T_out C T_mid inverse because the inverse divides at the old input key. Thus C' T_mid x=T_out C x. In C'B' the adjacent middle factors cancel, leaving T_out CB T_in inverse. Each intermediate key occurs exactly once in each finite sum.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/coordinates-sequential-1.md",
+      "sha256": "1c4143eb9422724d32b3740f20cde5ffaa141a3635f552c34720e507e92f0eab"
+    },
+    "reason": "The row result changed from 4 to 28 and the composed coefficient from 2 to 14/5. Successive and composed evaluation agreed. Changing only the intermediate vector gave -18 instead of 4.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:54:03Z",
+    "execution": "01a2c211-cf58-79b0-851f-ab0a53b077c7",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:51:17Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/coordinates-independent.jsonl",
+      "sha256": "bdaecb075dc481355ab62321e028e92ad818fd97e09699b326eea2a63cf0359c"
+    }
+  }
+}

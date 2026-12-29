@@ -1,5 +1,11 @@
 # Measurement research
 
+Start a claim's independent execution only after its research run
+finishes. Parallel reviews may address other completed research.
+Call `research.packet.require_separate_runs(research, review)` before
+assembling a pair. This catches overlapping intervals and reused
+identifiers early. The pinned SCES validator still governs eligibility.
+
 Each derived method includes a [premise annex](method-premises.psv).
 Read it together with the exact method revision. It binds the original
 method, derived claim, dependency edge and premise revision by path
@@ -442,3 +448,5 @@ partitions cannot by itself establish independence or effective sample size.
 The [composition and interpretation dossiers](series-dossiers.md) link
 ten families of independent cases to scoped models and host duties.
 They leave all branch selections open for formal review.
+The [coordinate and specialist dossiers](coordinate-dossiers.md)
+separate finite arithmetic from inspection of external methods.

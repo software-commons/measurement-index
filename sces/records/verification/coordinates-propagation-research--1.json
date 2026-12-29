@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_550bc8cb70fd474887492e1b5b663ef2",
+      "dependency": {
+        "id": "coordinates-propagation-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:48:01Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "coordinates-propagation-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Both operational-procedure v1 verifications match the premise digest and its supported, independently reviewed disposition. The JCGM English 200-2012 procedure scope is unchanged except for the calculation. The definition agrees with this use. Covariance propagation supplies a model calculation without any vocabulary claim about the distribution. The proof uses the pinned coordinates-1 model."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "coordinates-propagation-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "insufficient",
+      "reasoning": "Checked the BIPM publisher PDF cover, corrected third edition and English 2.6 on printed page 18. A procedure specifies measurement under principles, method and model with the calculations needed for a result. Note 1 describes customary detail for the operator without requiring it. This agrees with the premise and shares its origin. It provides no independent proof of propagation. Inspected extracted text only. Link and paraphrase retained under the reproduction restriction, no PDF bytes."
+    }
+  ],
+  "claim": {
+    "id": "coordinates-propagation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "76d9852604d2a8f20268d2e04f76d08a7e380a32f82441854d79560bc564bbb6",
+  "conclusion": "supported",
+  "id": "coordinates-propagation-research",
+  "kind": "verification",
+  "limitations": [
+    "Requires complete second moments of centered inputs and a fixed linear map. Missing covariance cannot be treated as zero. No nonlinear approximation or empirical independence follows."
+  ],
+  "phase": "research",
+  "reasoning": "Twice each absolute cross product is bounded by the sum of the squares. Thus all terms are integrable. The output is centered and expanding its second moments gives C V C transpose by finite linearity. Testing with any vector gives the expected square of the corresponding output combination, including zero for a null direction. Input scale factors on V cancel both coefficient denominators, leaving the two output factors. Exact averaging on four equiprobable points +/-(1,3), +/-(1,1) gave input (11,12,22) entries (1,2,5), sum and difference entries (10,-4,2), then (90,-6,1/2) with scales (3,1/2). Omitting correlation predicts difference variance 6 instead of 2. Reusing the first input in two identical rows gives all ones, singular with zero difference variance instead of the diagonal-only 2.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:49:20Z",
+    "execution": "01a2c20e-2b34-76a3-a149-a1b295cc8003",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:47:18Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/coordinates-research.jsonl",
+      "sha256": "3870256ae7fe17a94c6326090eb8d232bc11cf6faed8b578614a76d8c531ac1d"
+    }
+  }
+}

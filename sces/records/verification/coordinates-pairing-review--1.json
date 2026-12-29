@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_4620abe0daf0471084c2566add9bd39a",
+      "dependency": {
+        "id": "coordinates-pairing-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:52:10Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "coordinates-pairing-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF identifies the corrected third edition of JCGM 200:2012. The English entry 2.6 on printed page 18 gives the detailed procedure, consistent with the broader method in 2.5. A procedure includes calculations for the result. Note 1 describes customary documentation for an operator. Neither supplies a mathematical requirement for pairing."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "coordinates-pairing-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I checked the frozen operational-procedure revision 1 and its supported independent disposition against the English entry. One or more principles, the method, model and calculations agree with the premise. Authority, edition, language and procedure target remain fixed. Only the local calculation is specialized. Let T send entry i to key r(i) with value s_i times its original value. Bijectivity gives exactly one preimage for extraction. At that key, adding T(x) to either sign of T(y) gives s_i times the corresponding signed sum by distributivity."
+    }
+  ],
+  "challenge": {
+    "method": "Reverse insertion order, rename and scale two keys independently, check extraction and both signs, then omit one key.",
+    "results": "Extraction returned 2. Named sums were (5,3) and differences (3,-7), both preserved under the transformed comparison. Positional sums were (9,-1). Missing b prevented pairing.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "coordinates-pairing",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "c7c0108462dbea0e69868525113d4575abce5c7204221d65d824b61db3fef1e4",
+  "conclusion": "supported",
+  "id": "coordinates-pairing-review",
+  "kind": "verification",
+  "limitations": [
+    "Differences must match in kind, units and axis meaning. Arbitrary origin shifts on levels are outside scope.",
+    "Both bindings share the same vocabulary origin. The web reader provided text only, so there is no PDF byte digest. This review establishes no empirical suitability or reader behavior."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Let T send entry i to key r(i) with value s_i times its original value. Bijectivity gives exactly one preimage for extraction. At that key, adding T(x) to either sign of T(y) gives s_i times the corresponding signed sum by distributivity.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/coordinates-sequential-1.md",
+      "sha256": "1c4143eb9422724d32b3740f20cde5ffaa141a3635f552c34720e507e92f0eab"
+    },
+    "reason": "Extraction returned 2. Named sums were (5,3) and differences (3,-7), both preserved under the transformed comparison. Positional sums were (9,-1). Missing b prevented pairing.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:54:03Z",
+    "execution": "01a2c211-cf58-79b0-851f-ab0a53b077c7",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:51:17Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/coordinates-independent.jsonl",
+      "sha256": "bdaecb075dc481355ab62321e028e92ad818fd97e09699b326eea2a63cf0359c"
+    }
+  }
+}
