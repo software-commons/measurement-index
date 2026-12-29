@@ -1,5 +1,8 @@
 # Measurement research
 
+The [operation briefs](operation-briefs.md) reconcile development controls
+with the open ledger and list the unsampled branches.
+
 Start with [MI-1](charter.md), the [scope boundary](boundary.md) and [independent discovery](reconciliation.md). The ledger defines the initial obligations. A vocabulary definition can inform multiple decisions. It cannot independently qualify one of them.
 
 Run `python -B -m research.coverage` after the official registry validation to attach [claim links](claim-links.psv) to the ledger. Each link records a proposed use, the current claim byte digest and the recorded evidence and verification states. Retain adverse findings and older revisions. The report does not decide eligibility, validate source authority, or close an investigation. An unsupported reading remains visible as a lead for correction.
