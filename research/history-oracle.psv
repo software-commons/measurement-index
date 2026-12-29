@@ -1,0 +1,25 @@
+id|operation|branch|scenario|expected|why
+S1|sequence|supported|Diamond r to c|inherited r added abc charges A B C fork r join c|Both branches lead to c and share one root
+S2|sequence|supported|Diamond a to c|inherited ra added bc charges B C fork r join c|b finished before a but enters via the merge
+S3|sequence|counterexample|Diamond b to a|DataError|Earlier completion and a common root do not make b an ancestor of a
+S4|sequence|missing|S1 history bytes absent at host|withhold before trace|A digest alone cannot supply a history
+S5|sequence|malformed|S1 omit reconciliation on c|DataError|The join requires an explicit record
+S6|sequence|unsupported|S1 profile measurement/history/99|UnsupportedOperation|Unknown history profile
+S7|sequence|unauthorized|Replay S1 with baseline changed from r to a under original grant|withhold calculation|S2 is valid but outside the approved request
+S8|sequence|conflict|S1 replace charge B on b with A|DataError|a and b cannot both own A
+I1|interval|supported|x P[0,4) y Q[2,6)|occupied 6 effort 8 span 6 P 4 Q 4|Two distinct resources contribute during the overlap
+I2|interval|supported|x P[0,4) y P[2,6) z P[8,9)|occupied 7 effort 7 span 9 P 7|The overlap counts once and the gap contributes only to span
+I3|interval|counterexample|I1 append exact duplicate x|occupied 6 effort 8 span 6 P 4 Q 4|A repeated record adds no resource time
+I4|interval|missing|x P[0,4) and missing y with reason end censored|insufficient support known occupied 4 effort 4 span 4 P 4 no exact total|A censoring time cannot supply an exact endpoint
+I5|interval|malformed|I1 omit end from y|DataError|Every supplied interval requires both endpoints
+I6|interval|unsupported|I1 profile measurement/time-support/99|UnsupportedOperation|Unknown time profile
+I7|interval|unauthorized|Replay I1 with basis.scope changed from F to G under original grant|withhold calculation|Scope changes the request digest
+I8|interval|conflict|I1 append x P[0,5) at same revision|DataError|One event has incompatible ends
+D1|delta|supported|Baseline 7 end 2|conditional delta -5|Subtract baseline from end in difference units
+D2|delta|supported|Baseline 7 end 7|conditional delta 0|Distinct observations can have equal readings
+D3|delta|counterexample|D1 continuity break with pinned evidence|invalid comparison no value|A documented break blocks subtraction despite two available numbers
+D4|delta|missing|D1 replace baseline value with status unavailable and reason lost reading|insufficient evidence no value|An absent baseline cannot be treated as zero
+D5|delta|malformed|D1 omit baseline projection|DataError|An observation needs a pinned extraction
+D6|delta|unsupported|D1 profile measurement/endpoint-change/99|UnsupportedOperation|Unknown change profile
+D7|delta|unauthorized|Replay D1 with end.value.numerator changed from 2 to 3 under original grant|withhold calculation|A valid replacement reading still changes the request
+D8|delta|conflict|D1 give the end projection a different digest under the same ID and revision as baseline projection|DataError|Projection identity must resolve consistently

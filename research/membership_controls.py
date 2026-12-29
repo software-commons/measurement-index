@@ -1,16 +1,12 @@
 """Finite membership development replay against a separately pinned answer sheet."""
 
-from hashlib import sha256
-
 from commons_engine import DataError, UnsupportedOperation, digest, encode
 from measurement.population import PROFILE, account
-from .ledger import ROOT, rows
+from .series import BRANCHES, replay
 from .scope_probe import fingerprint, probe, verified
 
 ORACLE = "b2f8e8ff06e07fd20e557bac9f9eb24b6c22636ad3ac8f51e69c84e0c818518c"
 OPS = dict(U="union", I="intersection", D="difference", P="partition")
-BRANCHES = ("supported", "supported", "counterexample", "missing", "malformed",
-            "unsupported", "unauthorized", "conflict")
 FILES = ["measurement/population.py", "measurement/expression.py", "measurement/exact.py",
          "docs/populations.md", "schemas/domain/population.schema.json"]
 ROLES = ("assignment", "sampling", "inference", "cluster", "replication")
@@ -111,20 +107,4 @@ def matches(k, case, actual):
 
 
 def report():
-    if sha256((ROOT / "membership-oracle.psv").read_bytes()).hexdigest() != ORACLE:
-        raise ValueError("changed membership answer sheet")
-    controls = {}
-    expected = {f + str(i): (op, branch) for f, op in OPS.items()
-                for i, branch in enumerate(BRANCHES, 1)}
-    for row in rows(ROOT, "membership-oracle.psv", "id operation branch scenario expected why"):
-        k = row["id"]
-        if expected.pop(k, None) != (row["operation"], row["branch"]):
-            raise ValueError("unexpected membership case")
-        case = request(k)
-        actual = execute(k, case)
-        controls["membership-" + k] = dict(answer=row, request=case, actual=actual,
-                                           matched=matches(k, case, actual))
-    if expected:
-        raise ValueError("missing membership case")
-    return dict(tested=len(controls), failed=sum(not c["matched"] for c in controls.values()),
-                controls=controls)
+    return replay("membership", ORACLE, OPS, request, execute, matches)

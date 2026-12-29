@@ -10,6 +10,23 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read history.controls against the [independent history expectations](history-oracle.psv)
+and [scope notes](history-oracle.md). S2 keeps work on a parallel branch
+that finished before the baseline and entered through the join. S4 checks
+the host alone. A missing record prevents invocation of trace. This samples
+the host precondition in the sequence brief and supplies no missing-data
+behavior inside trace. A supplied record with the wrong digest is rejected.
+I3 counters duplicate effort by preserving the original two-event totals.
+I4 retains known support and the missing reason without closing a censored
+interval. The delta assessment can match while a break blocks subtraction
+or an unavailable reading leaves the answer unresolved.
+
+Each historical substitution binds the named operation and all request
+inputs under the same synthetic host as membership. S7 changes only the
+baseline in the document and updates its derived content address. D7
+retains the history, unit system, rule and assessment. None of these
+fixtures establish the external truth of a premise or a current approval.
+
 Use membership.controls with the [finite frame answers](membership-oracle.psv)
 and [independent derivation](membership-oracle.md). Partition uses the
 materialized predicate. Each binary operation consumes those partitions.
