@@ -10,7 +10,7 @@ VALIDATOR = "d9cc54c045722a9449f9dcdecfa0c1a73f15e7cf14a27e8b79b56cce6157822f"
 BUNDLE = "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce"
 
 
-def check(root, policy):
+def load_policy(policy):
     path = (policy / "tools/sces/validate.py").resolve(strict=True)
     raw = path.read_bytes()
     if sha256(raw).hexdigest() != VALIDATOR:
@@ -21,8 +21,10 @@ def check(root, policy):
     exec(compile(raw, str(path), "exec"), module.__dict__)
     if module.policy_bundle() != BUNDLE:
         raise ValueError("unexpected SCES bundle")
-    now = datetime.now(timezone.utc)
-    registry = module.Registry(root, BUNDLE, now, repository="software-commons/measurement-index")
+    return module
+
+
+def eligible(registry, now):
     candidates = []
     for key, state in sorted(registry.dispositions.items()):
         if (key[0] == "claim" and state["verification"] == "independently-reviewed"
@@ -30,6 +32,13 @@ def check(root, policy):
             registry.check_eligibility(key, now)
             candidates.append(key)
     return candidates
+
+
+def check(root, policy):
+    module = load_policy(policy)
+    now = datetime.now(timezone.utc)
+    registry = module.Registry(root, BUNDLE, now, repository="software-commons/measurement-index")
+    return eligible(registry, now)
 
 
 if __name__ == "__main__":

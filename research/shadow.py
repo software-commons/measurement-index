@@ -1,0 +1,214 @@
+"""Differential local experiment. Every invocation runs the full pinned policy."""
+
+from collections import defaultdict
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+import platform
+import re
+import sys
+from time import perf_counter_ns
+
+from .check_eligibility import BUNDLE, VALIDATOR, eligible, load_policy
+from .coverage import coverage
+from .history_batch import history
+
+REPOSITORY = "software-commons/measurement-index"
+
+
+def fingerprint(data):
+    return sha256(data).hexdigest()
+
+
+def impact(old, new):
+    """Propagate additions, removals and changed inputs through both snapshots."""
+    dependents = defaultdict(set)
+    for graph in (old, new):
+        for node, (_, inputs) in graph.items():
+            for parent in inputs:
+                dependents[parent].add(node)
+    changed = {key for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
+    pending = list(changed)
+    while pending:
+        for child in dependents[pending.pop()] - changed:
+            changed.add(child)
+            pending.append(child)
+    return changed
+
+
+def graph(context, records):
+    nodes = {"context": (context, ()), "policy": (BUNDLE, ("context",))}
+    for path, raw in records.items():
+        nodes[path] = (fingerprint(raw), ())
+        nodes["schema/" + path] = (path.split("/")[2], ("policy", path))
+    nodes["membership"] = (tuple(sorted(records)), tuple(sorted(records)))
+    nodes["registry"] = (None, ("membership", *sorted("schema/" + k for k in records)))
+    return nodes
+
+
+def environment(base):
+    from importlib.metadata import version
+    return dict(base=base, policy=BUNDLE, validator=VALIDATOR,
+                interpreter=sys.version, platform=sys.platform, machine=platform.machine(),
+                executable=fingerprint(Path(sys.executable).read_bytes()),
+                libraries={k: version(k) for k in ("attrs", "jsonschema", "pyrsistent")},
+                reader={p.name: fingerprint(p.read_bytes())
+                        for p in sorted(Path(__file__).parent.glob("*.py"))})
+
+
+def snapshot(root):
+    # Only regular record candidates are potential hits. The policy always
+    # performs its own safe path check, scan and decode before looking up a hit.
+    return {p.relative_to(root).as_posix(): p.read_bytes()
+            for p in sorted((root / "sces/records").glob("*/*.json"))
+            if p.is_file() and p.resolve() == p}
+
+
+def inventory(root):
+    """Guard the paired observation against edits outside the record set."""
+    files = {}
+    for parent in ("sces", "research"):
+        for path in sorted((root / parent).rglob("*")):
+            relative = path.relative_to(root)
+            if "__pycache__" in relative.parts:
+                continue
+            if path.resolve() != path:
+                raise ValueError(f"unexpected redirected input {relative}")
+            files[relative.as_posix()] = fingerprint(path.read_bytes()) if path.is_file() else None
+    return files
+
+
+def evaluate(root, policy, base, now, hits, *, shadow):
+    start = perf_counter_ns()
+    trace = {"witnesses": {}}
+    result = {"schema": [], "checks": [], "time": now.isoformat()}
+
+    class Observed(policy.Registry):
+        in_history = False
+
+        def file(self, relative):
+            data = super().file(relative)
+            if self.in_history:
+                result["history"].append([relative, fingerprint(data)])
+            return data
+
+        def schema_check(self, name, value, label):
+            result["schema"].append([name, label])
+            if label.startswith("sces/records/"):
+                result.setdefault("inputs", {})[label] = fingerprint(self.file(label))
+            if shadow and label in hits and name == label.split("/")[2]:
+                data = self.file(label)
+                if data == hits[label]:
+                    trace["witnesses"][label] = fingerprint(data)
+                    return
+            super().schema_check(name, value, label)
+
+        def check_history(self, commit):
+            self.in_history = True
+            result["history"] = []
+            try:
+                if shadow:
+                    previous, releases = history(self, policy, commit, trace, super().check_history)
+                else:
+                    previous, releases = super().check_history(commit)
+                result.update(previous=previous, releases=sorted(releases))
+                return previous, releases
+            finally:
+                self.in_history = False
+
+    def facts(registry):
+        return dict(records=sorted(registry.records),
+                    dispositions=sorted(registry.dispositions.items()),
+                    edges=sorted((k, sorted(v)) for k, v in registry.graph.items()),
+                    reviews=sorted(registry.active_reviews.items()))
+
+    registry = None
+    try:
+        result["checks"].append("registry")
+        registry = Observed(root, BUNDLE, now, repository=REPOSITORY)
+        result["checks"].append("history-and-publication")
+        result["publication"] = registry.validate_publication(base=base)
+        result["checks"].append("eligible")
+        # Use fresh review state, just as the standalone eligibility check does.
+        review = Observed(root, BUNDLE, now, repository=REPOSITORY)
+        result["eligible"] = eligible(review, now)
+        result["evidence"] = facts(review)
+        result["checks"].append("coverage")
+        result["coverage"] = coverage(root / "research")
+        result["ok"] = True
+    except (ValueError, OSError, RecursionError) as exc:
+        result.update(ok=False, error=[type(exc).__name__, str(exc)])
+    if registry is not None:
+        result["publication_evidence"] = facts(registry)
+        result["files"] = {k: fingerprint(v) for k, v in registry.files.items()}
+    trace["ns"] = perf_counter_ns() - start
+    return result, trace
+
+
+class Divergence(RuntimeError):
+    pass
+
+
+class Session:
+    """One trusted process. No disk cache and no way to skip the full run."""
+
+    def __init__(self):
+        self.previous = None
+        self.disabled = False
+
+    def compare(self, root, policy_path, base):
+        prior, self.previous = self.previous, None  # interruption invalidates the baseline
+        if self.disabled:
+            raise Divergence("disabled after mismatch, use full validation")
+        root = root.resolve(strict=True)
+        if not re.fullmatch("[0-9a-f]{40}", base):
+            raise ValueError("explicit trusted base required")
+        context = environment(base)
+        manifest = inventory(root)
+        context["root"] = str(root)
+        if "sces/publication.json" in manifest:
+            raise ValueError("active selection outside shadow scope, run full validation")
+        records = snapshot(root)
+        current = graph(context, records)
+        old, inputs = prior or ({}, {})
+        changed = impact(old, current)
+        hits = {k: raw for k, raw in records.items()
+                if "schema/" + k not in changed and inputs.get(k) == raw}
+        now = datetime.now(timezone.utc)
+        official = load_policy(policy_path)
+        full, full_trace = evaluate(root, official, base, now, {}, shadow=False)
+        reader = load_policy(policy_path)
+        alternate, trace = evaluate(root, reader, base, now, hits, shadow=True)
+        a, b = official.canonical(full), reader.canonical(alternate)
+        expected = {k: fingerprint(v) for k, v in hits.items()}
+        if (a != b or context != dict(environment(base), root=str(root))
+                or inventory(root) != manifest or snapshot(root) != records
+                or full["ok"] and trace["witnesses"] != expected):
+            self.disabled = True
+            raise Divergence({"full": full, "shadow": alternate, "trace": trace,
+                              "expected": expected})
+        if full["ok"] and full.get("inputs") == {
+                k: fingerprint(v) for k, v in records.items()}:
+            self.previous = (current, records)
+        return dict(context=context, inputs=manifest, changed=sorted(changed), full=full_trace,
+                    exercised=bool(trace.get("batch")) and bool(trace["witnesses"]),
+                    shadow=trace, result=full, sha256=fingerprint(a))
+
+
+def main():
+    if len(sys.argv) != 3:
+        raise SystemExit("supply the pinned SCES checkout and trusted base commit")
+    session = Session()
+    root = Path(__file__).resolve().parents[1]
+    for phase in ("cold", "warm"):
+        report = session.compare(root, Path(sys.argv[1]), sys.argv[2])
+        print(json.dumps(dict(phase=phase, **report), sort_keys=True))
+        if not report["result"]["ok"]:
+            raise SystemExit(1)
+        if phase == "warm" and not report["exercised"]:
+            raise SystemExit("positive control did not exercise both optimizations")
+
+
+if __name__ == "__main__":
+    main()
