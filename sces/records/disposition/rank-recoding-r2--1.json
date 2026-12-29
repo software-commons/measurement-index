@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "rank-recoding-r2",
+  "kind": "disposition",
+  "reason": "Independent cubic and translation checks support the counterexample and the order argument. Scope is limited to the jointly defined rules and interior probabilities.",
+  "recorded": "2026-12-29T05:13:01Z",
+  "research": {
+    "id": "rank-recoding-research",
+    "kind": "verification",
+    "revision": 2
+  },
+  "review": {
+    "id": "rank-recoding-review",
+    "kind": "verification",
+    "revision": 2
+  },
+  "revision": 1,
+  "target": {
+    "id": "rank-recoding",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

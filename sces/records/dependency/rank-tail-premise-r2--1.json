@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "hf-three",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "rank-tail",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "rank-tail-premise-r2",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "hf-three",
+  "kind": "disposition",
+  "reason": "Separate inspections agree on the three rules in the same English edition. Tests at, below and beyond a jump confirm the distinction. The corrections to frequency properties are outside the attributed definitions.",
+  "recorded": "2026-12-29T05:13:01Z",
+  "research": {
+    "id": "hf-three-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "hf-three-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "hf-three",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

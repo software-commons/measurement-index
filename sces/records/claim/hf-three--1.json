@@ -1,0 +1,32 @@
+{
+  "category": "reported",
+  "conditions": [
+    "Report the authors' rule for ordered finite real samples with at least two observations and interior probabilities 0 < p < 1."
+  ],
+  "corroboration_required": false,
+  "id": "hf-three",
+  "kind": "claim",
+  "limitations": [
+    "No attribution of endpoint conventions, estimator superiority, frequency identities for tied data or validity for a specific population."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "statistic",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Author correction, withdrawal, changed scan or reuse conditions",
+      "Method, endpoint, population, tie or interpretation change"
+    ]
+  },
+  "revision": 1,
+  "risks": [],
+  "scope": {
+    "edition": "american-statistician-50-4-1996",
+    "language": "en",
+    "target": "finite-order-rules"
+  },
+  "statement": "In the Hyndman and Fan comparison, Definition 1 selects rank ceiling(np), Definition 2 averages ranks np and np+1 only at integer np and otherwise agrees with Definition 1, and Definition 7 interpolates linearly on positions (k−1)/(n−1).",
+  "subject": "sample-quantile",
+  "value": "definitions-1-2-7"
+}

@@ -1,0 +1,97 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_833d422110d54daf9f27739ec9672326",
+      "dependency": {
+        "id": "rank-tail-passage",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T05:10:51Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-tail-passage",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Author-hosted English scan, byline, November 1996 issue and SHA-256 match. Equation (1) and p. 362 left select the first rank reaching p. The frequency caveat leaves this selection intact. The same column gives half weight at integer np for Definition 2. Page 363 left establishes linear interpolation and the right column gives the Definition 7 grid. Corrections to upper-tail counts leave those knots unchanged. This supplies context from the same origin as the premise."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-tail-premise-r2",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "hf-three revision 1 matches the inspected definition, edition, English language and target finite-order-rules. Edition 2 restricts probabilities to interior rationals, keeps repetitions and uses exact arithmetic with n at least two. The integral crossing at 19 selects zero. Midpoint weighting gives 10 and the final knot interval gives 20 times 1/20."
+    }
+  ],
+  "challenge": {
+    "method": "Checked a lower jump at 9/10 and moved just above the proposed jump to 951/1000.",
+    "results": "The proposed triple is (0,10,1). Controls give (0,0,0) and (20,20,69/50), ruling out a constant disagreement or an off-by-one selection.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "rank-tail",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "3040fe9ae0f745e3fcc71410d80a0171b1089bfaafc4e1efc28c6ee2b7cbed67",
+  "conclusion": "supported",
+  "id": "rank-tail-review",
+  "kind": "verification",
+  "limitations": [
+    "Interior probabilities and finite ordered samples only. No software behavior, population inference or estimator preference.",
+    "Initial sandbox DNS failure resolved on direct retry. The author errata are a correction check from the same origin."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The integral crossing at 19 selects zero. Midpoint weighting gives 10 and the final knot interval gives 20 times 1/20.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/rank-2.md",
+      "sha256": "baceecaa58ba8576d66a31d553f046b34a47d5032f39e55391cb5a7805ed23fb"
+    },
+    "reason": "The proposed triple is (0,10,1). Controls give (0,0,0) and (20,20,69/50), ruling out a constant disagreement or an off-by-one selection.",
+    "result": "reproduced"
+  },
+  "revision": 2,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:12:32Z",
+    "execution": "01a2c034-7841-7040-9c2f-1f39e90953b8",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:09:54Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/rank-second-independent.jsonl",
+      "sha256": "4dcc7f824089c8d03da06e6cb8dfd79f753e030e5d82f88cac623a2e91f0f28c"
+    }
+  }
+}

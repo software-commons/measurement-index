@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "rank-tail-r2",
+  "kind": "disposition",
+  "reason": "The independently evaluated knots give zero, ten and one at the designated percentile and separate the rules on either side. All three use the joint premise within its domain.",
+  "recorded": "2026-12-29T05:13:01Z",
+  "research": {
+    "id": "rank-tail-research",
+    "kind": "verification",
+    "revision": 2
+  },
+  "review": {
+    "id": "rank-tail-review",
+    "kind": "verification",
+    "revision": 2
+  },
+  "revision": 1,
+  "target": {
+    "id": "rank-tail",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

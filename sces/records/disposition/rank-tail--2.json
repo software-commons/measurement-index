@@ -1,0 +1,35 @@
+{
+  "evidence": "superseded",
+  "finding": "inapplicable",
+  "id": "rank-tail",
+  "kind": "disposition",
+  "reason": "Revision 1 failed the scope test and remains excluded. Revision 2 preserves all premise dimensions and has separate inspection and reproduction records.",
+  "recorded": "2026-12-29T05:13:01Z",
+  "replaces": {
+    "id": "rank-tail",
+    "kind": "disposition",
+    "revision": 1
+  },
+  "research": {
+    "id": "rank-tail-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "rank-tail-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 2,
+  "successor": {
+    "id": "rank-tail",
+    "kind": "claim",
+    "revision": 2
+  },
+  "target": {
+    "id": "rank-tail",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

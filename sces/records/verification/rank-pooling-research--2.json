@@ -1,0 +1,83 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_521b6839fb354f1ab19c5abbc967fe6d",
+      "dependency": {
+        "id": "rank-pooling-passage",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T05:08:51Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-pooling-premise-r2",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "All edition, language and target dimensions agree. The finite order calculation uses inverse-empirical on interior probabilities and retains ties. Two disjoint groups of size three each select their second rank. Groups (0,0,0) and (0,10,10) give 0 and 10. Groups (0,0,10) and (10,10,10) give the same pair. The third pooled rank is respectively 0 and 10, so no function of the shared summaries alone always recovers the result. Fresh exact arithmetic check. The four sorted binary triple pairs with those group summaries gave three pooled zeros and one ten."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-pooling-passage",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Reacquired the scan at the matching digest and read Printed page 361 equation (1), page 362 left column Definition 1. The author corrections affect frequency expressions and property judgments. These are excluded. The rank rule remains the cited convention. This is context for a separate calculation."
+    }
+  ],
+  "claim": {
+    "id": "rank-pooling",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "3275daf7a916c847f8e32106af85524695740390300a5c665492302be43828f4",
+  "conclusion": "supported",
+  "id": "rank-pooling-research",
+  "kind": "verification",
+  "limitations": [
+    "No population inference, universal estimator choice or authorization for use of a specific instrument."
+  ],
+  "phase": "research",
+  "reasoning": "Two disjoint groups of size three each select their second rank. Groups (0,0,0) and (0,10,10) give 0 and 10. Groups (0,0,10) and (10,10,10) give the same pair. The third pooled rank is respectively 0 and 10, so no function of the shared summaries alone always recovers the result. Fresh exact arithmetic check. The four sorted binary triple pairs with those group summaries gave three pooled zeros and one ten.",
+  "revision": 2,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:09:45Z",
+    "execution": "01a2c033-355b-7a53-9504-2a95b681126a",
+    "harness": "Codex desktop, PowerShell, pdftoppm, visual inspection and Python Fraction",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:08:39Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/rank-second-research.jsonl",
+      "sha256": "7c0644d7c8c49c501e5388144c75f617460adabf8464946dd854605bf6cebb0b"
+    }
+  }
+}

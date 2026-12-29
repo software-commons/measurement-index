@@ -1,5 +1,5 @@
 {
-  "comparison": "Match population, sampling and inclusion rules, p, rank estimator, endpoint and tie conventions. Require order-preserving conversion.",
+  "comparison": "Match population, sampling and inclusion rules, p, rank estimator, endpoint and tie conventions. Require a strictly increasing conversion preserving the quantity and permitted scale.",
   "direction": "Larger means a higher selected coordinate at the given probability.",
   "evidence": [
     {
@@ -25,6 +25,38 @@
         "sha256": "ceef9dc4e77e624f6a313e45fe53c4b471a56eb3ccb9f200c9cdba9a921c1d9a"
       },
       "use": "Distinguish target from source materials"
+    },
+    {
+      "claim": {
+        "id": "rank-ties",
+        "revision": 2,
+        "sha256": "6be33cdbc6c9eafe279b8ac16e8ffa537410e328e8ad0769d4fa8e08876fa183"
+      },
+      "use": "Distinguish order rank from cumulative count when observations tie"
+    },
+    {
+      "claim": {
+        "id": "rank-pooling",
+        "revision": 2,
+        "sha256": "3275daf7a916c847f8e32106af85524695740390300a5c665492302be43828f4"
+      },
+      "use": "Reject recovery of pooled quantiles from group sizes and quantiles alone"
+    },
+    {
+      "claim": {
+        "id": "rank-tail",
+        "revision": 2,
+        "sha256": "3040fe9ae0f745e3fcc71410d80a0171b1089bfaafc4e1efc28c6ee2b7cbed67"
+      },
+      "use": "Check estimator sensitivity at an interior high percentile"
+    },
+    {
+      "claim": {
+        "id": "rank-recoding",
+        "revision": 2,
+        "sha256": "7a4da5d518074f2132265d420f0753e57a61a6c434b77530f4113bc42adbb978"
+      },
+      "use": "Preserve the selected rank under strictly increasing recoding"
     }
   ],
   "id": "empirical-quantile",
@@ -45,7 +77,7 @@
   },
   "profile": "measurement/definition/1",
   "requires": "Require complete membership, unique IDs, valid probability and a justified common order.",
-  "revision": 1,
+  "revision": 2,
   "scale": "inherited interval or ratio",
   "scope": "Order statistic at a declared probability for an enumerated sample."
 }
