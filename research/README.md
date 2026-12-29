@@ -490,3 +490,8 @@ The 30 developer controls retain independent class predictions only.
 Their observed locations remain distinct from suggested inspection
 locations. Replay the [additional challenges](diagnostic-review.md)
 separately from the 136 controls. Neither set authorizes an operation.
+
+The [coordinate assessment](coordinate-assessment.md) covers 84 controls
+and separates calculation from specialist descriptor inspection.
+Expected assessment SHA-256
+`efd0663b76bdc96c425ec0e05cc33d3146bc298e29c31cd102f4f4736889c226`.
