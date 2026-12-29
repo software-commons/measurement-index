@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_201a03a6f0844c43bdcb8c3d9fc1b184",
+      "dependency": {
+        "id": "scale-ordinal-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://archive.dimacs.rutgers.edu/People/Staff/froberts/MeaningfulnessOfOptSolnsSchedulingOperResVol46-1998.pdf",
+      "retrieved_at": "2026-12-29T00:35:27Z",
+      "source": {
+        "id": "mahadev-1998",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scale-ordinal-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The Rutgers DIMACS copy matches the byline, scheduling topic and Operations Research volume 46 supplement imprint at S120. The running headings and continuous text across S124 and S125 link the convention to Example 1. S122 explains strict increase via hardness ranks. The conditional convention across S124 and S125 explicitly specifies positive real inputs and outputs. The following remark compares transformations of weights and could suggest a weaker finite test. It does not change what the preceding convention says."
+    }
+  ],
+  "challenge": {
+    "method": "Tested strictness, positive range and the possible finite-weight reading using max(x,4), x squared and x-2 on 1, 3, 4, 5. Checked the subsequent S125 remark and searched the DOI with corrections, erratum and retraction.",
+    "results": "The maximum ties 3 and 4 at 4. Squaring gives 1, 9, 16, 25 and increases strictly for positive inputs. Subtracting two preserves order and positivity on 3, 4, 5 but takes 1 to -1. The latter challenges the broad reading of the remark while leaving the reported convention intact. The search surfaced no correction to these passages.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "scale-ordinal",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "8f3fa9a5ed397e54222a24a644659f53b75df8d0fb225927cf9bb0d0ab0780ef",
+  "conclusion": "supported",
+  "id": "scale-ordinal-review",
+  "kind": "verification",
+  "limitations": [
+    "The comparison on S125 is problematic if read as an assertion about the identical affine formula everywhere. This assessment establishes neither an extension result nor the scheduling conclusions.",
+    "The scan has OCR noise in symbols. The prose gives the conditions directly. Original bytes were unavailable through the web text view."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The report accurately identifies both the general order criterion and the stronger domain condition in the specified passage. The authors' subsequent use of the convention is a separate question.",
+  "revision": 2,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:36:30Z",
+    "execution": "01a2bf38-b671-7b73-8878-b8960d2e18b9",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:34:54Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scale-conditions-review.jsonl",
+      "sha256": "be8f4046d2069c8edb45b1fd979e14f1653e8a0a30b30cf033c327756d09ad67"
+    }
+  }
+}

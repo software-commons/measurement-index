@@ -13,3 +13,5 @@ scale-ordinal|1|03 05 gap/1 search/invariance|Challenged scope of ordered recodi
 scale-ratio|1|03 05 search/invariance|Positive multiplicative changes of representation
 scale-meaningfulness|1|03 05 14 search/invariance|Truth of a conclusion under admissible transformations
 scale-method-choice|1|03 05 07 search/scale|Limit on automatic statistical method selection
+scale-interval|2|03 05 search/invariance|Distinguish a general affine map from a change that keeps the specified weights positive
+scale-ordinal|2|03 05 gap/1 search/invariance|Distinguish an order embedding from positivity on the stated domain

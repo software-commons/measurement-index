@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_21c54093189a4d1a86193fda7e459ad7",
+      "dependency": {
+        "id": "scale-interval-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://archive.dimacs.rutgers.edu/People/Staff/froberts/MeaningfulnessOfOptSolnsSchedulingOperResVol46-1998.pdf",
+      "retrieved_at": "2026-12-29T00:33:39Z",
+      "source": {
+        "id": "mahadev-1998",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scale-interval-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The author archive at DIMACS supplies the article and matching printed pages. Prose and page order agree despite damaged formula glyphs. S122 allows positive slope with a free intercept. The convention on S124 narrows that family for the weights in the application. Translating weights 2 and 4 by minus one works there, but translating by minus two would put the smaller weight at zero."
+    }
+  ],
+  "claim": {
+    "id": "scale-interval",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d85a6f1dda54c32ccbafbc8247b9ee2f76a21e5ed1fa9f798c7e1073de8bc90e",
+  "conclusion": "supported",
+  "id": "scale-interval-research",
+  "kind": "verification",
+  "limitations": [
+    "Attribution to the stated passages only. No endorsement of an unrestricted ordering between transformation families.",
+    "Web text inspection. Original PDF bytes unavailable through this reader."
+  ],
+  "phase": "research",
+  "reasoning": "S122 allows positive slope with a free intercept. The convention on S124 narrows that family for the weights in the application. Translating weights 2 and 4 by minus one works there, but translating by minus two would put the smaller weight at zero. The later remark compares admissible changes of weights. It does not justify inferring positivity on the whole domain by testing finitely many inputs.",
+  "revision": 2,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:34:14Z",
+    "execution": "01a2bf37-4a64-7a43-b049-d628de60b011",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:33:33Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scale-conditions-research.jsonl",
+      "sha256": "34f2887f7826756fbe8f278d05ac6325d907496408f9bf1e42ab4e057c8a90b2"
+    }
+  }
+}

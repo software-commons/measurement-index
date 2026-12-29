@@ -7,6 +7,14 @@ from research.coverage import coverage, ROOT
 
 
 class Coverage(unittest.TestCase):
+    def test_corrected_scales_are_separate_revisions(self):
+        mapped = coverage()["03"]["claim_links"]
+        for topic in ("interval", "ordinal"):
+            links = {r["revision"]: r for r in mapped if r["id"] == "scale-" + topic}
+            self.assertEqual(links[1]["evidence"], "superseded")
+            self.assertNotEqual(links[1]["sha256"], links[2]["sha256"])
+            self.assertEqual(links[2]["verification"], "independently-reviewed")
+
     def test_links_never_approve(self):
         inventory = coverage()
         links = inventory["03"]["claim_links"]

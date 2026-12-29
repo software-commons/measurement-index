@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_201a03a6f0844c43bdcb8c3d9fc1b184",
+      "dependency": {
+        "id": "scale-interval-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://archive.dimacs.rutgers.edu/People/Staff/froberts/MeaningfulnessOfOptSolnsSchedulingOperResVol46-1998.pdf",
+      "retrieved_at": "2026-12-29T00:35:27Z",
+      "source": {
+        "id": "mahadev-1998",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scale-interval-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The Rutgers DIMACS copy matches the byline, scheduling topic and Operations Research volume 46 supplement imprint at S120. The running headings and continuous text across S124 and S125 link the convention to Example 1. S122 permits positive multiplication and a shift of either sign. S124 expressly narrows that family for positive scales by testing every transformed earliness and tardiness weight. The later comparison with ordinal changes retains this weight test."
+    }
+  ],
+  "challenge": {
+    "method": "Evaluated x-2, x-3 and 8-x at weights 3, 4, 5 and checked the smaller positive input 1. Checked the subsequent S125 remark and searched the DOI with corrections, erratum and retraction.",
+    "results": "The first shift yields 1, 2, 3 but sends 1 to -1. The second produces a zero weight. The last gives positive weights 5, 4, 3 but reverses order and violates the slope requirement. The distinction survives the later comparison. The search surfaced no correction to these passages.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "scale-interval",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d85a6f1dda54c32ccbafbc8247b9ee2f76a21e5ed1fa9f798c7e1073de8bc90e",
+  "conclusion": "supported",
+  "id": "scale-interval-review",
+  "kind": "verification",
+  "limitations": [
+    "The S125 comparison does not warrant treating every allowed affine formula as positive everywhere on the positive half-line.",
+    "The scan has OCR noise in symbols. The prose gives the conditions directly. Original bytes were unavailable through the web text view."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The authors distinguish changing the origin in general from choosing an origin that preserves strict positivity for this instance. Both parts of the report follow from those explicit conditions.",
+  "revision": 2,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:36:30Z",
+    "execution": "01a2bf38-b671-7b73-8878-b8960d2e18b9",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:34:54Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scale-conditions-review.jsonl",
+      "sha256": "be8f4046d2069c8edb45b1fd979e14f1653e8a0a30b30cf033c327756d09ad67"
+    }
+  }
+}

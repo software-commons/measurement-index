@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Declared scale change (development)",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "measurement/scale-change/1"
+        },
+        "scale": {
+          "enum": [
+            "ordinal",
+            "interval",
+            "ratio",
+            "absolute"
+          ]
+        },
+        "domain": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "real",
+                    "positive-real"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "positive-set"
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "rational.schema.json"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "kind",
+                "values"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "factor": {
+          "$ref": "rational.schema.json"
+        },
+        "offset": {
+          "$ref": "rational.schema.json"
+        }
+      },
+      "required": [
+        "profile",
+        "scale",
+        "domain",
+        "factor",
+        "offset"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "measurement/scale-change/1"
+        },
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "map": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "scale": {
+          "enum": [
+            "nominal",
+            "ordinal",
+            "cyclic"
+          ]
+        }
+      },
+      "required": [
+        "profile",
+        "source",
+        "target",
+        "map",
+        "scale"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "const": "measurement/scale-change/1"
+        },
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "target": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "map": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "scale": {
+          "const": "partial"
+        },
+        "source_order": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "uniqueItems": true
+        },
+        "target_order": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "profile",
+        "source",
+        "target",
+        "map",
+        "scale",
+        "source_order",
+        "target_order"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

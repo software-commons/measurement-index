@@ -1,0 +1,35 @@
+{
+  "kind": "disposition",
+  "id": "scale-interval",
+  "revision": 2,
+  "replaces": {
+    "kind": "disposition",
+    "id": "scale-interval",
+    "revision": 1
+  },
+  "target": {
+    "kind": "claim",
+    "id": "scale-interval",
+    "revision": 1
+  },
+  "successor": {
+    "kind": "claim",
+    "id": "scale-interval",
+    "revision": 2
+  },
+  "evidence": "superseded",
+  "verification": "independently-reviewed",
+  "recorded": "2026-12-29T00:37:21Z",
+  "reason": "Revision 1 remains unsuitable because its scope omitted the condition on weights. The independently reassessed successor explicitly binds both passages.",
+  "finding": "ambiguous",
+  "research": {
+    "kind": "verification",
+    "id": "scale-interval-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "scale-interval-review",
+    "revision": 1
+  }
+}
