@@ -1,5 +1,8 @@
 # Measurement research
 
+The [candidate input manifest](candidate-inputs.md) accounts for each
+claim revision and traces proposed uses to the underlying evidence.
+
 Start with the [combined operation review](operation-reconciliation.md)
 to trace every proposal back to its exact control and evidence records.
 It includes a separate check of disputed inputs and the limits of each
