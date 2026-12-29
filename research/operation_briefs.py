@@ -22,15 +22,50 @@ from . import scalar_grants
 from . import specialist_controls as specialist
 from . import trace_controls as trace
 from .coverage import coverage
-from .ledger import ROOT, BRANCHES
+from .ledger import ROOT, BRANCHES, rows
 from .review_basis import inventory
 
 ORACLE = "da32005194afffa6800b1605fd8e7fc12c7454029cee0d0d7500e1bb814d3eaa"
+STATIC = "6dc0e159b989174c075464091e2269e3c90176696a53b3756d65df95c5e51d83"
+STATIC_REVIEW = "beead706ad34d977a9bf097f59440831f3a477eb9ae0573335ae8cd608452d20"
 SCALAR_GRANTS = "6494c54e05464a6635ddbe646e36eddc44190e2a99c52c57c41774d4aca75baf"
 MIXED_GRANTS = "8511afe73c80aa52a14f2f2cbd3917c6e5b36216ab7ba5faf786695044dfa8cd"
 ADVERSE = "2b95fe1f8f84c456408a84bb0c39bc70c376ad389e19c62ee9c529db982ba7ab"
 POLICY = "efaa64cf272f219f03ea78433f0db3d05182d8a3"
 SCOPED = dict(history=history, order=order, mapping=mapping, bounds=bounds, binding=binding)
+
+
+def static_review(report):
+    name = "scalar-static-pins.psv"
+    if (sha256((ROOT / name).read_bytes()).hexdigest() != STATIC or
+            sha256((ROOT / "scalar-static-review.md").read_bytes()).hexdigest() != STATIC_REVIEW):
+        raise ValueError("changed static scalar review")
+    pending = {p + "/" + op: b for op in scalar.SCOPE
+               for p, b in (("arity", "malformed"), ("type", "unsupported"))}
+    pins = {}
+    for row in rows(ROOT, name, "id branch sha256"):
+        if pending.pop(row["id"], None) != row["branch"]:
+            raise ValueError("unexpected static scalar review")
+        pins[row["id"]] = row["sha256"]
+    if pending:
+        raise ValueError("missing static scalar review")
+    result = {}
+    for row in report["controls"]:
+        k = row["id"]
+        if "/" not in k:
+            continue
+        pin = sha256(scalar.wire(row)).hexdigest()
+        if pins.pop(k, None) != pin:
+            raise ValueError("changed static scalar replay")
+        arity = k.startswith("arity/")
+        result[k] = dict(row_sha256=pin, review="research/scalar-static-review.md",
+                         predicted_class="DataError" if arity else "UnsupportedOperation",
+                         predicted_path="/result/args" if arity else "/result/args/0/type",
+                         observed_path=row["actual"]["message"].split(":", 1)[0],
+                         agreement="class-only", release_decision=None)
+    if pins:
+        raise ValueError("missing static scalar replay")
+    return result
 
 
 def checked_scalar(report):
@@ -83,10 +118,13 @@ def report():
             brief["conflicts"].append(control)
         else:
             brief["branches"][branch]["controls"].append(control)
+    replay = static_review(scalar_run)
     for op, branch, key, origin, matched in checked_scalar(scalar_run):
         brief = briefs[op]
         brief["profile"] = "research/scalar-review.md"
         control = dict(id=key, origin=origin, matched=matched)
+        if origin == "developer":
+            control["independent_replay"] = replay[key]
         if branch == "conflict":
             brief["conflicts"].append(control)
         else:
@@ -216,6 +254,7 @@ def report():
                   "research/diff-requests.psv", "research/diff-results.psv"])
     files.extend(["research/trace-requests.psv", "research/trace-results.psv"])
     files.extend(["research/binding-requests.psv", "research/binding-results.psv"])
+    files.extend(["research/scalar-static-review.md", "research/scalar-static-pins.psv"])
     files.extend(["research/adverse_controls.py", "research/challenge-oracle.md",
                   "research/challenge-oracle.psv"])
     files.extend(scalar_grants.FILES + ["research/scalar-grant-oracle.psv",
