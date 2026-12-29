@@ -29,6 +29,8 @@ finding and independent retest of the corrected replay.
 
 The [scalar dossiers](scalar-dossiers.md) distinguish numerical results,
 the limits of recoding and separate host responsibilities.
+The [independent scalar review](scalar-dossier-review.md) records
+recalculated traces and the exact limits of that assessment.
 The [operation briefs](operation-briefs.md) reconcile development controls
 with the open ledger. The [sample dossiers](sample-dossiers.md) connect
 eight operations to an independent trace reconstruction and proposed
