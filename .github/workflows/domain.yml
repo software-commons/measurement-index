@@ -74,4 +74,9 @@ jobs:
           python -I -B research/elapsed-verify.py "$out/1.zip" "$out/1.rows.json" > "$out/elapsed-review"
           grep -Fx 'table 16 historical 6 report 3d8b7750c72dfcccae6c1791bcb95c378ec5f7ba4cf6fd4ce709c9884213b876' "$out/elapsed-review"
           grep -Fx 'probes 19 d9060d84e1ec16ec6ffaefe1fa1fa245611b1c5275cd74b4d2f23abbc9ffb823' "$out/elapsed-review"
+          python -I -B research/finite-verify.py "$out/1.zip" "$out/1.rows.json" > "$out/finite-review"
+          grep -Fx 'cases 32 uses 31 report 00860f59daeea37235dcbe2bf93c65ed2167bb7b74e7c0c89510ece0c114c61d' "$out/finite-review"
+          grep -Fx 'probes 69 58df7692b40096029bd137e2c17512ba43948ed5c2bc4ba8b40541f8361895f6' "$out/finite-review"
+          python -B -m research.dispositions "$out/1.rows.json" > "$out/dispositions.json"
+          echo "7340ffd997f10e20819af5cf59a79e61d49313efd2f18015a5c8370ba08496a7  $out/dispositions.json" | sha256sum -c -
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"

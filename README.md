@@ -16,6 +16,10 @@ Use the [strict design adapter](docs/reference-design.md) to check
 conditional agreement under the current reference rules.
 The [elapsed duration example](docs/elapsed.md) combines typed clock
 conversions with evidence checks for complete and censored readings.
+The [finite reference reader](docs/finite-references.md) covers counts,
+proportions, exposure rates, means, quantiles and ordered judgments.
+The [investigation decisions](research/dispositions.md) record the
+applicable restrictions and remaining work.
 
 Start with the [investigation charter](research/charter.md) and the [independent discovery questions](research/reconciliation.md). For a working synthetic demonstration see the [offline comparison probe](docs/probe.md).
 
