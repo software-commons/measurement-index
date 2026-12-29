@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "disposition": {
+          "const": "allocated"
+        },
+        "entity": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "origin": {
+          "additionalProperties": false,
+          "properties": {
+            "commit": {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "selector": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "commit",
+            "path",
+            "selector",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "owner": {
+          "const": "software-commons/measurement-index"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "record": {
+          "const": "candidates"
+        },
+        "revision": {
+          "const": 1
+        }
+      },
+      "required": [
+        "id",
+        "owner",
+        "revision",
+        "origin",
+        "record",
+        "disposition",
+        "entity",
+        "reason"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "claims": {
+          "items": {
+            "pattern": "^sces/records/claim/[a-z][a-z0-9-]*--[1-9][0-9]*[.]json$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "theory",
+            "operation",
+            "reference",
+            "specification"
+          ]
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "lead": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "origin": {
+          "additionalProperties": false,
+          "properties": {
+            "commit": {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            "path": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "selector": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "commit",
+            "path",
+            "selector",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "owner": {
+          "const": "software-commons/measurement-index"
+        },
+        "predecessors": {
+          "maxItems": 0,
+          "type": "array"
+        },
+        "record": {
+          "const": "entities"
+        },
+        "revision": {
+          "const": 1
+        }
+      },
+      "required": [
+        "id",
+        "owner",
+        "revision",
+        "origin",
+        "record",
+        "kind",
+        "lead",
+        "label",
+        "aliases",
+        "claims",
+        "predecessors"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "MI-1 initial identity allocation"
+}
