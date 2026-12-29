@@ -12,6 +12,11 @@ A rule keyed by the operation's JSON pointer names its result type and a claim i
 
 ## Accepted signatures
 
+Use one digest for each fully qualified evidence identifier and
+revision across the whole method. This includes unselected paths.
+Different revisions remain distinct. A matching digest does not
+establish applicability to another rule.
+
 | Expression | Condition and result |
 | --- | --- |
 | Level minus level | Same type yields the declared difference |

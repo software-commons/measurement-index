@@ -2,6 +2,7 @@
 
 The [operation briefs](operation-briefs.md) reconcile development controls
 with the open ledger and list the unsampled branches.
+See the [independent quantity replay and mutation retest](quantity-controls-review.md).
 
 Start with [MI-1](charter.md), the [scope boundary](boundary.md) and [independent discovery](reconciliation.md). The ledger defines the initial obligations. A vocabulary definition can inform multiple decisions. It cannot independently qualify one of them.
 

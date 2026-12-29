@@ -110,6 +110,7 @@ class Method:
         self.static = Arithmetic()
         self.output = self.infer(self.program.root)
         require(self.visited == self.rules.keys(), "/rules", "unused operation rule")
+        consistent_pins(rule["evidence"] for rule in self.rules.values())
         require(doc["output"] == self.output, "/output", "incorrect method result type")
         self.document = doc
 

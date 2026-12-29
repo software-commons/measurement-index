@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (289, 259, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (329, 299, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 228)
+        self.assertEqual(len(r["ungraded"]), 198)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 42)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 47)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -31,6 +31,41 @@ class Briefs(unittest.TestCase):
         self.assertEqual(r["briefs"]["op/add"]["branches"]["malformed"]["controls"][0]["origin"],
                          "developer")
         self.assertEqual(r["briefs"]["op/get"]["independent_answers"], 7)
+
+    def test_quantity_profiles(self):
+        from research import quantity_controls as qc
+        controls = self.receipt["quantity"]["controls"]
+        self.assertEqual(len(controls), 40)
+        for family, op in qc.OPS.items():
+            b = self.receipt["briefs"]["op/" + op]
+            self.assertEqual(b["independent_answers"], 8)
+            self.assertEqual(len(b["conflicts"]), 1)
+            for branch, item in b["branches"].items():
+                self.assertEqual(len(item["controls"]), 2 if branch == "supported" else 1)
+                for c in item["controls"]:
+                    answer = controls[c["id"]]["answer"]
+                    self.assertEqual((answer["operation"], answer["branch"]), (op, branch))
+            key = family + "7"
+            probe = deepcopy(controls["quantity-" + key])
+            actual = probe["actual"]
+            self.assertNotIn("calculation", actual["after"])
+            actual["after"]["calculation"] = actual["before"]["calculation"]
+            self.assertFalse(qc.matches(key, probe["request"], actual))
+            del actual["after"]["calculation"]
+            actual["after"]["scope_sha256"] = actual["before"]["scope_sha256"]
+            self.assertFalse(qc.matches(key, probe["request"], actual))
+            actual = dict(controls["quantity-" + key]["actual"], receipts=[])
+            self.assertFalse(qc.matches(key, probe["request"], actual))
+        probe = deepcopy(controls["quantity-P1"])
+        probe["actual"]["conversions"][0]["declared_role"] = "level"
+        self.assertFalse(qc.matches("P1", probe["request"], probe["actual"]))
+        with patch.object(qc, "ORACLE", "0"*64):
+            with self.assertRaisesRegex(ValueError, "changed quantity"):
+                qc.report()
+        for key in ("D3", "L3", "R6", "C8"):
+            probe = deepcopy(controls["quantity-" + key])
+            probe["actual"]["detail"] = "unrelated"
+            self.assertFalse(qc.matches(key, probe["request"], probe["actual"]))
 
     def test_linear_profiles(self):
         r = self.receipt
