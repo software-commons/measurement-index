@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "design-balance",
+  "revision": 1,
+  "subject": "experimental-design",
+  "predicate": "method",
+  "statement": "The handbook's definition of blocking factors specifies equal occurrence counts for each primary level with each nuisance level.",
+  "value": "balanced-occurrences",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "nist-sematech",
+    "edition": "handbook-web-20261229",
+    "language": "en",
+    "target": "balance"
+  },
+  "conditions": [
+    "Report of this handbook section only."
+  ],
+  "limitations": [
+    "No assertion of adequacy of a particular design, independence, statistical power or causal identification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Changed design scope or conflicting methodological guidance"
+    ]
+  }
+}

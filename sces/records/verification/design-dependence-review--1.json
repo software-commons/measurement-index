@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_120a8ecbcf9a4d11a177222c6a6bd639",
+      "dependency": {
+        "id": "design-dependence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5762161/",
+      "retrieved_at": "2026-12-29T01:50:12Z",
+      "source": {
+        "id": "parsons-2018",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-dependence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The PMC article matches the authors, title, January 10 publication date and eLife DOI. The cited Introduction text is present in context. The two cited Introduction paragraphs connect greater within-unit similarity to a likelihood of correlation. The neighboring independence assumption concerns different units."
+    }
+  ],
+  "challenge": {
+    "method": "Tested whether uncorrelated repeats would contradict the statement. Searched eLife for a correction or retraction by title and article number. (call_3376aeb318ac483ab32c8bc3b92741fe)",
+    "results": "The authors describe a tendency. A zero correlation in a particular population remains compatible with this wording. No applicable correction surfaced in this bounded search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "design-dependence",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2afcb52457754c3fc4fef8661cad5c6249298e1a5d92f85719f13a459b6816ad",
+  "conclusion": "supported",
+  "id": "design-dependence-review",
+  "kind": "verification",
+  "limitations": [
+    "No numerical correlation, universal dependence or model adequacy follows.",
+    "The inspected web rendering provided no original file digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The two cited Introduction paragraphs connect greater within-unit similarity to a likelihood of correlation. The neighboring independence assumption concerns different units.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:50:49Z",
+    "execution": "01a2bf7c-5914-7331-9271-28a14cc271f5",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:48:47Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/design-independent.jsonl",
+      "sha256": "7791ad095318e72b5b9153560b4d858dcb43a3e4d48f2d47094952c9123b1756"
+    }
+  }
+}

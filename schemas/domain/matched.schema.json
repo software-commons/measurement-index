@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Complete exact matched contrasts (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "design",
+    "controls",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/matched/1"
+    },
+    "design": {
+      "type": "object",
+      "required": [
+        "question",
+        "estimand",
+        "protocol",
+        "treatment",
+        "comparator",
+        "population",
+        "contrast",
+        "weights",
+        "multiplicity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/pin"
+        },
+        "estimand": {
+          "$ref": "#/$defs/pin"
+        },
+        "protocol": {
+          "$ref": "#/$defs/pin"
+        },
+        "treatment": {
+          "$ref": "#/$defs/pin"
+        },
+        "comparator": {
+          "$ref": "#/$defs/pin"
+        },
+        "population": {
+          "$ref": "#/$defs/pin"
+        },
+        "contrast": {
+          "$ref": "#/$defs/pin"
+        },
+        "weights": {
+          "$ref": "#/$defs/pin"
+        },
+        "multiplicity": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "$ref": "#/$defs/pin"
+      }
+    },
+    "rows": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 4096,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "source",
+          "pair",
+          "arm",
+          "units",
+          "controls"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "$ref": "#/$defs/pin"
+          },
+          "pair": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "arm": {
+            "enum": [
+              "treatment",
+              "comparator"
+            ]
+          },
+          "units": {
+            "type": "object",
+            "required": [
+              "assignment",
+              "sampling",
+              "observation",
+              "inference",
+              "cluster",
+              "replication",
+              "repeat",
+              "block",
+              "period"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "assignment": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "sampling": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "observation": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "inference": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "cluster": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "replication": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "repeat": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "block": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "period": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "controls": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minProperties": 1,
+            "maxProperties": 64,
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

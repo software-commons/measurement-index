@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "design-dependence-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "design-dependence",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "parsons-2018",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Introduction, paragraphs beginning However, multiple and Therefore data",
+    "modality": "descriptive"
+  }
+}

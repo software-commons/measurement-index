@@ -37,3 +37,8 @@ testing-translation|1|17 23 V search/instrument|Translation and comparability li
 testing-scorers|1|12 17 search/instrument|Training and drift controls
 testing-linking|1|14 23 search/instrument|Alternate form evidence
 testing-ranking|1|12 17 search/instrument search/judgment|Separate order consistency from exact agreement
+design-pair|1|13 M search/pair|Require a reason for pairing
+design-block|1|10 13 M search/design|Control selected nuisance variation
+design-balance|1|13 M search/design|Restrict balanced profile to stated design
+design-assignment|1|08 I search/repeat|Separate assignment and measurement
+design-dependence|1|08 I search/repeat|Challenge independence of repeated records

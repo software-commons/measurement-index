@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "design-assignment-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "design-assignment",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "parsons-2018",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Introduction, paragraph beginning Defining the experimental unit",
+    "modality": "descriptive"
+  }
+}

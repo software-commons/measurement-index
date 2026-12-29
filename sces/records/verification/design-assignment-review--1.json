@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_120a8ecbcf9a4d11a177222c6a6bd639",
+      "dependency": {
+        "id": "design-assignment-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5762161/",
+      "retrieved_at": "2026-12-29T01:50:12Z",
+      "source": {
+        "id": "parsons-2018",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-assignment-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The PMC article matches the authors, title, January 10 publication date and eLife DOI. The cited Introduction text is present in context. The Introduction defines the minimum assignable entity by both randomization and independent allocation. It credits Mead et al. for that definition."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a row measured separately but assigned only as part of a larger group. Searched eLife for a correction or retraction by title and article number. (call_3376aeb318ac483ab32c8bc3b92741fe)",
+    "results": "That row lacks independent allocation eligibility. The article distinguishes observation from assignment. No applicable correction surfaced in this bounded search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "design-assignment",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "6ec6a2e26f7d6f43eba77e63a391b10e01ddd4dc18697f76f4f6309efbbd21f1",
+  "conclusion": "supported",
+  "id": "design-assignment-review",
+  "kind": "verification",
+  "limitations": [
+    "This establishes the terminology adopted by Parsons et al. only. Priority and the underlying Mead text were outside scope.",
+    "The inspected web rendering provided no original file digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The Introduction defines the minimum assignable entity by both randomization and independent allocation. It credits Mead et al. for that definition.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:50:49Z",
+    "execution": "01a2bf7c-5914-7331-9271-28a14cc271f5",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:48:47Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/design-independent.jsonl",
+      "sha256": "7791ad095318e72b5b9153560b4d858dcb43a3e4d48f2d47094952c9123b1756"
+    }
+  }
+}

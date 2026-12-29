@@ -22,3 +22,4 @@ Run `python -B -m research.coverage` after the official registry validation to a
 - [Finite sample summaries](discovery/summaries.md)
 - [State, lineage and comparability](discovery/lineage.md)
 - [Instruments and judgment](discovery/instruments.md)
+- [Experimental design](discovery/design.md)

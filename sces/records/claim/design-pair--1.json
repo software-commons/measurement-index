@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "design-pair",
+  "revision": 1,
+  "subject": "experimental-design",
+  "predicate": "method",
+  "statement": "The handbook defines pairing through natural correspondence of observations across two random samples.",
+  "value": "natural-correspondence",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "nist-sematech",
+    "edition": "handbook-web-20261229",
+    "language": "en",
+    "target": "pair"
+  },
+  "conditions": [
+    "Report of this handbook section only."
+  ],
+  "limitations": [
+    "No assertion of adequacy of a particular design, independence, statistical power or causal identification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Changed design scope or conflicting methodological guidance"
+    ]
+  }
+}

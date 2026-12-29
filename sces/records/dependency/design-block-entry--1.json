@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "design-block-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "design-block",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-block",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "5.3.3.2, Blocking used for nuisance factors that can be controlled",
+    "modality": "descriptive"
+  }
+}

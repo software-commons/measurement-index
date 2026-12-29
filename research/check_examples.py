@@ -12,6 +12,7 @@ from measurement.covariance import propagate, PROFILE as COVARIANCE
 from measurement.sample import summarize, PROFILE as SAMPLE
 from measurement.method import PROFILE, derive
 from measurement.units import PROFILE as UNITS
+from research.matched_example import example as matched_example
 
 
 def check(root):
@@ -59,6 +60,7 @@ def check(root):
         resolver = RefResolver(uri, resources[uri], store=resources,
                                handlers={scheme: offline for scheme in ("https", "http", "file")})
         Draft202012Validator(resources[uri], resolver=resolver).validate(example)
+    validate("matched", matched_example())
     validate("unit-system", system)
     validate("quantity-method", method)
     axis = {"elapsed": "s"}
