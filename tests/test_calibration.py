@@ -85,6 +85,9 @@ class Calibration(unittest.TestCase):
         path = "/links/right/parents/standard"
         result = self.run_check(self.approve())
         self.assertEqual(result["decisive_intervals"], [path])
+        host = self.approve()
+        host[result["bindings"]["/fitness"]] = "conflicting"
+        self.assertEqual(self.run_check(host)["use"], "excluded")
         for premise in result["interval_premises"][path]:
             host = self.approve()
             host[result["bindings"][premise]] = "conflicting"
