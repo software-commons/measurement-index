@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (329, 299, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (361, 331, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 198)
+        self.assertEqual(len(r["ungraded"]), 174)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 47)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 51)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -31,6 +31,48 @@ class Briefs(unittest.TestCase):
         self.assertEqual(r["briefs"]["op/add"]["branches"]["malformed"]["controls"][0]["origin"],
                          "developer")
         self.assertEqual(r["briefs"]["op/get"]["independent_answers"], 7)
+
+    def test_membership_profiles(self):
+        from research import membership_controls as mc
+        controls = self.receipt["membership"]["controls"]
+        self.assertEqual(len(controls), 32)
+        for f, op in mc.OPS.items():
+            b = self.receipt["briefs"]["op/" + op]
+            self.assertEqual(b["independent_answers"], 8)
+            for i, branch in enumerate(mc.BRANCHES, 1):
+                key = f + str(i)
+                label = "membership-" + key
+                cases = b["conflicts"] if i == 8 else b["branches"][branch]["controls"]
+                self.assertIn(label, [c["id"] for c in cases])
+                row = controls[label]
+                actual = deepcopy(row["actual"])
+                if i == 7:
+                    self.assertEqual(row["request"], mc.request(f + "1"))
+                    for stage in ("after", "crossed"):
+                        actual[stage]["scope_sha256"] = actual["start"]["scope_sha256"]
+                elif i == 4:
+                    actual["proportions"]["rate"]["value"] = {"numerator": "0", "denominator": "1"}
+                elif i <= 2:
+                    actual["observed_opportunities"] = 3
+                else:
+                    actual["detail"] = "unrelated"
+                self.assertFalse(mc.matches(key, row["request"], actual), key)
+        with patch.object(mc, "ORACLE", "0"*64):
+            with self.assertRaisesRegex(ValueError, "changed membership"):
+                mc.report()
+
+    def test_membership_typed_counts_and_withheld_envelope(self):
+        from research import membership_controls as mc
+        controls = self.receipt["membership"]["controls"]
+        row = deepcopy(controls["membership-I1"])
+        row["actual"]["proportions"]["rate"]["included_counts"][0] = True
+        self.assertFalse(mc.matches("I1", row["request"], row["actual"]))
+        row = deepcopy(controls["membership-I7"])
+        candidate = row["actual"]
+        self.assertFalse(mc.matches("I7", row["request"], dict(candidate, value=42)))
+        for stage in ("crossed", "after"):
+            candidate[stage]["result"] = 42
+        self.assertFalse(mc.matches("I7", row["request"], candidate))
 
     def test_quantity_profiles(self):
         from research import quantity_controls as qc

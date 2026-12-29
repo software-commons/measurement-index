@@ -1,0 +1,33 @@
+id|operation|branch|scenario|expected|why
+U1|union|supported|A=ab B=bc|abc 3/4|Count b once
+U2|union|supported|A=a?b B=bc|abc 3/4|B resolves pending b in the union
+U3|union|counterexample|U1 with denominator C=bcd|DataError|Equal counts hide a outside C
+U4|union|missing|A=a?bc B=b?d|ab?cd counts 2,4 pending 2 insufficient support without fraction|Only c and d lack a definite inclusion among possible members
+U5|union|malformed|U1 omit rule from result declaration|DataError|The rule is mandatory
+U6|union|unsupported|U1 change profile to measurement/population/99|UnsupportedOperation|Unknown profile has no applicable interpretation
+U7|union|unauthorized|Replay U1 with frame changed from F to G under original grant|withhold calculation|The changed input falls outside the approved scope
+U8|union|conflict|U1 add a to pending in A while keeping it included|DataError|One opportunity cannot occupy two parts of a predicate
+I1|intersection|supported|A=ab B=bc|b 1/4|Only b occurs in both
+I2|intersection|supported|A=a?c B=b|- 0/4|B excludes both possible members of A
+I3|intersection|counterexample|I1 with denominator C=a|DataError|Equal counts hide b outside C
+I4|intersection|missing|A=ab?c B=a?bd|a?b counts 1,4 pending 1 insufficient support without fraction|B excludes c and A excludes d while b needs B
+I5|intersection|malformed|I1 omit rule from result declaration|DataError|The rule is mandatory
+I6|intersection|unsupported|I1 change profile to measurement/population/99|UnsupportedOperation|Unknown profile has no applicable interpretation
+I7|intersection|unauthorized|Replay I1 with frame changed from F to G under original grant|withhold calculation|The changed input falls outside the approved scope
+I8|intersection|conflict|I1 add a to pending in A while keeping it included|DataError|One opportunity cannot occupy two parts of a predicate
+D1|difference|supported|A=ab B=bc|a 1/4|Remove b from A and never add c
+D2|difference|supported|A=ab B=universe|- 0/4|The right operand removes every member
+D3|difference|counterexample|D1 with denominator C=b|DataError|Equal counts hide a outside C
+D4|difference|missing|A=ab?cd B=d?b|a?bc counts 1,4 pending 2 insufficient support without fraction|Possible b in B prevents definite retention and definite d in B removes possible d
+D5|difference|malformed|D1 omit rule from result declaration|DataError|The rule is mandatory
+D6|difference|unsupported|D1 change profile to measurement/population/99|UnsupportedOperation|Unknown profile has no applicable interpretation
+D7|difference|unauthorized|Replay D1 with frame changed from F to G under original grant|withhold calculation|The changed input falls outside the approved scope
+D8|difference|conflict|D1 add a to pending in A while keeping it included|DataError|One opportunity cannot occupy two parts of a predicate
+P1|partition|supported|A=ab|ab 2/4|Two distinct included opportunities
+P2|partition|supported|A=-|- 0/4|All four are explicitly excluded
+P3|partition|counterexample|P1 with denominator C=bc|DataError|Equal counts hide a outside C
+P4|partition|missing|A=ab?c|ab?c counts 2,4 pending 1 insufficient support without fraction|Pending c supplies neither a success nor a definite exclusion
+P5|partition|malformed|P1 omit rule from result declaration|DataError|The rule is mandatory
+P6|partition|unsupported|P1 change profile to measurement/population/99|UnsupportedOperation|Unknown profile has no applicable interpretation
+P7|partition|unauthorized|Replay P1 with frame changed from F to G under original grant|withhold calculation|The changed input falls outside the approved scope
+P8|partition|conflict|P1 add a to pending in A while keeping it included|DataError|One opportunity cannot occupy two parts of a predicate
