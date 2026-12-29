@@ -40,8 +40,8 @@ testing-ranking|1|12 17 search/instrument search/judgment|Separate order consist
 design-pair|1|13 M search/pair|Require a reason for pairing
 design-block|1|10 13 M search/design|Control selected nuisance variation
 design-balance|1|13 M search/design|Restrict balanced profile to stated design
-design-assignment|1|08 I search/repeat|Separate assignment and measurement
-design-dependence|1|08 I search/repeat|Challenge independence of repeated records
+design-assignment|1|08 13 I search/repeat|Separate assignment and measurement
+design-dependence|1|08 13 I search/repeat|Challenge independence of repeated records
 limits-robustness|1|08 19 C search/missing|Sensitivity to changed missing-data assumptions
 limits-alternatives|1|08 19 C search/missing|Challenge similar observed fit with different models
 limits-fixed|1|19 22 C search/censor|Separate observed events from surviving a fixed window

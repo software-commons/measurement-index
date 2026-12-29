@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact stage adherence (development)",
+  "$defs": {
+    "pin": {
+      "anyOf": [
+        {
+          "$ref": "judgment.schema.json#/$defs/pin"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "measurement/protocol/1"
+    },
+    "plan_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "plan": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "$ref": "#/$defs/pin"
+        },
+        "population": {
+          "$ref": "#/$defs/pin"
+        },
+        "eligibility": {
+          "$ref": "#/$defs/pin"
+        },
+        "exclusions": {
+          "$ref": "#/$defs/pin"
+        },
+        "assignment": {
+          "$ref": "#/$defs/pin"
+        },
+        "randomization": {
+          "$ref": "#/$defs/pin"
+        },
+        "blocking": {
+          "$ref": "#/$defs/pin"
+        },
+        "blinding": {
+          "$ref": "#/$defs/pin"
+        },
+        "response": {
+          "$ref": "#/$defs/pin"
+        },
+        "analysis": {
+          "$ref": "#/$defs/pin"
+        },
+        "deviation_policy": {
+          "$ref": "#/$defs/pin"
+        },
+        "diagnostics": {
+          "$ref": "#/$defs/pin"
+        },
+        "confirmation_plan": {
+          "$ref": "#/$defs/pin"
+        },
+        "stages": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "stage": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "unit": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "period": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "treatment": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "block": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "conditions": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "stage",
+              "unit",
+              "period",
+              "treatment",
+              "block",
+              "conditions"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "question",
+        "population",
+        "eligibility",
+        "exclusions",
+        "assignment",
+        "randomization",
+        "blocking",
+        "blinding",
+        "response",
+        "analysis",
+        "deviation_policy",
+        "diagnostics",
+        "confirmation_plan",
+        "stages"
+      ],
+      "additionalProperties": false
+    },
+    "actual": {
+      "type": "object",
+      "properties": {
+        "inventory": {
+          "$ref": "#/$defs/pin"
+        },
+        "enrollment": {
+          "$ref": "#/$defs/pin"
+        },
+        "allocation": {
+          "$ref": "#/$defs/pin"
+        },
+        "masking": {
+          "$ref": "#/$defs/pin"
+        },
+        "chronology": {
+          "$ref": "#/$defs/pin"
+        },
+        "learning": {
+          "$ref": "#/$defs/pin"
+        },
+        "carryover": {
+          "$ref": "#/$defs/pin"
+        },
+        "confounding": {
+          "$ref": "#/$defs/pin"
+        },
+        "dependence": {
+          "$ref": "#/$defs/pin"
+        },
+        "deviations": {
+          "$ref": "#/$defs/pin"
+        },
+        "selection": {
+          "$ref": "#/$defs/pin"
+        },
+        "estimability": {
+          "$ref": "#/$defs/pin"
+        },
+        "confirmation": {
+          "$ref": "#/$defs/pin"
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 4096,
+          "minItems": 0,
+          "items": {
+            "type": "object",
+            "properties": {
+              "stage": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "unit": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "period": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "treatment": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "block": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "conditions": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/pin"
+              }
+            },
+            "required": [
+              "stage",
+              "unit",
+              "period",
+              "treatment",
+              "block",
+              "conditions",
+              "source"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "inventory",
+        "enrollment",
+        "allocation",
+        "masking",
+        "chronology",
+        "learning",
+        "carryover",
+        "confounding",
+        "dependence",
+        "deviations",
+        "selection",
+        "estimability",
+        "confirmation",
+        "events"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "profile",
+    "plan_digest",
+    "plan",
+    "actual"
+  ],
+  "additionalProperties": false
+}

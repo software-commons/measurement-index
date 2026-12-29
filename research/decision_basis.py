@@ -274,6 +274,29 @@ RELIABILITY = (
     "tests/test_paired_ratings.py", "tests/test_replication.py",
 )
 
+EXPERIMENT = (
+    "research/decisions/13.md", "research/decisions/13-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "experimental", "design", "lineage", "inference", "inference-scope", "distribution",
+        "summary-pass", "calibration", "operational", "timing")),
+    "docs/matched.md", "docs/protocol.md", "research/protocol_example.py",
+    "research/matched_example.py", "research/limits_example.py",
+    "schemas/domain/protocol.schema.json", "schemas/domain/matched.schema.json",
+    "schemas/domain/judgment.schema.json", "measurement/matched.py", "measurement/protocol.py",
+    "measurement/method.py", "measurement/expression.py", "measurement/proxy.py",
+    "tests/test_matched.py", "tests/test_protocol.py",
+)
+
+EXPERIMENTAL_UNITS = (
+    "research/decisions/I.md", "research/decisions/I-review.md",
+    "research/discovery/inference-scope.md", "research/discovery/experimental.md",
+    "research/discovery/design.md", "research/discovery/lineage.md",
+    "research/discovery/survey.md", "research/discovery/sensitivity.md",
+    "measurement/experimental_units.py", "measurement/matched.py", "docs/matched.md",
+    "research/matched_example.py", "tests/test_matched.py",
+    "tests/test_experimental_units.py", "tests/test_inference.py",
+)
+
 DECISIONS = {
     "01": (REALIZATION, REALIZATION_PIN),
     "02": (TARGET, "beb6b10064521d8f2e091d84c73ff812e54a202c68c72198a48a7540012a3c92"),
@@ -285,6 +308,8 @@ DECISIONS = {
     "10": (CALIBRATION, "2450a10903819746d4e18af1344f3b576edbc8ad423da71869df693f30d0faec"),
     "11": (VALIDITY, "a884b5e5e2207d8e790276d60fd1c1d0fb943ead90a5c84609b592b582a53475"),
     "12": (RELIABILITY, "b8e247ca7806b8c12945ac7a5417872ff0dcb7d468998a9deaff7ff54b9e81cc"),
+    "13": (EXPERIMENT, "56f43ae847463a3c023fd370dd6ff314174c7718b6310943f2f97065ffd38029"),
+    "I": (EXPERIMENTAL_UNITS, "15530f49a8f840479d28790975f01768b367ed8a722ebafb1c7a004e6b6e74cb"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
     "23": (TRANSFER, "5709e46580c58b5eea7aa7caf465ae01079e39fe706d106e89b3e302538e81e0"),
     "V": (INDICATOR, "5b4eda13b930a8b9e99a70953cb71e258c90f3dad237b640b91a8e8ea671e912"),

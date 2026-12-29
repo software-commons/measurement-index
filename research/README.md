@@ -260,3 +260,14 @@ experimental effects.
 use eight premises. The [review](decisions/12-review.md) and [retest](decisions/12-addendum.md)
 exclude an ISO abstract from support. The [rating summaries](../docs/paired-ratings.md)
 are conditional on the submitted roster.
+
+**13 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** See
+the [design decision](decisions/13.md), [discovery record](discovery/experimental.md)
+and [independent challenge](decisions/13-review.md). The
+[stage check](../docs/protocol.md) and [paired comparison](../docs/matched.md)
+preserve deviations separately from established exclusions.
+
+**I closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[unit decision](decisions/I.md) and [independent review](decisions/I-review.md)
+depend on the reviewed versions of 08, 12 and 13. Reconstructing row
+partitions cannot by itself establish independence or effective sample size.
