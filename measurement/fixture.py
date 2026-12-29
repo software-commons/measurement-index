@@ -2,7 +2,9 @@
 
 from fractions import Fraction
 
-from commons_engine import DataError, Engine, UnsupportedOperation, parse
+from commons_engine import DataError, Engine, UnsupportedOperation, encode, parse
+
+from .context import match
 
 PROFILE = "synthetic/equal-context/0"
 FILE = "measurement/profile.json"
@@ -38,7 +40,7 @@ def open_fixture(path, pin, references=()):
     return engine, profile, result
 
 
-def compare(base, extension, requested, observed):
+def compare(base, extension, requested, observed, *, rule, pin, understood):
     """Compare one nonnegative integer reading with an exact target context."""
     foundation, unit, lookup = open_fixture(*base)
     owner, definition, child = open_fixture(*extension, references=(foundation,))
@@ -61,19 +63,20 @@ def compare(base, extension, requested, observed):
     check(type(observed) is int and observed >= 0, "invalid duration")
     report = {"qualification": "synthetic-only", "trace": [lookup, child, traversal],
               "requested": requested.copy(), "ticks": observed}
-    missing, different = [], []
-    for key in sorted(context):
-        pair = (context[key]["value"], requested[key])
-        check(all(x is None or (type(x) is str and x.strip()) for x in pair),
-              "invalid context label")
-        if None in pair:
-            missing.append(key)
-        elif pair[0] != pair[1]:
-            different.append(key)
-    if missing:
-        return dict(report, outcome="insufficient-evidence", missing=missing, differences=different)
-    if different:
-        return dict(report, outcome="invalid-comparison", differences=different)
+    def label(value):
+        if value is None:
+            return {"status": "unknown", "reason": "null fixture label"}
+        return value
+
+    request = {"operation": "match-summary", "use": "synthetic-probe",
+               "left": {k: label(f["value"]) for k, f in context.items()},
+               "right": {k: label(v) for k, v in requested.items()}}
+    decision = match(rule, pin, encode(request), understood=understood)
+    report["context"] = decision
+    if decision["outcome"] != "valid-comparison":
+        return dict(report, outcome=decision["outcome"],
+                    missing=sorted({gap["condition"] for gap in decision["gaps"]}),
+                    differences=decision["differences"])
     value = Fraction(observed, scale)
     return dict(report, outcome="valid-comparison", mode="direct" if scale == 1 else "converted",
                 seconds=[value.numerator, value.denominator])

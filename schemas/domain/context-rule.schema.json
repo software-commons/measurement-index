@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact context matching rule (development)",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "measurement/context-match/1"
+    },
+    "operation": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "use": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "conditions": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "meaning": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "relation": {
+            "const": "same-label"
+          },
+          "requires": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "required": [
+          "meaning",
+          "relation",
+          "requires"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "operation",
+    "use",
+    "conditions"
+  ],
+  "additionalProperties": false
+}

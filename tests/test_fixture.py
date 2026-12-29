@@ -4,10 +4,19 @@ import unittest
 from zipfile import ZipFile
 
 from commons_engine import DataError, UnsupportedOperation, digest, encode, package_bytes
-from measurement.fixture import compare, FILE, PROFILE
+from measurement.context import PROFILE as MATCH
+from measurement.fixture import compare as probe, FILE, PROFILE
 
 TARGET = {"statistic": "p95", "load": "peak", "population": "successes",
           "boundary": "client", "estimator": "nearest-rank", "protocol": "invoice-v1"}
+REQUIRED = ("statistic", "load", "population", "boundary", "estimator", "protocol")
+RULE = encode({"profile": MATCH, "operation": "match-summary", "use": "synthetic-probe",
+               "conditions": {k: {"meaning": "example/1/" + k, "relation": "same-label",
+                                  "requires": []} for k in REQUIRED}})
+
+
+def compare(*args):
+    return probe(*args, rule=RULE, pin=digest(RULE), understood={"example/1/" + k for k in REQUIRED})
 
 
 def product(directory, dataset, key, values, parent=None, **overrides):
@@ -65,6 +74,13 @@ class Offline(unittest.TestCase):
         self.assertEqual(original, self.base[0].read_bytes())
 
     def test_refusals(self):
+        incomplete = {k: v for k, v in TARGET.items() if k != "load"}
+        with self.assertRaisesRegex(DataError, "/left"):
+            compare(self.base, self.extension(facts=incomplete), incomplete, 0)
+        result = probe(self.base, self.extension(), TARGET, 125, rule=RULE, pin=digest(RULE),
+                       understood=set())
+        self.assertEqual(result["outcome"], "unsupported-interpretation")
+        self.assertNotIn("seconds", result)
         for field, value in (("statistic", "mean"), ("population", "attempts"),
                              ("boundary", "server"), ("load", None)):
             result = compare(self.base, self.extension(facts={**TARGET, field: value}), TARGET, 0)
