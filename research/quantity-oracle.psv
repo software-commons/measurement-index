@@ -1,0 +1,41 @@
+id|operation|branch|scenario|expected|why
+D1|derive|supported|Subtract levels 9 A minus 4 A|known difference 5 A|Subtract coordinates and use the declared difference type
+D2|derive|supported|Subtract levels 4 A minus 4 A|known difference 0 A|Equal points have exactly zero separation
+D3|derive|counterexample|Add levels 9 A and 4 A claiming a level|reject invalid signature|Two points cannot be added even in absolute coordinates
+D4|derive|missing|Subtract level unobserved from level 9 A|unobserved with no value|Required right operand is absent
+D5|derive|malformed|Subtract levels 9 A minus 4 A with no result rule|data error|Every operation needs a rule at its pointer
+D6|derive|unsupported|Use unknown operator futureSubtract on levels 9 A and 4 A|unsupported interpretation|Unrecognized operation has no supported semantics
+D7|derive|unauthorized|Review D1 then change right level from 4 to 3 A|withhold calculation|Approval binds original argument bytes
+D8|derive|conflict|Subtract level 4 A from a conflicting level|conflicting with no value|Left input disagreement survives subtraction
+P1|parameter|supported|Read amount x supplied as 3 B in type computed in A|known amount 6 A|Double the source value and retain the amount role
+P2|parameter|supported|Read amount x supplied as 0 B in type computed in A|known amount 0 A|Common zero survives scaling
+P3|parameter|counterexample|Declare shifted S as source for amount x and supply 3 S|reject source|An amount requires a common zero
+P4|parameter|missing|Read amount x with explicit unknown value in B|unknown with no value|A valid status stands in for the number
+P5|parameter|malformed|Read amount x with type and value 3 but omit unit B|data error|Quantity input requires a unit field
+P6|parameter|unsupported|Read amount 3 B using parameter name of 1025 ASCII x characters|unsupported due to name bound|Name exceeds 1024 UTF-8 bytes
+P7|parameter|unauthorized|Review P1 then change x from 3 to 5 B|withhold calculation|The replacement parameter bytes lack approval
+P8|parameter|conflict|Read amount x with explicit conflicting value in B|conflicting with no value|Conversion cannot resolve disagreement
+L1|literal|supported|Multiply rational literal 3/2 by amount 4 A|known amount 6 A|Three halves of four is six
+L2|literal|supported|Multiply rational literal 0 by amount 4 A|known amount 0 A|Exact scalar zero gives zero for a known operand
+L3|literal|counterexample|Add rational literal 4 to amount 4 A|reject invalid signature|The scalar has no amount type
+L4|literal|missing|Multiply rational literal 3/2 by unobserved amount in A|literal known and product unobserved with no value|The required amount is absent
+L5|literal|malformed|Multiply rational literal 3/2 carrying extra field unit A by amount 4 A|data error|The literal node reserves its fields
+L6|literal|unsupported|Multiply literal of unknown type futureScalar by amount 4 A|unsupported interpretation|Unrecognized scalar type
+L7|literal|unauthorized|Review L1 then change accompanying amount from 4 to 8 A|withhold calculation|An unchanged literal cannot extend scope to new arguments
+L8|literal|conflict|Multiply rational literal 0 by conflicting amount in A|literal known and product conflicting with no value|Arithmetic propagates absence even at zero
+R1|dependency|supported|Define d as amount x of 3 A plus itself and add d to d|known amount 12 A with two evaluations of d|Each visit independently returns six
+R2|dependency|supported|Chain 31 definition references from result to amount x of 2 A|known amount 2 A at depth 32|31 references and terminal parameter fit the inclusive limit
+R3|dependency|counterexample|Use d defined as a reference to itself in the false branch of if true then x else d with x of 2 A|reject cycle|Static expansion checks both branches
+R4|dependency|missing|Define d as unobserved amount x in A and return d|unobserved with no value|The referenced parameter supplies the gap
+R5|dependency|malformed|Return dependency d with extra field unit A where d names amount x of 2 A|data error|Dependency nodes prohibit extra fields
+R6|dependency|unsupported|Chain 32 definition references from result to amount x of 2 A|unsupported due to depth bound|Terminal parameter would be at depth 33
+R7|dependency|unauthorized|Review R1 then change x from 3 to 4 A|withhold calculation|Approval excludes changed inputs to a local definition
+R8|dependency|conflict|Define d as conflicting amount x in A and return d|conflicting with no value|A reference preserves its target gap
+C1|convert|supported|Convert level 3 A to S|known level 11 S|Twice three plus five
+C2|convert|supported|Convert difference 0 A to S|known difference 0 S|The shift cancels between endpoints
+C3|convert|counterexample|Convert level 3 A to K of equal dimension but distinct kind|incompatible with no value|Equal dimensions cannot establish kind
+C4|convert|missing|Convert level 3 A to disconnected compatible U|insufficient evidence with no value|There is no path
+C5|convert|malformed|Replace A to S factor by zero then convert level 3 A to S|reject invalid table|Zero slope has no inverse
+C6|convert|unsupported|Rename S throughout to 1025 ASCII s characters then convert level 3 A to that unit|unsupported due to identifier bound|Unit name exceeds 1024 UTF-8 bytes
+C7|convert|unauthorized|Review C1 via level parameter in A computed in S then change input to 4 A|withhold calculation|The reviewed conversion belongs to the original argument scope
+C8|convert|conflict|Add edge B to S mapping x to 4x+6 then convert level 3 A to S|reject inconsistent table|Via A the B to S map is 4x+5

@@ -1,0 +1,14 @@
+# Synthetic quantity answers
+
+Prepared 2026-12-29T09:51:07Z UTC for Measurement Index commit 4968b92b1b3c35e17925ccf92f436571ad8b93f3. I read local AGENTS.md and docs/governance.md, the SCES Evidence Standard and Codex Research Protocol at ab26f278422772f2d9e5d4dd016407d14372a710 and the four design documents below. I used no implementation, previous fixtures or observed results.
+
+## Conventions and derivations
+
+Each row starts fresh. Assume matching pins, legal scalar syntax, complete method rules, ordinary budgets and all declarations except where varied. Use exact reduced rationals, integer denominators of one for whole numbers and explicit gap objects with the indicated status and reason "pending" or "disagreement" for conflict. A gap keeps its reason and originating pointer. Row 2 of each group is the supported boundary.
+
+- docs/quantity-methods.md, Type contract and Accepted signatures. Declare a level, its difference and a separate amount computed in A unless specified. D subtracts like points to yield their difference. P uses the source declared by the method, with the amount retaining its role even when evaluated by the level conversion equation. L uses a unit factor of one for scalar multiplication. Multiplying four by three halves gives twelve halves. A literal stays a scalar even when the other operand has a gap.
+- docs/expressions.md, Static rules and Evaluation. R uses local definitions. The two expansions of d in R1 each add three to three under the same definition rule. A chain of n distinct definitions begins with a reference at depth one and ends with a parameter at depth n+1. The skipped branch in R3 still participates in cycle detection.
+- docs/units.md, Unit graph and Execution limits and diagnostics. A, B and U are absolute. S is shifted. All four share a basis, kind and one-axis dimension. K changes only kind relative to A. Ordered edges map B to A by doubling, then A to S by doubling and adding five. U and K are isolated. Hence B to S has slope four and intercept five. Differences use slope only. C tests the converter directly except C7. Inconsistent graph data differs from an input marked conflicting.
+- docs/quantity-access.md, Contract. For each unauthorized row separately, start with a valid synthetic reviewed_derive decision for that member's stated original method and arguments. Keep the same use, decision, receipts, time, evidence and all other scope members fixed. Substitute only the stated input under the old grant. Each new argument digest invalidates that scope. No arithmetic primitive independently asserts admission.
+
+These are prospective answers in words, with hypothetical trust premises. No implementation conformance, scientific truth, real approval, release qualification, campaign or holdout result follows. Diagnostic wording and wire encoding are outside this exercise.
