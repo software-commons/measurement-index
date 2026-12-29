@@ -1,7 +1,6 @@
 """Explicit synthetic cases for typed calculation, conversion and scope substitution."""
 
 from dataclasses import replace
-from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -10,15 +9,13 @@ from measurement.expression import PROFILE as PROGRAM_TYPE
 from measurement.method import PROFILE, derive
 from measurement.quantity_access import PROFILE as ACCESS, reviewed_derive
 from measurement.units import PROFILE as UNITS, UnitSystem
-from .ledger import ROOT, rows
+from .series import BRANCHES, replay
 from .limits_example import pin, q
 from .product_example import (COMPUTATIONS, SEMANTICS, PROGRAM, SYSTEM, entry, example,
                               external, project, write)
 
 ORACLE = "e204c3b9d15b555f9b1632915890e5129131999f4b7e364125bf448ab15d4098"
 OPS = dict(D="derive", P="parameter", L="literal", R="dependency", C="convert")
-BRANCHES = ("supported", "supported", "counterexample", "missing", "malformed",
-            "unsupported", "unauthorized", "conflict")
 REPLAY = "2026-01-01T10:00:00Z"
 
 
@@ -259,20 +256,4 @@ def matches(k, case, result):
 
 
 def report():
-    if sha256((ROOT / "quantity-oracle.psv").read_bytes()).hexdigest() != ORACLE:
-        raise ValueError("changed quantity answer sheet")
-    controls = {}
-    expected = {f + str(i): (op, branch) for f, op in OPS.items()
-                for i, branch in enumerate(BRANCHES, 1)}
-    for row in rows(ROOT, "quantity-oracle.psv", "id operation branch scenario expected why"):
-        k = row["id"]
-        if expected.pop(k, None) != (row["operation"], row["branch"]):
-            raise ValueError("unexpected quantity case")
-        case = request(k)
-        actual = execute(k, case)
-        controls["quantity-" + k] = dict(answer=row, request=case, actual=actual,
-                                         matched=matches(k, case, actual))
-    if expected:
-        raise ValueError("missing quantity case")
-    return dict(tested=len(controls), failed=sum(not c["matched"] for c in controls.values()),
-                controls=controls)
+    return replay("quantity", ORACLE, OPS, request, execute, matches)

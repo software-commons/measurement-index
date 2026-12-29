@@ -129,7 +129,7 @@ def report():
     if tested != sum(r["tested"] for r in runs) or len(failed) != sum(r["failed"] for r in runs):
         raise ValueError("unreconciled case counts")
     files = ["research/" + name for name in (
-        "operation_briefs.py", "operations.psv", "ledger.py", "coverage.py", "claim-links.psv",
+        "operation_briefs.py", "series.py", "operations.psv", "ledger.py", "coverage.py", "claim-links.psv",
         "charter.md", "common_controls.py", "common_cases.py", "common_example.py",
         "common-answers.json", "common-review.md", "scalar-review.md", "packet.py", "review_basis.py",
         "sample_controls.py", "sample-oracle.psv", "sample-review.md",

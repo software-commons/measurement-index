@@ -32,6 +32,15 @@ class Briefs(unittest.TestCase):
                          "developer")
         self.assertEqual(r["briefs"]["op/get"]["independent_answers"], 7)
 
+    def test_sheet_must_be_complete_before_replay(self):
+        from research import membership_controls as mc
+        answers = [row["answer"] for row in self.receipt["membership"]["controls"].values()]
+        for sheet in (answers[:-1], answers + answers[:1], [dict(answers[0], branch="missing"), *answers[1:]]):
+            with patch("research.series.rows", return_value=sheet), patch.object(mc, "execute") as execute:
+                with self.assertRaisesRegex(ValueError, "(missing|unexpected) membership case"):
+                    mc.report()
+                execute.assert_not_called()
+
     def test_membership_profiles(self):
         from research import membership_controls as mc
         controls = self.receipt["membership"]["controls"]
