@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "timing-events",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "timing-events",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent gap analysis finds equality exactly when first and final gaps agree. The order constraint alone leaves both alternatives possible.",
+  "finding": "none",
+  "recorded": "2026-12-29T05:43:21Z",
+  "research": {
+    "kind": "verification",
+    "id": "timing-events-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "timing-events-review",
+    "revision": 1
+  }
+}

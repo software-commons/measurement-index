@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_23ec35ddd3a6429a8d3ad2d0ba15effa",
+      "dependency": {
+        "id": "timing-origin-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:40:00Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "timing-origin-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The model-and-calculation premise identifies model and calculation as procedure details. The local models bound the implication. With elapsed value s(y−x), new readings ax+b and ay+c and new scale s/a give s(y−x)+s(c−b)/a. The extra term vanishes exactly when c=b. With x=5, y=105, s=1, a=2 and b=3, changing c from 3 to 5 changes the converted result from 100 to 101."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "timing-origin-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM edition defines the procedure through principles, method, model and calculation in JCGM 200:2012, 2.6 and Note 1, printed p. 18. Checked the qualification on documentation. No competing requirement found displacing this terminology. No timing law is inferred from the vocabulary."
+    }
+  ],
+  "claim": {
+    "id": "timing-origin",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "b9012b042264d83c1259df11b72eab9650c9ce8d31c6ab1c63fc91c50f34c954",
+  "conclusion": "supported",
+  "id": "timing-origin-research",
+  "kind": "verification",
+  "limitations": [
+    "No empirical accuracy claim, general equivalence test or inference about a real clock."
+  ],
+  "phase": "research",
+  "reasoning": "With elapsed value s(y−x), new readings ax+b and ay+c and new scale s/a give s(y−x)+s(c−b)/a. The extra term vanishes exactly when c=b. With x=5, y=105, s=1, a=2 and b=3, changing c from 3 to 5 changes the converted result from 100 to 101. Algebra and exact Fraction checks agree for the stated cases.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:40:57Z",
+    "execution": "01a2c04f-b596-7030-a172-6e67fb40a5bf",
+    "harness": "Codex desktop, web reader, PowerShell and Python Fraction",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:39:44Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/timing-research.jsonl",
+      "sha256": "f2a54c7bfb247d05a365af2fe985d786a91a2c345b0adc780d5eab626e6a83e7"
+    }
+  }
+}

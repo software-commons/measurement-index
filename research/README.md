@@ -101,3 +101,6 @@ Keep the pinned SCES checks and independent inspection.
 
 The [operational analysis](discovery/operational.md) compares three accounts
 of measurement and tests when matching durations conceal different procedures.
+
+The [timing analysis](discovery/timing.md) distinguishes procedure
+identity, equivalent clock coordinates and unresolved physical time.

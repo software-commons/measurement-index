@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Synthetic ordered traces and exact rational arithmetic under the corresponding model in timing-procedure-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Write each endpoint as its lower grid point plus a remainder in [0,h). The true duration minus the indicated duration is the later remainder minus the earlier, strictly between −h and h. With h=1 and endpoints 1/4 and 3/4, both readings are 0 but duration is 1/2. Equal endpoints also report zero. No smaller uniform bound works since an interval from 0 to h−epsilon can approach h from below.",
+  "id": "timing-resolution",
+  "kind": "claim",
+  "limitations": [
+    "No empirical accuracy claim, general equivalence test or inference about a real clock."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/timing-procedure-1.md",
+    "sha256": "a7b7630a79c66a0668e35a97d9b7abaa14a0f3bf1bf0bda77ad81dbe4e9c0743"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "JCGM correction, withdrawal, successor or changed access terms",
+      "Changed wording, cited passage, interpretation or intended scope"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "resolution",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "For separately floor-quantized endpoint readings on one ideal grid, equal indicated ticks can hide a positive elapsed interval. The error magnitude of the tick difference in time units is strictly less than one grid step.",
+  "subject": "timing-procedure",
+  "value": "resolution"
+}

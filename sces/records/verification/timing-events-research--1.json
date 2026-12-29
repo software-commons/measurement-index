@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_23ec35ddd3a6429a8d3ad2d0ba15effa",
+      "dependency": {
+        "id": "timing-events-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:40:00Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "timing-events-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The model-and-calculation premise identifies model and calculation as procedure details. The local models bound the implication. For ticks (5,45,105,145) the first-to-third and second-to-fourth differences both equal 100. Changing only the fourth reading to 146 preserves event order and changes only the second result, to 101. With one millisecond per tick, observed equality therefore fails to identify either the pair or equality of the two functions."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "timing-events-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM edition defines the procedure through principles, method, model and calculation in JCGM 200:2012, 2.6 and Note 1, printed p. 18. Checked the qualification on documentation. No competing requirement found displacing this terminology. No timing law is inferred from the vocabulary."
+    }
+  ],
+  "claim": {
+    "id": "timing-events",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9cc33bd595b7b057e57d89766da6421d72672773b3b29fe65144724908dccc4e",
+  "conclusion": "supported",
+  "id": "timing-events-research",
+  "kind": "verification",
+  "limitations": [
+    "No empirical accuracy claim, general equivalence test or inference about a real clock."
+  ],
+  "phase": "research",
+  "reasoning": "For ticks (5,45,105,145) the first-to-third and second-to-fourth differences both equal 100. Changing only the fourth reading to 146 preserves event order and changes only the second result, to 101. With one millisecond per tick, observed equality therefore fails to identify either the pair or equality of the two functions. Algebra and exact Fraction checks agree for the stated cases.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:40:57Z",
+    "execution": "01a2c04f-b596-7030-a172-6e67fb40a5bf",
+    "harness": "Codex desktop, web reader, PowerShell and Python Fraction",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:39:44Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/timing-research.jsonl",
+      "sha256": "f2a54c7bfb247d05a365af2fe985d786a91a2c345b0adc780d5eab626e6a83e7"
+    }
+  }
+}

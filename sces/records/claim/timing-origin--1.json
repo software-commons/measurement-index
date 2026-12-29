@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Synthetic ordered traces and exact rational arithmetic under the corresponding model in timing-procedure-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "With elapsed value s(y−x), new readings ax+b and ay+c and new scale s/a give s(y−x)+s(c−b)/a. The extra term vanishes exactly when c=b. With x=5, y=105, s=1, a=2 and b=3, changing c from 3 to 5 changes the converted result from 100 to 101.",
+  "id": "timing-origin",
+  "kind": "claim",
+  "limitations": [
+    "No empirical accuracy claim, general equivalence test or inference about a real clock."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/timing-procedure-1.md",
+    "sha256": "a7b7630a79c66a0668e35a97d9b7abaa14a0f3bf1bf0bda77ad81dbe4e9c0743"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "JCGM correction, withdrawal, successor or changed access terms",
+      "Changed wording, cited passage, interpretation or intended scope"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "origin",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "For the same events, positive affine clock recoding with a common offset preserves elapsed time after reciprocal scale adjustment. Unequal endpoint offsets can break that equality.",
+  "subject": "timing-procedure",
+  "value": "origin"
+}
