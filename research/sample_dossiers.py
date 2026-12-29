@@ -24,7 +24,7 @@ MATH = {"count": "finite-distinct", "sum": "scale-ratio",
 LIMITS = {"count": "", "sum": "finite-union", "min": "summary-range", "max": "summary-range",
           "mean": "stevens-caution scale-method-choice",
           "weighted-mean": "rank-pooling stevens-caution scale-method-choice",
-          "median": "rank-recoding", "quantile": "rank-recoding rank-pooling rank-ties"}
+          "median": "rank-recoding", "quantile": "rank-recoding"}
 SECOND = {"rank-recoding", "rank-pooling", "rank-ties", "scale-ordinal"}
 FRONTIER = {"count": "c01", "sum": "s01", "min": "l01", "max": "h01", "mean": "a01",
             "weighted-mean": "w01", "median": "m01", "quantile": "q01"}
@@ -117,13 +117,19 @@ def roles(op, branch, case):
     if branch == "supported":
         basis = MATH[op].split()
         limits = LIMITS[op].split()
-        if op == "quantile":
+        if op == "median" and len(case["request"]["eligible"]) == 1:
+            basis, limits = [], []
+        elif op == "quantile":
             doc = case["request"]
             if len(doc["eligible"]) == 1 or doc["probability"] in (sample.q("0"), sample.q("1")):
-                basis = []  # explicit endpoint convention of this profile
+                basis, limits = [], []  # explicit endpoint convention of this profile
             else:
                 basis.append({"inverse-empirical": "hf-inverse", "jump-average": "hf-jump",
                               "linear-end-knots": "hf-linear"}[doc["estimator"]])
+                if doc["estimator"] == "inverse-empirical":
+                    limits.append("rank-ties")
+                    if doc["probability"] == sample.q("1/2"):
+                        limits.append("rank-pooling")
     elif branch == "unauthorized":
         host = ["guard-approval", "guard-refresh", "authority-historical", "authority-receipt"]
     elif branch == "unsupported":
@@ -202,7 +208,8 @@ def assemble(run, eligibility):
         raise ValueError("unreconciled sample controls")
     files = ["research/sample_dossiers.py", "research/sample-trace.psv", "research/sample-dossiers.md",
              "research/adverse_controls.py", "research/mixed_grants.py", "research/check_eligibility.py",
-             "research/reference_replay.py", "research/reference_inputs.py"]
+             "research/reference_replay.py", "research/reference_inputs.py",
+             "research/reference_inventory.py", "research/exposure_example.py"]
     sources = dict(run["sources"])
     sources.update({k: digest((ROOT.parent / k).read_bytes()) for k in files})
     return dict(scope="proposal-only", policy=operation_briefs.POLICY, engine=VERSION,
