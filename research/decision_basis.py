@@ -517,6 +517,19 @@ SUCCESSION = (
     "tests/test_history.py", "tests/test_change.py", "tests/test_state_path.py", "tests/test_reuse.py",
 )
 
+PERMISSION = (
+    *SCALE, *(path for path in UNITS if path not in SCALE),
+    "research/decisions/05.md", "research/decisions/05-review.md",
+    "research/discovery/translation.md", "tests/test_permission_identities.py",
+)
+
+ADDITIVITY = (
+    *HIERARCHY, "research/decisions/A.md", "research/decisions/A-review.md",
+    "research/discovery/resource-leads.md", "measurement/temporal.py",
+    "docs/time-support.md", "schemas/domain/time-support.schema.json",
+    "tests/test_temporal.py", "tests/test_partition_invariance.py",
+)
+
 DECISIONS = {
     "16": (VECTOR, "1615724b3c69366fdd67827e5efe37223376bbcb65174e8eb6c74decd81e1451"),
     "06": (POOLING, "02800dcd87713f4edf5a9276f428e1d9078c64ca6d5f21a6e7725a17a5dfe66c"),
@@ -552,6 +565,8 @@ DECISIONS = {
     "D": (FLOW, "296143eea443bb8269299b913c462b2c6e93e438df2c3207c091d95f99ca7083"),
     "S": (SATURATION, "165f47e3619571a73652dcb55995ab1f584d745bcc7635214ee7e2cc8ceed2b4"),
     "L": (SUCCESSION, "7ee35ba3127cce1658ccc154b65d6f8040b8cdd747e022ec50a67ad074c76e26"),
+    "05": (PERMISSION, "8501e7b36c30afa761795a58e5bc5982762797ef9dd6787f5b7606c24ff0c003"),
+    "A": (ADDITIVITY, "5112f383537c5f998cfc7a0fe76efafe1ddd6808ee6ce591057fa921220b3274"),
     "R": (REANALYSIS, "a67fbfbdafd9b6bdd73f39e41ca4dad29c4f6e4d66c33a3c33337edc17b7252e"),
 }
 
