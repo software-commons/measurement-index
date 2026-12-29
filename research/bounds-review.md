@@ -1,0 +1,21 @@
+# Independent scalar bounds development review
+
+I reviewed 4b8c761b70166c89327aa5228a25a2f88cfe9d16 against 0b2c2e6997c720081738178aa26a80bba8e192f2. On 2026-12-29 from 10:41:01 to 10:41:02 UTC I ran one bounds report using ../mi-env/Scripts/python.exe -B (3.13.5). Canonical report SHA-256 was 399556f6520faa1cba813ead95bfbe49f8b0a937a6683821d667cc4b73448d91. All 16 sampled answers agreed.
+
+I reviewed the pinned local evidence and action policies, repository governance, docs/exact.md and docs/expressions.md before the separate bounds oracle, then docs/operation-admission.md and the implementation. The independent answer sheet and notes agree line by line with the repository copies. I used the candidate's envelope conventions to encode independently reconstructed scenarios with integer arithmetic and decimal strings, sorted compact JSON and a terminating LF. My first serialization omitted LF and failed comparison at B1. With canonical framing all 16 originals and two replacements matched byte for byte. bounds-requests.psv SHA-256 is 7a0e1980d7e49af3843865eacaaf68951d32a9499f1cfdf942ef3e173526fb50.
+
+## Results
+
+- B1 gives (2/3)^5 = 32/243. Dispatch, inversion, two set bits and two squarings cost six. B2 started at zero and verified all 1,048,576 successive abs calls and counters through the last 3/2. B3 reused that meter and bound the B2 summary by digest. Attempt 1,048,577 failed with scalar-steps and no result. The unchanged meter is an implementation check.
+- With H = 2^4094, P1 returned 4H − 1 and P2 returned 1/(2H). P3 cannot cancel common operands before checking 5H, which exceeds 4H. P6 forms exactly 4H as denominator and exceeds 4096 bits. Both failures returned integer-bits. Each of these four calls charged one step. The reader reports capacity errors as UnsupportedOperation with a computation category.
+- B4/P4 and B8/P8 preserved unobserved and conflicting respectively at /inputs/x, the sole gap, reason, document hashes, rational type and no value. One dispatch visited the root and first child plus the second child in P, matching two and three static nodes. B5's empty abs and P5's fractional literal exponent failed as DataError. B6's unknown sqrt failed as UnsupportedOperation. All three stopped at compilation with zero reported steps.
+- B7/P7 admitted and finished B1/P2 historically at 2026-01-01T10:30:00Z. I checked receipt, decision and scope bindings, unchanged checks and both changed-scope denials. Replacing 3/2 with 5/2 or 1/2 with 1/3 leaves valid arithmetic (3H fits). Each replacement changed only the input hash in scope. Both withheld with different-scope. A spy observed seven original scalar invocations and neither changed request.
+- Each family mapped rows 1–2 to supported, 3 to counterexample, 4 to missing, 5 to malformed, 6 to unsupported and 7 to unauthorized. Row 8 is a separate conflict. I inspected aggregation statically. This adds twelve sampled branch slots and two conflict observations across two operations. Seven cases use the expression boundary.
+
+## Grader challenge and follow-up
+
+Boolean step substitutions failed all 16 comparisons. Removing the advertised inspection capability across all four stages and recomputing its digest failed B7 and P7. A P4 factor change to 1/3 failed against the original generator, but passed when I patched the generator to produce that same change and recomputed the actual expression. The candidate compared the request to its own builder.
+
+At 10:42:02 UTC on 2026-12-29 I checked be312a2360a7895f6ced2ea0b35ae9b0f79008d9. Its 18 pins match my file byte for byte. With raising replay and boundary stubs, independent mutations of P4 to 1/3, B7-new to 7/2 and P7-new to 1/1 each failed with changed bounds request before replay. Unchanged data reached the replay stub. This resolves the observed drift. The shared loader preserves the mapping file digest, header, uniqueness and exact ID checks. All 16 generated mapping requests matched their pins and a changed manifest digest failed. I did not repeat the million calls on the successor.
+
+This local synthetic development review excludes full campaigns, holdouts and qualification workflows. It establishes no scientific approval, external authority, release readiness, workload calibration or general arithmetic completeness.

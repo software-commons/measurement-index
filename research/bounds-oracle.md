@@ -1,0 +1,17 @@
+# Prospective scalar bounds cases
+
+Prepared 2026-12-29 UTC from Measurement Index 0b2c2e6997c720081738178aa26a80bba8e192f2. These are synthetic predictions for development only. I used docs/exact.md (wire form and scalar contract), docs/expressions.md (static rules and evaluation), schemas/domain/{expression,rational}.schema.json and docs/operation-admission.md (binding and replay). I inspected no implementation or test files and ran no reader. No scientific qualification, workload calibration, claim review or authority is implied.
+
+## Scalar calls
+
+Expand M = 2^4096 - 1 and H = 2^4094 before encoding. Write each rational in lowest terms with decimal numerator and positive denominator strings, using denominator 1 for integers. Use fresh request budgets except for the shared B2 and B3 prefix. Run B2 as actual repeated scalar calls with the same negative operand each time. Check the last successful result and count before attempting B3 on the same budget. Do not seed a counter or build a million-node expression. B3 requires a budget failure on the next attempt. The contract does not specify the stored counter after refusal.
+
+B1 takes the reciprocal 2/3. Read magnitude 5 in binary from the low end. Multiply the accumulator by 2/3, square to 4/9, skip the middle bit, square to 16/81 and multiply to obtain 32/243. Including the original dispatch and reciprocal gives six charges. P1 checks the greatest allowed absolute numerator. In P2 and P6 the numerator product is one. Doubling the denominator yields 2^4095 and 2^4096 respectively. Only the former fits. In P3 both inputs are reduced because powers of two have no factor five. The first cross product exceeds 4H = 2^4096. No subtraction or reduction can rescue it. Each failed dispatched operation consumes one charge. Keep the distinct budget and magnitude failure reasons.
+
+## Enclosing expressions
+
+For rows 4, 5, 6 and 8 of B and rows 4, 5 and 8 of P use measurement/expression-scalar/1 with empty definitions and the indicated result. Use rational literals for constants. Only gap cases declare a parameter, x of type rational. Supply its input as {"status":"unobserved","reason":"no reading"} for row 4 and {"status":"conflicting","reason":"readings disagree"} for row 8. Preserve that single gap, its reason and its input origin x. Visit /result and /result/args/0 in both families, then /result/args/1 in P. Static node counts are two and three respectively. Retain both document digests and the rational result type. Missing keys would be malformed. B5 uses an empty args array. B6 uses one literal argument. Its unfamiliar operator prevents interpretation. P5 instead fails static checking of a recognized operator. Neither yields a rounded square root.
+
+## Replay controls
+
+For each row 7 retain a separate synthetic historical operation-access grant, trusted digest, complete package receipts, reader identity and mandates valid at the same fixed UTC second as the original replay. Bind all operands and the operation in the original request. First admit the unchanged request at that instant, reproduce B1 or P2 and require a matching final check. Keep that grant and instant fixed for a new admission with just the stated operand changed. Both replacements are valid, including 3H below 4H in P7. Withhold on changed scope before invoking the reader. Preserve the original record and both decisions. Historical approval grants no current use.

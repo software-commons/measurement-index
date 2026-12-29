@@ -1,13 +1,10 @@
 """Finite label and rank controls. All links and authorization are synthetic."""
 
-from hashlib import sha256
-
 from commons_engine import DataError, UnsupportedOperation, encode, parse
 from measurement import judgment, scales
-from .ledger import ROOT
 from .limits_example import pin
 from .scope_probe import fingerprint, probe, verified
-from .series import replay
+from .series import replay, request_pins as read_pins
 
 OPS = dict(L="lookup", O="ordinal-map")
 REQUESTS = "c2dee949981936b0921fc7411f0aeb83d378b0a26369da485b8d326f97258847"
@@ -147,15 +144,7 @@ def expected(k, case):
 
 
 def request_pins():
-    raw = (ROOT / "mapping-requests.psv").read_bytes()
-    if sha256(raw).hexdigest() != REQUESTS:
-        raise ValueError("changed mapping request pins")
-    header, *lines = raw.decode("ascii").splitlines()
-    pins = dict(line.split("|") for line in lines)
-    if (header != "id|sha256" or len(lines) != len(pins)
-            or set(pins) != {f + str(i) for f in OPS for i in range(1, 9)}):
-        raise ValueError("invalid mapping request pins")
-    return pins
+    return read_pins("mapping", REQUESTS, OPS)
 
 
 def matches(k, case, actual, pins=None):

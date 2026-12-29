@@ -10,6 +10,24 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read bounds.controls with the [budget and precision cases](bounds-oracle.psv)
+and [independent arithmetic](bounds-oracle.md). Verify all sixteen inputs
+and the two changed operands against the [reviewed request digests](bounds-requests.psv)
+before spending the budget. B2 and B3 are consecutive
+observations of one execution on a fresh meter. Verify each result and
+counter, retain the last successful call and bind its summary to the next
+attempt. The refusal reason distinguishes budget exhaustion from excessive
+integer size. The unchanged counter after refusal is a reader regression
+check. No million-node expression is built or authorized.
+
+The enclosing scalar profile carries typed gaps and rejects malformed or
+unknown syntax before evaluation. B6 has no square-root operator. P5 uses
+a noninteger exponent in a known operator. Neither provides a numerical
+approximation. P3 tests an excessive intermediate before reduction and
+P6 a denominator one bit beyond capacity. B7 and P7 retain the original
+historical grant when a single rational operand changes. These cases test
+capability boundaries and confer no scientific warrant for a method.
+
 Read mapping.controls with the [independent mapping cases](mapping-oracle.psv)
 and [declared forms](mapping-oracle.md). Before replay check the exact
 [independently reconstructed requests](mapping-requests.psv) by ID.

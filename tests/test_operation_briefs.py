@@ -2,7 +2,7 @@ from copy import deepcopy
 import unittest
 from unittest.mock import patch
 
-from research.operation_briefs import checked_scalar, report
+from research.operation_briefs import SCOPED, checked_scalar, report
 from research.scalar_controls import wire
 
 
@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (425, 395, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (441, 411, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 126)
+        self.assertEqual(len(r["ungraded"]), 114)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 59)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 61)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -35,7 +35,7 @@ class Briefs(unittest.TestCase):
     def test_local_schema_dependencies_are_bound(self):
         import json
         from pathlib import PurePosixPath
-        from research import history_controls, mapping_controls, membership_controls, order_controls
+        from research import membership_controls
         from research.ledger import ROOT
 
         def links(node):
@@ -48,9 +48,8 @@ class Briefs(unittest.TestCase):
                 for value in node:
                     yield from links(value)
 
-        for group in (self.receipt["sources"], membership_controls.FILES,
-                      *history_controls.FILES.values(), *order_controls.FILES.values(),
-                      *mapping_controls.FILES.values()):
+        groups = [files for module in SCOPED.values() for files in module.FILES.values()]
+        for group in (self.receipt["sources"], membership_controls.FILES, *groups):
             for source in group:
                 if source.endswith(".schema.json"):
                     for ref in links(json.loads((ROOT.parent / source).read_bytes())):
@@ -58,9 +57,8 @@ class Briefs(unittest.TestCase):
                             self.assertIn(str(PurePosixPath(source).parent / ref), group, source)
 
     def test_shared_inspection_cannot_be_erased_across_all_stages(self):
-        from research import history_controls, mapping_controls, membership_controls, order_controls
-        for name, module in (("history", history_controls), ("membership", membership_controls),
-                             ("order", order_controls), ("mapping", mapping_controls)):
+        from research import membership_controls
+        for name, module in (("membership", membership_controls), *SCOPED.items()):
             for f in module.OPS:
                 key = f + "7"
                 row = deepcopy(self.receipt[name]["controls"][name + "-" + key])
@@ -71,6 +69,79 @@ class Briefs(unittest.TestCase):
                     row["actual"][stage]["inspection"] = {}
                 self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
+    def test_bounds_profiles(self):
+        from research import bounds_controls as bc
+        from research.series import BRANCHES
+        controls = self.receipt["bounds"]["controls"]
+        self.assertEqual(len(controls), 16)
+        for f, op in bc.OPS.items():
+            brief = self.receipt["briefs"]["op/" + op]
+            self.assertEqual(brief["independent_answers"], 8)
+            for i, branch in enumerate(BRANCHES, 1):
+                key = f + str(i)
+                label = "bounds-" + key
+                cases = brief["conflicts"] if i == 8 else brief["branches"][branch]["controls"]
+                control, = [c for c in cases if c["id"] == label]
+                row = controls[label]
+                actual = deepcopy(row["actual"])
+                if "program" in row["request"]:
+                    self.assertEqual(control["boundary"], "scalar-expression")
+                if i == 7:
+                    original = "B1" if f == "B" else "P2"
+                    self.assertEqual(row["request"], bc.request(original))
+                    actual["crossed"]["value"] = 0
+                elif key == "B2":
+                    actual["verified"] -= 1
+                elif key == "B3":
+                    actual["detail"] = "integer-bits"
+                elif "value" in actual:
+                    actual["steps"] = True
+                else:
+                    actual["value"] = bc.q(0)
+                self.assertFalse(bc.matches(key, row["request"], actual), key)
+        with patch.object(bc, "ORACLE", "0"*64):
+            with self.assertRaisesRegex(ValueError, "changed bounds"):
+                bc.report()
+
+    def test_bounds_rejects_changed_inputs_before_spending_budget(self):
+        from research import bounds_controls as bc
+        with patch.object(bc, "boundary") as boundary:
+            with patch.object(bc, "REQUESTS", "0"*64):
+                with self.assertRaisesRegex(ValueError, "changed bounds request pins"):
+                    bc.report()
+            with patch.object(bc, "replacement", return_value=bc.request("P2")):
+                with self.assertRaisesRegex(ValueError, "changed bounds request"):
+                    bc.report()
+            original = bc.request
+
+            def drift(k):
+                case = original(k)
+                if k == "P4":
+                    case["program"]["result"]["args"][1] = bc.literal(1, 3)
+                return case
+
+            with patch.object(bc, "request", side_effect=drift):
+                with self.assertRaisesRegex(ValueError, "changed bounds request"):
+                    bc.report()
+            boundary.assert_not_called()
+
+    def test_bounds_shared_prefix_and_diagnostics(self):
+        from research import bounds_controls as bc
+        controls = self.receipt["bounds"]["controls"]
+        before = controls["bounds-B2"]["actual"]
+        after = controls["bounds-B3"]["actual"]
+        self.assertEqual(after["prefix"], bc.fingerprint(before))
+        self.assertEqual((before["initial"], before["verified"], after["attempt"]), (0, 1048576, 1048577))
+        for key in ("B5", "B6", "P5"):
+            with patch.object(bc.expression, "Evaluation") as evaluation:
+                self.assertEqual(bc.evaluate(bc.request(key))["stage"], "compile")
+                evaluation.assert_not_called()
+        for f in bc.OPS:
+            with patch.object(bc, "scalar", wraps=bc.scalar) as scalar:
+                result = bc.probe(bc.contract(f), bc.request(f + "7"), bc.replacement(f), bc.scalar)
+                scalar.assert_called_once_with(wire(bc.request(f + "7")))
+                self.assertEqual(result["after"]["outcome"], "unauthorized")
 
     def test_mapping_profiles(self):
         from research import mapping_controls as mc
@@ -365,6 +436,7 @@ class Briefs(unittest.TestCase):
         scalar = deepcopy(self.receipt["scalar"])
         common = self.receipt["common"]
         with (patch("research.operation_briefs.scalar.report", return_value=scalar),
+              patch("research.operation_briefs.bounds.report", return_value=self.receipt["bounds"]),
               patch("research.operation_briefs.common.report", return_value=common),
               patch("research.operation_briefs.inventory", return_value=self.receipt["inventory"])):
             self.assertEqual(wire(report()), wire(self.receipt))

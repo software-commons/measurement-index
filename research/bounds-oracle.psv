@@ -1,0 +1,17 @@
+id|operation|branch|scenario|expected|why
+B1|budget|supported|power(3/2,-5)|32/243 in 6 steps|Dispatch and reciprocal plus two set bits and two squares
+B2|budget|supported|Call abs(-3/2) 1048576 times on one fresh budget|3/2 each time including step 1048576|Every dispatch costs one and the cap is inclusive
+B3|budget|counterexample|One more abs(-3/2) continuing B2|UnsupportedComputation on attempt 1048577 with no value|All 1048576 permitted steps are spent
+B4|budget|missing|abs(x) with x unobserved|unobserved in 1 step with no value|Propagation costs a dispatch
+B5|budget|malformed|Expression abs with zero arguments|DataError before any step|A known unary operator requires one child
+B6|budget|unsupported|Expression sqrt(2)|UnsupportedOperation before any step with no value|Unknown operator has no authorized approximation
+B7|budget|unauthorized|Replay B1 changing base to 5/2 under original grant|withhold calculation before any step|The changed base changes the request digest
+B8|budget|conflict|abs(x) with x conflicting|conflicting in 1 step with no value|Absolute value cannot settle conflicting input
+P1|precision|supported|abs(-M/1)|M/1 in 1 step|The largest admitted magnitude has 4096 bits
+P2|precision|supported|multiply(1/H,1/2)|1/(2H) in 1 step|The resulting denominator has exactly 4096 bits
+P3|precision|counterexample|subtract(H/5,H/5)|UnsupportedComputation in 1 step with no value|First cross product 5H exceeds the bound before cancellation
+P4|precision|missing|multiply(x,1/2) with x unobserved|unobserved in 1 step with no value|An absent factor has no numerical substitute
+P5|precision|malformed|Expression power(2,1/2) with literal exponent|DataError before any step|A reduced fraction still fails the integer exponent rule
+P6|precision|unsupported|multiply(1/(2H),1/2)|UnsupportedComputation in 1 step with no value|The denominator product is exactly 2^4096 and needs 4097 bits
+P7|precision|unauthorized|Replay P2 changing second factor to 1/3 under original grant|withhold calculation before any step|A valid new denominator changes the request digest
+P8|precision|conflict|multiply(x,1/2) with x conflicting|conflicting in 1 step with no value|No single factor can be inferred from a conflict
