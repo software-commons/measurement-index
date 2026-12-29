@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    }
+  },
+  "title": "Anchored single-item rubric (development)",
+  "type": "object",
+  "required": [
+    "manual",
+    "instructions",
+    "training",
+    "monitoring",
+    "construct",
+    "population",
+    "validity",
+    "administration",
+    "scoring",
+    "profile",
+    "language",
+    "use",
+    "scale",
+    "resolution",
+    "categories",
+    "anchors",
+    "operations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manual": {
+      "$ref": "#/$defs/pin"
+    },
+    "instructions": {
+      "$ref": "#/$defs/pin"
+    },
+    "training": {
+      "$ref": "#/$defs/pin"
+    },
+    "monitoring": {
+      "$ref": "#/$defs/pin"
+    },
+    "construct": {
+      "$ref": "#/$defs/pin"
+    },
+    "population": {
+      "$ref": "#/$defs/pin"
+    },
+    "validity": {
+      "$ref": "#/$defs/pin"
+    },
+    "administration": {
+      "$ref": "#/$defs/pin"
+    },
+    "scoring": {
+      "$ref": "#/$defs/pin"
+    },
+    "profile": {
+      "const": "measurement/rubric/1"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "use": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scale": {
+      "enum": [
+        "ordinal",
+        "nominal"
+      ]
+    },
+    "resolution": {
+      "const": "unanimous"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 4096
+    },
+    "anchors": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "maxProperties": 4096,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "order",
+          "equality"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}
