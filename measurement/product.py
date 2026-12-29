@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 
-from commons_engine import Engine, UnsupportedOperation, digest, encode, parse
+from commons_engine import DataError, Engine, UnsupportedOperation, digest, encode, parse
 from commons_engine.algorithms import dependency_order
 
 from .expression import fields, name, require
@@ -16,6 +16,12 @@ LIMITS = {"depth": 32, "records": 4096, "edges": 4096}
 PROJECTION = {"namespace": "string", "kind": "string", "revision": "integer",
               "body_sha256": "string"}
 LOSS = "identity-only"
+
+
+class WithheldLookup(DataError):
+    def __init__(self, key, lookup):
+        super().__init__(key + ": withheld common lookup")
+        self.lookup = lookup
 
 
 @dataclass(frozen=True)
@@ -132,6 +138,8 @@ def _load(source, engines, foundation, pins, remaining):
                 1 <= entry["revision"] < 2**31, key, "invalid namespace or revision")
         lookup = engine.run("lookup", id=key)
         row = lookup["value"]
+        if row is None:
+            raise WithheldLookup(key, lookup)
         require(row["id"] == key, key, "alias cannot bind identity")
         ledger = lookup["trace"][0]["evidence"]
         body = _body(files, key, entry, row, ledger, pins)
