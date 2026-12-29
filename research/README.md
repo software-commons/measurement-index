@@ -193,3 +193,14 @@ ranking follows from either result.
 and [independent assessment](decisions/03-review.md). Four superseded
 revisions remain in the evidence history. The 26 active premises do
 not establish a particular instrument's validity or close question 05.
+
+**04 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[conversion decision](decisions/04.md), [citation pass](discovery/unit-citations.md)
+and [independent assessment](decisions/04-review.md) cover conditional
+dimension arithmetic and affine conversion. Actual calibration, unit
+authority and qualification of the convert operation remain separate.
+
+**11 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[validity decision](decisions/11.md), [challenge record](discovery/validity.md)
+and [independent assessment](decisions/11-review.md) separate direct
+observations from interpretations. A new use requires its own evidence.

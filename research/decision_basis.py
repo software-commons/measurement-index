@@ -66,6 +66,31 @@ SCALE = (
 )
 
 
+UNITS = (
+    "research/decisions/04.md", "research/decisions/04-review.md",
+    "research/decisions/02.md", "research/decisions/03.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "unit-citations", "unit", "target", "vocabulary", "vocabulary-comparison",
+        "resource", "timing", "levels", "summary-pass")),
+    "docs/units.md", "docs/exact.md", "docs/levels.md",
+    "schemas/domain/unit-system.schema.json", "schemas/domain/rational.schema.json",
+    "measurement/units.py", "measurement/exact.py", "measurement/expression.py",
+    "tests/test_units.py", "tests/test_unit_boundaries.py",
+    "sces/adoption.json", "AGENTS.md", "docs/governance.md", "research/scope-disposition.md",
+)
+
+VALIDITY = (
+    "research/decisions/11.md", "research/decisions/11-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "validity", "instruments", "orientation", "representation", "operational-frame",
+        "operational", "model", "stevens", "scale")),
+    "docs/proxy.md", "schemas/domain/proxy.schema.json",
+    "measurement/proxy.py", "measurement/method.py", "measurement/expression.py",
+    "tests/test_proxy.py", "tests/test_validity.py",
+    "sces/adoption.json", "AGENTS.md", "docs/governance.md", "research/scope-disposition.md",
+)
+
+
 def capture(subject, inputs, root=ROOT.parent):
     """Preserve all direct assignments and their premise, conflict and receipt history."""
     return _snapshot(subject, inputs, root, coverage(root / "research"), ReviewBasis(root))
@@ -147,6 +172,8 @@ DECISIONS = {
     "01": (REALIZATION, REALIZATION_PIN),
     "02": (TARGET, "1f9569745d352608d2e2b4a3554b290d2f8dafb81bc3bd303eca4d550d387c29"),
     "03": (SCALE, "ab505d16ce8b40f7bdc7bd9e4f85449118985bd1c491089e8bc06d2a2b394eba"),
+    "04": (UNITS, "33894e8a17a3238b3225a63209ca52416b4cfe94923ba0d39c556d4be0acd576"),
+    "11": (VALIDITY, "6d59576e1a2d6ebb43b3072ab72bc215d0936bfbbecb0e3ca0a3a761bc2c3e52"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
 }
 
