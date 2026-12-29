@@ -42,9 +42,20 @@ def reduce_guard(request):
     return decisions
 
 
-def check_share(output, union):
+def check_share(request, output, union):
     sets = output["sets"]
     a, b, result, frame = (sets[k] for k in ("A", "B", "R", "universe"))
+    first, second, expression = request["sets"]
+    roster = sorted(request["opportunities"])
+    if (not request["closure"]["closed"] or frame["included"] != roster or
+            [expression[k] for k in ("id", "left", "right", "op")] !=
+            ["R", "A", "B", "union" if union else "intersection"]):
+        raise ValueError("wrong population or operation")
+    for source, key in ((first, "A"), (second, "B")):
+        if (source["op"] != "predicate" or source["id"] != key or
+                sorted(source["included"] + source["excluded"] + source["pending"]) != roster or
+                any(sets[key][field] != source[field] for field in ("included", "pending"))):
+            raise ValueError("different operand partition")
     if len(a["pending"]) != 1 or b["pending"] or result["pending"] or frame["pending"]:
         raise ValueError("unexpected pending membership")
     seen = set(a["included"])
@@ -75,8 +86,19 @@ def assess(packet, register, projection):
             raise ValueError("different guard outcome")
         result["decisions"][key]["bounded"] = guards
     for key in SHARES:
-        output = packet["receipts"][key]["actual"]
-        result["decisions"][key]["resolved"] = check_share(output, key == "membership-U2")
+        control = packet["receipts"][key]
+        result["decisions"][key]["resolved"] = check_share(control["request"], control["actual"],
+                                                           key == "membership-U2")
+    amount = packet["receipts"]["quantity-R1"]
+    method = amount["request"]["method"]
+    program = method["program"]
+    x = rational(amount["request"]["inputs"]["x"]["value"])
+    d = x + x
+    if (program["definitions"]["d"] != {"op": "add", "args": [{"parameter": "x"}]*2} or
+            program["result"] != {"op": "add", "args": [{"dependency": "d"}]*2} or
+            method["output"] != "amount" or amount["actual"]["role"] != "amount" or
+            d + d != rational(amount["actual"]["value"])):
+        raise ValueError("different amount derivation")
     return result
 
 

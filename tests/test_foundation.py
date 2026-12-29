@@ -73,9 +73,14 @@ def check_package(test, manifest, register, reports):
         )
         combined = decisions.join(register, report, assessments)
         test.assertEqual(digest(encode(combined)),
-                         "60c8ab8710dcdcd01f7bb4c78da7f24cfb9968c12e0191c5f62a5a5e94c85f57")
+                         "f0ecfafd2418688ea11c913e16c542121feb5e641f5e5f5b5e2b105c2518ab25")
         test.assertEqual(combined["decisions"], {"accept": 550, "narrow": 23})
         test.assertEqual(len(combined["controls"]), 573)
+        test.assertEqual(len(combined["omitted_roles"]), 25)
+        test.assertEqual(sum(map(len, combined["omitted_roles"].values())), 32)
+        test.assertEqual({key for key in combined["omitted_roles"]
+                          if combined["controls"][key]["decision"] == "accept"},
+                         {"op/filter/supported", "op/rule/counterexample"})
         test.assertEqual(len(combined["diagnostics"]), 30)
         test.assertIsNone(combined["approval"])
         with test.assertRaisesRegex(ValueError, "different assessment"):
@@ -180,8 +185,11 @@ def check_series_review(test, packet, register, report):
         basis.reduce_guard(changed)
     changed = deepcopy(packet["receipts"]["membership-U2"]["actual"])
     changed["sets"]["B"]["included"].remove("b")
-    with test.assertRaisesRegex(ValueError, "unresolved share"):
-        basis.check_share(changed, True)
+    request = packet["receipts"]["membership-U2"]["request"]
+    with test.assertRaisesRegex(ValueError, "different operand partition"):
+        basis.check_share(request, changed, True)
+    with test.assertRaisesRegex(ValueError, "wrong population"):
+        basis.check_share(dict(request, opportunities={}), changed, True)
     return result
 
 

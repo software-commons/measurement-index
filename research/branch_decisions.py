@@ -14,7 +14,7 @@ PINS = {
     "sample": "1cd05029357a4b9146b9112df3c2287eda7bcd1e10f04e3f20e92fef55e885c0",
     "scalar": "d507a03574eebfd7ef50b2f93bd269e9aa34135dc72b693cce7130eee2a82f42",
     "coordinate": "efd0663b76bdc96c425ec0e05cc33d3146bc298e29c31cd102f4f4736889c226",
-    "series": "4f63e5edae21282f0e183ece9e8c36110102deb9c408bff6cc10dec5433296a2",
+    "series": "cef096057825a965737a0754c16d9191407d5560945db30766522079b5cbf8ca",
 }
 
 
@@ -22,7 +22,7 @@ def join(register, projection, reports):
     if (digest(encode(register)) != REGISTER or digest(encode(projection)) != REPLAY or
             reports.keys() != PINS.keys()):
         raise ValueError("unexpected review inputs")
-    cases = {}
+    cases, changes = {}, {}
     for family, report in reports.items():
         if digest(encode(report)) != PINS[family] or report["approval"] is not None:
             raise ValueError("different assessment " + family)
@@ -34,6 +34,17 @@ def join(register, projection, reports):
             if (key in cases or control["family"] != family or key != review["control"]
                     or control["receipt"] != receipt or review["decision"] not in ("accept", "narrow")):
                 raise ValueError("unresolved decision " + key)
+            roles = row["roles"]
+            proposed = control["proposed"]
+            if roles.keys() != proposed.keys() or any(not set(roles[g]) <= set(proposed[g]) for g in roles):
+                raise ValueError("unexpected role addition " + key)
+            removed = {label: group for group in proposed for label in proposed[group] if label not in roles[group]}
+            restrictions = row.get("restrictions", {})
+            if not common and removed.keys() != restrictions.keys():
+                raise ValueError("unexplained restriction " + key)
+            if removed:
+                changes[key] = {k: dict(original=v, limit=restrictions.get(k, "synthetic-only"))
+                                for k, v in removed.items()}
             cases[key] = dict(family=family, operation=control["operation"], branch=control["branch"],
                               decision=review["decision"], origin=control["origin"],
                               receipt=receipt, assessment=digest(encode(row)))
@@ -65,7 +76,7 @@ def join(register, projection, reports):
     return dict(scope="pre-seal-roles-only", register=REGISTER, projection=REPLAY,
                 reports=PINS.copy(), operations=operations, controls=cases,
                 decisions=dict(Counter(r["decision"] for r in cases.values())),
-                diagnostics=register["discrepancies"], selection=None, approval=None)
+                diagnostics=register["discrepancies"], omitted_roles=changes, selection=None, approval=None)
 
 
 if __name__ == "__main__":

@@ -21,6 +21,19 @@ The 14 other operations resolve disputes through the separate
 the additional candidate counterfactuals are new observations in the
 original register. The 30 scalar location differences remain class-only.
 
+The [independent reconstruction](aggregate-review.md) addresses the
+initial join at 759883b07e1ca4e1d3be1072d4fc81954c8565bf. Its correction
+verifies the registered series packet. The successor also checks the
+two original membership predicates and rosters, recomputes the amount
+derivation and exposes omitted_roles. This contains 32 removed role
+occurrences across 25 controls. Two otherwise accepted synthetic cases
+also lose roles on transfer. The complete filter population has no gap
+and the candidate rule has no conjunction. Read the retained roles and
+restrictions even when the verdict is accept. The separate opening
+constraint for a synthetic conjunction does not apply to that rule.
+The [supplemental review](aggregate-supplement.md) verifies the new
+digests, the request checks and the complete role difference.
+
 ## Read one decision
 
 Start at operations and resolve each branch's case keys in controls.
@@ -52,7 +65,7 @@ python -B -m research.branch_decisions .. > ../branch-decisions.json
 ```
 
 Expected SHA-256
-`60c8ab8710dcdcd01f7bb4c78da7f24cfb9968c12e0191c5f62a5a5e94c85f57`.
+`f0ecfafd2418688ea11c913e16c542121feb5e641f5e5f5b5e2b105c2518ab25`.
 The join enforces complete and disjoint case assignment, original
 receipt and report hashes, branch membership and exclusive direct or
 supplemental conflict coverage. The test suite rebuilds the family
