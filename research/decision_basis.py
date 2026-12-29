@@ -424,6 +424,40 @@ CONDITIONING = (
     "measurement/units.py", "measurement/specialist.py", "docs/specialist.md",
 )
 
+FRONTIER = (
+    "research/decisions/P.md", "research/decisions/P-review.md",
+    "research/discovery/composition.md", "research/discovery/orientation.md",
+    "research/pareto_example.py", "research/discrimination_example.py", "research/limits_example.py",
+    "measurement/pareto.py", "measurement/intervals.py", "measurement/method.py",
+    "measurement/expression.py", "measurement/exact.py", "schemas/domain/pareto.schema.json",
+    "docs/pareto.md", "tests/test_pareto.py", "tests/test_frontier.py",
+)
+
+EXPENDITURE = (
+    "research/decisions/E.md", "research/decisions/E-review.md", "research/decisions/H.md",
+    "research/discovery/resource.md", "research/discovery/resource-leads.md",
+    "research/discovery/allocation-pass.md", "research/outcome_example.py", "research/limits_example.py",
+    *(f"measurement/{name}.py" for name in (
+        "outcome_cost", "accounting", "population", "context", "expression", "method", "units", "exact")),
+    *(f"schemas/domain/{name}.schema.json" for name in (
+        "event-allocation", "outcome-cost", "population", "unit-system", "context-rule")),
+    "docs/outcome-cost.md", "docs/context.md", "docs/event-allocation.md",
+    "tests/test_outcome_cost.py", "tests/test_transaction.py", "tests/test_accounting.py",
+)
+
+REANALYSIS = (
+    "research/decisions/R.md", "research/decisions/R-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "authority-pass", "lineage", "process", "allocation-pass", "survey", "inference-scope")),
+    "research/reanalysis_example.py", "research/composite_example.py", "research/limits_example.py",
+    *(f"measurement/{name}.py" for name in (
+        "reanalysis", "inference", "proxy", "method", "expression", "exact", "units")),
+    *(f"schemas/domain/{name}.schema.json" for name in (
+        "reanalysis", "inference", "expression", "quantity-method", "unit-system")),
+    "docs/reanalysis.md", "docs/inference.md", "docs/quantity-methods.md",
+    "tests/test_reanalysis.py", "tests/test_inference.py",
+)
+
 DECISIONS = {
     "16": (VECTOR, "1615724b3c69366fdd67827e5efe37223376bbcb65174e8eb6c74decd81e1451"),
     "06": (POOLING, "02800dcd87713f4edf5a9276f428e1d9078c64ca6d5f21a6e7725a17a5dfe66c"),
@@ -450,6 +484,9 @@ DECISIONS = {
     "V": (INDICATOR, "d388fc5e6605d1b6ed51d9f412d70d1b8f8d8f3dfa2664483d11cb9a41a69d2f"),
     "H": (HIERARCHY, "1eda53a2087a65bb0f1b12025ab500e759a5b9b69154748fc3e3586acec5bccf"),
     "24": (CONDITIONING, "572f0fd8958e108355d9f283eb8699de75a5e4006f33dfbb57b16250262a0c2e"),
+    "P": (FRONTIER, "d830b54c415145d845037cef5628e73a8b936e7a411f1bb9e80a0307a0201195"),
+    "E": (EXPENDITURE, "37d5c4428ba9068a84e632c3e3167e6a9b9b17d7f77517abe6534ebd89f73c35"),
+    "R": (REANALYSIS, "a67fbfbdafd9b6bdd73f39e41ca4dad29c4f6e4d66c33a3c33337edc17b7252e"),
 }
 
 
