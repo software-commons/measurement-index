@@ -1,0 +1,44 @@
+{
+  "comparison": "Match numerator and denominator predicates, frame, window and ascertainment. For pooling, reconcile common IDs and recompute both sets.",
+  "direction": "Larger means a greater qualifying share.",
+  "evidence": [
+    {
+      "claim": {
+        "id": "sampling-frame",
+        "revision": 1,
+        "sha256": "ceef9dc4e77e624f6a313e45fe53c4b471a56eb3ccb9f200c9cdba9a921c1d9a"
+      },
+      "use": "Distinguish target from source materials"
+    },
+    {
+      "claim": {
+        "id": "sampling-eligibility",
+        "revision": 1,
+        "sha256": "b1ac7f8c3755c7a329e05c30905ac2856a965be70ff184596b04679b398e2b26"
+      },
+      "use": "Distinguish unknown eligibility from exclusion"
+    }
+  ],
+  "id": "proportion",
+  "label": "Eligible proportion",
+  "limitations": "Conditional shares and unconditional shares need different denominators. No probability model is implied.",
+  "method": "Divide the cardinality of the qualifying set by that of the eligible set. Preserve both counts.",
+  "missing": "A confirmed empty denominator makes the fraction undefined. Incomplete membership or unresolved closure prevents an exact value.",
+  "namespace": "reference",
+  "operations": [
+    "count",
+    "divide"
+  ],
+  "output": "dimensionless rational in [0,1]",
+  "owner": "software-commons/measurement-index",
+  "parameters": {
+    "denominator": "Resolved eligible opportunity IDs.",
+    "frame": "Closed common universe and inclusion rules.",
+    "numerator": "Resolved qualifying IDs at the same grain."
+  },
+  "profile": "measurement/definition/1",
+  "requires": "Require identity-level containment of numerator in denominator and denominator in frame. Reject known violations even when counts appear plausible.",
+  "revision": 1,
+  "scale": "ratio",
+  "scope": "Fraction of a finite eligible population satisfying a specified condition."
+}

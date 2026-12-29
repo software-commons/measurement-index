@@ -1,0 +1,51 @@
+{
+  "comparison": "Match population, sampling and inclusion rules, p, rank estimator, endpoint and tie conventions. Require order-preserving conversion.",
+  "direction": "Larger means a higher selected coordinate at the given probability.",
+  "evidence": [
+    {
+      "claim": {
+        "id": "hf-inverse",
+        "revision": 1,
+        "sha256": "051195e8b863b61c7442bee5ff4df05f55d43156d127cee8dd53a4b29fc35f45"
+      },
+      "use": "Inverse empirical rank at and between jumps"
+    },
+    {
+      "claim": {
+        "id": "hf-jump",
+        "revision": 1,
+        "sha256": "3864539fa808f149f6606be2da88cc022f30bd665e874b082b066cae0b536103"
+      },
+      "use": "Average at interior jumps"
+    },
+    {
+      "claim": {
+        "id": "sampling-frame",
+        "revision": 1,
+        "sha256": "ceef9dc4e77e624f6a313e45fe53c4b471a56eb3ccb9f200c9cdba9a921c1d9a"
+      },
+      "use": "Distinguish target from source materials"
+    }
+  ],
+  "id": "empirical-quantile",
+  "label": "Inverse empirical quantile",
+  "limitations": "Endpoint and singleton conventions are local choices. A tie breaker supplies provenance only. Averaging sample quantiles does not recover a pooled quantile in general.",
+  "method": "Sort ascending with ID in ascending Unicode code point order as secondary key. Select one-based rank max(1,ceil(n p)). No interpolation. Keep ties at full multiplicity. Select the minimum at zero, maximum at one and sole value throughout a singleton.",
+  "missing": "Undefined for an empty sample. Withhold an exact result with a missing required reading.",
+  "namespace": "reference",
+  "operations": [
+    "quantile"
+  ],
+  "output": "selected observation coordinate in the aligned unit",
+  "owner": "software-commons/measurement-index",
+  "parameters": {
+    "basis": "Common quantity kind, unit and ordering on an interval or ratio scale.",
+    "p": "Exact rational probability from zero through one.",
+    "sample": "One exact aligned rational coordinate per eligible observation ID."
+  },
+  "profile": "measurement/definition/1",
+  "requires": "Require complete membership, unique IDs, valid probability and a justified common order.",
+  "revision": 1,
+  "scale": "inherited interval or ratio",
+  "scope": "Order statistic at a declared probability for an enumerated sample."
+}

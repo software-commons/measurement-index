@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Measurement method declaration (development)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "owner",
+    "namespace",
+    "id",
+    "label",
+    "scope",
+    "output",
+    "scale",
+    "method",
+    "requires",
+    "missing",
+    "comparison",
+    "direction",
+    "limitations",
+    "revision",
+    "parameters",
+    "operations",
+    "evidence"
+  ],
+  "properties": {
+    "profile": {
+      "const": "measurement/definition/1"
+    },
+    "owner": {
+      "$ref": "#/$defs/text"
+    },
+    "namespace": {
+      "$ref": "#/$defs/text"
+    },
+    "id": {
+      "$ref": "#/$defs/text"
+    },
+    "label": {
+      "$ref": "#/$defs/text"
+    },
+    "scope": {
+      "$ref": "#/$defs/text"
+    },
+    "output": {
+      "$ref": "#/$defs/text"
+    },
+    "scale": {
+      "$ref": "#/$defs/text"
+    },
+    "method": {
+      "$ref": "#/$defs/text"
+    },
+    "requires": {
+      "$ref": "#/$defs/text"
+    },
+    "missing": {
+      "$ref": "#/$defs/text"
+    },
+    "comparison": {
+      "$ref": "#/$defs/text"
+    },
+    "direction": {
+      "$ref": "#/$defs/text"
+    },
+    "limitations": {
+      "$ref": "#/$defs/text"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "parameters": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": {
+        "$ref": "#/$defs/text"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "use"
+        ],
+        "properties": {
+          "use": {
+            "$ref": "#/$defs/text"
+          },
+          "claim": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "revision",
+              "sha256"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/text"
+              },
+              "revision": {
+                "$ref": "#/properties/revision"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 1024
+    }
+  }
+}

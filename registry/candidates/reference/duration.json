@@ -1,0 +1,52 @@
+{
+  "comparison": "Match boundary definitions, timing overhead, clock basis, granularity, workload and sampling conditions. Resolve offsets and uncertainty before ordering.",
+  "direction": "Larger means a longer measured interval.",
+  "evidence": [
+    {
+      "claim": {
+        "id": "resource-resolution",
+        "revision": 1,
+        "sha256": "8c3f38eff2df4f89899a68c32d94b2740988a9a3ae124c790fb8d89718576b70"
+      },
+      "use": "Equal reads and clock resolution"
+    },
+    {
+      "claim": {
+        "id": "resource-suspend",
+        "revision": 1,
+        "sha256": "0f95297fe2a774b34fd3610d76f1f79c46839d31cb2739f5a2f56469c3ce8ecb"
+      },
+      "use": "Explicit suspension treatment"
+    },
+    {
+      "claim": {
+        "id": "metrology-calibration",
+        "revision": 1,
+        "sha256": "68ec2958ecd4112082c9a2a6dee0a7952cf2777eaf604664519f6e0d3e364ed1"
+      },
+      "use": "Indication and result relations"
+    }
+  ],
+  "id": "duration",
+  "label": "Elapsed duration",
+  "limitations": "Elapsed span does not measure active effort. Overlapping spans cannot establish total occupancy by simple addition.",
+  "method": "Convert both instants to the same aligned time coordinates. Subtract start from end.",
+  "missing": "Retain censoring bounds for an unobserved end. No exact result for a missing endpoint.",
+  "namespace": "reference",
+  "operations": [
+    "subtract",
+    "convert"
+  ],
+  "output": "nonnegative time difference",
+  "owner": "software-commons/measurement-index",
+  "parameters": {
+    "clock": "Monotonic timebase, unit, calibration, resolution, suspension and alignment policy.",
+    "end": "Instant of the declared closing event.",
+    "start": "Instant of the declared opening event."
+  },
+  "profile": "measurement/definition/1",
+  "requires": "Require verified event pairing, chronological order and consistent clock semantics. Equality yields recorded zero only at the stated resolution.",
+  "revision": 1,
+  "scale": "ratio",
+  "scope": "Elapsed time between two specified event boundaries on one subject and timeline."
+}
