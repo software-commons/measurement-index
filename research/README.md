@@ -38,3 +38,4 @@ The coverage view locates exact query mentions in these logs by file digest and 
 - [Calibration, precision and scientific decision rules](discovery/metrology.md)
 - [Sampling and independent replication](discovery/sampling.md)
 - [Cost scope, allocation and clock basis](discovery/resource.md)
+- [Inference assumptions and limits](discovery/inference.md)

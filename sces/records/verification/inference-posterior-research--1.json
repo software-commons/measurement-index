@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_f961ded55fe04eb88a011d622038785b",
+      "dependency": {
+        "id": "inference-posterior-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1306.2812",
+      "retrieved_at": "2026-12-29T03:23:11Z",
+      "source": {
+        "id": "seaman-mar-2013",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-posterior-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "arXiv v1 carries the Statistical Science title, DOI and year. Compared the distinct theorem assumptions. Directly read author text. No applicable contrary correction surfaced in the searches. The proof separates the independent prior factors. Parameter space separation alone would not state this prior condition."
+    }
+  ],
+  "claim": {
+    "id": "inference-posterior",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "939413c2ba4dc0ae69b19daaf505857cfb038245c36cff5e8b187ce740e6f749",
+  "conclusion": "supported",
+  "id": "inference-posterior-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The proof separates the independent prior factors. Parameter space separation alone would not state this prior condition.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:24:20Z",
+    "execution": "01a2bfd1-9c8d-7a91-900b-93b42d991003",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:22:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-research.jsonl",
+      "sha256": "66c40e5a80352b2342cc3136da32aa052ea14cd016fd80c343607258c8c75b11"
+    }
+  }
+}

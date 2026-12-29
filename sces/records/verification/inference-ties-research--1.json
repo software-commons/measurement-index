@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_8a85ed0e6438411e8013aab09b7de081",
+      "dependency": {
+        "id": "inference-ties-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1507.01542",
+      "retrieved_at": "2026-12-29T03:23:31Z",
+      "source": {
+        "id": "lu-ordinal-2018",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-ties-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "arXiv v3 author paper matches the indexed title. A correction about Wilcoxon-Mann-Whitney estimands is a different work. Directly read author text. No applicable contrary correction surfaced in the searches. If both potentials coincide for every unit the probabilities become one and zero. Independent draws from the two distributions answer a different question."
+    }
+  ],
+  "claim": {
+    "id": "inference-ties",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2a4c2660cd9451b39cbdfc358ac80b6b7d75edddce1de6c725065899b676d0c9",
+  "conclusion": "supported",
+  "id": "inference-ties-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "If both potentials coincide for every unit the probabilities become one and zero. Independent draws from the two distributions answer a different question.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:24:20Z",
+    "execution": "01a2bfd1-9c8d-7a91-900b-93b42d991003",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:22:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-research.jsonl",
+      "sha256": "66c40e5a80352b2342cc3136da32aa052ea14cd016fd80c343607258c8c75b11"
+    }
+  }
+}

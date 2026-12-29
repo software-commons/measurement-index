@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "inference-assignment-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "inference-assignment",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "yang-propensity-2015",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Definition 2 and discussion, PDF pages 6–7",
+    "modality": "descriptive"
+  }
+}

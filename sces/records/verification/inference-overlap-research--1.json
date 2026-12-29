@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_fe92e1c64393435b998124b10e76bf08",
+      "dependency": {
+        "id": "inference-overlap-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1508.06948",
+      "retrieved_at": "2026-12-29T03:22:59Z",
+      "source": {
+        "id": "yang-propensity-2015",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-overlap-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "arXiv v2 includes the numbered definition and separate support assumption. Directly read author text. No applicable contrary correction surfaced in the searches. This concerns the assignment probabilities, not an empirical count threshold. The text notes reliance on extrapolation for unsupported comparisons."
+    }
+  ],
+  "claim": {
+    "id": "inference-overlap",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a4713352b068d78d6cd4170a44865c4bf5e738ed5f0345ff202846209262e578",
+  "conclusion": "supported",
+  "id": "inference-overlap-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "This concerns the assignment probabilities, not an empirical count threshold. The text notes reliance on extrapolation for unsupported comparisons.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:24:20Z",
+    "execution": "01a2bfd1-9c8d-7a91-900b-93b42d991003",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:22:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-research.jsonl",
+      "sha256": "66c40e5a80352b2342cc3136da32aa052ea14cd016fd80c343607258c8c75b11"
+    }
+  }
+}

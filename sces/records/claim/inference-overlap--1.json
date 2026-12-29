@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "inference-overlap",
+  "revision": 1,
+  "subject": "assignment-conditions",
+  "predicate": "method",
+  "statement": "In Yang and colleagues' multilevel treatment setup, overlap requires a positive probability for every treatment level at each covariate value.",
+  "value": "support-condition",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "yang-propensity-2015",
+    "language": "en",
+    "authority": "yang",
+    "target": "overlap"
+  },
+  "conditions": [
+    "Description limited to arXiv:1508.06948v2."
+  ],
+  "limitations": [
+    "No validation of an actual model, independence warrant, identification, numerical method or inference for another design."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

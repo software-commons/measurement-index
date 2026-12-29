@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "inference-overlap-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "inference-overlap",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "yang-propensity-2015",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Assumption 1 and paragraph following it, PDF page 6",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "inference-mar-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "inference-mar",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "seaman-mar-2013",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Definitions 1–2 and discussion immediately following Definition 2",
+    "modality": "descriptive"
+  }
+}

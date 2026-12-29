@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "inference-ties",
+  "revision": 1,
+  "subject": "ordinal-causal-target",
+  "predicate": "method",
+  "statement": "Lu and colleagues define two ordinal potential-outcome probabilities, one counting ties in favor of treatment and the other requiring strict improvement for the same unit.",
+  "value": "weak-versus-strict",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "lu-ordinal-2018",
+    "language": "en",
+    "authority": "lu",
+    "target": "ties"
+  },
+  "conditions": [
+    "Description limited to arXiv:1507.01542v3."
+  ],
+  "limitations": [
+    "No validation of an actual model, independence warrant, identification, numerical method or inference for another design."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

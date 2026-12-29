@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Specialist procedure descriptor (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    },
+    "ports": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "meaning",
+          "shape",
+          "scale",
+          "unit",
+          "domain",
+          "availability"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "meaning": {
+            "$ref": "#/$defs/pin"
+          },
+          "shape": {
+            "$ref": "#/$defs/pin"
+          },
+          "scale": {
+            "$ref": "#/$defs/pin"
+          },
+          "unit": {
+            "$ref": "#/$defs/pin"
+          },
+          "domain": {
+            "$ref": "#/$defs/pin"
+          },
+          "availability": {
+            "$ref": "#/$defs/pin"
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "operation",
+    "contract",
+    "inputs",
+    "outputs",
+    "assumptions",
+    "questions",
+    "features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/specialist/1"
+    },
+    "operation": {
+      "enum": [
+        "fit",
+        "optimize",
+        "simulate",
+        "transcendental",
+        "prove",
+        "specialized-test"
+      ]
+    },
+    "contract": {
+      "type": "object",
+      "required": [
+        "target",
+        "mathematics",
+        "applicability",
+        "uncertainty",
+        "precision",
+        "algorithm",
+        "implementation",
+        "environment",
+        "verification",
+        "refusal",
+        "reproduction",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "$ref": "#/$defs/pin"
+        },
+        "mathematics": {
+          "$ref": "#/$defs/pin"
+        },
+        "applicability": {
+          "$ref": "#/$defs/pin"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/pin"
+        },
+        "precision": {
+          "$ref": "#/$defs/pin"
+        },
+        "algorithm": {
+          "$ref": "#/$defs/pin"
+        },
+        "implementation": {
+          "$ref": "#/$defs/pin"
+        },
+        "environment": {
+          "$ref": "#/$defs/pin"
+        },
+        "verification": {
+          "$ref": "#/$defs/pin"
+        },
+        "refusal": {
+          "$ref": "#/$defs/pin"
+        },
+        "reproduction": {
+          "$ref": "#/$defs/pin"
+        },
+        "limitations": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "inputs": {
+      "$ref": "#/$defs/ports"
+    },
+    "outputs": {
+      "$ref": "#/$defs/ports"
+    },
+    "assumptions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "condition",
+          "evidence",
+          "challenge",
+          "failure"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "$ref": "#/$defs/pin"
+          },
+          "evidence": {
+            "$ref": "#/$defs/pin"
+          },
+          "challenge": {
+            "$ref": "#/$defs/pin"
+          },
+          "failure": {
+            "$ref": "#/$defs/pin"
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "object",
+      "required": [
+        "missingness",
+        "causality",
+        "bayesian",
+        "identification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "missingness": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "inapplicable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "inapplicable": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "mechanism",
+                "pattern_scope",
+                "parameter_relation",
+                "inference_basis"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "mechanism": {
+                  "$ref": "#/$defs/pin"
+                },
+                "pattern_scope": {
+                  "$ref": "#/$defs/pin"
+                },
+                "parameter_relation": {
+                  "$ref": "#/$defs/pin"
+                },
+                "inference_basis": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            }
+          ]
+        },
+        "causality": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "inapplicable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "inapplicable": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "estimand",
+                "treatments",
+                "assignment",
+                "overlap",
+                "confounding"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "estimand": {
+                  "$ref": "#/$defs/pin"
+                },
+                "treatments": {
+                  "$ref": "#/$defs/pin"
+                },
+                "assignment": {
+                  "$ref": "#/$defs/pin"
+                },
+                "overlap": {
+                  "$ref": "#/$defs/pin"
+                },
+                "confounding": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            }
+          ]
+        },
+        "bayesian": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "inapplicable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "inapplicable": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "prior",
+                "likelihood",
+                "prior_dependence",
+                "perturbation",
+                "diagnostic"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "prior": {
+                  "$ref": "#/$defs/pin"
+                },
+                "likelihood": {
+                  "$ref": "#/$defs/pin"
+                },
+                "prior_dependence": {
+                  "$ref": "#/$defs/pin"
+                },
+                "perturbation": {
+                  "$ref": "#/$defs/pin"
+                },
+                "diagnostic": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            }
+          ]
+        },
+        "identification": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "inapplicable"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "inapplicable": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "parameter_space",
+                "observable_law",
+                "identified_set",
+                "assumptions"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "parameter_space": {
+                  "$ref": "#/$defs/pin"
+                },
+                "observable_law": {
+                  "$ref": "#/$defs/pin"
+                },
+                "identified_set": {
+                  "$ref": "#/$defs/pin"
+                },
+                "assumptions": {
+                  "$ref": "#/$defs/pin"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "$ref": "#/$defs/pin"
+      }
+    }
+  }
+}

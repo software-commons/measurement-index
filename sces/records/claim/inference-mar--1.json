@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "inference-mar",
+  "revision": 1,
+  "subject": "missingness-assumptions",
+  "predicate": "method",
+  "statement": "Seaman and colleagues distinguish realised missing at random from everywhere missing at random. The latter covers every pattern and observed value configuration and implies the realised condition.",
+  "value": "mar-scope",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "seaman-mar-2013",
+    "language": "en",
+    "authority": "seaman",
+    "target": "mar"
+  },
+  "conditions": [
+    "Description limited to arXiv:1306.2812v1."
+  ],
+  "limitations": [
+    "No validation of an actual model, independence warrant, identification, numerical method or inference for another design."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

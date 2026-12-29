@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_70ff99cdf7ce4e64bf0c6aa3c6ac1dd8",
+      "dependency": {
+        "id": "inference-perturb-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/2107.14054",
+      "retrieved_at": "2026-12-29T03:26:08Z",
+      "source": {
+        "id": "kallioinen-2023",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-perturb-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The arXiv PDF title and version stamp match arXiv:2107.14054v4 dated 2023-05-26. The abstract on p. 1 explicitly proposes importance sampling for posterior summaries under either power perturbation."
+    }
+  ],
+  "challenge": {
+    "method": "Checked the target to baseline density ratio for each factor scaled to exponent a. Searched by paper title for corrections and contrary notices (call_2f6b96d4dab841e08ceb4aa5ea040011).",
+    "results": "After cancellation the weight is proportional to that factor raised to a minus one. Extreme weights can impair estimation. No applicable correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "inference-perturb",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "84b21bb0e7f73d0f093a0dd191976bce225b7fe0d5c7e5071baf604fc556da30",
+  "conclusion": "supported",
+  "id": "inference-perturb-review",
+  "kind": "verification",
+  "limitations": [
+    "The proposal supplies no blanket accuracy guarantee.",
+    "The web reader supplied no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The abstract on p. 1 explicitly proposes importance sampling for posterior summaries under either power perturbation.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:26:55Z",
+    "execution": "01a2bfd3-f42b-7b22-ba7a-00f18bc34237",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:24:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-independent.jsonl",
+      "sha256": "518e222135b7a98db4f2b2e1faafadd9c8b4102402fe30618562eab4260bb002"
+    }
+  }
+}

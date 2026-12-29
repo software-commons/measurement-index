@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_21fb637d8afa40bea59ff2f9c0508c18",
+      "dependency": {
+        "id": "inference-dominance-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/2107.14054",
+      "retrieved_at": "2026-12-29T03:23:35Z",
+      "source": {
+        "id": "kallioinen-2023",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-dominance-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "arXiv v4 identifies May 26 on the version stamp, with May 29 on the manuscript. Use the numbered version. Directly read author text. No applicable contrary correction surfaced in the searches. Low sensitivity to one perturbation does not by itself establish a defect in the likelihood. The authors explicitly discuss the interplay."
+    }
+  ],
+  "claim": {
+    "id": "inference-dominance",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "0e018e90051aacc99279d5677c395bce4caefd59329701d2b4c5f68984c2742c",
+  "conclusion": "supported",
+  "id": "inference-dominance-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Low sensitivity to one perturbation does not by itself establish a defect in the likelihood. The authors explicitly discuss the interplay.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:24:20Z",
+    "execution": "01a2bfd1-9c8d-7a91-900b-93b42d991003",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:22:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-research.jsonl",
+      "sha256": "66c40e5a80352b2342cc3136da32aa052ea14cd016fd80c343607258c8c75b11"
+    }
+  }
+}

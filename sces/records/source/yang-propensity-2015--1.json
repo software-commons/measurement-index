@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "yang-propensity-2015",
+  "revision": 1,
+  "title": "Propensity Score Matching and Subclassification in Observational Studies with Multi-level Treatments",
+  "publisher": "Yang et al., hosted by arXiv",
+  "release": "arXiv:1508.06948v2",
+  "published": "2015-12-14",
+  "locator": "https://arxiv.org/pdf/1508.06948",
+  "role": "primary-study",
+  "origin": "yang-propensity-2015",
+  "scope": {
+    "edition": "yang-propensity-2015",
+    "language": "en",
+    "authority": "yang"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

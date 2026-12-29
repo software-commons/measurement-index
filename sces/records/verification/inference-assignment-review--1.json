@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_556cc74edd184d62a156e388a97484ba",
+      "dependency": {
+        "id": "inference-assignment-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1508.06948",
+      "retrieved_at": "2026-12-29T03:26:04Z",
+      "source": {
+        "id": "yang-propensity-2015",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-assignment-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The arXiv PDF title and version stamp match arXiv:1508.06948v2 dated 2015-12-14. Definition 2 on pp. 6-7 conditions the assignment on X and demands independence from the full response vector."
+    }
+  ],
+  "challenge": {
+    "method": "Considered assignment determined by whether two independent fair binary responses agree at fixed X. Searched by paper title for corrections and contrary notices (call_2f6b96d4dab841e08ceb4aa5ea040011).",
+    "results": "Each response alone leaves assignment equiprobable, while the pair determines assignment. Separate marginal checks miss the violation. No applicable correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "inference-assignment",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "482f14db0315217a91ed75ff5747ef6389310fb86492de993bd1b63e1ce7ebfc",
+  "conclusion": "supported",
+  "id": "inference-assignment-review",
+  "kind": "verification",
+  "limitations": [
+    "No observational test establishes this assumption here.",
+    "The web reader supplied no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Definition 2 on pp. 6-7 conditions the assignment on X and demands independence from the full response vector.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:26:55Z",
+    "execution": "01a2bfd3-f42b-7b22-ba7a-00f18bc34237",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:24:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-independent.jsonl",
+      "sha256": "518e222135b7a98db4f2b2e1faafadd9c8b4102402fe30618562eab4260bb002"
+    }
+  }
+}

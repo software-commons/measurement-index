@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "inference-ties-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "inference-ties",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "lu-ordinal-2018",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Equation (3) and following sharp null example, PDF page 6",
+    "modality": "descriptive"
+  }
+}
