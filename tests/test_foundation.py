@@ -65,6 +65,7 @@ def check_package(test, manifest, register, reports):
         check_answers(test, engine, doc)
         check_common_review(test, reports["common"], report, doc)
         check_sample_review(test, reports["sample"], register, report)
+        check_scalar_review(test, reports["scalar"], register, report)
         case = next(row for row in report["runs"] if row["case"]["operation"] == "find")
         oracle = case["independent_trace"]
         for field, value in (("explanation", "misleading"), ("unknown", ["false gap"]), ("evidence", [])):
@@ -149,6 +150,26 @@ def check_package(test, manifest, register, reports):
         test.assertEqual(len(known["dependencies"]), 18)
         test.assertEqual(inspect([source], key, "subtract", semantics=provided)["capability"],
                          "unsupported-interpretation")
+
+
+def check_scalar_review(test, packet, register, report):
+    from research import scalar_assessment as basis
+    result = basis.assess(packet, register, report)
+    test.assertEqual(digest(encode(result)),
+                     "d507a03574eebfd7ef50b2f93bd269e9aa34135dc72b693cce7130eee2a82f42")
+    test.assertEqual(result["counts"], {"accept": 136})
+    test.assertEqual(len(result["operations"]), 15)
+    test.assertIsNone(result["approval"])
+    prior = {key: v["diagnostic"] for key, v in result["decisions"].items() if v["diagnostic"]}
+    test.assertEqual(len(prior), 30)
+    test.assertEqual(prior["type/add"]["previous"]["agreement"], "class-only")
+    revised = deepcopy(prior)
+    revised["arity/add"]["previous"]["agreement"] = "exact"
+    with test.assertRaisesRegex(ValueError, "diagnostic change"):
+        basis.reconcile(register, dict(historical=revised))
+    del revised["arity/add"]
+    with test.assertRaisesRegex(ValueError, "incomplete diagnostic"):
+        basis.reconcile(register, dict(historical=revised))
 
 
 def check_sample_review(test, sample, register, report):
