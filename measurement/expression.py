@@ -5,7 +5,7 @@ from fractions import Fraction
 
 from commons_engine import DataError, UnsupportedOperation, digest, encode, parse
 
-from .exact import Arithmetic, Undefined, parse_rational, render
+from .exact import EXPONENT, Arithmetic, Undefined, parse_rational, render
 
 PROFILE = "measurement/expression-scalar/1"
 MAX_DEPTH = 32
@@ -72,9 +72,10 @@ class Missing:
 
 class Compiler:
     def __init__(self, document):
-        fields(document, ("profile", "parameters", "definitions", "result"), "")
+        require(type(document) is dict and "profile" in document, "", "missing profile")
         if name(document["profile"], "/profile") != PROFILE:
             raise UnsupportedOperation("/profile: unknown expression profile")
+        fields(document, ("profile", "parameters", "definitions", "result"), "")
         self.parameters = document["parameters"]
         self.definitions = document["definitions"]
         for key, table in (("parameters", self.parameters), ("definitions", self.definitions)):
@@ -117,12 +118,13 @@ class Compiler:
             target = pointer("/definitions", key)
             child = self.compile(self.definitions[key], target, stack + (key,), depth+1)
             return Node("dependency", child.kind, path, (child,), key)
-        fields(obj, ("op", "args"), path)
+        require("op" in obj, path, "expected operator")
         op = name(obj["op"], path + "/op")
-        raw = obj["args"]
-        require(type(raw) is list, path + "/args", "expected array")
         if op not in ARITY:
             raise UnsupportedOperation(f"{path}: unsupported operator {op}")
+        fields(obj, ("op", "args"), path)
+        raw = obj["args"]
+        require(type(raw) is list, path + "/args", "expected array")
         require(len(raw) == ARITY[op], path, "wrong arity")
         children = tuple(self.compile(arg, pointer(path + "/args", i), stack, depth+1)
                          for i, arg in enumerate(raw))
@@ -185,6 +187,8 @@ class Evaluation:
                 return guard
             return self.visit(node.args[1 if guard else 2])
         args = tuple(self.visit(arg) for arg in node.args)
+        if op == "power" and abs(args[1].numerator) > EXPONENT:
+            raise UnsupportedOperation(f"{node.path}: power-exponent")
         gap = next((arg for arg in args if isinstance(arg, Missing)), None)
         if gap is not None or op in LOGIC:
             self.arithmetic.charge()

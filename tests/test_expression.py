@@ -32,6 +32,21 @@ UNKNOWN = {"status": "unknown", "reason": "not established"}
 
 
 class Expressions(unittest.TestCase):
+    def test_capability_precedence(self):
+        x = {"parameter": "x"}
+        too_large = op("power", x, q(4097))
+        expr = op("and", b(False), op("eq", too_large, q(1)))
+        for value in (UNKNOWN, q(1)["literal"]):
+            with self.assertRaisesRegex(UnsupportedOperation, "power-exponent"):
+                run(expr, {"x": Q}, {"x": value})
+        skipped = run(op("if", b(True), q(1), too_large), {"x": Q}, {"x": UNKNOWN})
+        self.assertEqual(skipped["value"], q(1)["literal"])
+        for expr in ({"op": "future", "args": {}}, {"op": "future", "args": [], "mode": "x"}):
+            with self.assertRaises(UnsupportedOperation):
+                run(expr)
+        with self.assertRaises(UnsupportedOperation):
+            evaluate(encode({"profile": "next", "body": {}}), encode({}))
+
     def test_dependency_expansion(self):
         ratio = op("divide", {"parameter": "n"}, q(1000))
         decl = {"dose": ratio, "square": op("power", {"dependency": "dose"}, q(2))}

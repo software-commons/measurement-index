@@ -38,6 +38,8 @@ Compile the result depth first from left to right before binding inputs. Each re
 
 Each name and reason is limited to 1024 UTF-8 bytes for bounded expansion of traces. Longer identifiers and reasons exceed this reader's capabilities. The schema covers structural shape. Static checking, availability, numeric bounds and unit or method checks are separate.
 
+Read the profile discriminator before checking version-specific fields. Literal, parameter and dependency nodes reserve their respective tags and reject additional fields. For an operator node, recognize its name before validating its argument grammar. Check a visited power's exponent bound even when its base is missing. An unselected conditional branch undergoes static checking only.
+
 ## Evaluation
 
 Visit operands in order. Both operands of binary logic are evaluated. A false conjunct settles conjunction and a true disjunct settles disjunction. Otherwise any absent operand makes the result absent. Negation propagates absence. For conditionals, charge the dispatch, evaluate the guard and visit only its chosen branch. An absent guard yields absence without visiting either branch. Arithmetic, comparison and logic each charge a dispatch after evaluating operands, including propagation of absent values. Apply the additional inner charges specified for power. All uses of a dependency share the request budget and each use pays the full cost. No scalar charge for visiting a literal, reference or parameter.
