@@ -1,0 +1,37 @@
+row|subjects|followup|disposition
+search/vocabulary|01 02 03 14|vocabulary-comparison operational-frame target comparability|Retain entry-specific definitions and distinguish nominal properties, ordered quantities and levels of agreement. No edition transfer by shared label.
+search/model|01 09 16 24|propagation uncertainty conditioning abstract-scope|Use explicit finite models with correlated inputs. Exclude operational-calibration r1 and any general certificate of model adequacy.
+search/conformity|25|guard|Keep the stated upper decision rule and distinguish error directions. A guard does not determine a probability.
+search/unit|04 05|unit-citations translation levels|Retain prefix powers and affine origin conditions. No equivalence from dimension alone.
+search/trace|10 12|calibration reliability|Require the reference and uncertainty chain. Agreement of repeats cannot fill an absent reference.
+search/scale|01 03 05 18|scale-scope representation stevens|Catalog leads inform discovery only. Use the reviewed representation arguments. No scoring procedure follows from a type.
+search/invariance|03 05|scale-scope representation orientation|Apply transformations to claims including references. For the referral to 06 see the aggregation note. Exclude method selection from ordinal form.
+search/statistic|06 07 08|summary-pass distribution inference-scope|Bind distribution and sample conventions. An unusual value prompts review. Retain selection and design restrictions.
+search/quantile|07|quantile-challenges distribution|Require the exact rank rule and tie handling. Do not average subgroup quantiles to recover a pooled quantile.
+search/design|10 13 M|experimental calibration|Retain nuisance, block and order checks. Do not adopt an incomplete-block estimator or infer calibration from replication.
+search/sample|08 D I|sampling-citations survey inference-scope|Bind weights, frame and selection stages to the actual design. No automatic independence variance.
+search/missing|08 19 C|inference-scope inference|Vary credible missingness mechanisms. Observed fit does not identify unobserved outcomes.
+search/instrument|11 17 23 V|validity transfer reliability|Use specified test interpretations and intended populations. Do not generalize item findings to bias or transfer by translation.
+search/replication|12|reliability|Keep rerunning the same analysis distinct from a new study. Neither alone establishes validity.
+search/precision|10 12|calibration reliability abstract-scope|Exclude metrology-single r1. Use the directly reviewed metrology conditions without claiming ISO compliance.
+search/index|06 15 16 P|composition orientation|Keep normalization references, overlap and directional assumptions explicit. No prescribed single ranking.
+search/process|01 20 21|authority-scope authority-pass|Pending extension readiness. Three process r1 claims are discovery only. No ISO 15939 conformance.
+search/governance|20 21 R|authority-pass authority-scope|Pending extension readiness. Preserve pinned organizational decisions independently from application evidence.
+search/pair|13 M|experimental|Require actual matching, order and carryover evidence. A shared key cannot warrant exchangeability.
+search/repeat|08 I|experimental inference-scope|Separate readings from independent replication and assignment. Repetition cannot supply omitted design information.
+search/censor|19 22 C|inference-scope timing|Use dated handbook revisions for fixed, stopping and interval distinctions. No model fit or automatic timeout endpoint.
+search/detection|08 S|inference-scope sensitivity|Use the dated detectability illustration within its stated scope. Exclude the handbook sample size calculation and unresolved null labeling.
+search/cost|06 E A|allocation-pass resource-leads|Check omitted and duplicated costs. Separate measured, modeled and counterfactual terms.
+search/lineage|20 R B|authority-pass|Keep revision, activity and responsibility separate. No causal conclusion or authorization from provenance.
+search/longitudinal|13 I L|experimental|Challenge informative visits, shared ancestry and order directly. No estimating equation or variance method imported from search hits.
+search/equivalence|08 14 S|comparability inference-scope|Use both one-sided requirements in their specific model. An inconclusive difference does not justify equivalence.
+search/allocation|06 A E|allocation-pass resource-leads|Require a justified assignment basis. Conservation alone does not determine the weights.
+search/nonresponse|08 19 C|inference-scope|Retain the separate sufficient conditions for factorization and posterior equality. No automatic ignorability.
+search/power|08 I S|inference-scope authority-scope experimental|Exclude sensitivity-cluster r1. Preserve assignment level and dependence. No universal design effect.
+search/causal|08 13 M|inference-scope experimental|Distinguish the target, overlap and assignment assumptions. Matching alone cannot establish exchangeability.
+search/prior|08 24|inference-scope abstract-scope conditioning|Exclude inference-perturb r1. Prior dominance can mask sensitivity. No implementation of posterior estimation.
+search/clock|10 22|timing calibration resource-leads|Check the actual clock, suspension and overhead. No physical resolution guarantee from an API or event count.
+search/dependence|09 15 16|composition propagation abstract-scope|Exclude composite-importance r1. Keep common components and shared uncertainty explicit.
+search/judgment|11 17 23|reliability transfer validity|Separate ranking, agreement and instrument adaptation. No automated scorer, latent model or penalty weight adopted.
+search/history|14 B|comparability transfer|Require directional warrants for reuse across forms and environments. No invariance presumed from labels or method identity.
+search/resource|02 H E|allocation-pass resource-leads|Keep effort by resource separate from elapsed occupancy. Partition and identity checks do not establish valuation.
