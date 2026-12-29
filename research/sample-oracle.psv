@@ -1,0 +1,61 @@
+id|operation|closed|scale|grain|values|weights|kind|estimator|p|status|result|reason
+c01|count|yes|-|-|0 0 0 0|-|-|-|-|conditional|4|Four distinct eligible IDs regardless of readings
+c02|count|yes|-|-|-|-|-|-|-|conditional|0|No eligible IDs
+c03|count|no|-|-|0 0|-|-|-|-|insufficient|-|The list of IDs remains open
+c04|count|no|-|-|-|-|-|-|-|insufficient|-|An open list cannot establish zero
+s01|sum|yes|ratio|individual|1/3 5/6 1/3 0|-|-|-|-|conditional|3/2|Both thirds contribute to nine sixths
+s02|sum|yes|ratio|individual|-|-|-|-|-|conditional|0|Empty additive total
+s03|sum|yes|ratio|individual|0 ?|-|-|-|-|insufficient|-|The second amount is unknown
+s04|sum|no|ratio|individual|2 5|-|-|-|-|insufficient|-|More amounts may be eligible
+s05|sum|yes|interval|individual|2 5|-|-|-|-|invalid|-|Interval coordinates cannot supply amounts
+l01|min|yes|ordinal-code|individual|8 2 7 2|-|-|-|-|conditional|2|ID b precedes d at the minimum
+l02|min|yes|interval|individual|-|-|-|-|-|undefined|-|No least element
+l03|min|yes|ratio|individual|0 ?|-|-|-|-|insufficient|-|An unknown reading prevents selection even with zero observed
+l04|min|no|interval|individual|-4 0|-|-|-|-|insufficient|-|The frame remains open
+l05|min|yes|interval|individual|-3/5 -2/3 0|-|-|-|-|conditional|-2/3|Negative ten fifteenths is below negative nine fifteenths
+h01|max|yes|ordinal-code|individual|4 9 9 2|-|-|-|-|conditional|9|ID b precedes c at the maximum
+h02|max|yes|ratio|individual|-|-|-|-|-|undefined|-|No greatest element
+h03|max|yes|interval|individual|? -1|-|-|-|-|insufficient|-|The first reading is unknown
+h04|max|no|ratio|individual|7|-|-|-|-|insufficient|-|A single listed ID does not close the frame
+h05|max|yes|interval|individual|-7/8 -5/6|-|-|-|-|conditional|-5/6|Compare -20/24 with -21/24
+a01|mean|yes|interval|individual|-5/2 1/3 1/3|-|-|-|-|conditional|-11/18|Divide negative eleven sixths by three
+a02|mean|yes|ratio|individual|-|-|-|-|-|undefined|-|Zero observations give a zero divisor
+a03|mean|yes|ratio|individual|4 ? 8|-|-|-|-|insufficient|-|Cannot average just the observed pair
+a04|mean|no|interval|individual|1 1|-|-|-|-|insufficient|-|The divisor is unsettled
+a05|mean|yes|ordinal-code|individual|1 9|-|-|-|-|invalid|-|Averaging codes requires more than order
+a06|mean|yes|ratio|individual|0 1 1 10|-|-|-|-|conditional|3|Keep the tail and divide twelve by four
+w01|weighted-mean|yes|interval|individual|-2 5 100|1/3 1/2 0|relative|-|-|conditional|11/5|Divide eleven sixths by five sixths
+w02|weighted-mean|yes|ratio|individual|-|-|relative|-|-|undefined|-|Empty weights sum to zero
+w03|weighted-mean|yes|ratio|individual|? 5|0 2|relative|-|-|insufficient|-|Zero weight cannot erase an unknown reading
+w04|weighted-mean|yes|ratio|individual|0 5|? 2|relative|-|-|insufficient|-|An unknown weight affects the divisor even at value zero
+w05|weighted-mean|no|ratio|individual|2 5|1 2|relative|-|-|insufficient|-|Open membership prevents aggregation
+w06|weighted-mean|yes|ratio|individual|2 5|0 0|relative|-|-|undefined|-|Total relative weight is zero
+w07|weighted-mean|yes|ratio|individual|2 5|-1 2|relative|-|-|invalid|-|Positive total does not permit a negative weight
+w08|weighted-mean|yes|ratio|group-mean|6 1|1 4|group-size|-|-|conditional|2|Group totals six and four cover five individuals
+w09|weighted-mean|yes|ratio|group-mean|6 1|1 1|relative|-|-|conditional|7/2|Equal group weights divide seven by two
+w10|weighted-mean|yes|ratio|group-mean|6 1|0 4|group-size|-|-|invalid|-|A group must contain at least one individual
+w11|weighted-mean|yes|ratio|group-mean|6 1|1/2 4|group-size|-|-|invalid|-|Fractional group size
+w12|weighted-mean|yes|ratio|individual|6 1|1 4|group-size|-|-|invalid|-|Group sizes require group means
+w13|weighted-mean|yes|ordinal-code|individual|6 1|1 4|relative|-|-|invalid|-|Weights do not authorize averaging codes
+m01|median|yes|interval|individual|7 -4 2 -1/2|-|-|-|-|conditional|3/4|Average d and c at ranks two and three
+m02|median|yes|ratio|individual|-|-|-|-|-|undefined|-|No central ranks
+m03|median|yes|ratio|individual|0 ? 0|-|-|-|-|insufficient|-|The missing middle ID must still be observed
+m04|median|no|interval|individual|0 0 0|-|-|-|-|insufficient|-|Open membership leaves ranks unsettled
+m05|median|yes|ordinal-code|individual|2 9|-|-|-|-|invalid|-|The central pair cannot be averaged on this scale
+m06|median|yes|ratio|individual|9 1 3 3 0|-|-|-|-|conditional|3|Sorted IDs e b c d a place c third
+m07|median|yes|interval|individual|-1/7|-|-|-|-|conditional|-1/7|The sole rank supplies the median
+q01|quantile|yes|ratio|individual|28 1 10 4|-|-|inverse-empirical|1/4|conditional|1|Rank one selects b
+q02|quantile|yes|ratio|individual|28 1 10 4|-|-|jump-average|1/4|conditional|5/2|Integral np of one averages b and d
+q03|quantile|yes|ratio|individual|28 1 10 4|-|-|linear-end-knots|1/4|conditional|13/4|Advance three quarters from b to d
+q04|quantile|yes|ratio|individual|-|-|-|inverse-empirical|0|undefined|-|An empty frame has no endpoint
+q05|quantile|yes|ratio|individual|0 ?|-|-|linear-end-knots|1|insufficient|-|The maximum needs all readings
+q06|quantile|no|interval|individual|-2 4|-|-|jump-average|1/2|insufficient|-|The frame remains open
+q07|quantile|yes|ordinal-code|individual|2 1 2|-|-|inverse-empirical|1/2|conditional|2|Ceiling of three halves selects a at rank two before c
+q08|quantile|yes|interval|individual|3 -5 2|-|-|jump-average|0|conditional|-5|Select b without averaging at zero
+q09|quantile|yes|interval|individual|3 -5 2|-|-|jump-average|1|conditional|3|Select a without a fourth rank
+q10|quantile|yes|interval|individual|-4/3|-|-|linear-end-knots|7/8|conditional|-4/3|A singleton has only one possible contributor
+q11|quantile|yes|ratio|individual|2 9 5|-|-|jump-average|2/5|conditional|5|Nonintegral np of six fifths selects rank two
+q12|quantile|yes|ordinal-code|individual|2 9|-|-|linear-end-knots|1/3|invalid|-|Ordinal interpolation is unavailable
+q13|quantile|yes|ratio|individual|7|-|-|inverse-empirical|-1/9|invalid|-|Negative probability even for a singleton
+q14|quantile|yes|ratio|individual|3 5|-|-|jump-average|10/9|invalid|-|Probability exceeds one
+q15|quantile|yes|ratio|individual|3 5|-|-|other|1/2|unsupported|-|Unknown estimator
