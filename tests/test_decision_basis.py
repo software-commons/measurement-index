@@ -64,3 +64,56 @@ class DecisionBasis(unittest.TestCase):
         stale["question"]["claim_links"][0]["use"] = "changed assumption"
         with self.assertRaisesRegex(ValueError, "changed"):
             check(stale, REALIZATION_PIN, self.claims, self.editions)
+
+
+class Successors(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.snapshot = capture("07", ())
+        cls.claims = {("claim", link["id"], link["revision"])
+                      for link in cls.snapshot["question"]["claim_links"]
+                      if link["evidence"] == "supported"}
+        cls.editions = [dict(claim=x, pending=False) for x in cls.claims]
+
+    def verify(self, item):
+        # Exercise structural checks even if an altered fixture has a matching digest.
+        return check(item, fingerprint(item), self.claims, self.editions)
+
+    def test_both_revisions_retained_only_supported_one_admitted(self):
+        result = self.verify(self.snapshot)
+        self.assertIn(("claim", "rank-ties", 2), result)
+        self.assertNotIn(("claim", "rank-ties", 1), result)
+        for family in ("claim", "disposition"):
+            for revision in (1, 2):
+                self.assertIn(f"sces/records/{family}/rank-ties--{revision}.json",
+                              self.snapshot["records"])
+        with self.assertRaisesRegex(ValueError, "eligible"):
+            check(self.snapshot, fingerprint(self.snapshot),
+                  self.claims - {("claim", "rank-ties", 2)}, self.editions)
+
+    def test_no_implicit_successor(self):
+        for mode in ("absent", "duplicate", "unrelated", "self", "unassigned",
+                     "unreviewed", "reason", "disposition", "unresolved"):
+            item = deepcopy(self.snapshot)
+            edges = item["supersessions"]
+            edge = next(e for e in edges if e["target"]["id"] == "rank-ties")
+            if mode == "absent":
+                edges.remove(edge)
+            elif mode == "duplicate":
+                edges.append(edge)
+            elif mode == "unrelated":
+                edge["successor"]["id"] = "rank-tail"
+            elif mode == "self":
+                edge["successor"] = edge["target"]
+            elif mode == "unassigned":
+                edge["successor"]["revision"] = 3
+            elif mode == "reason":
+                edge["reason"] = " "
+            elif mode == "disposition":
+                edge["disposition"]["kind"] = "claim"
+            else:
+                link = next(x for x in item["question"]["claim_links"]
+                            if x["id"] == "rank-ties" and x["revision"] == 2)
+                link["verification" if mode == "unreviewed" else "evidence"] = "unresolved"
+            with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, "supersession"):
+                self.verify(item)
