@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_911e875fa06547db939ce0ec5a4c40b8",
+      "dependency": {
+        "id": "sensitivity-units-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2716697/",
+      "retrieved_at": "2026-12-29T02:29:41Z",
+      "source": {
+        "id": "ahn-2009",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-units-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "PMC identifies NIHMS120678, Ahn et al., the journal DOI and the 2010 availability date. The Summary leads directly into section 1. Section 1 opens by assigning interventions to clusters while describing inference at the subject level as frequent."
+    }
+  ],
+  "challenge": {
+    "method": "Considered analyses making inference about whole clusters. Searched by DOI for corrections and retractions (call_1824ba1251284248a635670df3c269a6).",
+    "results": "The frequency qualifier allows other targets and the shared intervention does not make allocation individual. No relevant notice surfaced in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sensitivity-units",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "682d78e90e94a158e4440494259e27e4454a9754718251ba7bb359b904d14fad",
+  "conclusion": "supported",
+  "id": "sensitivity-units-review",
+  "kind": "verification",
+  "limitations": [
+    "No independence assumption or required unit of analysis follows.",
+    "Web rendering supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Section 1 opens by assigning interventions to clusters while describing inference at the subject level as frequent.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:31:00Z",
+    "execution": "01a2bfa1-257e-76e0-9db7-153842cb6999",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:28:58Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sensitivity-independent.jsonl",
+      "sha256": "0eccdc383970cb836bd1751b3c2bb67bcfc8c5b703b9c94d5fdebf0af4ade1c0"
+    }
+  }
+}

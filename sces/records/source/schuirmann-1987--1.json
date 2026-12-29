@@ -1,0 +1,27 @@
+{
+  "kind": "source",
+  "id": "schuirmann-1987",
+  "revision": 1,
+  "title": "A Comparison of the Two One-Sided Tests Procedure and the Power Approach for Assessing the Equivalence of Average Bioavailability",
+  "publisher": "Donald J. Schuirmann. Journal of Pharmacokinetics and Biopharmaceutics",
+  "release": "15(6), 657–680. Journal scan, DOI 10.1007/BF01068419",
+  "published": "1987-12",
+  "locator": "https://errorstatistics.com/wp-content/uploads/2014/06/schuirmann.pdf",
+  "role": "primary-study",
+  "origin": "schuirmann-1987",
+  "scope": {
+    "edition": "jpb-15-657",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Cite and paraphrase only. No republication of article bytes.",
+  "preservation_limit": "Reopen the cited copy by edition and passage. The web reader supplies no original byte digest. Do not rely on extracted mathematical glyphs.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, retraction or changed access",
+      "Competing interpretation, new use or model change"
+    ]
+  }
+}

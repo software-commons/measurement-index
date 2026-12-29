@@ -14,6 +14,7 @@ from measurement.method import PROFILE, derive
 from measurement.units import PROFILE as UNITS
 from research.matched_example import example as matched_example
 from research.limits_example import example as bounded_example, missing
+from research.discrimination_example import example as discrimination_example
 
 
 def check(root):
@@ -64,6 +65,7 @@ def check(root):
     validate("matched", matched_example())
     validate("observation-limits", bounded_example())
     validate("observation-limits", missing())
+    validate("discrimination", discrimination_example())
     validate("unit-system", system)
     validate("quantity-method", method)
     axis = {"elapsed": "s"}

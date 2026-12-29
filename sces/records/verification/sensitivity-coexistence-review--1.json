@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_ef437d66c0e94da3b827ace737bb054b",
+      "dependency": {
+        "id": "sensitivity-coexistence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pure.tue.nl/ws/portalfiles/portal/80918653/lakeequi2017.pdf",
+      "retrieved_at": "2026-12-29T02:29:46Z",
+      "source": {
+        "id": "lakens-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-coexistence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The Eindhoven copy identifies the publisher edition by DOI and issue. Printed page 356 gives the four outcomes in sequence, checked again in call_618322d675744232bdf1228472fa24b5. Page 356 explicitly labels scenario C as both equivalent and different from zero under the illustrated bounds."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether the interval could lie entirely beyond a margin while excluding zero. Searched by DOI for corrections and retractions (call_1824ba1251284248a635670df3c269a6).",
+    "results": "The preceding containment criterion rules that out. A 90% interval inside the margins can accompany a 95% interval entirely on one side of zero. No relevant notice surfaced in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sensitivity-coexistence",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ff9713ea21186f30336453a619b7d97fe2d27942942cb75d15d63f98104dfaa8",
+  "conclusion": "supported",
+  "id": "sensitivity-coexistence-review",
+  "kind": "verification",
+  "limitations": [
+    "Only the illustrated classifications are at issue. Excluding the two margin points alone would be ambiguous.",
+    "Web rendering supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Page 356 explicitly labels scenario C as both equivalent and different from zero under the illustrated bounds.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:31:00Z",
+    "execution": "01a2bfa1-257e-76e0-9db7-153842cb6999",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:28:58Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sensitivity-independent.jsonl",
+      "sha256": "0eccdc383970cb836bd1751b3c2bb67bcfc8c5b703b9c94d5fdebf0af4ade1c0"
+    }
+  }
+}

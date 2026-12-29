@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded score discrimination (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    },
+    "closed": {
+      "type": "object",
+      "required": [
+        "kind",
+        "lower",
+        "upper"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "interval"
+        },
+        "lower": {
+          "type": "object",
+          "required": [
+            "value",
+            "included"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "$ref": "rational.schema.json"
+            },
+            "included": {
+              "const": true
+            }
+          }
+        },
+        "upper": {
+          "type": "object",
+          "required": [
+            "value",
+            "included"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "$ref": "rational.schema.json"
+            },
+            "included": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "arm": {
+      "type": "object",
+      "required": [
+        "source",
+        "mean",
+        "floor_share",
+        "ceiling_share"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/pin"
+        },
+        "mean": {
+          "$ref": "rational.schema.json"
+        },
+        "floor_share": {
+          "$ref": "rational.schema.json"
+        },
+        "ceiling_share": {
+          "$ref": "rational.schema.json"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "scope",
+    "range",
+    "resolution",
+    "resolution_kind",
+    "target_change",
+    "origin",
+    "left",
+    "right",
+    "analysis",
+    "margins"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/discrimination/1"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "instrument",
+        "unit",
+        "population",
+        "design",
+        "sample",
+        "dependence",
+        "estimand",
+        "comparison",
+        "distribution",
+        "variability",
+        "uncertainty",
+        "assumptions",
+        "method",
+        "target_basis",
+        "margin_basis",
+        "precision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "$ref": "#/$defs/pin"
+        },
+        "unit": {
+          "$ref": "#/$defs/pin"
+        },
+        "population": {
+          "$ref": "#/$defs/pin"
+        },
+        "design": {
+          "$ref": "#/$defs/pin"
+        },
+        "sample": {
+          "$ref": "#/$defs/pin"
+        },
+        "dependence": {
+          "$ref": "#/$defs/pin"
+        },
+        "estimand": {
+          "$ref": "#/$defs/pin"
+        },
+        "comparison": {
+          "$ref": "#/$defs/pin"
+        },
+        "distribution": {
+          "$ref": "#/$defs/pin"
+        },
+        "variability": {
+          "$ref": "#/$defs/pin"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/pin"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/pin"
+        },
+        "method": {
+          "$ref": "#/$defs/pin"
+        },
+        "target_basis": {
+          "$ref": "#/$defs/pin"
+        },
+        "margin_basis": {
+          "$ref": "#/$defs/pin"
+        },
+        "precision": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "range": {
+      "$ref": "#/$defs/closed"
+    },
+    "resolution": {
+      "$ref": "rational.schema.json"
+    },
+    "resolution_kind": {
+      "enum": ["uniform-step", "nominal-limit"]
+    },
+    "target_change": {
+      "$ref": "rational.schema.json"
+    },
+    "origin": {
+      "enum": [
+        "prospective",
+        "retrospective",
+        "unknown"
+      ]
+    },
+    "left": {
+      "$ref": "#/$defs/arm"
+    },
+    "right": {
+      "$ref": "#/$defs/arm"
+    },
+    "analysis": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "missing"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "missing": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "source",
+            "interval",
+            "confidence",
+            "alpha"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/pin"
+            },
+            "interval": {
+              "$ref": "#/$defs/closed"
+            },
+            "confidence": {
+              "$ref": "rational.schema.json"
+            },
+            "alpha": {
+              "$ref": "rational.schema.json"
+            }
+          }
+        }
+      ]
+    },
+    "margins": {
+      "type": "object",
+      "required": [
+        "kind",
+        "lower",
+        "upper"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "interval"
+        },
+        "lower": {
+          "type": "object",
+          "required": [
+            "value",
+            "included"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "$ref": "rational.schema.json"
+            },
+            "included": {
+              "const": false
+            }
+          }
+        },
+        "upper": {
+          "type": "object",
+          "required": [
+            "value",
+            "included"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "$ref": "rational.schema.json"
+            },
+            "included": {
+              "const": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

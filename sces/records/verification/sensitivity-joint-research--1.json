@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_e44327cdd4a04c5fa734ccb1998da298",
+      "dependency": {
+        "id": "sensitivity-joint-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://errorstatistics.com/wp-content/uploads/2014/06/schuirmann.pdf",
+      "retrieved_at": "2026-12-29T02:27:56Z",
+      "source": {
+        "id": "schuirmann-1987",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-joint-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The journal scan matches the PubMed DOI record by title, volume and author. The cited prose is readable despite OCR damage. The targeted correction search surfaced no applicable reversal. One rejected null only addresses one side. The paper explicitly uses both at the chosen level. The prose supplies the rule without relying on degraded formula images."
+    }
+  ],
+  "claim": {
+    "id": "sensitivity-joint",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2d7cbdb6908a16bc6cf3ba45d44c703f76a182cff65d8829f954c40e39204fcc",
+  "conclusion": "supported",
+  "id": "sensitivity-joint-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "One rejected null only addresses one side. The paper explicitly uses both at the chosen level. The prose supplies the rule without relying on degraded formula images.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:28:48Z",
+    "execution": "01a2bf9d-e6fc-7f33-86c7-0a7c154d67ae",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:26:08Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sensitivity-research.jsonl",
+      "sha256": "2c2592ff3dfdb412a6f8638694d4e98e39adca4f79886029848e0026a74dfa44"
+    }
+  }
+}

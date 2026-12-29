@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_39c29371a8514773a0d0023a96c5c315",
+      "dependency": {
+        "id": "sensitivity-undetermined-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pure.tue.nl/ws/portalfiles/portal/80918653/lakeequi2017.pdf",
+      "retrieved_at": "2026-12-29T02:27:06Z",
+      "source": {
+        "id": "lakens-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-undetermined-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "University copy identifies the publisher version and DOI. The scenario labels are legible despite symbol corruption. The targeted correction search surfaced no applicable reversal. The fourth scenario explicitly permits both questions to remain unresolved. A nonsignificant result therefore does not identify the equivalence outcome in this example."
+    }
+  ],
+  "claim": {
+    "id": "sensitivity-undetermined",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "db1f3098ce4c1ff7138efadffa1c9aa275eac79f84c5846346477347bf9e9206",
+  "conclusion": "supported",
+  "id": "sensitivity-undetermined-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The fourth scenario explicitly permits both questions to remain unresolved. A nonsignificant result therefore does not identify the equivalence outcome in this example.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:28:48Z",
+    "execution": "01a2bf9d-e6fc-7f33-86c7-0a7c154d67ae",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:26:08Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sensitivity-research.jsonl",
+      "sha256": "2c2592ff3dfdb412a6f8638694d4e98e39adca4f79886029848e0026a74dfa44"
+    }
+  }
+}

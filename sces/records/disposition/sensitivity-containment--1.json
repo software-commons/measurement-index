@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "sensitivity-containment",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "sensitivity-containment",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection confirms this attribution. An interval lying wholly above the upper margin could exclude both margin points and still fail containment. The passage requires complete containment and distinguishes the interval level from one minus alpha. No endpoint tie convention is inferred.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:31:15Z",
+  "research": {
+    "kind": "verification",
+    "id": "sensitivity-containment-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "sensitivity-containment-review",
+    "revision": 1
+  }
+}

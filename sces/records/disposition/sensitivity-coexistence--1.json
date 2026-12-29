@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "sensitivity-coexistence",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "sensitivity-coexistence",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection confirms this attribution. The comparison with zero and the comparison with the margins concern different hypotheses. A small resolved departure can still meet the example's equivalence criterion.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:31:15Z",
+  "research": {
+    "kind": "verification",
+    "id": "sensitivity-coexistence-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "sensitivity-coexistence-review",
+    "revision": 1
+  }
+}

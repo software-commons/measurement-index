@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "sensitivity-units-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "sensitivity-units",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "ahn-2009",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Author manuscript, section 1, opening paragraph",
+    "modality": "descriptive"
+  }
+}

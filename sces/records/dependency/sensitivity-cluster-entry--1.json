@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "sensitivity-cluster-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "sensitivity-cluster",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "ahn-2009",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Author manuscript, Summary, sentence beginning We conducted simulation studies",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_eaf5c48cdc6147168156bdc2680c01e7",
+      "dependency": {
+        "id": "sensitivity-cluster-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2716697/",
+      "retrieved_at": "2026-12-29T02:27:09Z",
+      "source": {
+        "id": "ahn-2009",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-cluster-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The PMC manuscript identifies the authors, journal and DOI. The Summary and introduction are legible. The targeted correction search surfaced no applicable reversal. The stated design fixes available cluster count. It does not fix cluster sizes or justify a universal sample size threshold. The scope excludes extrapolating the reported powers."
+    }
+  ],
+  "claim": {
+    "id": "sensitivity-cluster",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "94e63e4782e709b67c2f7bd6c3fe7c7e6eb76ac694cd516da257ccfb9ab72515",
+  "conclusion": "supported",
+  "id": "sensitivity-cluster-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The stated design fixes available cluster count. It does not fix cluster sizes or justify a universal sample size threshold. The scope excludes extrapolating the reported powers.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:28:48Z",
+    "execution": "01a2bf9d-e6fc-7f33-86c7-0a7c154d67ae",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:26:08Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sensitivity-research.jsonl",
+      "sha256": "2c2592ff3dfdb412a6f8638694d4e98e39adca4f79886029848e0026a74dfa44"
+    }
+  }
+}
