@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finite sample summaries (development)",
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    },
+    "table": {
+      "type": "object",
+      "maxProperties": 65536,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "$ref": "rational.schema.json"
+          },
+          {
+            "type": "object",
+            "required": [
+              "status",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "enum": [
+                  "unknown",
+                  "unobserved",
+                  "inapplicable",
+                  "undefined",
+                  "excluded",
+                  "failed",
+                  "ambiguous",
+                  "conflicting",
+                  "censored",
+                  "unavailable"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "eligible",
+        "closed",
+        "method",
+        "frame",
+        "op"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/sample/1"
+        },
+        "eligible": {
+          "type": "array",
+          "maxItems": 65536,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "method": {
+          "$ref": "#/$defs/evidence"
+        },
+        "frame": {
+          "$ref": "#/$defs/evidence"
+        },
+        "op": {
+          "const": "count"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "eligible",
+        "closed",
+        "method",
+        "frame",
+        "system",
+        "unit",
+        "grain",
+        "scale",
+        "values",
+        "op"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/sample/1"
+        },
+        "eligible": {
+          "type": "array",
+          "maxItems": 65536,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "method": {
+          "$ref": "#/$defs/evidence"
+        },
+        "frame": {
+          "$ref": "#/$defs/evidence"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "grain": {
+          "const": "individual"
+        },
+        "scale": {
+          "enum": [
+            "ordinal-code",
+            "ratio",
+            "interval"
+          ]
+        },
+        "values": {
+          "$ref": "#/$defs/table"
+        },
+        "op": {
+          "enum": [
+            "min",
+            "max",
+            "mean",
+            "median"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "eligible",
+        "closed",
+        "method",
+        "frame",
+        "system",
+        "unit",
+        "grain",
+        "scale",
+        "values",
+        "op",
+        "additivity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/sample/1"
+        },
+        "eligible": {
+          "type": "array",
+          "maxItems": 65536,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "method": {
+          "$ref": "#/$defs/evidence"
+        },
+        "frame": {
+          "$ref": "#/$defs/evidence"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "grain": {
+          "const": "individual"
+        },
+        "scale": {
+          "const": "ratio"
+        },
+        "values": {
+          "$ref": "#/$defs/table"
+        },
+        "op": {
+          "const": "sum"
+        },
+        "additivity": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "eligible",
+        "closed",
+        "method",
+        "frame",
+        "system",
+        "unit",
+        "grain",
+        "scale",
+        "values",
+        "op",
+        "estimator",
+        "probability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/sample/1"
+        },
+        "eligible": {
+          "type": "array",
+          "maxItems": 65536,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "method": {
+          "$ref": "#/$defs/evidence"
+        },
+        "frame": {
+          "$ref": "#/$defs/evidence"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "grain": {
+          "const": "individual"
+        },
+        "scale": {
+          "enum": [
+            "ordinal-code",
+            "ratio",
+            "interval"
+          ]
+        },
+        "values": {
+          "$ref": "#/$defs/table"
+        },
+        "op": {
+          "const": "quantile"
+        },
+        "estimator": {
+          "enum": [
+            "inverse-empirical",
+            "jump-average",
+            "linear-end-knots"
+          ]
+        },
+        "probability": {
+          "$ref": "rational.schema.json"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "eligible",
+        "closed",
+        "method",
+        "frame",
+        "system",
+        "unit",
+        "grain",
+        "scale",
+        "values",
+        "op",
+        "weights",
+        "weight_kind",
+        "weighting"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/sample/1"
+        },
+        "eligible": {
+          "type": "array",
+          "maxItems": 65536,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "method": {
+          "$ref": "#/$defs/evidence"
+        },
+        "frame": {
+          "$ref": "#/$defs/evidence"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "grain": {
+          "enum": [
+            "individual",
+            "group-mean"
+          ]
+        },
+        "scale": {
+          "enum": [
+            "ordinal-code",
+            "ratio",
+            "interval"
+          ]
+        },
+        "values": {
+          "$ref": "#/$defs/table"
+        },
+        "op": {
+          "const": "weighted-mean"
+        },
+        "weights": {
+          "$ref": "#/$defs/table"
+        },
+        "weight_kind": {
+          "enum": [
+            "group-size",
+            "relative"
+          ]
+        },
+        "weighting": {
+          "$ref": "#/$defs/evidence"
+        }
+      }
+    }
+  ]
+}

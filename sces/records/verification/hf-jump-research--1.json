@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_24df1c32bd9840b9b09ee00136720dc3",
+      "dependency": {
+        "id": "hf-jump-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T01:09:45Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "hf-jump-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Visual inspection of the author-hosted scan confirms the journal, article and printed pages. Used original columns because search extraction interleaves definitions. The author's errata on frequency properties do not replace the cited rule. For 1, 3, 9, 10 at p=1/2 the two ranks give 6, whereas Definition 1 gives 3. At p=5/8 both give 9. Repeated adjacent values can conceal the method difference."
+    }
+  ],
+  "claim": {
+    "id": "hf-jump",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "3864539fa808f149f6606be2da88cc022f30bd665e874b082b066cae0b536103",
+  "conclusion": "supported",
+  "id": "hf-jump-research",
+  "kind": "verification",
+  "limitations": [
+    "Attribution of a definition only. No endpoint or estimator selection claim. Retain ties and avoid relying on disputed frequency identities."
+  ],
+  "phase": "research",
+  "reasoning": "For 1, 3, 9, 10 at p=1/2 the two ranks give 6, whereas Definition 1 gives 3. At p=5/8 both give 9. Repeated adjacent values can conceal the method difference.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:11:57Z",
+    "execution": "01a2bf56-eec1-7140-a46c-35f58db1082a",
+    "harness": "Codex desktop, PowerShell, pdftoppm and image inspection",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:08:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/hf-research.jsonl",
+      "sha256": "059bb4195108e1d574cd510758961bc7df2b3d0a67b114da5f0550e58296a855"
+    }
+  }
+}

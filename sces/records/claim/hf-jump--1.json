@@ -1,0 +1,32 @@
+{
+  "kind": "claim",
+  "id": "hf-jump",
+  "revision": 1,
+  "subject": "sample-quantile",
+  "predicate": "statistic",
+  "statement": "Hyndman and Fan's Definition 2 averages the two adjacent order statistics at an integral interior np and otherwise follows Definition 1.",
+  "value": "jump-average",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "american-statistician-50-4-1996",
+    "language": "en",
+    "target": "jump"
+  },
+  "conditions": [
+    "Report the authors' rule for ordered finite real samples with at least two observations and interior probabilities 0 < p < 1."
+  ],
+  "limitations": [
+    "No attribution of endpoint conventions, estimator superiority, frequency identities for tied data or validity for a specific population."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Author correction, withdrawal, changed scan or reuse conditions",
+      "Method, endpoint, population, tie or interpretation change"
+    ]
+  }
+}

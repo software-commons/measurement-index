@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_6392d8a06d384f50b0b6ff4a158fc1ce",
+      "dependency": {
+        "id": "hf-inverse-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T01:12:46Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "hf-inverse-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I matched the authors, title and issue on the English scan to Hyndman's publication page (https://robjhyndman.com/publications/quantiles/), reacquired the author's PDF, verified its SHA-256 and read the printed columns. I checked the errata there for contrary evidence. Equation (1) on p. 361 and Definition 1 on p. 362 set m to zero and give the higher rank weight zero exactly at integer np and one otherwise. The solid points in Figure 1 agree. The correction to P2 leaves this selection intact."
+    }
+  ],
+  "challenge": {
+    "method": "Search the ordered sample (1,4,10,28) for the first cumulative fraction at least p using exact fractions, testing both sides of a jump and the region below the first rank. Compare the tied example from the errata.",
+    "results": "At p = .49, .50 and .51 the results are 4, 4 and 10. At .10 the first rank gives 1 even though floor(np) is zero. For (1,2,2) at .50 the rank is 2 but all three observations are at most 2.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "hf-inverse",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "051195e8b863b61c7442bee5ff4df05f55d43156d127cee8dd53a4b29fc35f45",
+  "conclusion": "supported",
+  "id": "hf-inverse-review",
+  "kind": "verification",
+  "limitations": [
+    "Only the interior selection rule is supported. Counting all observations through the selected value can exceed its rank under ties."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The empirical inverse selects the first rank reaching p. Selecting the next higher rank even at equality would move the .50 result to 10.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:14:00Z",
+    "execution": "01a2bf5a-cf08-7b80-aa75-75450bbd2b08",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:12:10Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/hf-independent.jsonl",
+      "sha256": "90f5bd7b075af82506d96181882908600d22056eb455594680bd57117c5cdb97"
+    }
+  }
+}

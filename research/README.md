@@ -19,3 +19,4 @@ Run `python -B -m research.coverage` after the official registry validation to a
 - [SI units and dimensions](discovery/unit.md)
 - [Scale and invariance](discovery/scale.md)
 - [Measurement models and covariance](discovery/model.md)
+- [Finite sample summaries](discovery/summaries.md)

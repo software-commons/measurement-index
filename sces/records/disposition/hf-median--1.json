@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "hf-median",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "hf-median",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent P6 checks distinguish midpoint and empirical inverse on even samples. No attribution of additional properties.",
+  "finding": "none",
+  "recorded": "2026-12-29T01:14:34Z",
+  "research": {
+    "kind": "verification",
+    "id": "hf-median-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "hf-median-review",
+    "revision": 1
+  }
+}

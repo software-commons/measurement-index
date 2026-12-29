@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "hf-1996",
+  "revision": 1,
+  "title": "Sample Quantiles in Statistical Packages",
+  "publisher": "Rob J. Hyndman and Yanan Fan, The American Statistician, American Statistical Association",
+  "release": "Volume 50 number 4, November 1996, pp. 361–365",
+  "published": "1996-11",
+  "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+  "role": "primary-study",
+  "origin": "hf-1996",
+  "scope": {
+    "edition": "american-statistician-50-4-1996",
+    "language": "en"
+  },
+  "captured_sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+  "access": "public",
+  "reuse": "Copyright American Statistical Association. Link and paraphrase only.",
+  "preservation_limit": "No license for redistribution established. Reopen the author-hosted scan and check its recorded digest. Read printed columns visually and check the author's errata.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Author correction, withdrawal, changed scan or reuse conditions",
+      "Method, endpoint, population, tie or interpretation change"
+    ]
+  }
+}

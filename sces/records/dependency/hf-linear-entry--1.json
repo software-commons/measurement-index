@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "hf-linear-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "hf-linear",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "hf-1996",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "p. 362, §3 opening, p. 363 interpolation after plotting position equation and Definition 7, right column",
+    "modality": "descriptive"
+  }
+}
