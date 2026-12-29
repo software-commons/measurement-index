@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_6392d8a06d384f50b0b6ff4a158fc1ce",
+      "dependency": {
+        "id": "hf-median-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T01:12:46Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "hf-median-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I matched the authors, title and issue on the English scan to Hyndman's publication page (https://robjhyndman.com/publications/quantiles/), reacquired the author's PDF, verified its SHA-256 and read the printed columns. I checked the errata there for contrary evidence. Table 1 on p. 361 explicitly separates the even and odd branches of P6. The opening discussion on p. 362 treats it as a desirable property. The Table 1 erratum is for P2. Table 2 on p. 363 limits P6 for Definition 1 to odd n."
+    }
+  ],
+  "challenge": {
+    "method": "Recompute with Python statistics.median on odd tied and even separated samples and compare with the empirical inverse at one half.",
+    "results": "For (1,2,2) the middle value is 2. For (1,4,10,28) the median is 7 and the empirical inverse is 4. For (2,10) the median is 6 and the empirical inverse is 2.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "hf-median",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "80d1ac643f53f17d2f5a6d1076fa21bb32e9c2e6f9062bd150d8d6f4ac53ed9c",
+  "conclusion": "supported",
+  "id": "hf-median-review",
+  "kind": "verification",
+  "limitations": [
+    "Only the authors' median convention is assessed. No uniqueness across conventions or claim about P3 with ties is implied."
+  ],
+  "phase": "independent-review",
+  "reasoning": "P6 defines a benchmark at one half. The even examples refute extending it to every quantile estimator.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:14:00Z",
+    "execution": "01a2bf5a-cf08-7b80-aa75-75450bbd2b08",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:12:10Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/hf-independent.jsonl",
+      "sha256": "90f5bd7b075af82506d96181882908600d22056eb455594680bd57117c5cdb97"
+    }
+  }
+}

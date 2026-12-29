@@ -22,3 +22,7 @@ gum-adequacy|1|09 24 search/model|Limits on linearization and distributional cla
 gum-propagation|2|09 16 24 search/model|Input derivatives for explicit real multivariate models
 gum-implicit|1|09 16 24 search/model|Implicit output sensitivity and singularity
 gum-stability|1|09 16 24 search/model|Formal identity versus numerical recommendation
+hf-inverse|1|07 search/quantile|Inverse empirical rank at and between jumps
+hf-jump|1|07 search/quantile|Average at interior jumps
+hf-linear|1|07 search/quantile|Interpolation on evenly spaced rank positions
+hf-median|1|07 search/quantile|Central pair and odd median convention

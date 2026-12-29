@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "hf-jump-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "hf-jump",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "hf-1996",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "pp. 361–362, equation (1) and §2 Definitions 1–2 in the left column",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "claim",
+  "id": "hf-inverse",
+  "revision": 1,
+  "subject": "sample-quantile",
+  "predicate": "statistic",
+  "statement": "Hyndman and Fan identify Definition 1 as the inverse empirical distribution rule. At an integral interior np it selects order statistic np and otherwise selects the next rank above np.",
+  "value": "inverse-empirical",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "american-statistician-50-4-1996",
+    "language": "en",
+    "target": "inverse"
+  },
+  "conditions": [
+    "Report the authors' rule for ordered finite real samples with at least two observations and interior probabilities 0 < p < 1."
+  ],
+  "limitations": [
+    "No attribution of endpoint conventions, estimator superiority, frequency identities for tied data or validity for a specific population."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Author correction, withdrawal, changed scan or reuse conditions",
+      "Method, endpoint, population, tie or interpretation change"
+    ]
+  }
+}

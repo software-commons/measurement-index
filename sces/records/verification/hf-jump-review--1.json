@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_6392d8a06d384f50b0b6ff4a158fc1ce",
+      "dependency": {
+        "id": "hf-jump-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T01:12:46Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "hf-jump-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I matched the authors, title and issue on the English scan to Hyndman's publication page (https://robjhyndman.com/publications/quantiles/), reacquired the author's PDF, verified its SHA-256 and read the printed columns. I checked the errata there for contrary evidence. Equation (1) and the left column on p. 362 give Definition 2 equal weights only when g vanishes. Figure 2 places the value midway at a jump. The correction concerning Definition 3 on the same page concerns another rule."
+    }
+  ],
+  "challenge": {
+    "method": "Average adjacent ranks only at exact cumulative fractions on (1,4,10,28), then compare points immediately to either side and a case with two observations.",
+    "results": "Exact rational evaluation gives 5/2 at .25 and 7 at .50, with 4 at .49 and 10 at .51. For (2,10) at .50 it gives 6. Always averaging would incorrectly give 7 at .51.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "hf-jump",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "3864539fa808f149f6606be2da88cc022f30bd665e874b082b066cae0b536103",
+  "conclusion": "supported",
+  "id": "hf-jump-review",
+  "kind": "verification",
+  "limitations": [
+    "No general symmetry of tied frequencies follows. The report excludes endpoint behavior and preference among methods."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The condition g = 0 here means integral np. Other interior probabilities select the same rank as Definition 1.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:14:00Z",
+    "execution": "01a2bf5a-cf08-7b80-aa75-75450bbd2b08",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:12:10Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/hf-independent.jsonl",
+      "sha256": "90f5bd7b075af82506d96181882908600d22056eb455594680bd57117c5cdb97"
+    }
+  }
+}

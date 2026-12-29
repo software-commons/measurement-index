@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_6392d8a06d384f50b0b6ff4a158fc1ce",
+      "dependency": {
+        "id": "hf-linear-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T01:12:46Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "hf-linear-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I matched the authors, title and issue on the English scan to Hyndman's publication page (https://robjhyndman.com/publications/quantiles/), reacquired the author's PDF, verified its SHA-256 and read the printed columns. I checked the errata there for contrary evidence. Section 3 starts on p. 362 and continues in the left column on p. 363 with interpolation between adjacent plotting positions. Definition 7 on the right gives (k-1)/(n-1). The errata change upper-tail counts and property assessments for this family without changing these knots."
+    }
+  ],
+  "challenge": {
+    "method": "Use exact fractions to locate the segment via (n-1)p and weight by its fractional part. Compare the k/n grid of Definition 4 at a noncentral probability and test n = 2.",
+    "results": "For (1,4,10,28) the second knot is at 1/3 with value 4. At 1/4 the first segment gives 13/4 while the k/n grid would give 1. For (2,10) at 1/4 the result is 4.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "hf-linear",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "1ace24fad850888e50d011f1231a1419aee4ac80933754f4dab2a2b854298e62",
+  "conclusion": "supported",
+  "id": "hf-linear-review",
+  "kind": "verification",
+  "limitations": [
+    "The denominator requires n greater than one. The calculation establishes no optimality or population performance."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The two grids give different answers away from the center. The reported spacing and interpolation agree with Definition 7.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:14:00Z",
+    "execution": "01a2bf5a-cf08-7b80-aa75-75450bbd2b08",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:12:10Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/hf-independent.jsonl",
+      "sha256": "90f5bd7b075af82506d96181882908600d22056eb455594680bd57117c5cdb97"
+    }
+  }
+}

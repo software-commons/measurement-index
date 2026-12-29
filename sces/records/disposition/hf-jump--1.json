@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "hf-jump",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "hf-jump",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent interior jump and nearby non-jump examples confirm the averaging condition in Definition 2.",
+  "finding": "none",
+  "recorded": "2026-12-29T01:14:34Z",
+  "research": {
+    "kind": "verification",
+    "id": "hf-jump-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "hf-jump-review",
+    "revision": 1
+  }
+}
