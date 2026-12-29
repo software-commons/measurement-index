@@ -1,0 +1,53 @@
+{
+  "builds": 2,
+  "commits": {
+    "engine": "a86b40ced8a6c064b47033a14bcfcbd16f16a35f",
+    "index": "c490c28bddde4b63fdab568da8caccabc2975cd8",
+    "policy": "ab26f278422772f2d9e5d4dd016407d14372a710"
+  },
+  "driver": {
+    "research/disconnected.py": "05dae4c6df47800556999cdba301a1c64e28eeb490a3fb49ad12821f79282ac0"
+  },
+  "image": "python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+  "inputs": {
+    "attrs-26.1.0-py3-none-any.whl": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+    "engine.tar": "d28d7c525e146884b150369878a5f0eaa30cf2fc5410159163f96982e0c74d50",
+    "index.tar": "8606a47829beecd00d2f96c0d7c06d7939ddd5f7e8f7049691a2580e4b2748f1",
+    "jsonschema-4.10.3-py3-none-any.whl": "443442f9ac2fdfde7bc99079f0ba08e5d167fc67749e9fc706a393bc8857ca48",
+    "policy.tar": "52432500f059c17e633487ef271be63a5a988eef86ebfe757325d8bb0b8ff293",
+    "pyrsistent-0.20.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "b14decb628fac50db5e02ee5a35a9c0772d20277824cfe845c8a8b717c15daa3"
+  },
+  "options": [
+    "--rm",
+    "--pull=never",
+    "--platform=linux/amd64",
+    "--network=none",
+    "--read-only",
+    "--tmpfs=/tmp:rw,size=256m,mode=1777",
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges",
+    "--user=65534:65534",
+    "--pids-limit=32",
+    "--cpus=0.5",
+    "--memory=512m",
+    "--memory-swap=512m",
+    "--label=project=measurement-index"
+  ],
+  "outputs": {
+    "build.json": "a914d0f5d3fd399ac6238accef90eaa8cc33b13ed264816c8b01c48b1c7c534e",
+    "environment.json": "ae4abd0d1fe2b05606c8ceffca68269876fe03161d70b6b3c5f0ab08bc4793af",
+    "examples": "439c362db1f823bbb1282e1edd4e37c86d68eb6d5fb59da9139a15fbf660303f",
+    "extended.zip": "4b70fdd97f0c961a5db3bf30324ecc3cef0cd60bbdf22bfb64250b9f4bb708ec",
+    "foundation.zip": "815480e1575182a2faea5ac686ca72d2594d56774e7a47d860dddf80f2cf898b",
+    "previous.zip": "45f986294e01b33db1fa7cfb76a4e341aa0ae08cfb940d811ab429dd8ad15f9c",
+    "reader.zip": "a5ef96efb6f4ffa499ee966a9423f184d91cb971df079143ffc4b7db5997fbd2",
+    "replay": "ff86732309cde3e26569947db264434b1d2139bf5cdd6d57acdc687f53b50fd2",
+    "rows.json": "e963c4ff53fc4e725c4ef73778d5146348300558d6f57e4bd53383b0dcf143ba"
+  },
+  "runtime": {
+    "pip": "pip 25.0.1 from /usr/local/lib/python3.12/site-packages/pip (python 3.12)",
+    "platform": "linux",
+    "python": "3.12.16 (main, Dec 19 2026, 03:02:40) [GCC 14.2.0]"
+  },
+  "scope": "inspection only"
+}
