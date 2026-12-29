@@ -181,3 +181,15 @@ conventions from statistical permissions. The [orientation example](../docs/orie
 checks signed interpretations, uncertain supports and a transformed band
 without assigning preferences. These inputs inform 03, 05 and 18. Their
 investigation decisions remain separate.
+
+**18 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[orientation decision](decisions/18.md), [citation record](discovery/orientation.md)
+and [independent assessment](decisions/18-review.md) cover signs relative
+to a reference and membership in a supplied region. No preference or
+ranking follows from either result.
+
+**03 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** See
+[scale decision](decisions/03.md), [lead reconciliation](discovery/scale-scope.md)
+and [independent assessment](decisions/03-review.md). Four superseded
+revisions remain in the evidence history. The 26 active premises do
+not establish a particular instrument's validity or close question 05.

@@ -38,6 +38,34 @@ TARGET = (
 )
 
 
+ORIENTATION = (
+    "research/decisions/18.md", "research/decisions/18-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "orientation", "composite", "instruments", "stevens", "scale", "representation")),
+    "docs/orientation.md", "measurement/orientation.py", "measurement/pareto.py",
+    "measurement/intervals.py", "measurement/method.py", "measurement/exact.py",
+    "measurement/expression.py", "tests/test_orientation.py", "tests/test_pareto.py",
+    "schemas/domain/orientation.schema.json", "schemas/domain/observation-limits.schema.json",
+    "schemas/domain/rational.schema.json", "research/orientation_example.py",
+    "sces/adoption.json", "AGENTS.md", "docs/governance.md", "research/scope-disposition.md",
+)
+
+SCALE = (
+    "research/decisions/03.md", "research/decisions/03-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "scale-scope", "scale", "representation", "stevens", "levels", "unit",
+        "vocabulary", "vocabulary-comparison", "orientation", "instruments",
+        "inference", "summary-pass", "quantile-challenges")),
+    "docs/scales.md", "docs/levels.md", "docs/exact.md",
+    "measurement/scales.py", "measurement/levels.py", "measurement/sample.py",
+    "measurement/expression.py", "measurement/exact.py", "research/representation_example.py",
+    "schemas/domain/log-level.schema.json", "schemas/domain/scale-change.schema.json",
+    "schemas/domain/rational.schema.json", "tests/test_scales.py", "tests/test_levels.py",
+    "tests/test_sample.py", "tests/test_sample_controls.py", "tests/test_representation.py",
+    "sces/adoption.json", "AGENTS.md", "docs/governance.md", "research/scope-disposition.md",
+)
+
+
 def capture(subject, inputs, root=ROOT.parent):
     """Preserve all direct assignments and their premise, conflict and receipt history."""
     return _snapshot(subject, inputs, root, coverage(root / "research"), ReviewBasis(root))
@@ -118,6 +146,8 @@ def check(snapshot, expected, eligible, editions):
 DECISIONS = {
     "01": (REALIZATION, REALIZATION_PIN),
     "02": (TARGET, "1f9569745d352608d2e2b4a3554b290d2f8dafb81bc3bd303eca4d550d387c29"),
+    "03": (SCALE, "ab505d16ce8b40f7bdc7bd9e4f85449118985bd1c491089e8bc06d2a2b394eba"),
+    "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
 }
 
 

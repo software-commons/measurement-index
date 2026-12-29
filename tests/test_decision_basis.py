@@ -37,12 +37,15 @@ class DecisionBasis(unittest.TestCase):
             snapshot = capture(subject, files)
             self.assertEqual(fingerprint(snapshot), pin)
             eligible.update(("claim", link["id"], link["revision"])
-                            for link in snapshot["question"]["claim_links"])
+                            for link in snapshot["question"]["claim_links"]
+                            if link["evidence"] == "supported")
         editions = [dict(claim=x, pending=False) for x in eligible]
         with patch("research.decision_basis.assess", return_value=(eligible, editions)) as assess:
             current = reconciled(None)
             assess.assert_called_once()
         initial = build()
+        self.assertEqual(current["03"]["eligible_links"], 26)
+        self.assertEqual(current["18"]["eligible_links"], 4)
         self.assertEqual(set(initial), set(current))
         for key, row in current.items():
             self.assertEqual(initial[key]["review"], "open")
