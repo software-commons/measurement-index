@@ -1,3 +1,4 @@
 * text=auto eol=lf
 sces/** -text
+sces/artifacts/sources/*.pdf binary
 knowledge/** -text

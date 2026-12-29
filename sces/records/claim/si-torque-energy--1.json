@@ -1,0 +1,35 @@
+{
+  "kind": "claim",
+  "id": "si-torque-energy",
+  "revision": 1,
+  "subject": "torque-energy",
+  "predicate": "identity-boundary",
+  "statement": "The SI Brochure treats torque and energy as different quantities of equal dimension. It uses the newton metre for torque and the joule for energy.",
+  "value": "equal-dimension-distinct-quantities",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "bipm",
+    "edition": "si-9-v4.01",
+    "language": "en",
+    "target": "torque-energy"
+  },
+  "conditions": [
+    "Apply the English SI Brochure ninth edition, version 4.01, within its physical quantity conventions."
+  ],
+  "limitations": [
+    "Neither equal dimensions nor shared base-unit expressions establish interchangeable meanings."
+  ],
+  "risks": [
+    "compatibility"
+  ],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Edition change or BIPM correction, withdrawal or reuse notice",
+      "Revised claim, interpretation, operational scope or source digest"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "source",
+  "id": "bipm-si-9-401",
+  "revision": 1,
+  "title": "The International System of Units (SI)",
+  "publisher": "Bureau International des Poids et Mesures",
+  "release": "Ninth edition, version 4.01, June 2026, DOI 10.59161/AUEZ1291",
+  "published": "2026-06",
+  "locator": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+  "role": "governing",
+  "origin": "bipm-si",
+  "scope": {
+    "authority": "bipm",
+    "edition": "si-9-v4.01",
+    "language": "en"
+  },
+  "artifact": {
+    "path": "sces/artifacts/sources/si-9-401.pdf",
+    "sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a"
+  },
+  "access": "public",
+  "reuse": "BIPM. Unmodified original. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ per English copyright statement, PDF page 114.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Edition change or BIPM correction, withdrawal or reuse notice",
+      "Revised claim, interpretation, operational scope or source digest"
+    ]
+  }
+}

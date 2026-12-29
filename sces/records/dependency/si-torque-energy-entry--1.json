@@ -1,0 +1,23 @@
+{
+  "kind": "dependency",
+  "id": "si-torque-energy-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "si-torque-energy",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "bipm-si-9-401",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "English printed page 136, §2.3.4, torque and energy discussion. PDF page content object 345 0.",
+    "modality": "descriptive",
+    "start": 1976046,
+    "end": 1984497,
+    "sha256": "762db9f9720e5812b027e9cb90c83289551d6e8701bcd3139084d5ab5647e720"
+  }
+}

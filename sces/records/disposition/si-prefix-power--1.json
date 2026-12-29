@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "si-prefix-power",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "si-prefix-power",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both assessments support applying the exponent to the combined symbol. The independent inverse-power check would detect a prefix applied only once.",
+  "finding": "none",
+  "recorded": "2026-12-29T00:15:48Z",
+  "research": {
+    "kind": "verification",
+    "id": "si-prefix-power-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "si-prefix-power-review",
+    "revision": 1
+  }
+}

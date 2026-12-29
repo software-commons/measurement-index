@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_be8ee918251548d8b358e792053ccf0f",
+      "dependency": {
+        "id": "si-celsius-difference-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+      "retrieved_at": "2026-12-29T00:13:55Z",
+      "sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a",
+      "source": {
+        "id": "bipm-si-9-401",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "si-celsius-difference-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM catalogue (https://www.bipm.org/en/publications/si-brochure), publisher PDF and retained English title page agree on the ninth edition and DOI 10.59161/AUEZ1291. Both PDFs identify June 2026 v4.01. I verified the retained file digest and the cited object 328 0 digest and mapped the stream to its page with pypdf. Page 129 expressly allows the same number for a temperature interval in either unit. The nearby offset applies to levels, consistent with the warning on page 136."
+    }
+  ],
+  "challenge": {
+    "method": "Check page 136 for exceptions and use decimal arithmetic to cross Celsius zero in both directions. Try the level offset on the interval itself.",
+    "results": "268.15 and 283.15 K give -5 and 10 degrees Celsius. The forward difference is 15 and the reverse is -15 on both scales. Subtracting 273.15 from 15 would give -258.15, conflicting with both endpoints.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "si-celsius-difference",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9b292ffe8556200e7189a62de2ef7fbfd634a13aba72c093e4b57472fea47260",
+  "conclusion": "supported",
+  "id": "si-celsius-difference-review",
+  "kind": "verification",
+  "limitations": [
+    "Requires matched temperature quantities and a common scale. Equal step sizes imply no shared origin."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Subtracting two temperatures cancels their common reference and preserves the signed difference.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:15:14Z",
+    "execution": "01a2bf25-035f-7f33-963f-0a7009c1a734",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:13:23Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/si-review-1.jsonl",
+      "sha256": "193adea933617d0612a108909449cc06db2080770d4b83f65ef7a60b6394f967"
+    }
+  }
+}

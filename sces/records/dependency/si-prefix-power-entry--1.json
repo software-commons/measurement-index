@@ -1,0 +1,23 @@
+{
+  "kind": "dependency",
+  "id": "si-prefix-power-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "si-prefix-power",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "bipm-si-9-401",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "English printed page 138, §3, paragraph and examples immediately after Table 7. PDF page content object 349 0.",
+    "modality": "descriptive",
+    "start": 1992384,
+    "end": 1998187,
+    "sha256": "547a3a71b1e0a30e38f07e15407a36b309faec18cb971232ec58422ac2b499df"
+  }
+}

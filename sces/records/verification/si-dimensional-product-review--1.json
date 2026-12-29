@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_be8ee918251548d8b358e792053ccf0f",
+      "dependency": {
+        "id": "si-dimensional-product-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+      "retrieved_at": "2026-12-29T00:13:55Z",
+      "sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a",
+      "source": {
+        "id": "bipm-si-9-401",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "si-dimensional-product-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM catalogue (https://www.bipm.org/en/publications/si-brochure), publisher PDF and retained English title page agree on the ninth edition and DOI 10.59161/AUEZ1291. Both PDFs identify June 2026 v4.01. I verified the retained file digest and the cited object 334 0 digest and mapped the stream to its page with pypdf. Section 2.3.3 on page 132 specifies a product of base dimensions for derived quantities. The exception for entity counts and the discussion of zero powers constrain its reach. Section 2.3.4 treats units separately."
+    }
+  ],
+  "challenge": {
+    "method": "Combine exponents in mass, length and time order with all other exponents zero. Test acceleration, a speed ratio and a count as possible exceptions.",
+    "results": "Dividing velocity by time gives (0,1,-1)+(0,0,-1)=(0,1,-2). Dividing speeds cancels to (0,0,0), still a product. Page 132 assigns counts unit one separately and does not require them to be derived.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "si-dimensional-product",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2bad77edaa4d07dc757f170247505a7ab5c0391701cfe3b9ff7cfaa8ad93b24d",
+  "conclusion": "supported",
+  "id": "si-dimensional-product-review",
+  "kind": "verification",
+  "limitations": [
+    "No universal integer constraint, quantity identity test or extension beyond SI physical quantities."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The assertion describes dimension exponents determined by physical equations and preserves the exception for counts.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:15:14Z",
+    "execution": "01a2bf25-035f-7f33-963f-0a7009c1a734",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:13:23Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/si-review-1.jsonl",
+      "sha256": "193adea933617d0612a108909449cc06db2080770d4b83f65ef7a60b6394f967"
+    }
+  }
+}
