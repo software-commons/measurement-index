@@ -286,6 +286,14 @@ distinguish saturation, low detection probability and justified equivalence.
 and [independent correction review](decisions/L-fix-review.md).
 Evidence identities must agree across the assessment and change inputs.
 
+**05 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[family derivations](decisions/05.md) and [independent review](decisions/05-review.md)
+separate admissible representation changes from validity and execution.
+
+**A closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[additivity decision](decisions/A.md) and [independent review](decisions/A-review.md)
+require disjoint support and challenge the effect of partition changes.
+
 **R closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [reanalysis decision](decisions/R.md) and [independent review](decisions/R-review.md)
 distinguish formula revisions from changed evidence in a
