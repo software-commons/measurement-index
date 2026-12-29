@@ -7,6 +7,8 @@ The [membership review](membership-review.md) independently enumerates pending
 memberships and records the retest of typed counts and withheld responses.
 The [history review](history-review.md) covers ancestry, interval and change
 cases and checks that the shared answer reader preserved earlier reports.
+The [ordering review](order-review.md) checks range, guards and trade-offs,
+then retests schema dependencies and inspection traces across three series.
 
 Start with [MI-1](charter.md), the [scope boundary](boundary.md) and [independent discovery](reconciliation.md). The ledger defines the initial obligations. A vocabulary definition can inform multiple decisions. It cannot independently qualify one of them.
 

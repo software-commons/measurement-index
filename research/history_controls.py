@@ -10,13 +10,13 @@ from .series import replay
 
 ORACLE = "d04d72782ab88010008fb7435bdc256b779134224298bedd3e66de9e00cf0005"
 OPS = dict(S="sequence", I="interval", D="delta")
-COMMON = ["measurement/exact.py", "measurement/expression.py"]
-SEQUENCE = COMMON + ["measurement/history.py", "measurement/method.py",
+COMMON = ["measurement/exact.py", "measurement/expression.py", "schemas/domain/rational.schema.json"]
+SEQUENCE = COMMON + ["measurement/history.py", "measurement/method.py", "measurement/units.py",
                      "docs/history.md", "schemas/domain/history.schema.json"]
 FILES = dict(S=SEQUENCE,
              I=COMMON + ["measurement/temporal.py", "docs/time-support.md",
                          "schemas/domain/time-support.schema.json"],
-             D=SEQUENCE + ["measurement/change.py", "measurement/reuse.py", "measurement/units.py",
+             D=SEQUENCE + ["measurement/change.py", "measurement/reuse.py",
                            "measurement/proxy.py", "docs/change.md", "docs/reuse.md",
                            "schemas/domain/change.schema.json", "schemas/domain/reuse.schema.json",
                            "schemas/domain/reuse-rule.schema.json", "schemas/domain/unit-system.schema.json"])

@@ -5,6 +5,7 @@ import unittest
 from commons_engine import DataError, UnsupportedOperation
 from measurement.exact import Arithmetic
 from measurement.intervals import interval, relation
+from measurement.pareto import _order
 from research.limits_example import exact, endpoint
 
 
@@ -38,6 +39,16 @@ class Relations(unittest.TestCase):
                     outcomes = {fn(i, j) for i in x for j in y}
                 expected = next(iter(outcomes)) if len(outcomes) == 1 else None
                 self.assertIs(relation(op, a, b), expected, (op, a, b))
+
+    def test_preference_over_bounded_and_unbounded_support(self):
+        samples = [(interval(s, "", Arithmetic()), points) for s, points in shapes()]
+        labels = {frozenset((0,)): "equal", frozenset((1,)): "left", frozenset((-1,)): "right",
+                  frozenset((0, 1)): "left-or-equal", frozenset((-1, 0)): "right-or-equal"}
+        for (a, x), (b, y) in itertools.product(samples, repeat=2):
+            for preference, sign in (("maximize", 1), ("minimize", -1)):
+                orders = frozenset(sign*((i > j) - (i < j)) for i in x for j in y)
+                self.assertEqual(_order(a, b, preference, Arithmetic()),
+                                 labels.get(orders, "unresolved"), (a, b, preference))
 
     def test_noncanonical(self):
         for data in (dict(kind="interval", lower=endpoint(2, True), upper=endpoint(1, True)),

@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 
 from commons_engine import Approval, digest, encode, parse
 from measurement.admission import admit, finish
+from measurement.product import inspect
 from .admission_example import grant, stamp
 from .ledger import ROOT
 from .limits_example import pin
@@ -51,6 +52,8 @@ def probe(spec, request, changed, evaluate):
     """Only local test code supplies spec and evaluate. Product content never selects code."""
     with TemporaryDirectory() as folder:
         host, receipt = package(Path(folder), spec)
+        view = inspect(host["inputs"], SYSTEM, spec["operation"], semantics=host["semantics"],
+                       computations=host["computations"])
         args = grant(dict(host, raw=encode(request)))
         start = admit(**args)
         if start["admission"] != "historical" or start["outcome"] != "admitted":
@@ -61,7 +64,7 @@ def probe(spec, request, changed, evaluate):
         after = admit(**other)
         crossed = finish(start, **other)
         out = dict(start=start, end=end, after=after, crossed=crossed, replacement=changed,
-                   receipt=receipt, decision=parse(args["decision"]))
+                   receipt=receipt, decision=parse(args["decision"]), inspection_sha256=fingerprint(view))
         if end["admission"] == "historical" and end["outcome"] == "admitted":
             out["calculation"] = private
         return out
@@ -69,7 +72,7 @@ def probe(spec, request, changed, evaluate):
 
 def verified(spec, request, changed, result):
     if result.keys() != {"start", "end", "after", "crossed", "replacement", "receipt",
-                         "decision", "calculation"}:
+                         "decision", "calculation", "inspection_sha256"}:
         return False
     start, after = result["start"], result["after"]
     if (encode(request) == encode(changed) or encode(result["replacement"]) != encode(changed)
@@ -78,6 +81,16 @@ def verified(spec, request, changed, result):
         return False
     receipt = result["receipt"]
     decision = result["decision"]
+    view = start["inspection"]
+    if not (fingerprint(view) == result["inspection_sha256"]
+            and view.get("admission") == "inspection-only" and view.get("operation") == spec["operation"]
+            and view.get("capability") == "features-present" and len(view.get("dependencies", [])) == 1):
+        return False
+    dependency, = view["dependencies"]
+    if not (dependency["id"] == SYSTEM and dependency["owner"] == OWNER
+            and encode(dependency["record"]["body"]) == encode(spec)
+            and dependency["declared"] is True and not dependency["missing"] and not dependency["unavailable"]):
+        return False
     packages = [dict(owner=OWNER, document=receipt["document"], receipt=fingerprint(receipt))]
     for attempt, data in ((start, request), (after, changed)):
         if attempt.keys() != {"admission", "mode", "replay_at", "inputs", "decision", "inspection",
@@ -87,6 +100,7 @@ def verified(spec, request, changed, result):
         target, = scope["targets"]
         if not (attempt["inputs"] == scope["inputs"] == fingerprint(data)
                 and scope["operation"] == spec["operation"] and scope["reader"] == reader_pin(spec)
+                and target["entry"] == fingerprint(dependency["record"]["entry"])
                 and target["body"] == fingerprint(spec) and target["document"] == receipt["document"]
                 and target["id"] == scope["key"] == SYSTEM and target["owner"] == OWNER
                 and scope["packages"] == packages and attempt["scope_sha256"] == fingerprint(scope)
