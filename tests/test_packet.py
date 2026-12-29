@@ -3,8 +3,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import unittest
+from unittest.mock import patch
 
-from research.packet import assemble, check_artifact, require_premise_scope, write_new
+from research.packet import assemble, check_artifact, read, require_premise_scope, write_new
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,6 +23,19 @@ class Packet(unittest.TestCase):
                 narrow["scope"]["edition"] = "other"
                 with self.assertRaisesRegex(ValueError, "edition"):
                     require_premise_scope(narrow, premise)
+
+    def test_current_rank_scopes(self):
+        folder = ROOT / "sces/records"
+        source = json.loads((folder / "source/hf-1996--1.json").read_bytes())
+        for label in ("pooling", "ties", "recoding", "tail"):
+            claim = json.loads((folder / f"claim/rank-{label}--2.json").read_bytes())
+            edge = json.loads((folder / f"dependency/rank-{label}-premise-r2--1.json").read_bytes())
+            rule = "inverse" if label in ("pooling", "ties") else "three"
+            self.assertEqual(edge["basis"], dict(kind="claim", id="hf-" + rule, revision=1))
+            premise = json.loads((folder / f"claim/hf-{rule}--1.json").read_bytes())
+            require_premise_scope(claim, premise)
+            require_premise_scope(premise, source)
+            self.assertEqual(claim["scope"], dict(premise["scope"], calculation=label))
 
     def setUp(self):
         # Rebuild only in memory using already inspected inputs. Never mint receipts.
@@ -99,3 +113,14 @@ class Packet(unittest.TestCase):
             assemble(ROOT, dict(self.packet, phase="independent-review"))
         with self.assertRaises(ValueError):
             assemble(ROOT, dict(self.packet, receipts=self.packet["receipts"] * 2))
+
+    def test_reject_inapplicable_source_before_review(self):
+        def narrowed(root, ref):
+            record, pin = read(root, ref)
+            if ref["kind"] == "source":
+                record["scope"]["edition"] = "other-edition"
+            return record, pin
+
+        with patch("research.packet.read", side_effect=narrowed):
+            with self.assertRaisesRegex(ValueError, "inapplicable premise .*edition"):
+                assemble(ROOT, self.packet)

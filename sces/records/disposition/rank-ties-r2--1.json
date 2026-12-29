@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "rank-ties-r2",
+  "kind": "disposition",
+  "reason": "The strict and inclusive bounds follow from order and were reproduced with ties, distinct values and a constant sample. The exact inverse premise dimensions are retained.",
+  "recorded": "2026-12-29T05:13:01Z",
+  "research": {
+    "id": "rank-ties-research",
+    "kind": "verification",
+    "revision": 2
+  },
+  "review": {
+    "id": "rank-ties-review",
+    "kind": "verification",
+    "revision": 2
+  },
+  "revision": 1,
+  "target": {
+    "id": "rank-ties",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

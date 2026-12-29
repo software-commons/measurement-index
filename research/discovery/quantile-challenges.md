@@ -83,3 +83,20 @@ a separately reviewed common premise stating the exact three rules under
 one comparison scope. Distinct target values cannot be combined in a single
 scope by dropping a required dimension. Recheck each replacement on fresh
 executions and retain the rejected revisions.
+
+## Replacement assessment, 2026-12-29 UTC
+
+Separate research and review runs reopened the same author scan, checked
+the corrections and recomputed [edition 2](../../sces/artifacts/methods/finite-quantiles-2.md).
+The ties and pooling claims inherit the inverse premise. The tail and
+recoding comparisons inherit [hf-three](../../sces/records/claim/hf-three--1.json),
+a joint attribution to one source with one scope. It supplies no independent
+corroboration of the earlier descriptions. The calculation dimension narrows
+each claim while preserving the edition, language and estimator target.
+
+The [new reproduction](../../sces/artifacts/reproductions/rank-2.md)
+includes a point above the 95th-percentile jump and a grid of 1,138 checks.
+SCES eligibility and source date checks passed for all five new records.
+The old claims retain their failure reasons and supersession links.
+Revision 2 of the reference binds the replacement bytes. Its singleton
+and endpoint behavior remains local policy pending separate qualification.

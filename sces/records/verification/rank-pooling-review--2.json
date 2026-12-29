@@ -1,0 +1,97 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_833d422110d54daf9f27739ec9672326",
+      "dependency": {
+        "id": "rank-pooling-passage",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T05:10:51Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-pooling-passage",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Author-hosted English scan, byline, November 1996 issue and SHA-256 match. Equation (1) and p. 362 left select the first rank reaching p. The frequency caveat leaves this selection intact. This supplies context from the same origin as the premise."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-pooling-premise-r2",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "hf-inverse revision 1 matches the inspected definition, edition, English language and target inverse. Edition 2 restricts probabilities to interior rationals, keeps repetitions and uses exact arithmetic with n at least two. The pooled third observation differs despite identical ordered group summaries. This rules out any universal recovery function of those summaries."
+    }
+  ],
+  "challenge": {
+    "method": "Held both sizes and selections fixed and counted zeros after pooling each disjoint pair. Checked whether using the lower middle observation removes the difference.",
+    "results": "Four versus two zeros put rank three at 0 versus 10. Both size-three groups still select 0 and 10 respectively.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "rank-pooling",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "3275daf7a916c847f8e32106af85524695740390300a5c665492302be43828f4",
+  "conclusion": "supported",
+  "id": "rank-pooling-review",
+  "kind": "verification",
+  "limitations": [
+    "Interior probabilities and finite ordered samples only. No software behavior, population inference or estimator preference.",
+    "Initial sandbox DNS failure resolved on direct retry. The author errata are a correction check from the same origin."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The pooled third observation differs despite identical ordered group summaries. This rules out any universal recovery function of those summaries.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/rank-2.md",
+      "sha256": "baceecaa58ba8576d66a31d553f046b34a47d5032f39e55391cb5a7805ed23fb"
+    },
+    "reason": "Four versus two zeros put rank three at 0 versus 10. Both size-three groups still select 0 and 10 respectively.",
+    "result": "reproduced"
+  },
+  "revision": 2,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:12:32Z",
+    "execution": "01a2c034-7841-7040-9c2f-1f39e90953b8",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:09:54Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/rank-second-independent.jsonl",
+      "sha256": "4dcc7f824089c8d03da06e6cb8dfd79f753e030e5d82f88cac623a2e91f0f28c"
+    }
+  }
+}

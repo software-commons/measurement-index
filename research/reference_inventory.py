@@ -2,9 +2,11 @@
 
 from pathlib import Path
 import json
+import sys
 
 from commons_engine import digest, encode, parse
 from measurement.definition import inspect
+from .check_eligibility import assess, require_editions
 from .ledger import rows
 from .packet import path
 
@@ -39,5 +41,26 @@ def inventory(root=ROOT):
     return result
 
 
+def check_premises(references, eligible, editions):
+    """Join an already byte-verified candidate inventory to exact SCES assessments."""
+    allowed = set(eligible)
+    links = {}
+    for key, doc in references.items():
+        claims = [("claim", item["claim"]["id"], item["claim"]["revision"])
+                  for item in doc["evidence"]]
+        if not claims or set(claims) - allowed:
+            raise ValueError(f"ineligible reference evidence for {key}: {sorted(set(claims) - allowed)}")
+        require_editions(editions, claims)
+        links[key] = sorted(claims)
+    return links
+
+
 if __name__ == "__main__":
-    print(json.dumps(inventory(), sort_keys=True, indent=2))
+    if len(sys.argv) > 2:
+        raise SystemExit("supply at most one pinned SCES checkout")
+    result = inventory()
+    if len(sys.argv) == 2:
+        mapped = check_premises(result, *assess(ROOT, Path(sys.argv[1])))
+        print(json.dumps(dict(references=result, checked=mapped, selection=None), sort_keys=True, indent=2))
+    else:
+        print(json.dumps(result, sort_keys=True, indent=2))

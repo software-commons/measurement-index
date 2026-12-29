@@ -17,6 +17,14 @@ SCOPE = {"count", "sum", "min", "max", "mean", "weighted-mean", "median", "quant
 PATHS = {**dict.fromkeys(("s05", "a05", "w13", "m05", "q12"), "/scale"),
          "w07": "/weights/a", "w10": "/weights", "w11": "/weights", "w12": "/weight_kind",
          "q13": "/probability", "q14": "/probability", "q15": "/estimator"}
+# Developer trace expectations supplement the independent numerical answers.
+# One-based ranks, IDs in stable order and the exact upper contribution.
+ORDER = {
+    "m01": (2, 3, "dc", "1/2"), "m06": (3, 3, "cc", "0"), "m07": (1, 1, "aa", "0"),
+    "q01": (1, 1, "bb", "0"), "q02": (1, 2, "bd", "1/2"), "q03": (1, 2, "bd", "3/4"),
+    "q07": (2, 2, "aa", "0"), "q08": (1, 1, "bb", "0"), "q09": (3, 3, "aa", "0"),
+    "q10": (1, 1, "aa", "0"), "q11": (2, 2, "cc", "0"),
+}
 
 
 def q(token):
@@ -82,6 +90,8 @@ def grade(doc, expected, actual):
         envelope["weight_kind"] = doc["weight_kind"]
     if status == "conditional" and doc["op"] == "quantile":
         envelope.update(probability=doc["probability"], estimator=doc["estimator"])
+    if status == "conditional" and doc["op"] in ("median", "quantile"):
+        envelope.update(expected["order"])
     return all(k in actual and encode(actual[k]) == encode(v) for k, v in envelope.items())
 
 
@@ -98,6 +108,9 @@ def report(reader=summarize):
         expected = dict(status=status)
         if status == "conditional":
             expected.update(value=q(row["result"]))
+            if op in ("median", "quantile"):
+                lo, hi, ids, weight = ORDER[key]
+                expected["order"] = dict(ranks=[lo, hi], contributors=list(ids), upper_weight=q(weight))
         elif row["result"] != "-":
             raise ValueError("unexpected answer value")
         if status in ("invalid", "unsupported"):

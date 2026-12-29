@@ -68,11 +68,12 @@ no scientific distinction. Preserve the request for replay.
 
 ## Counterexamples
 
-The [finite rank derivation](../sces/artifacts/methods/finite-quantiles-1.md)
+The [finite rank derivation](../sces/artifacts/methods/finite-quantiles-2.md)
 and [method selection record](../research/discovery/quantile-challenges.md)
-explain how the intended question constrains the estimator. The first
-four derived rank records failed premise scope checks and cannot qualify
-the [reference candidate](../registry/candidates/reference/empirical-quantile.json).
+explain how the intended question constrains the estimator. Revision 2 of
+the [reference candidate](../registry/candidates/reference/empirical-quantile.json)
+uses the [reproduced replacements](../sces/artifacts/reproductions/rank-2.md).
+The first four derived rank records remain excluded.
 For a finite sample a rank selects
 one observation. The count of observations at or below that value can be
 larger. Interpolation and averaging can also change under a nonlinear

@@ -4,7 +4,7 @@ import unittest
 from commons_engine import DataError, UnsupportedOperation, digest, encode, parse
 
 from measurement.definition import inspect
-from research.reference_inventory import ROOT, inventory
+from research.reference_inventory import ROOT, inventory, check_premises
 
 
 class Definitions(unittest.TestCase):
@@ -39,6 +39,20 @@ class Definitions(unittest.TestCase):
             self.read(namespace="reference")
         with self.assertRaisesRegex(DataError, "authority"):
             self.read(owner="other")
+
+    def test_exact_reference_eligibility(self):
+        refs = {"case": self.doc}
+        exact = ("claim", "basis", 2)
+        other = ("claim", "basis", 1)
+        dates = [dict(claim=exact, pending=False)]
+        self.assertEqual(check_premises(refs, [exact], dates), {"case": [exact]})
+        with self.assertRaisesRegex(ValueError, "ineligible reference evidence"):
+            check_premises(refs, [other], dates)
+        for issue in [[], [dict(claim=other, pending=False)], [dict(claim=exact, pending=True)]]:
+            with self.assertRaisesRegex(ValueError, "out-of-frame"):
+                check_premises(refs, [exact], issue)
+        with self.assertRaisesRegex(ValueError, "ineligible reference evidence"):
+            check_premises({"case": dict(evidence=[])}, [exact], dates)
 
     def test_missing_and_mismatched_claim(self):
         report = self.read(resolve=lambda k, r: None)

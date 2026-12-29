@@ -113,6 +113,10 @@ def assemble(root, packet):
             receipt = receipts[assessment["capture"]]
             if binding["basis"] != receipt["source"]:
                 raise ValueError("wrong source")
+            if (packet["phase"] == "research" and decision["conclusion"] == "supported"
+                    and binding["relation"] in ("support", "corroboration")):
+                source, _ = read(root, binding["basis"])
+                require_premise_scope(claim, source)
             used.add(receipt["capture"])
             acquisitions.append(dict(dependency=key(binding), **{
                 k: v for k, v in receipt.items() if k not in ("execution", "event")}))

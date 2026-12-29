@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "rank-pooling-r2",
+  "kind": "disposition",
+  "reason": "Reproduced two pooled ranks from identical group summaries, with the exact inverse rule throughout. The example disproves universal recovery.",
+  "recorded": "2026-12-29T05:13:01Z",
+  "research": {
+    "id": "rank-pooling-research",
+    "kind": "verification",
+    "revision": 2
+  },
+  "review": {
+    "id": "rank-pooling-review",
+    "kind": "verification",
+    "revision": 2
+  },
+  "revision": 1,
+  "target": {
+    "id": "rank-pooling",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

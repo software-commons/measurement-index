@@ -20,8 +20,11 @@ Preserve stdout bytes and require zero exit. The [adapter](sample_controls.py)
 checks the answer sheet digest and compares the expected status and exact
 rational value, requiring no value on refusal. Developer checks additionally
 verify gap retention, unverified evidence, request identity, applicable
-metadata and diagnostic paths. The independent answer does not grade every
-trace field, contributor or explanation.
+metadata and diagnostic paths. The developer also checks the exact
+contributor IDs, one-based ranks and upper weight for the eleven successful
+order calculations. In q07 choosing c instead of a preserves the numeric
+answer but violates the stable tie order. The independent answer does not
+grade every trace field, contributor or explanation.
 
 The [operation briefs](operation-briefs.md) map conditional results to
 supported arithmetic, insufficient inputs to missing, undefined results to

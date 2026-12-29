@@ -19,6 +19,8 @@ class SampleControls(unittest.TestCase):
             ("w03", dict(gaps={})), ("w06", dict(value=None)),
             ("w08", dict(weight_kind="relative")), ("w12", dict(diagnostic="/scale: unrelated")),
             ("q01", dict(value=1)), ("q01", dict(probability={})),
+            ("q07", dict(contributors=["c", "c"])), ("m06", dict(ranks=[2, 2])),
+            ("q03", dict(upper_weight=dict(numerator="1", denominator="4"))),
             ("q15", dict(status="invalid")), ("q12", dict(status="conditional")),
         ]:
             row = deepcopy(self.result["controls"][key])

@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_833d422110d54daf9f27739ec9672326",
+      "dependency": {
+        "id": "hf-three-passage",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T05:10:51Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "hf-three-passage",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Author-hosted English scan, byline, November 1996 issue and SHA-256 match. Equation (1) and p. 362 left select the first rank reaching p. The frequency caveat leaves this selection intact. The same column gives half weight at integer np for Definition 2. Page 363 left establishes linear interpolation and the right column gives the Definition 7 grid. Corrections to upper-tail counts leave those knots unchanged."
+    }
+  ],
+  "challenge": {
+    "method": "Checked the author errata at https://robjhyndman.com/publications/quantiles/ and compared the adjacent nearest-even and k/(n+1) alternatives. Tested (1,3) below rank one, at the jump and above it.",
+    "results": "The corrections affect frequency statements and property summaries. Neither alternative replaces these rules. At 1/10, 1/2 and 3/5 the first two outputs are (1,1), (1,2) and (3,3). Below rank one the weight lies entirely on rank one.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "hf-three",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "8d9a649cab592099df546451e5228278800fb7eef07c304877529d2423204c55",
+  "conclusion": "supported",
+  "id": "hf-three-review",
+  "kind": "verification",
+  "limitations": [
+    "Interior probabilities and finite ordered samples only. No software behavior, population inference or estimator preference.",
+    "Initial sandbox DNS failure resolved on direct retry. The author errata are a correction check from the same origin."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Equation (1) uses the lower integer and a weight on its successor. The first two rules differ only at zero remainder. Section 3 puts the seventh rule on equally spaced knots from zero to one.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:12:32Z",
+    "execution": "01a2c034-7841-7040-9c2f-1f39e90953b8",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:09:54Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/rank-second-independent.jsonl",
+      "sha256": "4dcc7f824089c8d03da06e6cb8dfd79f753e030e5d82f88cac623a2e91f0f28c"
+    }
+  }
+}

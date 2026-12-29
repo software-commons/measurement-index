@@ -1,0 +1,40 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Finite real samples with repetitions retained, n at least two, exact arithmetic, interior rational probability and the stated order conventions."
+  ],
+  "corroboration_required": false,
+  "derivation": "Two disjoint groups of size three each select their second rank. Groups (0,0,0) and (0,10,10) give 0 and 10. Groups (0,0,10) and (10,10,10) give the same pair. The third pooled rank is respectively 0 and 10, so no function of the shared summaries alone always recovers the result.",
+  "id": "rank-pooling",
+  "kind": "claim",
+  "limitations": [
+    "No population inference, universal estimator choice or authorization for use of a specific instrument."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/finite-quantiles-2.md",
+    "sha256": "bde50fa619786506d93473d1875f455cb174b5a4ce32e9fa4636ebcccae8ecdb"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "statistic",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Author correction, withdrawal, changed scan or reuse conditions",
+      "Method, endpoint, population, tie or interpretation change"
+    ]
+  },
+  "revision": 2,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "calculation": "pooling",
+    "edition": "american-statistician-50-4-1996",
+    "language": "en",
+    "target": "inverse"
+  },
+  "statement": "Group sizes and group inverse empirical half quantiles do not in general determine the pooled inverse empirical half quantile.",
+  "subject": "sample-quantile",
+  "value": "pooling"
+}

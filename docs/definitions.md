@@ -4,6 +4,14 @@ A [definition](../schemas/domain/definition.schema.json) states what the owner i
 
 ## Development collection
 
+Run `python -B -m research.reference_inventory ../sces` with the
+[pinned reader and validator](governance.md). This checks the seven
+candidate files, resolves their exact evidence bytes and requires each
+cited claim revision to pass the pinned eligibility and source edition
+checks. Without the checkout argument the command only inspects the local
+inventory. Neither mode establishes that the listed evidence suffices
+for a particular use. The result remains inspection-only.
+
 | Candidate | Required distinction |
 | --- | --- |
 | [Elapsed duration](../registry/candidates/reference/duration.json) | A recorded zero at finite resolution differs from missing timing. |

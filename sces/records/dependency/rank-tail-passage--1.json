@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "hf-1996",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "Printed page 361 equation (1), page 362 left column Definition 1 and Definition 2, page 363 Definition 7 with the section 3 interpolation construction",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "rank-tail",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "rank-tail-passage",
+  "kind": "dependency",
+  "relation": "context",
+  "revision": 1
+}
