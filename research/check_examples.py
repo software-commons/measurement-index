@@ -27,6 +27,7 @@ from research.exposure_example import service, devices, q
 from measurement.method import PROFILE, derive
 from measurement.units import PROFILE as UNITS
 from research.matched_example import example as matched_example
+from research.linear_sensitivity_example import example as composite_example
 from research.limits_example import example as bounded_example, missing
 from research.discrimination_example import example as discrimination_example
 from research.pareto_example import example as pareto_example
@@ -123,6 +124,7 @@ def check(root):
             raise ValueError("incorrect exposure example")
     validate("agreement", agreement_example())
     validate("matched", matched_example())
+    validate("composite", composite_example())
     validate("observation-limits", bounded_example())
     validate("observation-limits", missing())
     validate("discrimination", discrimination_example())

@@ -5,7 +5,7 @@ from commons_engine import UnsupportedOperation, digest, encode, parse
 from .exact import Arithmetic, render
 from .expression import fields, name, pointer, require
 from .linear import _axes, _dot, _matrix
-from .method import check_ref
+from .method import check_ref, consistent_pins
 from .units import ZERO, UnitSystem
 
 PROFILE = "measurement/linear-covariance/1"
@@ -64,6 +64,7 @@ def propagate(raw, expected_digest, system_bytes):
     require(doc["system"] == system.pin, "/system", "unexpected unit system")
     for key in ("model_evidence", "covariance_evidence"):
         check_ref(doc[key], pointer("", key))
+    consistent_pins((doc["model_evidence"], doc["covariance_evidence"]))
     inputs = _axes(doc["inputs"], system, "/inputs")
     outputs = _axes(doc["outputs"], system, "/outputs")
     gaps = {}
