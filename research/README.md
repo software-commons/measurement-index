@@ -242,6 +242,11 @@ received a [conditional assessment](decisions/23-review.md). The
 [addendum](decisions/23-addendum.md) resolve the outstanding condition.
 The [reader](../docs/transfer.md) evaluates a directional argument only.
 
+**24 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[conditioning decision](decisions/24.md), [citation checks](discovery/conditioning.md)
+and [independent review](decisions/24-review.md) cover model ambiguity
+and the limits of numerical comparisons.
+
 **25 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [guard decision](decisions/25.md), [competing conventions](discovery/guard.md)
 and [independent review](decisions/25-review.md) cover one upper rule
@@ -251,6 +256,11 @@ with an explicit uncertainty ceiling.
 [paired decision](decisions/M.md) and [initial challenge](decisions/M-review.md)
 led to a correction preserving unknown controls when a mate is missing.
 The [independent recheck](decisions/M-addendum.md) also covers 13 and I.
+
+**H closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[hierarchy decision](decisions/H.md) and [independent review](decisions/H-review.md)
+distinguish containment, computation, allocation and actual contributions.
+The two resource leads remain separate from this partition argument.
 
 **V closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [indicator assessment](decisions/V-review.md) depends on the acceptance

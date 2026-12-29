@@ -405,6 +405,25 @@ VECTOR = (
     "schemas/domain/pareto.schema.json",
 )
 
+HIERARCHY = (
+    "research/decisions/H.md", "research/decisions/H-review.md",
+    "research/discovery/resource.md", "research/discovery/allocation-pass.md",
+    "research/discovery/calibration.md", "measurement/accounting.py",
+    "measurement/method.py", "measurement/expression.py", "measurement/units.py",
+    "measurement/exact.py", "docs/event-allocation.md", "schemas/domain/event-allocation.schema.json",
+    "tests/test_accounting.py", "tests/test_hierarchy.py",
+)
+
+CONDITIONING = (
+    "research/decisions/24.md", "research/decisions/24-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "conditioning", "model", "uncertainty", "experimental", "inference", "inference-scope")),
+    "tests/test_conditioning.py", "tests/test_uncertainty_limits.py", "tests/test_covariance.py",
+    "measurement/intervals.py", "measurement/exact.py", "measurement/covariance.py",
+    "measurement/linear.py", "measurement/method.py", "measurement/expression.py",
+    "measurement/units.py", "measurement/specialist.py", "docs/specialist.md",
+)
+
 DECISIONS = {
     "16": (VECTOR, "1615724b3c69366fdd67827e5efe37223376bbcb65174e8eb6c74decd81e1451"),
     "06": (POOLING, "02800dcd87713f4edf5a9276f428e1d9078c64ca6d5f21a6e7725a17a5dfe66c"),
@@ -429,6 +448,8 @@ DECISIONS = {
     "25": (GUARD, "f0221df028a41f9edf4fda34a85f51f46637371c4e724bf1f2e192d8cb90cfed"),
     "M": (MATCHED, "9037808d23d90a27d69d1681058188d87ff674612903a67dab1a4f50a1394585"),
     "V": (INDICATOR, "d388fc5e6605d1b6ed51d9f412d70d1b8f8d8f3dfa2664483d11cb9a41a69d2f"),
+    "H": (HIERARCHY, "1eda53a2087a65bb0f1b12025ab500e759a5b9b69154748fc3e3586acec5bccf"),
+    "24": (CONDITIONING, "572f0fd8958e108355d9f283eb8699de75a5e4006f33dfbb57b16250262a0c2e"),
 }
 
 

@@ -72,9 +72,11 @@ class DecisionBasis(unittest.TestCase):
         self.assertEqual(current["20"]["eligible_links"], 11)
         self.assertEqual(current["B"]["eligible_links"], 3)
         self.assertEqual(current["23"]["eligible_links"], 9)
+        self.assertEqual(current["24"]["eligible_links"], 7)
         self.assertEqual(current["25"]["eligible_links"], 3)
         self.assertEqual(current["M"]["eligible_links"], 5)
         self.assertEqual(current["V"]["eligible_links"], 3)
+        self.assertEqual(current["H"]["eligible_links"], 3)
         self.assertEqual(set(initial), set(current))
         for key, row in current.items():
             self.assertEqual(initial[key]["review"], "open")
