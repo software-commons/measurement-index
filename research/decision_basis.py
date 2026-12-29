@@ -12,11 +12,12 @@ from .review_basis import ReviewBasis
 
 
 SOURCE_REVIEW = (
+    "research/discovery/authority-scope.md", "research/decisions/source-authority-scope-review.md",
     "research/discovery/abstract-scope.md", "research/decisions/abstract-scope-review.md",
     "research/check_eligibility.py", "tests/test_editions.py",
 )
 
-REALIZATION_PIN = "25d601a3fe152fd8730257bf48bf9bbe26096d9d7fbb70d1c35bd6d99f31ffa2"
+REALIZATION_PIN = "dc119d8020e6f187d047f716ea192bdc614abec048501cea3c3276c7b75ecf63"
 REALIZATION = (
     *SOURCE_REVIEW,
     "research/decisions/01.md",
@@ -288,6 +289,7 @@ EXPERIMENT = (
 )
 
 EXPERIMENTAL_UNITS = (
+    *SOURCE_REVIEW,
     "research/decisions/I.md", "research/decisions/I-review.md",
     "research/discovery/inference-scope.md", "research/discovery/experimental.md",
     "research/discovery/design.md", "research/discovery/lineage.md",
@@ -297,22 +299,39 @@ EXPERIMENTAL_UNITS = (
     "tests/test_experimental_units.py", "tests/test_inference.py",
 )
 
+COMPARABILITY = (
+    "research/decisions/14.md", "research/decisions/14-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "comparability", "vocabulary-comparison", "vocabulary", "uncertainty", "representation",
+        "scale-scope", "sensitivity", "inference-scope", "lineage", "orientation", "transfer",
+        "reliability", "timing", "sampling", "instruments")),
+    *(f"schemas/domain/{name}.schema.json" for name in (
+        "reuse", "reuse-rule", "history", "agreement", "discrimination", "conformity")),
+    *(f"measurement/{name}.py" for name in (
+        "reuse", "history", "agreement", "discrimination", "conformity", "method",
+        "proxy", "expression", "exact", "covariance", "units", "intervals")),
+    *(f"docs/{name}.md" for name in ("reuse", "agreement", "discrimination", "conformity")),
+    *(f"tests/test_{name}.py" for name in (
+        "reuse", "history", "agreement", "discrimination", "conformity")),
+)
+
 DECISIONS = {
     "01": (REALIZATION, REALIZATION_PIN),
-    "02": (TARGET, "beb6b10064521d8f2e091d84c73ff812e54a202c68c72198a48a7540012a3c92"),
+    "02": (TARGET, "82dee99737253948e0abff99ced78d4d58cd11293dee6ffb31cf5d44e6afebfa"),
     "03": (SCALE, "ab505d16ce8b40f7bdc7bd9e4f85449118985bd1c491089e8bc06d2a2b394eba"),
-    "04": (UNITS, "b184b1bde25e8a2a0fbce28df3b82368b35152d013f2ad1a32759cf2699feb8f"),
+    "04": (UNITS, "f9efed75257ea8b9345fd4d10239a1a01e93ae95662110cd4c38e7a2b549a7f1"),
     "07": (DESCRIPTIVE, "cede194f6579bf0d21c93cda6bdf85801bde985c2379ad576b320250f9081a63"),
-    "08": (INFERENCE, "523d0200e0632f2798e821ebae03564b6ee5be2139deda847132474b1af2231e"),
+    "08": (INFERENCE, "423b308491ca6c6e0caddd9f44260e20d8d34c12bb465494ab948e4f6a6eda7f"),
     "09": (UNCERTAINTY, "eee8fa6eace16d558d1e02c963630b6db61365bf9f3c2feff1da48054ca4fbf3"),
-    "10": (CALIBRATION, "2450a10903819746d4e18af1344f3b576edbc8ad423da71869df693f30d0faec"),
-    "11": (VALIDITY, "a884b5e5e2207d8e790276d60fd1c1d0fb943ead90a5c84609b592b582a53475"),
+    "10": (CALIBRATION, "84d58b6ee6341bad6210dc1d6aac36df9922430fcfee39d2087f6349f7f066fb"),
+    "11": (VALIDITY, "c21872b4f9dc8d9111984f8209da80bdfe1f4256623f6f9582a667bff7b0a714"),
     "12": (RELIABILITY, "b8e247ca7806b8c12945ac7a5417872ff0dcb7d468998a9deaff7ff54b9e81cc"),
     "13": (EXPERIMENT, "56f43ae847463a3c023fd370dd6ff314174c7718b6310943f2f97065ffd38029"),
-    "I": (EXPERIMENTAL_UNITS, "15530f49a8f840479d28790975f01768b367ed8a722ebafb1c7a004e6b6e74cb"),
+    "14": (COMPARABILITY, "7d645ee853752d7483a8415c6d89449e3c68ec50554926aed8aa1dec4d81e0b9"),
+    "I": (EXPERIMENTAL_UNITS, "b0ddf9c225e60b338b860b06a028482813ba7c320ec2e955870634c30c790f07"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
     "23": (TRANSFER, "5709e46580c58b5eea7aa7caf465ae01079e39fe706d106e89b3e302538e81e0"),
-    "V": (INDICATOR, "5b4eda13b930a8b9e99a70953cb71e258c90f3dad237b640b91a8e8ea671e912"),
+    "V": (INDICATOR, "d388fc5e6605d1b6ed51d9f412d70d1b8f8d8f3dfa2664483d11cb9a41a69d2f"),
 }
 
 

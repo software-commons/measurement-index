@@ -4,7 +4,8 @@ from commons_engine import UnsupportedOperation, digest, encode, parse
 
 from .expression import fields, name, pointer, require
 from .history import trace
-from .method import check_ref
+from .method import check_ref, consistent_pins
+from .proxy import binding as review_key, DECISIONS
 
 PROFILE = "measurement/historical-reuse/1"
 CORE = ("subject", "method", "implementation", "instrument", "calibration", "protocol",
@@ -12,10 +13,25 @@ CORE = ("subject", "method", "implementation", "instrument", "calibration", "pro
         "judgments", "exclusions", "bounds", "missingness", "allocation", "analysis")
 
 
-def _endpoint(raw, binding, path):
+def _endpoint(raw, binding, path, pins):
     fields(binding, ("history", "state", "observation"), path)
     trace(raw, binding["history"])
     history = parse(raw)
+    # Check the union, including non-selected ancestors and other branches.
+    def remember(kind, ref):
+        key = kind, ref["id"], ref["revision"]
+        require(pins.setdefault(key, ref["sha256"]) == ref["sha256"],
+                path, "conflicting identity across histories")
+
+    for kind in ("subject", "clock"):
+        remember(kind, history[kind])
+    for item in history["states"]:
+        for kind in ("revision", "observation", "population", "method",
+                     "actor", "transition", "reconciliation"):
+            if kind in item:
+                remember(kind, item[kind])
+        for ref in item.get("interventions", ()):
+            remember("intervention", ref)
     check_ref(binding["observation"], path)
     key = name(binding["state"], path)
     require(key in (history["baseline"], history["end"]), path, "expected selected endpoint")
@@ -33,13 +49,9 @@ def assess(raw, expected_digest, left_bytes, right_bytes, rule_bytes, *, underst
     if name(doc["profile"], "/profile") != PROFILE:
         raise UnsupportedOperation("/profile: unknown historical profile")
     fields(doc, ("profile", "left", "right", "operation", "use", "rule", "dimensions"), "")
-    left = _endpoint(left_bytes, doc["left"], "/left")
-    right = _endpoint(right_bytes, doc["right"], "/right")
-    for k in (*left, "observation"):
-        a, b = ((doc["left"][k], doc["right"][k]) if k == "observation"
-                else (left[k], right[k]))
-        if (a["id"], a["revision"]) == (b["id"], b["revision"]):
-            require(a == b, "/" + k, "conflicting identity")
+    pins = {}
+    left = _endpoint(left_bytes, doc["left"], "/left", pins)
+    right = _endpoint(right_bytes, doc["right"], "/right", pins)
     check_ref(doc["rule"], "/rule")
     rule = parse(rule_bytes)
     fields(rule, ("id", "revision", "operation", "use", "dimensions"), "/rule")
@@ -57,6 +69,7 @@ def assess(raw, expected_digest, left_bytes, right_bytes, rule_bytes, *, underst
     fields(rule["dimensions"], sorted(dims), "/rule/dimensions")
     matched, bridges, differences, gaps, unsupported = [], [], [], [], []
     budget = 65536
+    references = []
     for key in sorted(dims):
         path = pointer("/dimensions", name(key, "/dimensions"))
         row = dims[key]
@@ -76,6 +89,7 @@ def assess(raw, expected_digest, left_bytes, right_bytes, rule_bytes, *, underst
         for ref in ("evidence", "bridge", "uncertainty"):
             if ref in row:
                 check_ref(row[ref], pointer(path, ref))
+                references.append(row[ref])
         if status == "equal" and key in left:
             require(left[key] == right[key], path, "changed pin requires explicit assessment")
         require(policy["required"] == (status != "irrelevant"), path, "relevance mismatch")
@@ -97,6 +111,7 @@ def assess(raw, expected_digest, left_bytes, right_bytes, rule_bytes, *, underst
             bridges.append(key)
         elif status == "equal":
             matched.append(key)
+    consistent_pins(references)
     require(any(p["required"] for p in rule["dimensions"].values()),
             "/rule/dimensions", "no comparison conditions")
     for policy in rule["dimensions"].values():
@@ -119,3 +134,41 @@ def assess(raw, expected_digest, left_bytes, right_bytes, rule_bytes, *, underst
                 matches=matched, bridges=bridges, differences=differences, exclusions=exclusions,
                 gaps=gaps, unsupported=unsupported,
                 irrelevant=sorted(k for k in dims if dims[k]["status"] == "irrelevant"))
+
+
+def review(raw, expected_digest, left_bytes, right_bytes, rule_bytes, *, understood, decisions):
+    """Gate reported dimension decisions on external warrants for this ordered request."""
+    result = assess(raw, expected_digest, left_bytes, right_bytes, rule_bytes, understood=understood)
+    doc, rule = parse(raw), parse(rule_bytes)
+    require(type(decisions) is dict, "", "expected host decisions")
+    keys = {"/rule": review_key(expected_digest, "/rule", doc["rule"])}
+    paths = {}
+    for key in sorted(doc["dimensions"]):
+        row = doc["dimensions"][key]
+        paths[key] = []
+        for role in ("evidence", "bridge", "uncertainty"):
+            if role in row:
+                path = pointer(pointer("/dimensions", key), role)
+                paths[key].append(path)
+                keys[path] = review_key(expected_digest, path, row[role])
+    states = {path: decisions.get(k, "unresolved") for path, k in keys.items()}
+    require(all(state in DECISIONS for state in states.values()), "", "unknown warrant state")
+    supported = {k for k, group in paths.items()
+                 if group and all(states[p] == "supported" for p in group)}
+    established = supported.intersection(result["matches"] + result["bridges"])
+    authorized = states["/rule"] == "supported"
+    decisive = [k for k in result["exclusions"] if authorized and k in supported
+                and established.issuperset(rule["dimensions"][k]["requires"])]
+    if result["unsupported"]:
+        outcome = "unsupported-interpretation"
+    elif decisive:
+        outcome = "invalid-comparison"
+    elif "unsupported" in states.values():
+        outcome = "unsupported-interpretation"
+    elif not authorized or len(supported) != len(paths) or result["differences"]:
+        outcome = "insufficient-evidence"
+    else:
+        outcome = "valid-comparison"
+    return dict(assessment=expected_digest, authority="conditional", outcome=outcome,
+                bindings=keys, dispositions=states, exclusions=decisive,
+                unwarranted=sorted(paths.keys() - supported), inspection=result)

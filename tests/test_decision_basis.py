@@ -17,7 +17,7 @@ class DecisionBasis(unittest.TestCase):
 
     def test_current_inputs(self):
         self.assertEqual(fingerprint(self.snapshot), REALIZATION_PIN)
-        self.assertEqual(len(self.claims), 19)
+        self.assertEqual(len(self.claims), 17)
         self.assertIn("sces/artifacts/reproductions/timing-1.md", self.snapshot["artifacts"])
         self.assertIn("sces/records/verification/operational-length-review--1.json",
                       self.snapshot["records"])
@@ -44,18 +44,19 @@ class DecisionBasis(unittest.TestCase):
             current = reconciled(None)
             assess.assert_called_once()
         initial = build()
-        self.assertEqual(current["01"]["eligible_links"], 19)
+        self.assertEqual(current["01"]["eligible_links"], 17)
         self.assertEqual(current["02"]["eligible_links"], 21)
         self.assertEqual(current["03"]["eligible_links"], 26)
         self.assertEqual(current["04"]["eligible_links"], 20)
         self.assertEqual(current["07"]["eligible_links"], 17)
-        self.assertEqual(current["08"]["eligible_links"], 29)
+        self.assertEqual(current["08"]["eligible_links"], 28)
         self.assertEqual(current["09"]["eligible_links"], 22)
         self.assertEqual(current["10"]["eligible_links"], 12)
         self.assertEqual(current["11"]["eligible_links"], 3)
         self.assertEqual(current["12"]["eligible_links"], 8)
         self.assertEqual(current["13"]["eligible_links"], 15)
-        self.assertEqual(current["I"]["eligible_links"], 8)
+        self.assertEqual(current["14"]["eligible_links"], 18)
+        self.assertEqual(current["I"]["eligible_links"], 7)
         self.assertEqual(capture("I", DECISIONS["I"][0])["parents"],
                          {k: DECISIONS[k][1] for k in ("08", "12", "13")})
         self.assertEqual(current["18"]["eligible_links"], 4)
