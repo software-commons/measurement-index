@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "composite-variation-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "composite-variation",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "oecd-indicators-2008",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 36, paragraph beginning Uncertainty analysis focuses",
+    "modality": "descriptive"
+  }
+}

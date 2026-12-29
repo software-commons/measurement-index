@@ -1,0 +1,27 @@
+{
+  "kind": "source",
+  "id": "deb-2011",
+  "revision": 1,
+  "title": "Multi-Objective Optimization Using Evolutionary Algorithms: An Introduction",
+  "publisher": "Kalyanmoy Deb, Kanpur Genetic Algorithms Laboratory, Indian Institute of Technology Kanpur",
+  "release": "KanGAL Report Number 2011003",
+  "published": "2011-02-10",
+  "locator": "https://www.egr.msu.edu/~kdeb/papers/k2011003.pdf",
+  "role": "primary-study",
+  "origin": "deb-2011",
+  "scope": {
+    "edition": "kangal-2011003",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No republication of original bytes.",
+  "preservation_limit": "Reopen by edition and passage. Web reader supplies no original byte digest.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, retraction, changed access or contrary reading",
+      "Change in method conditions, applicability or scope"
+    ]
+  }
+}

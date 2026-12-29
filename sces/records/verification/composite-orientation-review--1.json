@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_0601d5886b824b9fbc08f8c070ed0324",
+      "dependency": {
+        "id": "composite-orientation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.egr.msu.edu/~kdeb/papers/k2011003.pdf",
+      "retrieved_at": "2026-12-29T02:39:48Z",
+      "source": {
+        "id": "deb-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "composite-orientation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The author PDF identifies Deb, KanGAL 2011003 and 10 February 2011. Page 5 presents the formulation before the definition. Section 3 permits either direction of optimization and requires feasibility to respect any constraints present."
+    }
+  ],
+  "challenge": {
+    "method": "Compared the general formulation with the subsequent restriction to unconstrained problems. Searched for corrections by publication identifier (call_a770b48069a74b29b3aadd08827ea895).",
+    "results": "Equation (2) includes constraints and variable bounds. The narrower dominance discussion does not erase them from the opening formulation. No relevant notice surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "composite-orientation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "10d30a6aa02967b3a385774a5ef3e63c9df5e37295aafab015960cfb5f7288e7",
+  "conclusion": "supported",
+  "id": "composite-orientation-review",
+  "kind": "verification",
+  "limitations": [
+    "This describes the general formulation without prescribing a constraint handling algorithm.",
+    "Web rendering did not provide a source byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Section 3 permits either direction of optimization and requires feasibility to respect any constraints present.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:41:19Z",
+    "execution": "01a2bfaa-610f-7e51-890d-b3b7beaf4fc3",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:39:03Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/composite-independent.jsonl",
+      "sha256": "02299807328ab31ea58645f6deed54802c0d52e8f076e26747604f17dd8cbbd7"
+    }
+  }
+}

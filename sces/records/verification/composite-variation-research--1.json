@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1c2ef34e225041a88fe583747377dbfa",
+      "dependency": {
+        "id": "composite-variation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf",
+      "retrieved_at": "2026-12-29T02:37:50Z",
+      "source": {
+        "id": "oecd-indicators-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "composite-variation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "OECD PDF title, copyright year and cited sections match the 2008 edition. The prose is legible. No applicable correction appeared in the screened search. The described variance attribution is one use of sensitivity analysis. It does not define all forms of sensitivity or guarantee unique attribution with dependent inputs."
+    }
+  ],
+  "claim": {
+    "id": "composite-variation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a8ff22143703ff2ee92aa3617b67acb98b17b0311a2d6d6c6fdadb3b8a67c95c",
+  "conclusion": "supported",
+  "id": "composite-variation-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The described variance attribution is one use of sensitivity analysis. It does not define all forms of sensitivity or guarantee unique attribution with dependent inputs.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:38:54Z",
+    "execution": "01a2bfa7-a5a8-7a92-9c20-8e71e636cf39",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:36:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/composite-research.jsonl",
+      "sha256": "465072d6efb3aeb20b9400eaef44165e8624bfb8313cd6706d8c2594e9bf744f"
+    }
+  }
+}

@@ -15,6 +15,8 @@ from measurement.units import PROFILE as UNITS
 from research.matched_example import example as matched_example
 from research.limits_example import example as bounded_example, missing
 from research.discrimination_example import example as discrimination_example
+from research.pareto_example import example as pareto_example
+from research.composite_example import method as composite_method
 
 
 def check(root):
@@ -66,6 +68,10 @@ def check(root):
     validate("observation-limits", bounded_example())
     validate("observation-limits", missing())
     validate("discrimination", discrimination_example())
+    validate("pareto", pareto_example())
+    composite_system, composite = composite_method()
+    validate("unit-system", composite_system)
+    validate("quantity-method", composite)
     validate("unit-system", system)
     validate("quantity-method", method)
     axis = {"elapsed": "s"}

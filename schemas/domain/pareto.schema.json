@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finite Pareto comparison (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "scope",
+    "axes",
+    "alternatives"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/pareto/1"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "consumer",
+        "scenario",
+        "roster",
+        "comparison",
+        "uncertainty_rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "consumer": {
+          "$ref": "#/$defs/pin"
+        },
+        "scenario": {
+          "$ref": "#/$defs/pin"
+        },
+        "roster": {
+          "$ref": "#/$defs/pin"
+        },
+        "comparison": {
+          "$ref": "#/$defs/pin"
+        },
+        "uncertainty_rule": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "axes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "measure",
+          "unit",
+          "direction",
+          "preference"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "measure": {
+            "$ref": "#/$defs/pin"
+          },
+          "unit": {
+            "$ref": "#/$defs/pin"
+          },
+          "direction": {
+            "$ref": "#/$defs/pin"
+          },
+          "preference": {
+            "enum": [
+              "minimize",
+              "maximize",
+              "constraint-only"
+            ]
+          },
+          "guard": {
+            "type": "object",
+            "required": [
+              "rule",
+              "allowed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rule": {
+                "$ref": "#/$defs/pin"
+              },
+              "allowed": {
+                "$ref": "observation-limits.schema.json#/$defs/support"
+              }
+            }
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 2,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "subject",
+          "evidence",
+          "values"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "subject": {
+            "$ref": "#/$defs/pin"
+          },
+          "evidence": {
+            "$ref": "#/$defs/pin"
+          },
+          "values": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minProperties": 1,
+            "maxProperties": 64,
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "$ref": "observation-limits.schema.json#/$defs/support"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "reason"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "unknown",
+                        "unobserved",
+                        "inapplicable",
+                        "undefined",
+                        "excluded",
+                        "failed",
+                        "ambiguous",
+                        "conflicting",
+                        "censored",
+                        "unavailable"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

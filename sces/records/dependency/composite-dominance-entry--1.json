@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "composite-dominance-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "composite-dominance",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "deb-2011",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Page 5, Definition 3.1, conditions 1 and 2 and preceding scope restriction",
+    "modality": "descriptive"
+  }
+}

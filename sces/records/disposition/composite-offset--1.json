@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "composite-offset",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "composite-offset",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent reading confirms the scoped description. The passage concerns compensating aggregations. It gives no authority to offset violation of an independently mandatory constraint or treat all weights as empirical influence.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:41:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "composite-offset-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "composite-offset-review",
+    "revision": 1
+  }
+}

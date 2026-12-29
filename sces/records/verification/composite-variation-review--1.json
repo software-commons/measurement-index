@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_2b3805eb6e70437b9bff67c7484e4e4e",
+      "dependency": {
+        "id": "composite-variation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf",
+      "retrieved_at": "2026-12-29T02:40:07Z",
+      "source": {
+        "id": "oecd-indicators-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "composite-variation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The OECD hosted English PDF matches the handbook title and 2008 imprint. The cited passage appears in the numbered method sequence or surrounding discussion. The paragraph assigns propagation into scores to uncertainty analysis and attribution of output variance to sensitivity analysis."
+    }
+  ],
+  "challenge": {
+    "method": "Checked the recommendation for iterative joint use and whether it collapses the distinction. Searched for corrections by publication identifier (call_a770b48069a74b29b3aadd08827ea895).",
+    "results": "The recommendation combines distinct questions during development and leaves each definition intact. No relevant notice surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "composite-variation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a8ff22143703ff2ee92aa3617b67acb98b17b0311a2d6d6c6fdadb3b8a67c95c",
+  "conclusion": "supported",
+  "id": "composite-variation-review",
+  "kind": "verification",
+  "limitations": [
+    "This describes the handbook's variance based account without defining all sensitivity methods.",
+    "Web rendering did not provide a source byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The paragraph assigns propagation into scores to uncertainty analysis and attribution of output variance to sensitivity analysis.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:41:19Z",
+    "execution": "01a2bfaa-610f-7e51-890d-b3b7beaf4fc3",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:39:03Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/composite-independent.jsonl",
+      "sha256": "02299807328ab31ea58645f6deed54802c0d52e8f076e26747604f17dd8cbbd7"
+    }
+  }
+}

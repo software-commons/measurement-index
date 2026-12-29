@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "composite-dominance",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "composite-dominance",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent reading confirms the scoped description. Identical vectors meet only the first requirement. Improvement on one axis with regression on another fails the first requirement. The definition is scoped to unconstrained comparison.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:41:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "composite-dominance-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "composite-dominance-review",
+    "revision": 1
+  }
+}

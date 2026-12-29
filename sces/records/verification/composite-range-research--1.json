@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1c2ef34e225041a88fe583747377dbfa",
+      "dependency": {
+        "id": "composite-range-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf",
+      "retrieved_at": "2026-12-29T02:37:50Z",
+      "source": {
+        "id": "oecd-indicators-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "composite-range-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "OECD PDF title, copyright year and cited sections match the 2008 edition. The prose is legible. No applicable correction appeared in the screened search. This is subtraction before division. The interpretation requires nonzero range and concerns reference values. Later inputs beyond the reference extrema need not lie in the unit interval."
+    }
+  ],
+  "claim": {
+    "id": "composite-range",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9e98f14ae3f6f42ade289adc2a624710e43e732393ce5c996378fb517ce2dd0d",
+  "conclusion": "supported",
+  "id": "composite-range-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "This is subtraction before division. The interpretation requires nonzero range and concerns reference values. Later inputs beyond the reference extrema need not lie in the unit interval.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:38:54Z",
+    "execution": "01a2bfa7-a5a8-7a92-9c20-8e71e636cf39",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:36:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/composite-research.jsonl",
+      "sha256": "465072d6efb3aeb20b9400eaef44165e8624bfb8313cd6706d8c2594e9bf744f"
+    }
+  }
+}
