@@ -33,3 +33,10 @@ the complete diagnostic against the pinned reader when replaying.
 Malformed objects, missing keys, non-array arguments, invalid type
 names, budget failure and runtime errors have other checks. No general
 pointer convention for those failures is established here.
+
+Apply each row only when the reader reaches that check. Earlier structural
+checks take precedence. A well-formed type name here is a nonblank string
+within the reader's identifier byte limit. The direct reader can distinguish
+an unfamiliar name from malformed data even when a closed schema would
+reject that name before the reader runs. Preserve which layer rejected
+the request.
