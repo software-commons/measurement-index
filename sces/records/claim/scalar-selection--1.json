@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the selection model and its stated scope in scalar-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "For true the recoded first branch is selected in either order. For false it is the second. Changing guard truth with branches 1 and 2 changes the output even with the identity map. If both branches equal 1 the numerical outcome agrees under either completion of an unavailable guard. Withholding it in that case follows local policy, not mathematical necessity.",
+  "id": "scalar-selection",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/scalar-1.md",
+    "sha256": "c63ae9df993e4396602b6a9e936c6dd6da5188ced6eea4184be26682fab7de2f"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "selection",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Under a known invariant guard, applying a common recoding to defined branch values commutes with selection.",
+  "subject": "finite-procedure",
+  "value": "selection"
+}

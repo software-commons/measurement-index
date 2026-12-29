@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the power model and its stated scope in scalar-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "For positive n the n factors each supply one a, including at zero base. At n=0 a nonzero base gives one on both sides. For negative n invert the positive-power result for nonzero base and take the reciprocal scale factor. This gives no order guarantee. Squaring -2 and -1 gives 4 and 1. Zero to power zero is excluded by convention, not by this proof.",
+  "id": "scalar-power",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/scalar-1.md",
+    "sha256": "c63ae9df993e4396602b6a9e936c6dd6da5188ced6eea4184be26682fab7de2f"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "power",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "A fixed integer power of a rescaled base has scale factor a raised to that exponent on the defined domain.",
+  "subject": "finite-procedure",
+  "value": "power"
+}

@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "operational-procedure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "scalar-additive",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "scalar-additive-procedure",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the order model and its stated scope in scalar-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "For either strict ordering the hypothesis gives the same strict ordering of the images. Equal inputs have equal images. These three mutually exclusive cases exhaust rational pairs, giving reflection and both weak relations by including equality. For Boolean equality the reverse implication is injectivity. Mapping two different inputs to one value creates a false tie. Negating 1 and 2 reverses their order.",
+  "id": "scalar-order",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/scalar-1.md",
+    "sha256": "c63ae9df993e4396602b6a9e936c6dd6da5188ced6eea4184be26682fab7de2f"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "order",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "A shared strict increase preserves and reflects rational equality and all four strict or weak order predicates. A shared injection preserves and reflects Boolean equality.",
+  "subject": "finite-procedure",
+  "value": "order"
+}
