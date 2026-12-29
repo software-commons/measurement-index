@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "design-assignment",
+  "revision": 1,
+  "subject": "experimental-design",
+  "predicate": "method",
+  "statement": "Parsons and colleagues define an experimental unit through the smallest entity eligible for independent random treatment assignment.",
+  "value": "assignment-unit",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "parsons-et-al",
+    "edition": "elife-32486",
+    "language": "en",
+    "target": "assignment"
+  },
+  "conditions": [
+    "Statistical terminology in this article only."
+  ],
+  "limitations": [
+    "No assertion of adequacy of a particular design, independence, statistical power or causal identification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Changed design scope or conflicting methodological guidance"
+    ]
+  }
+}

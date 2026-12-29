@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_ba174d62a52d44a89b7ee6155a4307df",
+      "dependency": {
+        "id": "design-dependence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5762161/",
+      "retrieved_at": "2026-12-29T01:48:17Z",
+      "source": {
+        "id": "parsons-2018",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-dependence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "PMC article title, authors and DOI match the journal result. The relevant text is readable. Targeted correction searches surfaced no material contrary notice. Zero correlation in a specific setting would not refute a stated tendency. The authors qualify the between-unit assumption as well. The passage supplies no independence certificate."
+    }
+  ],
+  "claim": {
+    "id": "design-dependence",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2afcb52457754c3fc4fef8661cad5c6249298e1a5d92f85719f13a459b6816ad",
+  "conclusion": "supported",
+  "id": "design-dependence-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Zero correlation in a specific setting would not refute a stated tendency. The authors qualify the between-unit assumption as well. The passage supplies no independence certificate.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:48:39Z",
+    "execution": "01a2bf78-9b5d-7ac0-b568-827d92865fb5",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:45:06Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/design-research.jsonl",
+      "sha256": "a4e793bae739fd5ea44908690098c6e4031522b9e9780933ae87d7f063ea769c"
+    }
+  }
+}

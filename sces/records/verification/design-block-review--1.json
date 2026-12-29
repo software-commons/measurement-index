@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_eab24a5ce8f74c34bfd407f2d9c53f53",
+      "dependency": {
+        "id": "design-block-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+      "retrieved_at": "2026-12-29T01:50:07Z",
+      "source": {
+        "id": "nist-block",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-block-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English NIST handbook page matches the registered title, section number and cited heading in the December 29 inspection. Section 5.3.3.2 describes a homogeneous block for controllable nuisance factors. The next paragraph and definition place the primary comparisons inside blocks."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a factor held constant within blocks and varied only between them as the primary factor. Searched NIST for handbook errata on paired observations and randomized blocks and considered incomplete blocks as an alternative design where relevant. (call_3376aeb318ac483ab32c8bc3b92741fe)",
+    "results": "That allocation lacks the within-block contrast in the cited design. Other nuisance factors can remain uncontrolled. No applicable correction surfaced in this bounded search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "design-block",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "23eaf7d98c10c3509363f3996a645de1c9ce0e2192e3fcfafdf6ac52fe859aaf",
+  "conclusion": "supported",
+  "id": "design-block-review",
+  "kind": "verification",
+  "limitations": [
+    "The description concerns intended variation across primary levels. Actual elimination of error is outside scope.",
+    "The inspected web rendering provided no original file digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Section 5.3.3.2 describes a homogeneous block for controllable nuisance factors. The next paragraph and definition place the primary comparisons inside blocks.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:50:49Z",
+    "execution": "01a2bf7c-5914-7331-9271-28a14cc271f5",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:48:47Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/design-independent.jsonl",
+      "sha256": "7791ad095318e72b5b9153560b4d858dcb43a3e4d48f2d47094952c9123b1756"
+    }
+  }
+}

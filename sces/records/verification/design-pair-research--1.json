@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1575a411b72544a6ba9d119ac1b4c099",
+      "dependency": {
+        "id": "design-pair-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm",
+      "retrieved_at": "2026-12-29T01:47:08Z",
+      "source": {
+        "id": "nist-pair",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-pair-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Official NIST handbook section number and title match. The relevant text is readable. Targeted correction searches surfaced no material contrary notice. Equal sample sizes also occur after arbitrary permutation. The handbook explicitly requires natural pairing, so equal lengths alone do not supply the link."
+    }
+  ],
+  "claim": {
+    "id": "design-pair",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "044099e46be250146d70133daf4afc4d758f1dadc345af962eea9e50eab5bc8d",
+  "conclusion": "supported",
+  "id": "design-pair-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Equal sample sizes also occur after arbitrary permutation. The handbook explicitly requires natural pairing, so equal lengths alone do not supply the link.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:48:39Z",
+    "execution": "01a2bf78-9b5d-7ac0-b568-827d92865fb5",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:45:06Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/design-research.jsonl",
+      "sha256": "a4e793bae739fd5ea44908690098c6e4031522b9e9780933ae87d7f063ea769c"
+    }
+  }
+}

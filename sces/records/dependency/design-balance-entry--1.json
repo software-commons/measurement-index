@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "design-balance-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "design-balance",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-block",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "5.3.3.2, Definition of blocking factors",
+    "modality": "descriptive"
+  }
+}

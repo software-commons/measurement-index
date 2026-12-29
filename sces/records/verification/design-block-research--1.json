@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_33dfa990db64412a988c5a06b9220d1e",
+      "dependency": {
+        "id": "design-block-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+      "retrieved_at": "2026-12-29T01:46:36Z",
+      "source": {
+        "id": "nist-block",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-block-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Official NIST handbook section number and title match. The relevant text is readable. Targeted correction searches surfaced no material contrary notice. Holding the treatment fixed within every block would confound it with the block. The passage varies the factor of interest within blocks. Incomplete designs elsewhere do not invalidate this scoped account."
+    }
+  ],
+  "claim": {
+    "id": "design-block",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "23eaf7d98c10c3509363f3996a645de1c9ce0e2192e3fcfafdf6ac52fe859aaf",
+  "conclusion": "supported",
+  "id": "design-block-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Holding the treatment fixed within every block would confound it with the block. The passage varies the factor of interest within blocks. Incomplete designs elsewhere do not invalidate this scoped account.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:48:39Z",
+    "execution": "01a2bf78-9b5d-7ac0-b568-827d92865fb5",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:45:06Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/design-research.jsonl",
+      "sha256": "a4e793bae739fd5ea44908690098c6e4031522b9e9780933ae87d7f063ea769c"
+    }
+  }
+}

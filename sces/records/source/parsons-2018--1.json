@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "parsons-2018",
+  "revision": 1,
+  "title": "Unit of analysis issues in laboratory-based research",
+  "publisher": "eLife Sciences Publications",
+  "release": "7:e32486, DOI 10.7554/eLife.32486",
+  "published": "2018-01-10",
+  "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5762161/",
+  "role": "primary-study",
+  "origin": "parsons-2018",
+  "scope": {
+    "authority": "parsons-et-al",
+    "edition": "elife-32486",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Cite and paraphrase only. No source bytes distributed.",
+  "preservation_limit": "Web view supplies no original byte digest. Reopen by locator and verify the cited passage before reuse.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Changed design scope or conflicting methodological guidance"
+    ]
+  }
+}
