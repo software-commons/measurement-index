@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_2c8e2ebea9244014b4fad683b38d58dd",
+      "dependency": {
+        "id": "stevens-percentile-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://static1.1.sqspcdn.com/static/f/221758/26986815/1461271683467/Stevens1946ScalesOfMeasurement.pdf",
+      "retrieved_at": "2026-12-29T06:19:46Z",
+      "source": {
+        "id": "stevens-1946",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "stevens-percentile-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "JSTOR 1671815 cover, Science issue header, Stevens byline and printed pagination agree across the English scan. Page 679 explicitly recalls the ordinal percentile entry and objects to linear interpolation within a class."
+    }
+  ],
+  "challenge": {
+    "method": "Checked Table 1 on p. 678 and the neighboring midpoint objection for a blanket ban. Searched title and DOI for corrections or retractions and sought criticism of scale rules.",
+    "results": "The objection concerns assumed linearity. Listing a rank statistic supplies no within-class spacing. No superseding correction surfaced. Debate over present use does not alter the attribution.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "stevens-percentile",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "113e409c6b0b6a666b6e36425102e52488e767703c8091e113aedca364a4abd1",
+  "conclusion": "supported",
+  "id": "stevens-percentile-review",
+  "kind": "verification",
+  "limitations": [
+    "No quantile algorithm selected.",
+    "Historical attribution only. Third-party scan with OCR artifacts and no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Page 679 explicitly recalls the ordinal percentile entry and objects to linear interpolation within a class.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:20:37Z",
+    "execution": "01a2c073-c389-7e10-9994-d570fec5811e",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:19:02Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/stevens-independent.jsonl",
+      "sha256": "a06661264c2a8623f3d8c4fca3556d7fb9b32b7d7520617ba1c1d973c66acb95"
+    }
+  }
+}

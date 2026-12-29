@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_334f5c6432654b6182a1e7d0f8955c27",
+      "dependency": {
+        "id": "stevens-ratio-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://static1.1.sqspcdn.com/static/f/221758/26986815/1461271683467/Stevens1946ScalesOfMeasurement.pdf",
+      "retrieved_at": "2026-12-29T06:19:52Z",
+      "source": {
+        "id": "stevens-1946",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "stevens-ratio-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "JSTOR 1671815 cover, Science issue header, Stevens byline and printed pagination agree across the English scan. Pages 679–680 identify a common multiplier for changing units and an implied absolute zero."
+    }
+  ],
+  "challenge": {
+    "method": "Checked the unattainable zero example and the subsequent logarithm discussion. Searched title and DOI for corrections or retractions and sought criticism of scale rules.",
+    "results": "Attaining zero is unnecessary. A statistical transformation is distinct from a unit change. No superseding correction surfaced. Debate over present use does not alter the attribution.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "stevens-ratio",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "469cf370257942604163ea2ab8813275fcefb96f12ad5bf61dd8cc376cc86a03",
+  "conclusion": "supported",
+  "id": "stevens-ratio-review",
+  "kind": "verification",
+  "limitations": [
+    "No endorsement of arbitrary multipliers or logarithms.",
+    "Historical attribution only. Third-party scan with OCR artifacts and no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Pages 679–680 identify a common multiplier for changing units and an implied absolute zero.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:20:37Z",
+    "execution": "01a2c073-c389-7e10-9994-d570fec5811e",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:19:02Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/stevens-independent.jsonl",
+      "sha256": "a06661264c2a8623f3d8c4fca3556d7fb9b32b7d7520617ba1c1d973c66acb95"
+    }
+  }
+}

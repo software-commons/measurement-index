@@ -31,7 +31,7 @@ prov-usage|1|20 R search/lineage|Repeated uses of an input
 prov-influence|1|20 R B search/lineage|Use versus influence in derivation
 prov-revision|1|20 R B search/lineage|Revision as a subtype of derivation
 prov-association|1|20 L search/lineage|Responsible agent and intended plan
-testing-validity|1|11 V search/instrument|Evidence for a stated interpretation and use
+testing-validity|1|11 18 V search/instrument|Evidence for a stated interpretation and use
 testing-construct|1|11 17 V search/instrument|Construct and population scope
 testing-translation|1|17 23 V search/instrument|Translation and comparability limits
 testing-scorers|1|12 17 search/instrument|Training and drift controls
@@ -190,3 +190,9 @@ level-decimal|1|03 04 05 op/transcendental|The NIST guide gives decibel values a
 level-square|1|03 04 05 op/transcendental|The NIST guide notes equality of power and field levels when the power ratio equals the square of the amplitude ratio.
 level-reference|1|03 04 05 op/transcendental|The NIST guide calls for stating the reference when reporting these levels and permits planned omission of a repeated reference clearly given at the outset.
 level-reference|2|03 04 05 op/transcendental|Conditional reporting exception with explicit notice, independent of computational inputs
+stevens-nominal|1|03 05 search/scale|Stevens treats nominal numerals as identifiers or category labels and allows permutation of the designating numerals.
+stevens-ordinal|1|03 05 18 search/scale|Stevens characterizes an ordinal scale by ranking and preservation of its form under order-preserving transformations.
+stevens-caution|1|03 05 search/scale|Stevens questions the strict justification for means and standard deviations from rank order alone while acknowledging pragmatic uses.
+stevens-percentile|1|03 05 search/scale|Stevens challenges linear interpolation within an ordinal class interval to assign a percentile value despite listing percentile measures for ranks.
+stevens-interval|1|03 05 search/scale|Stevens treats the interval zero as conventional and gives an affine change of temperature coordinates.
+stevens-ratio|1|03 05 search/scale|Stevens describes ratio scale changes by multiplication by a constant and associates the scale with an absolute zero.

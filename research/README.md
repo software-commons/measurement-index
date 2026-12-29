@@ -175,3 +175,9 @@ a failed claim from the assignment table to clear this check.
 The [reporting correction](discovery/levels.md) illustrates the rule.
 A superseded revision stays visible and confers no authority. Questions
 03 and 05 still require decisions about transformations and uses.
+
+The [Stevens review](discovery/stevens.md) distinguishes historical
+conventions from statistical permissions. The [orientation example](../docs/orientation.md)
+checks signed interpretations, uncertain supports and a transformed band
+without assigning preferences. These inputs inform 03, 05 and 18. Their
+investigation decisions remain separate.

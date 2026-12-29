@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "stevens-nominal-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "stevens-nominal",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "stevens-1946",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Printed p. 678, nominal scale discussion through the permutation group",
+    "modality": "descriptive"
+  }
+}

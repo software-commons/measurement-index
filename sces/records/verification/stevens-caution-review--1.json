@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_29fba93d57684ac58e690e3833576d75",
+      "dependency": {
+        "id": "stevens-caution-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://static1.1.sqspcdn.com/static/f/221758/26986815/1461271683467/Stevens1946ScalesOfMeasurement.pdf",
+      "retrieved_at": "2026-12-29T06:19:33Z",
+      "source": {
+        "id": "stevens-1946",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "stevens-caution-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "JSTOR 1671815 cover, Science issue header, Stevens byline and printed pagination agree across the English scan. Page 679 questions means and standard deviations given only ranks and acknowledges useful applications."
+    }
+  ],
+  "challenge": {
+    "method": "Tested a blanket prohibition against the next sentences and unconditional approval against the spacing caveat. Searched title and DOI for corrections or retractions and sought criticism of scale rules.",
+    "results": "Stevens opposes outlawing the practice and warns about unequal intervals. No superseding correction surfaced. Debate over present use does not alter the attribution.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "stevens-caution",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "02e50c308f2f5bd9be0e42b1e00ff09be3d0343d1e425985c10da74a5bd3b26c",
+  "conclusion": "supported",
+  "id": "stevens-caution-review",
+  "kind": "verification",
+  "limitations": [
+    "No empirical performance guarantee.",
+    "Historical attribution only. Third-party scan with OCR artifacts and no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Page 679 questions means and standard deviations given only ranks and acknowledges useful applications.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:20:37Z",
+    "execution": "01a2c073-c389-7e10-9994-d570fec5811e",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:19:02Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/stevens-independent.jsonl",
+      "sha256": "a06661264c2a8623f3d8c4fca3556d7fb9b32b7d7520617ba1c1d973c66acb95"
+    }
+  }
+}

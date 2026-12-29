@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "stevens-caution",
+  "revision": 1,
+  "subject": "historical-scale-convention",
+  "predicate": "measurement-scale",
+  "statement": "Stevens questions the strict justification for means and standard deviations from rank order alone while acknowledging pragmatic uses.",
+  "value": "qualified-caution",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "stevens-1946",
+    "language": "en",
+    "authority": "stevens",
+    "target": "caution"
+  },
+  "conditions": [
+    "Description limited to Science 103(2684), 677–680, JSTOR 1671815."
+  ],
+  "limitations": [
+    "Historical attribution only. No exhaustive taxonomy, universal statistical permission, or empirical instrument classification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}
