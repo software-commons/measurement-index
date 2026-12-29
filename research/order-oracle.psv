@@ -1,0 +1,25 @@
+id|operation|branch|scenario|expected|why
+R1|in-range|supported|2 against [1,2]|true|The upper endpoint belongs to the reference
+R2|in-range|supported|(1,2] against (1,2]|true|Every possible reading belongs despite the open lower end
+R3|in-range|counterexample|2 against [1,2)|false|The only reading is excluded
+R4|in-range|missing|R1 unobserved reading due to lost record|insufficient evidence no Boolean|The timeline gives no scalar
+R5|in-range|malformed|R1 omit upper included in reference|DataError|Inclusion must be explicit
+R6|in-range|unsupported|R1 profile measurement/observation-limits/99|UnsupportedOperation|Unknown interpretation
+R7|in-range|unauthorized|R1 change reference upper included to false under original grant|withhold calculation|R3 requires a new scope
+R8|in-range|conflict|[2,3] against [1,2]|insufficient evidence no Boolean|2 belongs and 3 does not
+G1|guard|supported|Base guard|a b pass c fails t frontier a|a meets the limit and beats b on x
+G2|guard|supported|G1 c.t becomes (1,2]|all pass frontier c|Full containment admits the smallest x
+G3|guard|counterexample|G1 c.x unobserved due to lost record|c fails t retain x gap frontier a|Known failure controls despite missing objective
+G4|guard|missing|G1 c.t unavailable due to lost record|c incomplete t unresolved retain gap conditional frontier a insufficient evidence|Missing guard input cannot prove failure
+G5|guard|malformed|G1 omit c.t|DataError|The axis requires a value or typed gap
+G6|guard|unsupported|G1 profile measurement/pareto/99|UnsupportedOperation|Unknown interpretation
+G7|guard|unauthorized|G1 change guard upper included to false under original grant|withhold calculation|The admitted guard includes equality
+G8|guard|conflict|G1 c.t becomes [2,3]|c incomplete t unresolved conditional frontier a insufficient evidence|2 passes and 3 fails
+P1|pareto|supported|Base objectives|a dominates b frontier a|a has smaller x and greater y
+P2|pareto|supported|P1 maximize x|trade-off frontier a b|b gains on x and a gains on y
+P3|pareto|counterexample|P1 a.x becomes [1,2] and a.y becomes 2|unresolved pair no frontier|x permits equality and y ties so no strict gain is guaranteed
+P4|pareto|missing|P1 b.y unobserved due to lost record|b incomplete retain gap insufficient evidence no comparison|Only a remains complete
+P5|pareto|malformed|P1 omit x preference|DataError|Direction cannot supply a preference
+P6|pareto|unsupported|P1 profile measurement/pareto/99|UnsupportedOperation|Unknown interpretation
+P7|pareto|unauthorized|P1 change x preference to maximize under original grant|withhold calculation|P2 has a different objective order
+P8|pareto|conflict|P1 b.y conflicting due to incompatible reports|b incomplete retain conflicting gap insufficient evidence no comparison|The reports cannot be collapsed to one coordinate
