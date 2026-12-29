@@ -11,6 +11,7 @@ from measurement.linear import calculate, PROFILE as LINEAR
 from measurement.covariance import propagate, PROFILE as COVARIANCE
 from measurement.sample import summarize, PROFILE as SAMPLE
 from measurement.exposure import rate
+from research.agreement_example import example as agreement_example
 from research.exposure_example import service, devices, q
 from measurement.method import PROFILE, derive
 from measurement.units import PROFILE as UNITS
@@ -79,6 +80,7 @@ def check(root):
         raw = encode(example)
         if rate(raw, digest(raw))["value"] != q(2):
             raise ValueError("incorrect exposure example")
+    validate("agreement", agreement_example())
     validate("matched", matched_example())
     validate("observation-limits", bounded_example())
     validate("observation-limits", missing())

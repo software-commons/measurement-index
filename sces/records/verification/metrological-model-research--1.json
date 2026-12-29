@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_3b48a8b78ced4d3eabc8a9ddc62b985a",
+      "dependency": {
+        "id": "metrological-model-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T04:24:13Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrological-model-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The publisher PDF identifies JCGM 200:2012. English entries 2.46 through 2.48 distinguish same-reference comparisons, pairwise compatibility and mathematical modeling. The entry includes an implicit equation and discusses multiple outputs. This does not make a solution unique or computable."
+    }
+  ],
+  "claim": {
+    "id": "metrological-model",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "c7c58a2eea41f176e23a15dd77dcb28cc7c061c073cc9c48b73697d6686d520e",
+  "conclusion": "supported",
+  "id": "metrological-model-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The entry includes an implicit equation and discusses multiple outputs. This does not make a solution unique or computable.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:24:58Z",
+    "execution": "01a2c009-9db5-7e51-ab79-2b7bd69a85e4",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:23:37Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrological-research.jsonl",
+      "sha256": "a5ea0404a5648d28c3de21fe9a8de9846a2139df20868b7b5efe21adb5a86037"
+    }
+  }
+}

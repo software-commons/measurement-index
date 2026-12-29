@@ -140,3 +140,8 @@ guard-decisive|1|op/rule 21|Treat a known false conjunct or a known true disjunc
 guard-refresh|1|op/discover 21|Refresh authorization before claiming current status.
 guard-replay|1|op/explain 21|Retain request bytes and every external input alongside the result for replay.
 guard-canonical|1|op/open_product 21|Digest the canonical document or record using SHA-256 over sorted compact JSON with literal non-ASCII and one final LF.
+metrological-reference|1|14 10 search/vocabulary op/assess|Shared reference and same quantity kind
+metrological-magnitude|1|14 search/vocabulary|Separate magnitude matching from reference alignment
+metrological-pairs|1|14 09 search/vocabulary op/assess|Strict criterion for every pair
+metrological-correlation|1|09 14 search/vocabulary op/covariance|Covariance sign in a difference
+metrological-model|1|01 16 search/vocabulary search/model|Implicit and multiple-output model boundary

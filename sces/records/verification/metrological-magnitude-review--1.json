@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_76cd6688ed5943c6ab4e0a92f45e60ed",
+      "dependency": {
+        "id": "metrological-magnitude-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T04:25:33Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrological-magnitude-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM's JCGM 200:2012 E/F cover identifies the corrected third edition. Printed pagination and adjacent English entries agree with the citation. Entry 2.46 Note 2 explicitly removes the magnitude condition for measured values and their uncertainties. The two distances in the example illustrate unequal scales."
+    }
+  ],
+  "challenge": {
+    "method": "Tested whether similar precision remains mandatory even when distances differ, and whether comparability guarantees agreement. Searched BIPM for corrections and checked JCGM's online VIM3 entries in call_405dbdfec6a44b5aa3ee948315787e1f, call_5679af8a81384f2080928c8f99ffe7a1 and call_7e2670790b4d4f0bbf50074c43fcbf68.",
+    "results": "The note expressly includes uncertainties. Agreement for a specified measurand has a separate criterion in 2.47. No contrary correction surfaced. The online vocabulary shares the PDF's authority.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrological-magnitude",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "64c67322a2b74a65ac6a1de5da97b8bee7857452c5033271ace2c8a74b686f4e",
+  "conclusion": "supported",
+  "id": "metrological-magnitude-review",
+  "kind": "verification",
+  "limitations": [
+    "Large disparities can still matter for a particular use.",
+    "English terminology only. Checked publisher text and edition visually through web extraction without a PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Entry 2.46 Note 2 explicitly removes the magnitude condition for measured values and their uncertainties. The two distances in the example illustrate unequal scales.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:26:22Z",
+    "execution": "01a2c00b-7893-76e0-8cee-3c483eadb14d",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:25:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrological-independent.jsonl",
+      "sha256": "bfd951e24219bcbee0919707561fd5b40cc6c6e976e7daafad67f2342332ae3e"
+    }
+  }
+}

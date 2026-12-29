@@ -1,0 +1,35 @@
+{
+  "kind": "claim",
+  "id": "metrological-pairs",
+  "revision": 1,
+  "subject": "strict-pairwise",
+  "predicate": "terminology",
+  "statement": "VIM3 metrological compatibility for a specified measurand requires every distinct result pair to have absolute difference strictly below a chosen multiple of the standard uncertainty of that difference.",
+  "value": "strict-pairwise",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "strict-pairwise"
+  },
+  "conditions": [
+    "English terminology of JCGM 200:2012 only."
+  ],
+  "limitations": [
+    "Does not establish actual traceability, observation reuse, validity of a protocol or fitness for a particular comparison."
+  ],
+  "risks": [
+    "compatibility"
+  ],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Publisher correction, changed edition or access terms",
+      "Change of scope, interpretation or contrary evidence"
+    ]
+  }
+}

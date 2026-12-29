@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "metrological-model",
+  "revision": 1,
+  "subject": "model-relation",
+  "predicate": "terminology",
+  "statement": "VIM3 describes a measurement model as a mathematical relation among the quantities known to participate in a measurement.",
+  "value": "model-relation",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "model-relation"
+  },
+  "conditions": [
+    "English terminology of JCGM 200:2012 only."
+  ],
+  "limitations": [
+    "Does not establish actual traceability, observation reuse, validity of a protocol or fitness for a particular comparison."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Publisher correction, changed edition or access terms",
+      "Change of scope, interpretation or contrary evidence"
+    ]
+  }
+}

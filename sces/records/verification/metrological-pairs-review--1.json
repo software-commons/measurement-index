@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_efbc7c213c934b2299b62bb2a598c132",
+      "dependency": {
+        "id": "metrological-pairs-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T04:25:29Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrological-pairs-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM's JCGM 200:2012 E/F cover identifies the corrected third edition. Printed pagination and adjacent English entries agree with the citation. Entry 2.47 applies a strict bound to each pair drawn from different results for a specified measurand. The uncertainty belongs to the difference."
+    }
+  ],
+  "challenge": {
+    "method": "Tested equality and a chain of values 0, 1 and 2 with a common bound of 2. Checked the 2014 informative annotation for a relaxed inequality. Searched BIPM for corrections and checked JCGM's online VIM3 entries in call_405dbdfec6a44b5aa3ee948315787e1f, call_5679af8a81384f2080928c8f99ffe7a1 and call_7e2670790b4d4f0bbf50074c43fcbf68.",
+    "results": "Adjacent gaps pass but the endpoint gap equals the bound and fails. The annotation shortens terminology while retaining strictness and universal pairing. No contrary correction surfaced. The online vocabulary shares the PDF's authority.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrological-pairs",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9d0a8d24e8a038170bbf26081aadd5e8b500b76b8c089a84940b16f34df40b34",
+  "conclusion": "supported",
+  "id": "metrological-pairs-review",
+  "kind": "verification",
+  "limitations": [
+    "No multiplier selection or decision on actual observations follows.",
+    "English terminology only. Checked publisher text and edition visually through web extraction without a PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Entry 2.47 applies a strict bound to each pair drawn from different results for a specified measurand. The uncertainty belongs to the difference.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:26:22Z",
+    "execution": "01a2c00b-7893-76e0-8cee-3c483eadb14d",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:25:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrological-independent.jsonl",
+      "sha256": "bfd951e24219bcbee0919707561fd5b40cc6c6e976e7daafad67f2342332ae3e"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "metrological-reference",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "metrological-reference",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenge confirms the English entry within its stated scope. The example compares distances between different endpoints. Agreement on a single measurand is not a condition of this entry.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:26:43Z",
+  "research": {
+    "kind": "verification",
+    "id": "metrological-reference-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "metrological-reference-review",
+    "revision": 1
+  }
+}
