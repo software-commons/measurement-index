@@ -107,6 +107,7 @@ class Investigations:
         self.context = context
         self.previous = previous
         self.baseline = None
+        self.nodes = None
         self.trace = dict(reused={}, rebuilt=[], invalidated=[])
 
     def run(self, root, result):
@@ -119,6 +120,7 @@ class Investigations:
         reusable = {}
         try:
             nodes = graph(self.records, ledger, self.context)
+            self.nodes = nodes
             dirty = affected(old, nodes)
             self.trace["invalidated"] = sorted(dirty)
             if old and (old.keys() != DECISIONS.keys() or cache.keys() != old.keys()):
@@ -137,6 +139,16 @@ class Investigations:
 
         def capture(subject, files, root, ledger, basis):
             result["checks"].append("investigation/" + subject)
+            if subject in reusable:
+                item = reusable[subject]
+                names = [f"research/{n}" for n in CONTROLS] + list(files)
+                sources = dict(item["records"])
+                sources.update({path: row["sha256"] for path, row in item["artifacts"].items()})
+                if (basis.root != root or len(names) != len(set(names)) or
+                        set(names) != item["files"].keys() or
+                        any(self.records.get(p) != sha for p, sha in sources.items())):
+                    self.trace["fallback"] = "different live read set at " + subject
+                    reusable.clear()
             if subject in reusable:
                 self.trace["reused"][subject] = certificates[subject]
                 item = reusable[subject]

@@ -138,6 +138,33 @@ class Differential(unittest.TestCase):
             self.assertEqual(report["shadow"]["witnesses"], witness)
             self.assertEqual(report["exercised"], expected)
 
+    def test_detached_context(self):
+        report = self.compare()
+        report["context"]["base"] = "b"*40
+        self.assertTrue(self.compare()["exercised"])
+
+    def test_lost_second_witness(self):
+        self.compare()
+        original = shadow.evaluate
+
+        def omit(*args, **kwargs):
+            result, trace = original(*args, **kwargs)
+            if kwargs["shadow"]:
+                self.assertEqual([c["registry"] for c in trace["calls"]], ["registry", "eligible"])
+                trace["calls"].pop()
+            return result, trace
+
+        with patch.object(shadow, "evaluate", side_effect=omit), self.assertRaises(shadow.Divergence):
+            self.compare()
+        self.assertTrue(self.session.disabled)
+
+    def test_interruption_before_delivery(self):
+        self.compare()
+        with patch.object(shadow, "deepcopy", side_effect=KeyboardInterrupt), self.assertRaises(KeyboardInterrupt):
+            self.compare()
+        self.assertIsNone(self.session.previous)
+        self.assertFalse(self.compare()["exercised"])
+
     def test_interruption_and_rejection(self):
         self.compare()
         with patch.object(shadow, "evaluate", side_effect=InterruptedError):

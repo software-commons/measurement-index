@@ -1,6 +1,7 @@
 """Differential local experiment. Every invocation runs the full pinned policy."""
 
 from collections import defaultdict
+from copy import deepcopy
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -75,7 +76,7 @@ def snapshot(root):
 
 def evaluate(root, policy, base, now, hits, *, shadow, investigations=None):
     start = perf_counter_ns()
-    trace = {"witnesses": {}}
+    trace = {"witnesses": {}, "calls": []}
     result = {"schema": [], "checks": [], "time": now.isoformat()}
 
     class Observed(policy.Registry):
@@ -90,11 +91,13 @@ def evaluate(root, policy, base, now, hits, *, shadow, investigations=None):
         def schema_check(self, name, value, label):
             result["schema"].append([name, label])
             if label.startswith("sces/records/"):
-                result.setdefault("inputs", {})[label] = fingerprint(self.file(label))
-            if shadow and label in hits and name == label.split("/")[2]:
                 data = self.file(label)
-                if data == hits[label]:
-                    trace["witnesses"][label] = fingerprint(data)
+                pin = result.setdefault("inputs", {})[label] = fingerprint(data)
+                reuse = shadow and name == label.split("/")[2] and hits.get(label) == data
+                trace["calls"].append(dict(registry=result["checks"][-1], ordinal=len(result["schema"]),
+                                           kind=name, path=label, sha256=pin, action="reuse" if reuse else "check"))
+                if reuse:
+                    trace["witnesses"][label] = pin
                     return
             super().schema_check(name, value, label)
 
@@ -146,6 +149,34 @@ def evaluate(root, policy, base, now, hits, *, shadow, investigations=None):
     return result, trace
 
 
+def attest(result, full, trial, hits, records):
+    """Validate every reached record call, including the prefix on rejection."""
+    calls = full["calls"]
+    reached = [(i, kind, path) for i, (kind, path) in enumerate(result["schema"], 1)
+               if path.startswith("sces/records/")]
+    if len(calls) != len(reached):
+        return False
+    expected = []
+    witnesses = {}
+    for call, (i, kind, path) in zip(calls, reached, strict=True):
+        if (path not in records or call["ordinal"] != i or call["kind"] != kind or call["path"] != path
+                or call["action"] != "check" or call["sha256"] != fingerprint(records[path])):
+            return False
+        if path in hits:
+            witnesses[path] = hits[path]
+            expected.append(dict(call, action="reuse"))
+        else:
+            expected.append(call)
+    if result["ok"]:
+        for stage in ("registry", "eligible"):
+            paths = [c["path"] for c in calls if c["registry"] == stage]
+            if len(paths) != len(records) or set(paths) != records.keys():
+                return False
+        if len(calls) != 2 * len(records):
+            return False
+    return trial["calls"] == expected and trial["witnesses"] == witnesses
+
+
 class Divergence(RuntimeError):
     pass
 
@@ -160,6 +191,13 @@ class Session:
         self.decisions = None
 
     def compare(self, root, policy_path, base):
+        try:
+            return self._compare(root, policy_path, base)
+        except BaseException:
+            self.previous = self.decisions = None
+            raise
+
+    def _compare(self, root, policy_path, base):
         prior, self.previous = self.previous, None  # interruption invalidates the baseline
         prior_decisions, self.decisions = self.decisions, None
         if self.disabled:
@@ -193,7 +231,7 @@ class Session:
         expected = {k: fingerprint(v) for k, v in hits.items()}
         if (a != b or context != dict(environment(base), root=str(root))
                 or inventory(root) != manifest or snapshot(root) != records
-                or full["ok"] and trace["witnesses"] != expected):
+                or not attest(full, full_trace, trace, expected, records)):
             self.disabled = True
             raise Divergence({"full": full, "shadow": alternate, "trace": trace,
                               "full_trace": full_trace, "context": context, "inputs": manifest,
@@ -203,8 +241,9 @@ class Session:
             self.previous = (current, records)
             if clean:
                 self.decisions = clean.baseline
-        return dict(context=context, inputs=manifest, changed=sorted(changed), full=full_trace,
-                    snapshot_graph=self.decisions[0] if self.decisions else None,
+        return dict(context=deepcopy(context), inputs=manifest, changed=sorted(changed), full=full_trace,
+                    prior_graph=deepcopy(prior_decisions[0]) if prior_decisions else None,
+                    snapshot_graph=deepcopy(clean.nodes) if clean else None,
                     exercised=bool(trace.get("batch")) and bool(trace["witnesses"]),
                     shadow=trace, result=full, alternate=alternate, sha256=fingerprint(a))
 
@@ -214,12 +253,25 @@ def main():
         raise SystemExit("supply the pinned SCES checkout and trusted base commit")
     session = Session(investigations=True)
     root = Path(__file__).resolve().parents[1]
+    baseline = None
     for phase in ("cold", "warm"):
         report = session.compare(root, Path(sys.argv[1]), sys.argv[2])
         print(json.dumps(dict(phase=phase, **report), sort_keys=True))
         if not report["result"]["ok"]:
             raise SystemExit(1)
         decisions = report["shadow"]["investigations"]
+        registry = dict(report["result"])
+        registry.pop("time")
+        if not registry["history"] or report["shadow"].get("batch") != len(registry["history"]):
+            raise SystemExit("history control did not exercise full batch")
+        current = (report["context"], report["inputs"], registry)
+        if phase == "cold":
+            if decisions["reused"] or report["shadow"]["witnesses"] or set(decisions["rebuilt"]) != DECISIONS.keys():
+                raise SystemExit("cold control incomplete")
+            baseline = current
+        elif (baseline != current or len(report["shadow"]["witnesses"]) != len(registry["inputs"])
+              or any(c["action"] != "reuse" for c in report["shadow"]["calls"])):
+            raise SystemExit("different comparison scope or incomplete warm control")
         if phase == "warm" and (not report["exercised"] or decisions["rebuilt"] or
                                 decisions["reused"].keys() != DECISIONS.keys()):
             raise SystemExit("positive control did not exercise all optimizations")

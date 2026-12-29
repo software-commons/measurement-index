@@ -18,6 +18,11 @@ BODIES = "b7b6811521bd59124e03d8eab641ea5d514bfe56d75140b3a3808c6724820399"
 def reconstruct(policy, historical=None):
     eligibility = ci.assess(ci.ROOT.parent, policy)
     ledger = ci.decision_basis._resolve(ci.ROOT.parent, eligibility, ci.coverage(), ci.decision_basis._snapshot)
+    return from_decisions(eligibility, ledger, historical)
+
+
+def from_decisions(eligibility, ledger, historical=None):
+    """Pre-seal reconstruction from a single path's freshly checked review decisions."""
     run = ci.joint.operation_briefs.report()
     packets = ci.joint.packets(run, eligibility)
     register = ci.joint.reconcile(run, packets)

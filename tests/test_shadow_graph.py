@@ -124,6 +124,30 @@ class Decisions(unittest.TestCase):
                 self.assertIn("01", trial.trace["invalidated"])
             self.assertIsNone(trial.baseline)
 
+    def test_changed_live_declaration_after_hits(self):
+        resolve = sg._resolve
+        subjects = list(self.original["snapshots"])
+        target = subjects[4]
+
+        def drift(root, eligibility, ledger, capture):
+            def changed(subject, files, *args):
+                if subject == target:
+                    files = [*files, "research/charter.md"]
+                return capture(subject, files, *args)
+            return resolve(root, eligibility, ledger, changed)
+
+        # Isolate cache admission. A real rebuild can reject the duplicate.
+        def fresh(subject, *args):
+            return deepcopy(self.original["snapshots"][subject])
+
+        trial = sg.Investigations(self.records, {}, self.previous)
+        with patch.object(sg, "_resolve", drift), patch.object(sg, "_snapshot", fresh):
+            trial.run(self.root, self.result_data())
+        self.assertEqual(list(trial.trace["reused"]), subjects[:4])
+        self.assertEqual(trial.trace["fallback"], "different live read set at " + target)
+        self.assertEqual(trial.trace["rebuilt"], subjects[4:])
+        self.assertIsNone(trial.baseline)
+
     def test_assignment_rechecked(self):
         report = self.result_data()
         row = next(v for k, v in report["coverage"].items() if k.startswith("search/"))
