@@ -79,6 +79,29 @@ class Access(unittest.TestCase):
         for status in ("withdrawn", "denied"):
             self.deny(self.scoped(self.args(), decision=status), status)
 
+    def test_reader_identity_snapshot(self):
+        args = self.scoped(self.args())
+        result = reviewed_derive(**args)
+        args["reader"]["revision"] = 2
+        self.assertEqual(digest(encode(result["scope"])), result["scope_sha256"])
+        self.deny(args, "different-scope")
+
+    def test_receipt_expires_at_final_decision_instant(self):
+        args = self.scoped(self.args(), until="9999-02-01T00:00:00Z")
+        times = iter(("9998-12-31T23:59:59Z", END))
+        with patch("commons_engine.package.datetime", wraps=datetime) as engine, \
+                patch("measurement.quantity_access.datetime", wraps=datetime) as reader:
+            engine.now.return_value = datetime.fromisoformat(START)
+
+            def next_instant(tz):
+                engine.now.return_value = datetime.fromisoformat(next(times))
+                return engine.now.return_value
+
+            reader.now.side_effect = next_instant
+            with self.assertRaisesRegex(DataError, "validity"):
+                reviewed_derive(**args)
+            self.assertEqual(reader.now.call_count, 2)
+
     def test_evidence(self):
         for status in ("provisional", "withdrawn", "conflicting", "insufficient", "refuted"):
             expected = {"provisional": "unqualified", "conflicting": "conflicting"}

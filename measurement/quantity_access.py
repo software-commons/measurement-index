@@ -43,7 +43,7 @@ def _scope(view, use, reader, raw):
     targets = [dict(owner=row["owner"], id=row["id"],
                     document=row["record"]["lookup"]["identity"]["sha256"])
                for row in (units, formula)]
-    scope = dict(profile=PROFILE, operation="derive", use=use, reader=reader, packages=packages,
+    scope = dict(profile=PROFILE, operation="derive", use=use, reader=reader.copy(), packages=packages,
                  method=digest(method), system=digest(system), inputs=digest(raw),
                  bindings=bindings, targets=targets)
     return scope, method, system
@@ -117,8 +117,8 @@ def reviewed_derive(inputs, key, raw, *, use, reader, semantics, computations,
     report.update(scope=scope, scope_sha256=digest(encode(scope)))
 
     def blocked():
-        issues = _check(view, inputs, replay)
         at = replay or datetime.now(timezone.utc)
+        issues = _check(view, inputs, replay)
         report["evaluated_at"] = at.isoformat()
         reason = _decision(decision, trusted, report["scope_sha256"], at)
         if reason:

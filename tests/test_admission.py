@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from commons_engine import DataError
+from commons_engine import DataError, digest, encode
 from measurement.admission import admit, finish
 from measurement.product import inspect
 from research.admission_example import ALTERNATE, Clock, grant, request, stamp
@@ -118,6 +118,10 @@ class Admission(unittest.TestCase):
             if k == "gap":
                 self.assertIsNone(report["lookup"]["value"])
             return "withhold"
+        if k == "optional":
+            for row in report["inspection"]["dependencies"]:
+                spec = row["record"]["entry"]["operations"]["derive"]
+                self.assertEqual(spec["optional"], [pin("format-hint")])
         self.assertEqual(finish(report, **args)["admission"], report["admission"])
         return report["admission"]
 
@@ -156,3 +160,24 @@ class Admission(unittest.TestCase):
         archived = grant(request(self.root, replay=H))
         shifted = grant(request(self.root, replay=stamp("10:15:01")))
         self.assertEqual(finish(admit(**archived), **shifted)["admission"], "withheld")
+
+    def test_receipt_expires_at_decision_instant(self):
+        args = grant(request(self.root), until=stamp("13:00:00"))
+        start = admit(**args)
+        Clock.instant = stamp("11:59:59")
+
+        def cross_boundary(tz):
+            Clock.instant = stamp("12:00:00")
+            return Clock.now(tz)
+
+        with patch("measurement.admission.datetime") as clock:
+            clock.now.side_effect = cross_boundary
+            result = finish(start, **args)
+        self.assertEqual(result["admission"], "withheld")
+        self.assertIn("validity", result["issues"][0]["detail"])
+
+    def test_reader_identity_snapshot(self):
+        start = admit(**self.args)
+        self.args["installed"]["derive"]["revision"] = 2
+        self.assertEqual(digest(encode(start["scope"])), start["scope_sha256"])
+        self.assertEqual(finish(start, **self.args)["admission"], "withheld")

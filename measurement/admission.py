@@ -31,7 +31,7 @@ def _scope(view, key, operation, reader, use, raw):
         approval = identity["approval"]
         packages.append(dict(owner=package["owner"], document=identity["sha256"],
                              receipt=approval["receipt"] if approval else None))
-    return dict(profile=PROFILE, operation=operation, use=use, reader=reader,
+    return dict(profile=PROFILE, operation=operation, use=use, reader=reader.copy(),
                 key=key, inputs=digest(raw), packages=packages, targets=targets)
 
 
@@ -62,8 +62,10 @@ def admit(inputs, key, operation, raw, *, use, installed, semantics, computation
     check_ref(reader, "/installed")
     scope = _scope(view, key, operation, reader, use, raw)
     report.update(scope=scope, scope_sha256=digest(encode(scope)))
-    issues = _check(view, inputs, replay)
+    # Inspection already checked receipt validity. Check again after
+    # sampling the instant used for the scientific decision.
     at = replay or datetime.now(timezone.utc)
+    issues = _check(view, inputs, replay)
     report.update(evaluated_at=at.isoformat(), issues=issues)
     reason = _decision(decision, trusted, report["scope_sha256"], at, profile=PROFILE)
     if reason:
