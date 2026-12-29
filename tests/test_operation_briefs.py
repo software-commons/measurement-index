@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (217, 187, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (253, 223, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 288)
+        self.assertEqual(len(r["ungraded"]), 258)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 30)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 36)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -31,6 +31,26 @@ class Briefs(unittest.TestCase):
         self.assertEqual(r["briefs"]["op/add"]["branches"]["malformed"]["controls"][0]["origin"],
                          "developer")
         self.assertEqual(r["briefs"]["op/get"]["independent_answers"], 7)
+
+    def test_specialist_is_description_only(self):
+        r = self.receipt
+        self.assertEqual(r["specialist"]["tested"], 36)
+        for op in ("fit", "optimize", "simulate", "transcendental", "prove", "specialized-test"):
+            name = "op/" + op
+            brief = r["briefs"][name]
+            self.assertEqual(brief["independent_answers"], 6)
+            self.assertEqual(len(brief["conflicts"]), 1)
+            self.assertIn(name + "/unauthorized", r["ungraded"])
+            for branch, entry in brief["branches"].items():
+                if branch != "unauthorized":
+                    control, = entry["controls"]
+                    actual = r["specialist"]["controls"][control["id"]]["actual"]
+                    if branch == "malformed":
+                        self.assertEqual(actual["interpretation"], "DataError")
+                    else:
+                        self.assertEqual(actual["admission"], "inspection-only")
+                        self.assertEqual(actual["computation"], "unsupported-computation")
+                        self.assertNotIn("value", actual)
 
     def test_oracle_identity(self):
         changed = deepcopy(self.receipt["scalar"])

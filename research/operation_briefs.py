@@ -6,6 +6,7 @@ import sys
 from . import common_controls as common
 from . import sample_controls as sample
 from . import scalar_controls as scalar
+from . import specialist_controls as specialist
 from .coverage import coverage
 from .ledger import ROOT, BRANCHES
 from .review_basis import inventory
@@ -79,6 +80,17 @@ def report():
         branch = sample.BRANCH[row["expected"]["status"]]
         brief["branches"][branch]["controls"].append(
             dict(id=key, origin="independent-answer", matched=row["matched"]))
+    specialist_run = specialist.report()
+    for key, row in specialist_run["controls"].items():
+        answer = row["answer"]
+        brief = briefs["op/" + answer["operation"]]
+        brief["profile"] = "research/specialist-oracle-review.md"
+        branch = specialist.BRANCH[answer["scenario"]]
+        control = dict(id=key, origin="independent-answer", matched=row["matched"])
+        if branch == "conflict":
+            brief["conflicts"].append(control)
+        else:
+            brief["branches"][branch]["controls"].append(control)
     missing, failed, independent, tested = [], [], 0, 0
     for op, brief in briefs.items():
         for branch, entry in brief["branches"].items():
@@ -94,16 +106,20 @@ def report():
         tested += len(controls)
         independent += brief["independent_answers"]
         failed.extend(brief["failed"])
-    runs = [common_run, scalar_run, sample_run]
+    runs = [common_run, scalar_run, sample_run, specialist_run]
     if tested != sum(r["tested"] for r in runs) or len(failed) != sum(r["failed"] for r in runs):
         raise ValueError("unreconciled case counts")
     files = ["research/" + name for name in (
         "operation_briefs.py", "operations.psv", "ledger.py", "coverage.py", "claim-links.psv",
         "charter.md", "common_controls.py", "common_cases.py", "common_example.py",
         "common-answers.json", "common-review.md", "scalar-review.md", "packet.py", "review_basis.py",
-        "sample_controls.py", "sample-oracle.psv", "sample-review.md"
+        "sample_controls.py", "sample-oracle.psv", "sample-review.md",
+        "specialist_controls.py", "specialist-oracle.psv", "specialist-oracle-review.md",
+        "limits_example.py"
     )] + ["AGENTS.md", "docs/governance.md", "docs/sample.md", "schemas/domain/sample.schema.json",
           "measurement/sample.py", "measurement/method.py", "measurement/units.py"]
+    files.extend(["measurement/specialist.py", "docs/specialist.md",
+                  "schemas/domain/specialist.schema.json", "research/operation-briefs.md"])
     pins = {p: sha256((ROOT.parent / p).read_bytes()).hexdigest() for p in files}
     pins.update(scalar_run["sources"])
     return dict(scope="development-only", required_policy=POLICY, sources=pins,
@@ -111,7 +127,7 @@ def report():
                 ungraded=sorted(missing), failed=sorted(failed), tested=tested,
                 independent_answers=independent, developer_answers=tested-independent,
                 disputed=None, corrected=None, briefs=briefs, inventory=inventory(),
-                common=common_run, scalar=scalar_run, sample=sample_run)
+                common=common_run, scalar=scalar_run, sample=sample_run, specialist=specialist_run)
 
 
 if __name__ == "__main__":

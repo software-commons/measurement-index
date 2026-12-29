@@ -1,0 +1,37 @@
+operation|scenario|premise|state|expected|reason
+fit|baseline|-|-|conditional-description|All premises are supported and the required feature is understood.
+fit|adverse|question/identification|excluded|failed-premise|All predictor values equal zero, so changing the slope leaves every fitted mean unchanged. Exclude a unique slope estimate.
+fit|missing|question/missingness|unresolved|insufficient-evidence|No review establishes whether missing responses depend on their values.
+fit|conflict|question/bayesian|conflicting|insufficient-evidence|Reviews disagree about sensitivity of the fitted slope to the prior.
+fit|malformed|-|-|DataError|The sole output lacks its required unit pin.
+fit|feature|-|-|unsupported-interpretation|The host does not recognize the required semantic feature.
+optimize|baseline|-|-|conditional-description|All premises are supported and the required feature is understood.
+optimize|adverse|verification|excluded|failed-premise|The proposed minimizer x = 2 violates x <= 1. Exclude the claimed feasible optimum.
+optimize|missing|limits|unresolved|insufficient-evidence|The review omits the range of objective coefficients covered by the guarantee.
+optimize|conflict|numerics|conflicting|insufficient-evidence|Reviews disagree about whether the stopping tolerance bounds the optimality gap.
+optimize|malformed|-|-|DataError|The sole output lacks its required unit pin.
+optimize|feature|-|-|unsupported-interpretation|The host does not recognize the required semantic feature.
+simulate|baseline|-|-|conditional-description|All premises are supported and the required feature is understood.
+simulate|adverse|assumption/condition|excluded|failed-premise|Each replicate restarts the same deterministic stream from the same state. Exclude the precision claim based on independent replicates.
+simulate|missing|reproduction|unresolved|insufficient-evidence|The seed stream replay decision remains open.
+simulate|conflict|implementation|conflicting|insufficient-evidence|Reviews disagree about which generator revision the implementation uses.
+simulate|malformed|-|-|DataError|The sole output lacks its required unit pin.
+simulate|feature|-|-|unsupported-interpretation|The host does not recognize the required semantic feature.
+transcendental|baseline|-|-|conditional-description|All premises are supported and the required feature is understood.
+transcendental|adverse|applicability|excluded|inapplicable|The declared real logarithm requires positive arguments and the target is -1. Exclude this target from the declared domain.
+transcendental|missing|numerics|unresolved|insufficient-evidence|The approximation error near zero remains unassessed.
+transcendental|conflict|contract|conflicting|insufficient-evidence|Reviews assign different complex logarithm branches to the declared function.
+transcendental|malformed|-|-|DataError|The sole output lacks its required unit pin.
+transcendental|feature|-|-|unsupported-interpretation|The host does not recognize the required semantic feature.
+prove|baseline|-|-|conditional-description|All premises are supported and the required feature is understood.
+prove|adverse|verification|excluded|failed-premise|The certificate proves a non-strict inequality where the statement requires strict inequality. Exclude certification of the stronger statement.
+prove|missing|implementation|unresolved|insufficient-evidence|The checker has only an unavailable implementation record.
+prove|conflict|signature|conflicting|insufficient-evidence|Reviews disagree about whether the output type carries the full proof object.
+prove|malformed|-|-|DataError|The sole output lacks its required unit pin.
+prove|feature|-|-|unsupported-interpretation|The host does not recognize the required semantic feature.
+specialized-test|baseline|-|-|conditional-description|All premises are supported and the required feature is understood.
+specialized-test|adverse|assumption/condition|excluded|failed-premise|Treatment was assigned by school but the reference law independently permutes pupil labels. Exclude the claimed randomization test under that design.
+specialized-test|missing|question/causality|unresolved|insufficient-evidence|The overlap review for the proposed treatment contrast remains open.
+specialized-test|conflict|assumptions|conflicting|insufficient-evidence|Reviews disagree about whether the declared testing family includes all planned contrasts.
+specialized-test|malformed|-|-|DataError|The sole output lacks its required unit pin.
+specialized-test|feature|-|-|unsupported-interpretation|The host does not recognize the required semantic feature.
