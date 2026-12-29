@@ -15,6 +15,18 @@ from .shadow_graph import DECISIONS, inventory
 REPO = ROOT.parent
 REPLAY = "e78ef2ba23fa871eeeecd1c07a0f78f6634d6a367acf2b6d0b81768a8ebd252c"
 REVIEW = "13e80ce6801ca1a7a8d84a7eb08fd7657db860d8475d32cea4e264595153fee8"
+OUTPUTS = {
+    "branches": "f0ecfafd2418688ea11c913e16c542121feb5e641f5e5f5b5e2b105c2518ab25",
+    "candidate": scoped_review.ARCHIVE, "comparison": REPLAY,
+    "consumer": "a949f8b0cce79bbb5d8a42c5732f2a86a8b51ac7725aac0ef68a299fa3fbbea6",
+    "inputs": "1bbe1bd43ace400e41e416259bef41c74aaaff497d821ba42520412a539595ad",
+    "plan": "18db2a5f86ca000cc62657f8ad1be0fd0dd0bdbbdedd2cee4ed7298424296109",
+    "previous": "45f986294e01b33db1fa7cfb76a4e341aa0ae08cfb940d811ab429dd8ad15f9c",
+    "receipt": "a914d0f5d3fd399ac6238accef90eaa8cc33b13ed264816c8b01c48b1c7c534e",
+    "references": "edbd620e691bf7f6e1a832adde110fc2e024e411719f557e29ba9d9c24158e46",
+    "resolution": "78244d15a2bdb1569f90d833f254c148fa0bff68e47a72063191cb98673a6e09",
+    "review": REVIEW,
+}
 
 
 def runtime():
@@ -65,6 +77,9 @@ def run_path(result, folder):
         (folder / name).write_bytes(raw)
     summary = dict(error=error, outputs={k: digest(v) for k, v in products.items()},
                    ns=perf_counter_ns() - start)
+    if ({p.name for p in folder.iterdir()} != products.keys()
+            or any((folder / name).read_bytes() != data for name, data in products.items())):
+        raise shadow.Divergence("written output differs")
     (folder / "summary.json").write_bytes(encode(summary))
     return products, summary
 
@@ -106,9 +121,19 @@ class Integrated:
                 raise shadow.Divergence("different integrated results or changed inputs")
             if full["error"] is not None:
                 raise ValueError("both integrations rejected", full["error"])
+            if full["outputs"] != OUTPUTS:
+                raise shadow.Divergence("incomplete or different integrated inventory")
             checks = paired["shadow"]["investigations"]
+            semantic = dict(paired["result"])
+            instant = semantic.pop("time")
+            comparable = digest(json.dumps(semantic, sort_keys=True, separators=(",", ":")).encode())
             summary = dict(head=head, base=base, manifest=digest(encode(paired["inputs"])),
-                           runtime=LOADED, registry=paired["sha256"], instant=paired["result"]["time"],
+                           log=digest((output / "registry.json").read_bytes()),
+                           environment=digest(encode(paired["context"])),
+                           runtime=runtime(), registry=paired["sha256"], instant=instant,
+                           semantic=comparable, paths=len(semantic["inputs"]), history=len(semantic["history"]),
+                           calls=len(paired["shadow"]["calls"]),
+                           hits=sum(c["action"] == "reuse" for c in paired["shadow"]["calls"]),
                            full_registry_ns=paired["full"]["ns"], trial_registry_ns=paired["shadow"]["ns"],
                            schemas=len(paired["shadow"]["witnesses"]), batch=paired["shadow"].get("batch"),
                            reused=sorted(checks["reused"]), rebuilt=checks["rebuilt"],
@@ -122,6 +147,21 @@ class Integrated:
                 self.session.disabled = True
 
 
+def reconcile(cold, warm):
+    for phase in (cold, warm):
+        if (not phase["history"] or phase["batch"] != phase["history"] or not phase["paths"]
+                or phase["calls"] != 2 * phase["paths"] or
+                any(phase[k]["outputs"] != OUTPUTS for k in ("full", "trial"))):
+            raise ValueError("incomplete controls")
+    if cold["hits"] or cold["schemas"] or cold["reused"] or set(cold["rebuilt"]) != DECISIONS.keys():
+        raise ValueError("invalid cold control")
+    if (warm["hits"] != warm["calls"] or warm["schemas"] != warm["paths"] or warm["rebuilt"]
+            or set(warm["reused"]) != DECISIONS.keys()
+            or any(cold[k] != warm[k] for k in ("head", "base", "manifest", "runtime", "semantic", "environment"))):
+        raise ValueError("invalid warm control")
+    return dict(cold=digest(encode(cold)), warm=digest(encode(warm)), authorization=None)
+
+
 def main(policy, base, output):
     if output.resolve().is_relative_to(REPO.resolve()):
         raise ValueError("external output directory required")
@@ -132,11 +172,8 @@ def main(policy, base, output):
         raise ValueError("invalid cold control")
     print("cold", baseline["registry"], flush=True)
     repeat = session.compare(policy, base, output / "warm")
-    if (not repeat["schemas"] or not repeat["batch"] or repeat["rebuilt"]
-            or set(repeat["reused"]) != DECISIONS.keys()
-            or any(baseline[k] != repeat[k] for k in ("head", "base", "manifest", "runtime"))
-            or baseline["full"]["outputs"] != repeat["full"]["outputs"]):
-        raise ValueError("invalid warm control")
+    record = reconcile(baseline, repeat)
+    (output / "complete.json").write_bytes(encode(record))
     print("warm", repeat["registry"], flush=True)
 
 
