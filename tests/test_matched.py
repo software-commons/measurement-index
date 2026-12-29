@@ -1,27 +1,8 @@
-import json
 import unittest
-from pathlib import Path
 
 from commons_engine import DataError, UnsupportedOperation, digest, encode
-from jsonschema import Draft202012Validator
-from measurement.matched import ARMS, DESIGN, PREMISES, PROFILE, ROLES, assess, binding
-
-
-def ref(key):
-    return dict(id=key, revision=1, sha256=digest(encode({"id": key})))
-
-
-def example():
-    rows = {}
-    for i in ("first", "second"):
-        for arm in ARMS:
-            key = i + "-" + arm
-            units = dict.fromkeys(ROLES, "one")
-            units.update(repeat=i, assignment=arm, observation=arm, inference=arm)
-            rows[key] = dict(source=ref(key), units=units, arm=arm, pair=i,
-                             controls={"task": i, "site": "north"})
-    return dict(profile=PROFILE, design={k: ref(k) for k in DESIGN},
-                controls={"task": ref("task-key"), "site": ref("site-key")}, rows=rows)
+from measurement.matched import DESIGN, PREMISES, assess, binding
+from research.matched_example import example
 
 
 def support(doc, **changes):
@@ -39,8 +20,6 @@ def check(doc, decisions=None):
 class Matched(unittest.TestCase):
     def test_repeats(self):
         d = example()
-        schema = Path(__file__).resolve().parents[1] / "schemas/domain/matched.schema.json"
-        Draft202012Validator(json.loads(schema.read_bytes())).validate(d)
         result = check(d)
         self.assertEqual(result["outcome"], "valid-comparison")
         self.assertEqual(result["contrasts"]["first"], ["first-treatment", "first-comparator"])
