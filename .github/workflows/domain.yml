@@ -78,5 +78,7 @@ jobs:
           grep -Fx 'cases 32 uses 31 report 00860f59daeea37235dcbe2bf93c65ed2167bb7b74e7c0c89510ece0c114c61d' "$out/finite-review"
           grep -Fx 'probes 69 58df7692b40096029bd137e2c17512ba43948ed5c2bc4ba8b40541f8361895f6' "$out/finite-review"
           python -B -m research.dispositions "$out/1.rows.json" > "$out/dispositions.json"
-          echo "7340ffd997f10e20819af5cf59a79e61d49313efd2f18015a5c8370ba08496a7  $out/dispositions.json" | sha256sum -c -
+          echo "e27cacbba27eeb393116650a0124448542dedd52ed24e505d5f27b328f794d50  $out/dispositions.json" | sha256sum -c -
+          python -B -m research.operation_decisions "$out/1.zip" "$out/1.rows.json" "$out/controls.json" > "$out/trace.json"
+          echo "9c5485453df63244d95d5b9e1c39c284431685c4e7a68673a9c8748370e29764  $out/trace.json" | sha256sum -c -
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"

@@ -9,7 +9,7 @@ from .ledger import BRANCHES, ROOT
 from .obligation_review import check, pin
 from .reader_replay import ROWS, verified
 
-INVENTORY = "1eac9ebe8dd8ec4e4499695b87d19d68853efe735c071982e1e358da53a7973b"
+INVENTORY = "fda1c6d37e1628a061b2a6133d35180999beaf236e9625adc03e29cfed56d4ae"
 
 
 def group(operations, references):
@@ -19,6 +19,13 @@ def group(operations, references):
 
 
 GROUPS = {
+    "scalar": group("abs add and eq ge gt if le lt multiply not or power", ""),
+    "sample": group("max median min sum weighted-mean", ""),
+    "series": group("applicability assess delta difference guard in-range interval lookup pareto "
+                    "partition sequence union validate-method", ""),
+    "coordinate": group("component covariance dot fit matmul optimize propagate prove simulate "
+                        "specialized-test transcendental zip", ""),
+    "common": group("compare filter rule", ""),
     "elapsed": group("subtract convert", "duration"),
     "finite": group("intersection count divide mean quantile ordinal-map",
                     "eligible-count proportion exposure-rate sample-mean empirical-quantile ordered-judgment"),
