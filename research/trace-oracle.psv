@@ -1,0 +1,17 @@
+id|operation|branch|scenario|expected|why
+E1|explain|supported|check id=a minimum=2|true with revision and shared evidence and no gap|2 meets the inclusive threshold and shared is true
+E2|explain|supported|check id=d minimum=2|false with unresolved d.revision retained and shared evidence|Known false shared decides all even with unknown revision
+E3|explain|counterexample|check id=b minimum=2|false with revision and shared evidence and no gap|Shared alone cannot compensate for revision 1
+E4|explain|missing|fields left=d right=a|shared false versus true unequal then revision null versus 2 equality unknown with d.revision gap|An absent observation cannot establish inequality
+E5|explain|malformed|check id=a minimum=true|DataError with no answer|A JSON boolean is outside the integer input type
+E6|explain|unsupported|run rank with no inputs|UnsupportedOperation with no answer|The document excludes ranking and supplies no operation named rank
+E7|explain|unauthorized|current check id=a minimum=2 after withdrawal|host denies before run|A cached decision no longer authorizes a current explanation
+E8|explain|conflict|check id=a minimum=2 pinned to stale check definition|host rejects rule mismatch before run|Same name and edition cannot substitute for the expected operation digest
+C1|coverage|supported|describe base document|full base coverage and seven operation profiles with base identity|Scope and exclusions bound the declared vocabulary
+C2|coverage|supported|describe document with revised scope and additional limitation|exact revised coverage and same profiles with changed document digest|Coverage changes identity even when records and operations stay fixed
+C3|coverage|counterexample|describe after removing check and excluding rule|six remaining profiles without check and explicit rule exclusion alongside rank and compose|A filter expression supplies no standalone rule capability
+C4|coverage|missing|omit coverage entirely|DataError before description|A mandatory coverage declaration cannot be inferred
+C5|coverage|malformed|replace limitations array by its first string|DataError before description|A scalar is outside the declared nonempty array shape
+C6|coverage|unsupported|set contract to software-commons/2.0|reject unsupported contract at construction with no description|A 1.0 reader cannot assume future semantics
+C7|coverage|unauthorized|current description after withdrawal|host denies before describe|A cached receipt cannot restore withdrawn authority
+C8|coverage|conflict|select base and scope-only variant together for the same dataset and edition|host rejects conflicting document digests before describe|Edition selection must not silently choose or merge coverage
