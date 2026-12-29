@@ -204,3 +204,17 @@ authority and qualification of the convert operation remain separate.
 [validity decision](decisions/11.md), [challenge record](discovery/validity.md)
 and [independent assessment](decisions/11-review.md) separate direct
 observations from interpretations. A new use requires its own evidence.
+
+**23 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[transfer decision](decisions/23.md) and [discovery pass](discovery/transfer.md)
+received a [conditional assessment](decisions/23-review.md). The
+[survey citation record](discovery/sampling-citations.md) and independent
+[addendum](decisions/23-addendum.md) resolve the outstanding condition.
+The [reader](../docs/transfer.md) evaluates a directional argument only.
+
+**V closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[indicator assessment](decisions/V-review.md) depends on the acceptance
+of 23 with unchanged premises. Its addendum satisfies that condition.
+The [decision](decisions/V.md) also relies on 01 and 11. Reconcile parents
+first. Each derived decision pins all its parent decisions. An absent,
+unverified or revised basis blocks reuse.

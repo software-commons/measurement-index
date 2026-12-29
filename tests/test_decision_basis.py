@@ -48,6 +48,8 @@ class DecisionBasis(unittest.TestCase):
         self.assertEqual(current["04"]["eligible_links"], 20)
         self.assertEqual(current["11"]["eligible_links"], 4)
         self.assertEqual(current["18"]["eligible_links"], 4)
+        self.assertEqual(current["23"]["eligible_links"], 9)
+        self.assertEqual(current["V"]["eligible_links"], 3)
         self.assertEqual(set(initial), set(current))
         for key, row in current.items():
             self.assertEqual(initial[key]["review"], "open")
@@ -58,6 +60,17 @@ class DecisionBasis(unittest.TestCase):
             else:
                 self.assertEqual(row["review"], "open")
                 self.assertIn("blocker", row)
+
+    def test_parent_decisions_must_pass_and_remain_pinned(self):
+        files, expected = DECISIONS["V"]
+        snapshot = capture("V", files)
+        self.assertEqual(snapshot["parents"], {k: DECISIONS[k][1] for k in ("01", "11", "23")})
+        with patch.dict(DECISIONS, {"23": (DECISIONS["23"][0], "0" * 64)}):
+            self.assertNotEqual(fingerprint(capture("V", files)), expected)
+        with patch.dict(DECISIONS, {"V": (files, expected)}, clear=True), \
+                patch("research.decision_basis.assess", return_value=(set(), [])):
+            with self.assertRaisesRegex(ValueError, "unverified parent"):
+                reconciled(None)
 
     def test_replaced_or_incomplete_material(self):
         for field in ("assignments", "records", "files", "artifacts"):

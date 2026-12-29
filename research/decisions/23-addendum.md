@@ -1,0 +1,9 @@
+# MI-1 question 23 independent addendum
+
+Codex /root/transfer_science, thread 01a2c091-3a9f-78b0-8587-3334537aa695. UTC inspection checkpoint 2026-12-29T06:54:53Z. Completed 2026-12-29T06:55:34.4453654Z.
+
+At f046efed0338855cc4abda2230f46f71da62d1cf, research/discovery/sampling-citations.md has Git blob content SHA-256 726b1cfc381f0bca2d4b79b91856ebfc9c824c71393649fe56bc974b62a3efb0. Compared with de90b080220b135d31625d19b4a40510ee67105f, the only other changes concern V. Recomputed SHA-256 for research/decisions/23.md d44614a15da3fc29313203389b127e2bee601d6dda0eedc0ad3cc08f61eaa710 and research/discovery/transfer.md 9831ef1783530a3ad754ab5488eff3ab5a9b7d316c36c626efb94f9f5651309e. Both match transfer-scope-review.md.
+
+**P citation gap resolved for 23.** I reopened [UN Series F 98](https://unstats.un.org/unsd/publication/seriesf/seriesf_98e.pdf#page=130). Chapter 6 cites Brick and Kalton (1996) on nonresponse, lists the article on PDF page 139 and challenges substitution in paragraph 37. This verifies the backward edge. No claim depends on the article's own results. I independently checked the [ILO manual](https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40dgreports/%40dcomm/%40publ/documents/publication/wcms_222979.pdf#page=18) at PDF pages 18 and 291. The title and United Nations 2008a entry confirm the forward edge. The World Bank year mismatch is appropriately excluded. The supplement accounts for the returned leads and does not upgrade duplicate copies to independent evidence.
+
+Neither citation changes the historical frame definition or the two adjustment factors. Substitution risk reinforces the original refusal to assume transport. The specific shared discovery condition in the original review is satisfied. No extension to other sampling or missing-data obligations, source qualification or release approval.
