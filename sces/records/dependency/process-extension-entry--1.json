@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "process-extension-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "process-extension",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "commons-scirs-2",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Product boundary",
+    "modality": "descriptive"
+  }
+}

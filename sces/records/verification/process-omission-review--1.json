@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_3fb5e343d1094f6bb9397b8e0532839f",
+      "dependency": {
+        "id": "process-omission-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/ACTION_EVIDENCE_1.md",
+      "retrieved_at": "2026-12-29T03:33:14Z",
+      "sha256": "2a38cce69430c67996b4ad6c04e53b528ab786927dd67af734afa16baeb8ec9a",
+      "source": {
+        "id": "commons-action-1",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-omission-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The adopted Software Commons commit and raw Git blob hash match the registered English source. Gate B explicitly includes omissions among material outcomes and requires claim, condition and prerequisite tracing."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a filter silently dropping an otherwise eligible record. Checked available Git history for corrections in call_6659b790f9914518b36ffad91f1a272c.",
+    "results": "A consequential exclusion still needs an evidential basis even when it produces no visible row. No later standards edits surfaced in local refs.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "process-omission",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "806d9a8061c20b386b5ca0710e3f5163aa54cbc819a971b02c37656473b94b94",
+  "conclusion": "supported",
+  "id": "process-omission-review",
+  "kind": "verification",
+  "limitations": [
+    "Materiality matters. The passage does not classify every cosmetic omission.",
+    "Pinned text only. No operational compliance tested."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Gate B explicitly includes omissions among material outcomes and requires claim, condition and prerequisite tracing.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:34:33Z",
+    "execution": "01a2bfdb-53cf-7f63-9f44-63d00a19c4c0",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:32:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/process-independent.jsonl",
+      "sha256": "58542bf19f1b5fb15976c23f48a7a8007d81cf9f10beacd1b722b822138fafe3"
+    }
+  }
+}

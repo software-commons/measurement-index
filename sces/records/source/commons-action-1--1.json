@@ -1,0 +1,29 @@
+{
+  "kind": "source",
+  "id": "commons-action-1",
+  "revision": 1,
+  "title": "Evidence supplement for actionable knowledge 1.0",
+  "publisher": "Software Commons",
+  "release": "Evidence supplement for actionable knowledge 1.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3",
+  "published": "2026-12-26",
+  "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/ACTION_EVIDENCE_1.md",
+  "role": "official-documentation",
+  "origin": "commons-governance",
+  "scope": {
+    "edition": "commons-action-1",
+    "language": "en",
+    "authority": "software-commons"
+  },
+  "access": "public",
+  "captured_sha256": "2a38cce69430c67996b4ad6c04e53b528ab786927dd67af734afa16baeb8ec9a",
+  "reuse": "Repository under Apache-2.0. Link and paraphrase only here.",
+  "preservation_limit": "Retain exact source commit and verify the original UTF-8 Git blob digest.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_3854526092274e599b18145b8b31b622",
+      "dependency": {
+        "id": "process-validity-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.iso.org/standard/71197.html",
+      "retrieved_at": "2026-12-29T03:33:08Z",
+      "source": {
+        "id": "iso-process-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-validity-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "ISO identifies the English abstract as edition 1, May 2017. Abstract paragraph one distinguishes information requirements, use of measures and results, and determination of analysis validity."
+    }
+  ],
+  "challenge": {
+    "method": "Challenged the inference that carrying out the process guarantees a valid result. Checked ISO lifecycle and correction search call_1c139883f44c41f0b85201dc14d35d40.",
+    "results": "The text calls for specifying how validity is determined and supplies no guarantee. No material correction surfaced. ISO lists a draft successor.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "process-validity",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "129e135338b350aa9e16650bd9a2b7c255b2d4f6e3150c6d9c0cad52c4d7e46e",
+  "conclusion": "supported",
+  "id": "process-validity-review",
+  "kind": "verification",
+  "limitations": [
+    "No specific validation method is endorsed here.",
+    "Public 2017 abstract only. No original byte digest was exposed. Recheck upon revision."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Abstract paragraph one distinguishes information requirements, use of measures and results, and determination of analysis validity.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:34:33Z",
+    "execution": "01a2bfdb-53cf-7f63-9f44-63d00a19c4c0",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:32:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/process-independent.jsonl",
+      "sha256": "58542bf19f1b5fb15976c23f48a7a8007d81cf9f10beacd1b722b822138fafe3"
+    }
+  }
+}

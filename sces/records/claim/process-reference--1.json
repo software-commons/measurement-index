@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "process-reference",
+  "revision": 1,
+  "subject": "governed-interpretation",
+  "predicate": "method",
+  "statement": "The common interpretation contract requires the owning dataset, edition and canonical document digest for references to another release and leaves an unavailable target unresolved.",
+  "value": "exact-reference",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "commons-interpretation-1",
+    "language": "en",
+    "authority": "software-commons",
+    "target": "reference"
+  },
+  "conditions": [
+    "Description limited to Common interpretation contract 1.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3."
+  ],
+  "limitations": [
+    "No assertion of implementation conformance, protected approval or validity of a specific product."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

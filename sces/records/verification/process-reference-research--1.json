@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_22c41362d501400e838d1a686f4906b0",
+      "dependency": {
+        "id": "process-reference-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-29T03:31:28Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-reference-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Read exact adopted Git blob from the organization checkout. SHA-256 covers original bytes. The accompanying policy and review instructions do not contradict this pinned interpretation. Automatically substituting a newer edition would contradict the explicit missing-reference rule."
+    }
+  ],
+  "claim": {
+    "id": "process-reference",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "5360a3cbc53d84deee2bb756f032a24d2cede1a053fb5aeab4df3b65ee29ac33",
+  "conclusion": "supported",
+  "id": "process-reference-research",
+  "kind": "verification",
+  "limitations": [
+    "Applies only to the inspected policy revision."
+  ],
+  "phase": "research",
+  "reasoning": "Automatically substituting a newer edition would contradict the explicit missing-reference rule.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:32:22Z",
+    "execution": "01a2bfd9-4696-7e20-a12a-ba3b5c0bd7ec",
+    "harness": "Codex desktop, functions.exec web reader and local Git blob inspection",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:30:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/process-research.jsonl",
+      "sha256": "77e08494a4da7bfe1d2a62e6330992aae1315031e9f73c3d86a7be679758d429"
+    }
+  }
+}

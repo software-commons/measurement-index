@@ -105,3 +105,13 @@ inference-perturb|1|08 24 search/prior|Pin which component was perturbed
 inference-dominance|1|08 24 search/prior|Avoid interpreting weak sensitivity in isolation
 inference-overlap|1|08 13 M search/causal|Require treatment support or disclose extrapolation
 inference-assignment|1|08 13 M search/causal|State joint assignment assumption separately
+process-need|1|01 search/process|Bind measure selection to an information need
+process-validity|1|01 20 search/process|Separate intended use and assessment of validity
+process-tailoring|1|21 search/process|Document adaptations and preserve conditions
+process-extension|1|21 search/governance|Bind supported extension capabilities separately
+process-rebind|1|20 21 R search/governance|New assessment for changed interpretation
+process-omission|1|20 search/governance|Trace exclusions and omitted outputs
+process-approval|1|20 21 search/governance|Require exact candidate authorization
+process-withdrawal|1|20 R search/governance|Trace changes through the dependent closure
+process-reference|1|20 21 search/governance|No floating import or latest substitution
+process-replay|1|20 R search/governance|Separate historical and current authority

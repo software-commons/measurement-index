@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_3854526092274e599b18145b8b31b622",
+      "dependency": {
+        "id": "process-tailoring-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.iso.org/standard/71197.html",
+      "retrieved_at": "2026-12-29T03:33:08Z",
+      "source": {
+        "id": "iso-process-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-tailoring-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "ISO identifies the English abstract as edition 1, May 2017. Abstract paragraph two explicitly allows the process to adapt to different users."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether the required activities in paragraph one preclude tailoring. Checked ISO lifecycle and correction search call_1c139883f44c41f0b85201dc14d35d40.",
+    "results": "The two paragraphs describe required purposes alongside flexibility in how users meet them. No material correction surfaced. ISO lists a draft successor.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "process-tailoring",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a5abde5e4d57dbed812d4e2368433d02f601c885effc7160091f9b9102e012d9",
+  "conclusion": "supported",
+  "id": "process-tailoring-review",
+  "kind": "verification",
+  "limitations": [
+    "Tailoring alone does not establish a waiver.",
+    "Public 2017 abstract only. No original byte digest was exposed. Recheck upon revision."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Abstract paragraph two explicitly allows the process to adapt to different users.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:34:33Z",
+    "execution": "01a2bfdb-53cf-7f63-9f44-63d00a19c4c0",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:32:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/process-independent.jsonl",
+      "sha256": "58542bf19f1b5fb15976c23f48a7a8007d81cf9f10beacd1b722b822138fafe3"
+    }
+  }
+}

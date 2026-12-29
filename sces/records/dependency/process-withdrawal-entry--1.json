@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "process-withdrawal-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "process-withdrawal",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "commons-action-1",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Final paragraph beginning When support changes",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "process-need-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "process-need",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "iso-process-2017",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Public summary, paragraph beginning ISO/IEC/IEEE 15939:2017 identifies",
+    "modality": "descriptive"
+  }
+}

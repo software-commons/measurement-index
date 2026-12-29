@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_3fb5e343d1094f6bb9397b8e0532839f",
+      "dependency": {
+        "id": "process-withdrawal-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/ACTION_EVIDENCE_1.md",
+      "retrieved_at": "2026-12-29T03:33:14Z",
+      "sha256": "2a38cce69430c67996b4ad6c04e53b528ab786927dd67af734afa16baeb8ec9a",
+      "source": {
+        "id": "commons-action-1",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-withdrawal-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The adopted Software Commons commit and raw Git blob hash match the registered English source. The final paragraph links changes in support to dependent uses, withdrawal of affected authorization and preservation of the original decision."
+    }
+  ],
+  "challenge": {
+    "method": "Tested whether an unchanged cache or historical reproduction permits continued use after support changes. Checked available Git history for corrections in call_6659b790f9914518b36ffad91f1a272c.",
+    "results": "Reuse depends on unchanged checks and restoration requires reevaluation and a linked successor. No later standards edits surfaced in local refs.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "process-withdrawal",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "94e034d82518f50ac0d6855510bbc8fac5677018e06c9469dedd47d0c9e91c4c",
+  "conclusion": "supported",
+  "id": "process-withdrawal-review",
+  "kind": "verification",
+  "limitations": [
+    "The summary omits further duties such as advising consumers and cannot serve as a complete procedure.",
+    "Pinned text only. No operational compliance tested."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The final paragraph links changes in support to dependent uses, withdrawal of affected authorization and preservation of the original decision.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:34:33Z",
+    "execution": "01a2bfdb-53cf-7f63-9f44-63d00a19c4c0",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:32:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/process-independent.jsonl",
+      "sha256": "58542bf19f1b5fb15976c23f48a7a8007d81cf9f10beacd1b722b822138fafe3"
+    }
+  }
+}

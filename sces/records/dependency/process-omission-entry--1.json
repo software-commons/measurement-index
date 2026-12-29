@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "process-omission-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "process-omission",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "commons-action-1",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "SCES gate B, Admissibility",
+    "modality": "descriptive"
+  }
+}
