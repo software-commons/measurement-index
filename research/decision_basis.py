@@ -11,8 +11,14 @@ from .question import CONTROLS, ROOT
 from .review_basis import ReviewBasis
 
 
-REALIZATION_PIN = "d1181d0d1d36aee6b32686d6fb5cdcc69f7e76d3fb502aa24e33ce8e2d8aaf01"
+SOURCE_REVIEW = (
+    "research/discovery/abstract-scope.md", "research/decisions/abstract-scope-review.md",
+    "research/check_eligibility.py", "tests/test_editions.py",
+)
+
+REALIZATION_PIN = "25d601a3fe152fd8730257bf48bf9bbe26096d9d7fbb70d1c35bd6d99f31ffa2"
 REALIZATION = (
+    *SOURCE_REVIEW,
     "research/decisions/01.md",
     "research/decisions/01-review.md", "research/decisions/01-addendum.md",
     "research/discovery/operational-frame.md",
@@ -26,6 +32,7 @@ REALIZATION = (
 )
 
 TARGET = (
+    *SOURCE_REVIEW,
     "research/decisions/02-review.md",
     "research/decisions/02.md", "research/discovery/target.md",
     "research/discovery/unit.md", "research/discovery/resource.md",
@@ -67,6 +74,7 @@ SCALE = (
 
 
 UNITS = (
+    *SOURCE_REVIEW,
     "research/decisions/04.md", "research/decisions/04-review.md",
     "research/decisions/02.md", "research/decisions/03.md",
     *(f"research/discovery/{name}.md" for name in (
@@ -80,6 +88,7 @@ UNITS = (
 )
 
 VALIDITY = (
+    *SOURCE_REVIEW,
     "research/decisions/11.md", "research/decisions/11-review.md",
     *(f"research/discovery/{name}.md" for name in (
         "validity", "instruments", "orientation", "representation", "operational-frame",
@@ -103,6 +112,7 @@ TRANSFER = (
 )
 
 INDICATOR = (
+    *SOURCE_REVIEW,
     "research/decisions/V.md", "research/decisions/V-review.md",
     "research/discovery/instruments.md", "research/discovery/orientation.md",
     "research/discovery/validity.md", "docs/proxy.md", "schemas/domain/proxy.schema.json",
@@ -126,6 +136,7 @@ DESCRIPTIVE = (
 
 
 INFERENCE = (
+    *SOURCE_REVIEW,
     "research/decisions/08.md", "research/decisions/08-review.md",
     "research/decisions/08-addendum.md",
     *(f"research/discovery/{name}.md" for name in (
@@ -237,6 +248,7 @@ UNCERTAINTY = (
 )
 
 CALIBRATION = (
+    *SOURCE_REVIEW,
     "research/decisions/10.md", "research/decisions/10-review.md",
     *(f"research/discovery/{name}.md" for name in (
         "calibration", "metrology", "resource", "design", "handbook", "unit-citations",
@@ -264,18 +276,18 @@ RELIABILITY = (
 
 DECISIONS = {
     "01": (REALIZATION, REALIZATION_PIN),
-    "02": (TARGET, "1f9569745d352608d2e2b4a3554b290d2f8dafb81bc3bd303eca4d550d387c29"),
+    "02": (TARGET, "beb6b10064521d8f2e091d84c73ff812e54a202c68c72198a48a7540012a3c92"),
     "03": (SCALE, "ab505d16ce8b40f7bdc7bd9e4f85449118985bd1c491089e8bc06d2a2b394eba"),
-    "04": (UNITS, "33894e8a17a3238b3225a63209ca52416b4cfe94923ba0d39c556d4be0acd576"),
+    "04": (UNITS, "b184b1bde25e8a2a0fbce28df3b82368b35152d013f2ad1a32759cf2699feb8f"),
     "07": (DESCRIPTIVE, "cede194f6579bf0d21c93cda6bdf85801bde985c2379ad576b320250f9081a63"),
-    "08": (INFERENCE, "f2f9d64f5b24dea96f4a89442d7815f62b34950a02540d4c6636cf64fe8e03d7"),
+    "08": (INFERENCE, "523d0200e0632f2798e821ebae03564b6ee5be2139deda847132474b1af2231e"),
     "09": (UNCERTAINTY, "eee8fa6eace16d558d1e02c963630b6db61365bf9f3c2feff1da48054ca4fbf3"),
-    "10": (CALIBRATION, "2b72eb303cb3a498493c2cefbcbf93abd81bdbf804a6cfafd6164175987f1cc1"),
-    "11": (VALIDITY, "6d59576e1a2d6ebb43b3072ab72bc215d0936bfbbecb0e3ca0a3a761bc2c3e52"),
+    "10": (CALIBRATION, "2450a10903819746d4e18af1344f3b576edbc8ad423da71869df693f30d0faec"),
+    "11": (VALIDITY, "a884b5e5e2207d8e790276d60fd1c1d0fb943ead90a5c84609b592b582a53475"),
     "12": (RELIABILITY, "b8e247ca7806b8c12945ac7a5417872ff0dcb7d468998a9deaff7ff54b9e81cc"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
     "23": (TRANSFER, "5709e46580c58b5eea7aa7caf465ae01079e39fe706d106e89b3e302538e81e0"),
-    "V": (INDICATOR, "f02970cbddd09b9f90acd565f666d4c9adbb8e0909528bc7a6f3bee0c9d399dd"),
+    "V": (INDICATOR, "5b4eda13b930a8b9e99a70953cb71e258c90f3dad237b640b91a8e8ea671e912"),
 }
 
 

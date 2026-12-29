@@ -52,6 +52,13 @@ The command rejects a selection containing a pending or ineligible claim. A reco
 
 ## Search log
 
+The [MI-1 authority correction](discovery/abstract-scope.md) restricts
+four independently inspected revisions to discovery. The [independent
+reassessment](decisions/abstract-scope-review.md) covers revised premises
+and indirect dependencies in 01, 02, 04, 08, 10, 11 and V. Preserve the
+original reviews as records of their respective commits. The edition
+check also excludes transitive reliance on discovery-only revisions.
+
 The coverage view locates exact query mentions in these logs by file digest and line number. It does not infer that a search ran, that the review window was exhausted or that the leads have been resolved. Inspect the log and the linked evidence before any closure decision.
 
 - [Vocabulary and target identity](discovery/vocabulary.md)
