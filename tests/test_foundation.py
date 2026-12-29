@@ -66,6 +66,7 @@ def check_package(test, manifest, register, reports):
         check_common_review(test, reports["common"], report, doc)
         check_sample_review(test, reports["sample"], register, report)
         check_scalar_review(test, reports["scalar"], register, report)
+        check_coordinate_review(test, reports["coordinate"], register, report)
         case = next(row for row in report["runs"] if row["case"]["operation"] == "find")
         oracle = case["independent_trace"]
         for field, value in (("explanation", "misleading"), ("unknown", ["false gap"]), ("evidence", [])):
@@ -150,6 +151,25 @@ def check_package(test, manifest, register, reports):
         test.assertEqual(len(known["dependencies"]), 18)
         test.assertEqual(inspect([source], key, "subtract", semantics=provided)["capability"],
                          "unsupported-interpretation")
+
+
+def check_coordinate_review(test, packet, register, report):
+    from research import coordinate_assessment as basis
+    result = basis.assess(packet, register, report)
+    test.assertEqual(digest(encode(result)),
+                     "efd0663b76bdc96c425ec0e05cc33d3146bc298e29c31cd102f4f4736889c226")
+    test.assertEqual(result["counts"], {"accept": 77, "narrow": 7})
+    test.assertEqual(result["outcomes"]["conditional-description"], 6)
+    test.assertEqual(result["outcomes"]["inapplicable"], 1)
+    test.assertEqual(result["outcomes"]["failed-premise"], 5)
+    test.assertEqual(result["outcomes"]["conditional"], 12)
+    test.assertEqual(result["decisions"]["op/fit/conflict"]["roles"]["limits"], [])
+    descriptor = packet["receipts"]["op/fit/baseline"]["actual"]
+    for change in ({"computation": "supported"}, {"admission": "current"}, {"value": 0}):
+        with test.assertRaises(ValueError):
+            basis.check_specialist("fit", "supported", dict(descriptor, **change))
+    with test.assertRaises(ValueError):
+        basis.check_specialist("fit", "counterexample", dict(descriptor, interpretation="inapplicable"))
 
 
 def check_scalar_review(test, packet, register, report):

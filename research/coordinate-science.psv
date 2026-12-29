@@ -1,0 +1,85 @@
+control|decision|reason
+mixed-grant/component|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Host scope only, arithmetic reviewed separately.
+mixed-grant/covariance|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Host scope only, arithmetic reviewed separately.
+mixed-grant/dot|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Host scope only, arithmetic reviewed separately.
+mixed-grant/fit|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Specialist inspection never authorizes execution.
+mixed-grant/matmul|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Host scope only, arithmetic reviewed separately.
+mixed-grant/optimize|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Specialist inspection never authorizes execution.
+mixed-grant/propagate|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Host scope only, arithmetic reviewed separately.
+mixed-grant/prove|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Specialist inspection never authorizes execution.
+mixed-grant/simulate|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Specialist inspection never authorizes execution.
+mixed-grant/specialized-test|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Specialist inspection never authorizes execution.
+mixed-grant/transcendental|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Specialist inspection never authorizes execution.
+mixed-grant/zip|accept|Historical only at 10:30 UTC. Changed inputs require fresh binding. Host scope only, arithmetic reviewed separately.
+op/component/baseline|accept|Extract t in seconds gives 3. Conditional on declared differences.
+op/component/limit|accept|65 axes exceed the local cap. Discovery only requires explicit refusal.
+op/component/malformed|accept|Local structure requires the x entry even when selecting another coordinate. Host rules do not specify DataError.
+op/component/missing|accept|Required t operand unavailable. Keep the gap visible and withhold the full requested result.
+op/component/transposed|accept|Metres and seconds swapped without changing axes. Outside model. Local validation controls rejection.
+op/component/zero|accept|Extract t in seconds gives 0. Conditional on declared differences.
+op/covariance/asymmetric|accept|2 and 1 disagree across triangles. Symmetry required.
+op/covariance/baseline|narrow|Positive determinant 35. 4,1,1,9. Pivot test covers validity only. Add coordinates-propagation if claiming identity output.
+op/covariance/indefinite|accept|Determinant -13 witnesses failure before any propagation.
+op/covariance/missing|accept|Mirrored unknowns leave covariance undetermined. No zero imputation or completion claim.
+op/covariance/profile|accept|Future profile outside local contract. Discovery only requires explicit refusal.
+op/covariance/singular|narrow|Outer product (2,3) gives a valid rank-one input. 4,6,6,9. Pivot test covers validity only. Add coordinates-propagation if claiming identity output.
+op/dot/baseline|accept|Contract coefficients with t and x in kg output gives 1. Conditional on declared differences.
+op/dot/limit|accept|65 axes exceed the local cap. Discovery only requires explicit refusal.
+op/dot/malformed|accept|Local structure requires the x entry even when selecting another coordinate. Host rules do not specify DataError.
+op/dot/missing|accept|Required t operand unavailable. Keep the gap visible and withhold the full requested result.
+op/dot/transposed|accept|Metres and seconds swapped without changing axes. Outside model. Local validation controls rejection.
+op/dot/zero|accept|Contract coefficients with t and x in kg output gives 0. Conditional on declared differences.
+op/fit/adverse|accept|Zero predictor erases slope in the specified mean.
+op/fit/baseline|accept|Supported declarations allow conditional description only.
+op/fit/conflict|narrow|Conflicting question/bayesian review remains unresolved. Remove inference-dominance. Likelihood power sensitivity does not answer prior sensitivity.
+op/fit/feature|accept|Language feature absent from understood set. Withhold interpretation and execution under local contract.
+op/fit/malformed|accept|Local structure requires the result unit reference. Host rules do not specify DataError.
+op/fit/missing|accept|Open question/missingness review blocks affirmative interpretation. Realised MAR alone cannot establish everywhere MAR.
+op/matmul/baseline|accept|Compose over t and x in kg/kg and kg/s gives 7,4. Conditional on declared differences.
+op/matmul/limit|accept|65 axes exceed the local cap. Discovery only requires explicit refusal.
+op/matmul/malformed|accept|Local structure requires the x entry even when selecting another coordinate. Host rules do not specify DataError.
+op/matmul/missing|accept|Required t operand unavailable. Keep the gap visible and withhold the full requested result.
+op/matmul/transposed|accept|Reversed t/a quotient breaks cancellation. Outside model. Local validation controls rejection.
+op/matmul/zero|accept|Compose over t and x in kg/kg and kg/s gives 0,0. Conditional on declared differences.
+op/optimize/adverse|accept|2 exceeds the feasible bound 1.
+op/optimize/baseline|accept|Supported declarations allow conditional description only.
+op/optimize/conflict|accept|Conflicting numerics review remains unresolved.
+op/optimize/feature|accept|Language feature absent from understood set. Withhold interpretation and execution under local contract.
+op/optimize/malformed|accept|Local structure requires the result unit reference. Host rules do not specify DataError.
+op/optimize/missing|accept|Open limits review blocks affirmative interpretation.
+op/propagate/asymmetric|accept|2 and 1 disagree across triangles. Symmetry required.
+op/propagate/baseline|narrow|Positive determinant 35. 29,-2,-2,11. Limit correlation comment to v after expressing terms in common units with fixed marginal spreads. Equation (3) only for explicit maps.
+op/propagate/indefinite|accept|Determinant -13 witnesses failure before any propagation.
+op/propagate/missing|accept|Mirrored unknowns leave covariance undetermined. No zero imputation or completion claim.
+op/propagate/profile|accept|Future profile outside local contract. Discovery only requires explicit refusal.
+op/propagate/singular|narrow|Outer product (2,3) gives a valid rank-one input. 49,-7,-7,1. Limit correlation comment to v after expressing terms in common units with fixed marginal spreads. Equation (3) only for explicit maps.
+op/prove/adverse|accept|Equality defeats the strict inference.
+op/prove/baseline|accept|Supported declarations allow conditional description only.
+op/prove/conflict|accept|Conflicting signature review remains unresolved.
+op/prove/feature|accept|Language feature absent from understood set. Withhold interpretation and execution under local contract.
+op/prove/malformed|accept|Local structure requires the result unit reference. Host rules do not specify DataError.
+op/prove/missing|accept|Open implementation review blocks affirmative interpretation.
+op/simulate/adverse|accept|Identical deterministic restarts cannot substantiate independent precision gains.
+op/simulate/baseline|accept|Supported declarations allow conditional description only.
+op/simulate/conflict|accept|Conflicting implementation review remains unresolved.
+op/simulate/feature|accept|Language feature absent from understood set. Withhold interpretation and execution under local contract.
+op/simulate/malformed|accept|Local structure requires the result unit reference. Host rules do not specify DataError.
+op/simulate/missing|accept|Open reproduction review blocks affirmative interpretation. Reproducibility is context only, no seed rule follows.
+op/specialized-test/adverse|narrow|Pupil permutations can split a school. Cluster example only illustrates distinct units. Hold Ahn attribution until the original is accessible.
+op/specialized-test/baseline|accept|Supported declarations allow conditional description only.
+op/specialized-test/conflict|accept|Conflicting assumptions review remains unresolved.
+op/specialized-test/feature|accept|Language feature absent from understood set. Withhold interpretation and execution under local contract.
+op/specialized-test/malformed|accept|Local structure requires the result unit reference. Host rules do not specify DataError.
+op/specialized-test/missing|narrow|Open question/causality review blocks affirmative interpretation. Use Yang only if the multilevel treatment setting is established.
+op/transcendental/adverse|accept|Minus one outside positive real domain. Applicability exclusion takes priority.
+op/transcendental/baseline|accept|Supported declarations allow conditional description only.
+op/transcendental/conflict|accept|Conflicting contract review remains unresolved.
+op/transcendental/feature|accept|Language feature absent from understood set. Withhold interpretation and execution under local contract.
+op/transcendental/malformed|accept|Local structure requires the result unit reference. Host rules do not specify DataError.
+op/transcendental/missing|accept|Open numerics review blocks affirmative interpretation.
+op/zip/baseline|accept|Subtract by name in seconds and metres gives 2,7. Conditional on declared differences.
+op/zip/limit|accept|65 axes exceed the local cap. Discovery only requires explicit refusal.
+op/zip/malformed|accept|Local structure requires the x entry even when selecting another coordinate. Host rules do not specify DataError.
+op/zip/missing|accept|Required t operand unavailable. Keep the gap visible and withhold the full requested result.
+op/zip/transposed|accept|Metres and seconds swapped without changing axes. Outside model. Local validation controls rejection.
+op/zip/zero|accept|Subtract by name in seconds and metres gives -1,2. Conditional on declared differences.
