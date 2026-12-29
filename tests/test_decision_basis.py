@@ -60,6 +60,8 @@ class DecisionBasis(unittest.TestCase):
         self.assertEqual(capture("I", DECISIONS["I"][0])["parents"],
                          {k: DECISIONS[k][1] for k in ("08", "12", "13")})
         self.assertEqual(current["18"]["eligible_links"], 4)
+        self.assertEqual(current["20"]["eligible_links"], 11)
+        self.assertEqual(current["B"]["eligible_links"], 3)
         self.assertEqual(current["23"]["eligible_links"], 9)
         self.assertEqual(current["V"]["eligible_links"], 3)
         self.assertEqual(set(initial), set(current))

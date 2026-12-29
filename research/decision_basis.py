@@ -315,6 +315,25 @@ COMPARABILITY = (
         "reuse", "history", "agreement", "discrimination", "conformity")),
 )
 
+AUTHORITY = (
+    *SOURCE_REVIEW,
+    "research/decisions/20.md", "research/decisions/20-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "authority-pass", "authority", "lineage", "process")),
+    "research/origins.py", "research/review_basis.py", "research/packet.py",
+    "tests/test_origins.py", "docs/governance.md", "sces/adoption.json", "AGENTS.md",
+)
+
+HISTORICAL = (
+    "research/decisions/B.md", "research/decisions/B-review.md",
+    "research/discovery/timing.md", "research/discovery/comparability.md",
+    "research/discovery/lineage.md", "research/discovery/authority-pass.md",
+    "measurement/historical.py", "schemas/domain/historical.schema.json",
+    "docs/historical.md", "tests/test_historical.py", "docs/history.md",
+    "measurement/reuse.py", "measurement/history.py", "measurement/proxy.py",
+    "tests/test_reuse.py", "tests/test_history.py", "docs/reuse.md",
+)
+
 DECISIONS = {
     "01": (REALIZATION, REALIZATION_PIN),
     "02": (TARGET, "82dee99737253948e0abff99ced78d4d58cd11293dee6ffb31cf5d44e6afebfa"),
@@ -330,6 +349,8 @@ DECISIONS = {
     "14": (COMPARABILITY, "7d645ee853752d7483a8415c6d89449e3c68ec50554926aed8aa1dec4d81e0b9"),
     "I": (EXPERIMENTAL_UNITS, "b0ddf9c225e60b338b860b06a028482813ba7c320ec2e955870634c30c790f07"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
+    "20": (AUTHORITY, "70b02d67ad803815cb102c3a2de22d3e7505ec333bd57949abff6f5cf653424d"),
+    "B": (HISTORICAL, "d021021283ff2d5a764b251f864910b66b6b2aa60f7a7f8b223dec6bee179110"),
     "23": (TRANSFER, "5709e46580c58b5eea7aa7caf465ae01079e39fe706d106e89b3e302538e81e0"),
     "V": (INDICATOR, "d388fc5e6605d1b6ed51d9f412d70d1b8f8d8f3dfa2664483d11cb9a41a69d2f"),
 }

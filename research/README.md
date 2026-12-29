@@ -215,6 +215,16 @@ authority and qualification of the convert operation remain separate.
 and [independent assessment](decisions/11-review.md) separate direct
 observations from interpretations. A new use requires its own evidence.
 
+**20 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[authority decision](decisions/20.md), [citation pass](discovery/authority-pass.md)
+and [independent review](decisions/20-review.md) distinguish shared
+origins from independent verification. Run
+`python -B -m research.origins ../sces 20` to inspect the pairs.
+
+**B closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[historical decision](decisions/B.md) and [independent review](decisions/B-review.md)
+require [release-specific warrants](../docs/historical.md) for both sides.
+
 **23 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [transfer decision](decisions/23.md) and [discovery pass](discovery/transfer.md)
 received a [conditional assessment](decisions/23-review.md). The
