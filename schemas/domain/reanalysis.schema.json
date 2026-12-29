@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Immutable analysis record (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      },
+      "additionalProperties": false
+    },
+    "time": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "calculation",
+    "id",
+    "revision",
+    "purpose",
+    "activity",
+    "times",
+    "refs",
+    "inputs"
+  ],
+  "properties": {
+    "calculation": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "profile": {
+      "const": "measurement/reanalysis/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "purpose": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "activity": {
+      "enum": [
+        "initial",
+        "additional",
+        "recalculation"
+      ]
+    },
+    "times": {
+      "type": "object",
+      "required": [
+        "registered",
+        "selected",
+        "access",
+        "cutoff",
+        "computed"
+      ],
+      "properties": {
+        "registered": {
+          "$ref": "#/$defs/time"
+        },
+        "selected": {
+          "$ref": "#/$defs/time"
+        },
+        "access": {
+          "$ref": "#/$defs/time"
+        },
+        "cutoff": {
+          "$ref": "#/$defs/time"
+        },
+        "computed": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+        }
+      },
+      "additionalProperties": false
+    },
+    "refs": {
+      "type": "object",
+      "required": [
+        "plan",
+        "assumptions",
+        "family",
+        "selection",
+        "dependence",
+        "timeline",
+        "provenance",
+        "implementation",
+        "method"
+      ],
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/pin"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/pin"
+        },
+        "family": {
+          "$ref": "#/$defs/pin"
+        },
+        "selection": {
+          "$ref": "#/$defs/pin"
+        },
+        "dependence": {
+          "$ref": "#/$defs/pin"
+        },
+        "timeline": {
+          "$ref": "#/$defs/pin"
+        },
+        "provenance": {
+          "$ref": "#/$defs/pin"
+        },
+        "implementation": {
+          "$ref": "#/$defs/pin"
+        },
+        "method": {
+          "$ref": "#/$defs/pin"
+        }
+      },
+      "additionalProperties": false
+    },
+    "inputs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 4096,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "source",
+          "role",
+          "collected",
+          "value"
+        ],
+        "properties": {
+          "source": {
+            "$ref": "#/$defs/pin"
+          },
+          "role": {
+            "enum": [
+              "observation",
+              "parameter"
+            ]
+          },
+          "collected": {
+            "$ref": "#/$defs/time"
+          },
+          "value": {
+            "description": "Validated against the pinned quantity method."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
