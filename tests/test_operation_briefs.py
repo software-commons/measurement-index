@@ -14,9 +14,10 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (528, 498, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (548, 518, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 45)
+        self.assertEqual(len(r["ungraded"]), 25)
+        self.assertFalse(any(k.endswith("/unauthorized") for k in r["ungraded"]))
         self.assertNotIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
@@ -69,6 +70,45 @@ class Briefs(unittest.TestCase):
                     row["actual"][stage]["inspection"] = {}
                 self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
+    def test_historical_grants_complete(self):
+        from research import mixed_grants as mg
+        run = self.receipt["mixed_grants"]
+        self.assertEqual(set(run["controls"]), mg.OPS)
+        for op, row in run["controls"].items():
+            case, actual = row["pair"], row["actual"]
+            replay = actual["replay"]
+            self.assertEqual(actual["visits"], [replay["start"]["inputs"]])
+            self.assertNotEqual(replay["after"]["inputs"], actual["visits"][0])
+            self.assertEqual(replay["crossed"]["outcome"], "unauthorized")
+            self.assertEqual(replay["after"], replay["crossed"])
+            self.assertTrue(mg.matches(op, case, actual))
+            if op in mg.OPERATIONS:
+                self.assertEqual(case["original"]["descriptor"], case["replacement"]["descriptor"])
+                self.assertEqual(case["original"]["understood"], case["replacement"]["understood"])
+                self.assertNotEqual(case["original"]["decisions"], case["replacement"]["decisions"])
+                for name in ("expected", "alternate"):
+                    self.assertEqual(case[name]["admission"], "inspection-only")
+                    self.assertEqual(case[name]["computation"], "unsupported-computation")
+                self.assertEqual(case["expected"]["interpretation"], "conditional-description")
+                expected = "inapplicable" if op == "transcendental" else "failed-premise"
+                self.assertEqual(case["alternate"]["interpretation"], expected)
+            changed = deepcopy(actual)
+            changed["replay"]["crossed"]["calculation"] = False
+            self.assertFalse(mg.matches(op, case, changed))
+            changed = deepcopy(actual)
+            changed["visits"].append(replay["after"]["inputs"])
+            self.assertFalse(mg.matches(op, case, changed))
+
+    def test_mixed_grant_input_identity(self):
+        from research import mixed_grants as mg
+        args = [deepcopy(self.receipt[k]) for k in ("sample", "linear", "specialist")]
+        key = "op/fit/"
+        controls = args[2]["controls"]
+        controls[key + "adverse"]["decisions"] = controls[key + "baseline"]["decisions"]
+        with patch.object(mg, "execute", side_effect=AssertionError):
+            with self.assertRaisesRegex(ValueError, "identical substitution"):
+                mg.report(*args)
 
     def test_scalar_replacements_reuse_verified_cases(self):
         from research import scalar_grants as sg
@@ -680,11 +720,15 @@ class Briefs(unittest.TestCase):
         self.assertEqual(r["linear"]["tested"], 36)
         for op in ("component", "zip", "dot", "matmul", "covariance", "propagate"):
             brief = r["briefs"]["op/" + op]
-            self.assertEqual(brief["independent_answers"], 6)
+            self.assertEqual(brief["independent_answers"], 7)
             for key, branch in brief["branches"].items():
                 self.assertEqual(len(branch["controls"]),
-                                 {"supported": 2, "unauthorized": 0}.get(key, 1))
+                                 2 if key == "supported" else 1)
                 for c in branch["controls"]:
+                    if key == "unauthorized":
+                        self.assertEqual(c["id"], "mixed-grant/" + op)
+                        self.assertEqual(c["boundary"], "historical-scope")
+                        continue
                     row = r["linear"]["controls"][c["id"]]
                     self.assertEqual(row["answer"]["operation"], op)
                     self.assertEqual(row["branch"], key)
@@ -700,9 +744,12 @@ class Briefs(unittest.TestCase):
         for op in ("fit", "optimize", "simulate", "transcendental", "prove", "specialized-test"):
             name = "op/" + op
             brief = r["briefs"][name]
-            self.assertEqual(brief["independent_answers"], 6)
+            self.assertEqual(brief["independent_answers"], 7)
             self.assertEqual(len(brief["conflicts"]), 1)
-            self.assertIn(name + "/unauthorized", r["ungraded"])
+            self.assertNotIn(name + "/unauthorized", r["ungraded"])
+            grant, = brief["branches"]["unauthorized"]["controls"]
+            self.assertEqual(grant["id"], "mixed-grant/" + op)
+            self.assertEqual(grant["boundary"], "historical-inspection")
             for branch, entry in brief["branches"].items():
                 if branch != "unauthorized":
                     control, = entry["controls"]

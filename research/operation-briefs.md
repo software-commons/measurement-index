@@ -10,6 +10,20 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read mixed_grants.controls by operator with the [paired cases](mixed-grant-oracle.psv)
+and [predictions](mixed-grant-oracle.md). The sample, linear and specialist
+reports supply the underlying checked inputs and reference results.
+The grant probe calls only the reader for the original case. Inspect
+the [replay review](mixed-grant-review.md) and compare the complete
+report digest. A new estimator, weight basis or covariance matrix changes
+the input scope even when the same reader can accept both requests.
+
+The six specialist cases authorize only historical inspection of a
+synthetic description. The external decision snapshot and recognized
+features are included in the bound input. Each substitution changes one
+premise decision with the descriptor held fixed. No specialist algorithm
+is executed. These cases do not test a transition in feature support.
+
 Read scalar_grants.controls by operator. The [paired selections](scalar-grant-oracle.psv)
 and [predictions](scalar-grant-oracle.md) use the same exact programs
 and answers as the flat scalar checks. Each historical decision covers

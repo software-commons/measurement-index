@@ -12,6 +12,7 @@ from . import history_controls as history
 from . import linear_controls as linear
 from . import mapping_controls as mapping
 from . import membership_controls as membership
+from . import mixed_grants
 from . import order_controls as order
 from . import quantity_controls as quantity
 from . import sample_controls as sample
@@ -25,6 +26,7 @@ from .review_basis import inventory
 
 ORACLE = "da32005194afffa6800b1605fd8e7fc12c7454029cee0d0d7500e1bb814d3eaa"
 SCALAR_GRANTS = "6494c54e05464a6635ddbe646e36eddc44190e2a99c52c57c41774d4aca75baf"
+MIXED_GRANTS = "8511afe73c80aa52a14f2f2cbd3917c6e5b36216ab7ba5faf786695044dfa8cd"
 POLICY = "efaa64cf272f219f03ea78433f0db3d05182d8a3"
 SCOPED = dict(history=history, order=order, mapping=mapping, bounds=bounds, binding=binding)
 
@@ -119,6 +121,15 @@ def report():
         brief["profile"] = "research/" + row["source"] + "-oracle-review.md"
         brief["branches"][row["branch"]]["controls"].append(
             dict(id=key, origin="independent-answer", matched=row["matched"]))
+    mixed = mixed_grants.report(sample_run, linear_run, specialist_run)
+    if sha256(scalar.wire(mixed)).hexdigest() != MIXED_GRANTS:
+        raise ValueError("changed mixed grant replay")
+    for op, row in mixed["controls"].items():
+        brief = briefs["op/" + op]
+        brief["branches"]["unauthorized"]["controls"].append(dict(
+            id="mixed-grant/" + op, origin="independent-answer", matched=row["matched"],
+            boundary="historical-inspection" if op in mixed_grants.OPERATIONS else "historical-scope",
+            profile="research/mixed-grant-oracle.md"))
     series = dict(quantity=quantity.report(), membership=membership.report(), access=access.report(),
                   diff=diff.report(), trace=trace.report())
     series.update({name: module.report() for name, module in SCOPED.items()})
@@ -160,7 +171,7 @@ def report():
         tested += len(controls)
         independent += brief["independent_answers"]
         failed.extend(brief["failed"])
-    runs = [common_run, scalar_run, grants, sample_run, specialist_run, linear_run, *series.values()]
+    runs = [common_run, scalar_run, grants, mixed, sample_run, specialist_run, linear_run, *series.values()]
     if tested != sum(r["tested"] for r in runs) or len(failed) != sum(r["failed"] for r in runs):
         raise ValueError("unreconciled case counts")
     files = ["research/" + name for name in (
@@ -194,6 +205,10 @@ def report():
     files.extend(["research/binding-requests.psv", "research/binding-results.psv"])
     files.extend(scalar_grants.FILES + ["research/scalar-grant-oracle.psv",
                                        "research/scalar-grant-oracle.md", "docs/operation-admission.md"])
+    files.extend(mixed_grants.COMMON + ["research/mixed-grant-oracle.psv",
+                                       "research/mixed-grant-oracle.md"])
+    for sources in mixed_grants.FILES.values():
+        files.extend(sources)
     files.extend(membership.FILES + ["research/scope_probe.py", "measurement/admission.py",
                   "research/admission_example.py", "docs/operation-admission.md"])
     for module in SCOPED.values():
@@ -206,7 +221,7 @@ def report():
                 ungraded=sorted(missing), failed=sorted(failed), tested=tested,
                 independent_answers=independent, developer_answers=tested-independent,
                 disputed=None, corrected=None, briefs=briefs, inventory=inventory(),
-                common=common_run, scalar=scalar_run, scalar_grants=grants,
+                common=common_run, scalar=scalar_run, scalar_grants=grants, mixed_grants=mixed,
                 sample=sample_run, specialist=specialist_run,
                 linear=linear_run, **series)
 
