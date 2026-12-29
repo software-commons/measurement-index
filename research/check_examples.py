@@ -17,6 +17,7 @@ from research.limits_example import example as bounded_example, missing
 from research.discrimination_example import example as discrimination_example
 from research.pareto_example import example as pareto_example
 from research.conformity_example import example as conformity_example
+from research.product_example import example as product_example
 from research.composite_example import method as composite_method
 
 
@@ -71,6 +72,9 @@ def check(root):
     validate("discrimination", discrimination_example())
     validate("pareto", pareto_example())
     validate("conformity", conformity_example())
+    validate("product", product_example()[0])
+    parent = dict(dataset="a", edition="0.1.0", digest="0"*64, owner="unit-publisher")
+    validate("product", product_example(parent, "other")[0])
     composite_system, composite = composite_method()
     validate("unit-system", composite_system)
     validate("quantity-method", composite)
