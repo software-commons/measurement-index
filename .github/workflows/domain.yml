@@ -71,4 +71,7 @@ jobs:
           echo "aa6cd2c52eac35cecd24940b49ae6e1c300052abd48e2e038e528cfb45a27139  $out/design.json" | sha256sum -c -
           python -I -B research/design-oracle.py "$out/1.zip" > "$out/design-review"
           grep -Fx '32 e2ce351541b1ddb9271d656ec645bb515f14ef94dab53fae11b622297bea9e60' "$out/design-review"
+          python -I -B research/elapsed-verify.py "$out/1.zip" "$out/1.rows.json" > "$out/elapsed-review"
+          grep -Fx 'table 16 historical 6 report 3d8b7750c72dfcccae6c1791bcb95c378ec5f7ba4cf6fd4ce709c9884213b876' "$out/elapsed-review"
+          grep -Fx 'probes 19 d9060d84e1ec16ec6ffaefe1fa1fa245611b1c5275cd74b4d2f23abbc9ffb823' "$out/elapsed-review"
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
