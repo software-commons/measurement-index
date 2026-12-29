@@ -1,5 +1,8 @@
 # Rebuild the inspection reader
 
+The [full control replay](reader-replay.md) checks the packaged modules
+against the scoped evidence inventory and all seven reference methods.
+
 Use this revision of the build and replay tools. Follow the
 [projection build](scoped-package.md) for third.zip. Keep an unmodified
 Commons Engine checkout at commit
