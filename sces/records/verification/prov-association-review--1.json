@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_767a88c09c9e4710a02a01fc2b9478b5",
+      "dependency": {
+        "id": "prov-association-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "retrieved_at": "2026-12-29T01:21:53Z",
+      "source": {
+        "id": "w3c-prov-dm-2013",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "prov-association-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English W3C Recommendation header and dated URI agree on 30 April 2013. The section matches the registered locator. Section 5.3.3 assigns responsibility for an activity to an agent and permits naming the plan that agent intended."
+    }
+  ],
+  "challenge": {
+    "method": "Tested an agent named without a plan and a plan recorded without an agent identifier. Checked the W3C PROV errata at https://www.w3.org/2011/prov/errata.html (call_fc5557f706a64a409493e78a01ba0cf5).",
+    "results": "The two identifiers are individually optional. The requirement for some additional information beyond the activity is compatible with either case. PROV-DM correction dm-1 concerns the xsd namespace and leaves this reading intact.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "prov-association",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "174d2ef479c86349b0ac187486aebcf3c288cca6019a79f8ddcfdde7c60f9130",
+  "conclusion": "supported",
+  "id": "prov-association-review",
+  "kind": "verification",
+  "limitations": [
+    "An intention does not show the plan was executed successfully.",
+    "The dated web text was inspected by section without a digest of the original HTML."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The statement describes the relation and preserves the optional plan.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:22:19Z",
+    "execution": "01a2bf62-7a66-74c3-a980-06e734f1e4cb",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:20:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/prov-independent.jsonl",
+      "sha256": "5d6d4a0b409831474e7904d0ae6a46f8cb7947993262128eb0136a5e3cf6f0fc"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "prov-revision",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "prov-revision",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "The revised entity refers to a preceding source retaining substantial content. The relationship does not require consecutive versions.",
+  "finding": "none",
+  "recorded": "2026-12-29T01:22:52Z",
+  "research": {
+    "kind": "verification",
+    "id": "prov-revision-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "prov-revision-review",
+    "revision": 1
+  }
+}

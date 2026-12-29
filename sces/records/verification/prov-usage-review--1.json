@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_767a88c09c9e4710a02a01fc2b9478b5",
+      "dependency": {
+        "id": "prov-usage-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "retrieved_at": "2026-12-29T01:21:53Z",
+      "source": {
+        "id": "w3c-prov-dm-2013",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "prov-usage-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English W3C Recommendation header and dated URI agree on 30 April 2013. The section matches the registered locator. Section 5.1.4 places the event at onset and expressly scopes the prior-use qualification to each occurrence."
+    }
+  ],
+  "challenge": {
+    "method": "Considered an activity reading an entity, pausing and then reading it again. Tested a global first-use interpretation. Checked the W3C PROV errata at https://www.w3.org/2011/prov/errata.html (call_fc5557f706a64a409493e78a01ba0cf5).",
+    "results": "The parenthetical permits multiple uses of that same entity. Prior use does not rule out a second onset. PROV-DM correction dm-1 concerns the xsd namespace and leaves this reading intact.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "prov-usage",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "4cf787ceb65fb439bd117b093ef0f4d19fed8d94469f25f11c4db5c505e22b3e",
+  "conclusion": "supported",
+  "id": "prov-usage-review",
+  "kind": "verification",
+  "limitations": [
+    "No criterion for separating continuous utilization into events is inferred.",
+    "The dated web text was inspected by section without a digest of the original HTML."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The claim preserves both onset and repeatability for one activity.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:22:19Z",
+    "execution": "01a2bf62-7a66-74c3-a980-06e734f1e4cb",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:20:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/prov-independent.jsonl",
+      "sha256": "5d6d4a0b409831474e7904d0ae6a46f8cb7947993262128eb0136a5e3cf6f0fc"
+    }
+  }
+}

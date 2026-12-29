@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_767a88c09c9e4710a02a01fc2b9478b5",
+      "dependency": {
+        "id": "prov-influence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "retrieved_at": "2026-12-29T01:21:53Z",
+      "source": {
+        "id": "w3c-prov-dm-2013",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "prov-influence-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English W3C Recommendation header and dated URI agree on 30 April 2013. The section matches the registered locator. Section 2.1.2 explicitly rejects sufficiency of the path. Section 5.2.1 permits describing an established derivation with additional event details."
+    }
+  ],
+  "challenge": {
+    "method": "Tested the converse of the optional path description against the case of paint mixed during production but never transferred to the canvas. Checked the W3C PROV errata at https://www.w3.org/2011/prov/errata.html (call_fc5557f706a64a409493e78a01ba0cf5).",
+    "results": "The activity can involve both events without the mixed paint affecting the result. An explicit path alone cannot settle derivation. PROV-DM correction dm-1 concerns the xsd namespace and leaves this reading intact.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "prov-influence",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a047edeb2457a66ec3e03628c62efbd4371dc5d2eba5dda637b1226dceda9dd0",
+  "conclusion": "supported",
+  "id": "prov-influence-review",
+  "kind": "verification",
+  "limitations": [
+    "No rule is supplied for deciding influence in a particular dataset.",
+    "The dated web text was inspected by section without a digest of the original HTML."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The descriptive caution preserves the distinction between the need for influence and the means of establishing it.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:22:19Z",
+    "execution": "01a2bf62-7a66-74c3-a980-06e734f1e4cb",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:20:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/prov-independent.jsonl",
+      "sha256": "5d6d4a0b409831474e7904d0ae6a46f8cb7947993262128eb0136a5e3cf6f0fc"
+    }
+  }
+}

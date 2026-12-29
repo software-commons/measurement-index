@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "prov-usage",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "prov-usage",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "The definition applies separately to each usage, including repeated uses. The independent challenge confirms the limit.",
+  "finding": "none",
+  "recorded": "2026-12-29T01:22:52Z",
+  "research": {
+    "kind": "verification",
+    "id": "prov-usage-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "prov-usage-review",
+    "revision": 1
+  }
+}

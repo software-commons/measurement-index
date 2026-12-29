@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_767a88c09c9e4710a02a01fc2b9478b5",
+      "dependency": {
+        "id": "prov-revision-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "retrieved_at": "2026-12-29T01:21:53Z",
+      "source": {
+        "id": "w3c-prov-dm-2013",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "prov-revision-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English W3C Recommendation header and dated URI agree on 30 April 2013. The section matches the registered locator. Section 5.2.2 gives the revised entity first and implies substantial original content survives."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether the arrow follows chronological order and whether any later document qualifies. Compared the argument roles in section 5.2.1 with the paragraph before Example 31. Checked the W3C PROV errata at https://www.w3.org/2011/prov/errata.html (call_fc5557f706a64a409493e78a01ba0cf5).",
+    "results": "The generated entity refers back to the earlier one. A later document with unrelated content fails the described relation. PROV-DM correction dm-1 concerns the xsd namespace and leaves this reading intact.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "prov-revision",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "4c1cc8606769a50d6802d57c6fc13a76e969e81281baf585a99345194d488cd8",
+  "conclusion": "supported",
+  "id": "prov-revision-review",
+  "kind": "verification",
+  "limitations": [
+    "No adjacency in a sequence or quantitative similarity threshold follows.",
+    "The dated web text was inspected by section without a digest of the original HTML."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Predecessor denotes the preceding source of this revision. The direction is that of the relation.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:22:19Z",
+    "execution": "01a2bf62-7a66-74c3-a980-06e734f1e4cb",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:20:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/prov-independent.jsonl",
+      "sha256": "5d6d4a0b409831474e7904d0ae6a46f8cb7947993262128eb0136a5e3cf6f0fc"
+    }
+  }
+}

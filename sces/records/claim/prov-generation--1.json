@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "prov-generation",
+  "revision": 1,
+  "subject": "provenance",
+  "predicate": "terminology",
+  "statement": "PROV-DM describes generation as an instantaneous event marking completion of an activity's production of a new entity.",
+  "value": "completion",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "w3c",
+    "edition": "prov-dm-20130430",
+    "language": "en",
+    "target": "generation"
+  },
+  "conditions": [
+    "Use the English PROV-DM recommendation dated 30 April 2013."
+  ],
+  "limitations": [
+    "Terminology only. No claim of implementation conformance, validated lineage or scientific comparability."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed recommendation, withdrawal, correction, access or reuse conditions",
+      "Revised interpretation, scope or mapping"
+    ]
+  }
+}
