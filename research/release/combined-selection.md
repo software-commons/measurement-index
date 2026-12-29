@@ -7,6 +7,12 @@ workspace without a configured remote, and applies the SCES builder and
 a second validation against the same exact baseline. Take PIN only from
 the successful builder's final line under trusted custody.
 
+The initial Windows check used pinned CRLF checkout bytes. Linux CI
+rejected that pin. The driver now extracts and verifies the original
+Git blobs for both the checker and schema at the adopted policy revision
+in a fresh directory. Neither checkout transformations nor modified
+working files supply executable inputs.
+
 ```sh
 python -B -m research.release.combined_lab ../selected-four ../sces ../third.zip
 python -B -m research.release.combined_projection ../selected-four ../engine ../commons-policy ../third.zip ../combined-four "$PIN"

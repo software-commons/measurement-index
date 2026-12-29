@@ -12,10 +12,28 @@ from .. import active_traces, scoped_review
 from ..obligation_review import read_bodies
 from ..selection_lab import SELECTION, require
 from ..selection_projection import read, reference
-from ..selection_withdrawal import CHECKER, SCHEMA
 from . import combined_lab as lab, operational as op, registry_epochs as epochs
 
 MAP = epochs.CLAIM[1]
+POLICY = "efaa64cf272f219f03ea78433f0db3d05182d8a3"
+CHECKER = "tools/qualification/knowledge.py"
+PINNED = {
+    CHECKER: "16ea11d82c2a55c740d14f351f7bb9874667a90e99e68422d0bee58d9052ceba",
+    "knowledge/v1/schema.json": "9ba26690d6f853d7bf1b0aa1a6e79b1485642e3b70afe4481ed23fc0c42a14ef",
+}
+
+
+def extract(policy, destination):
+    """Use the exact Git blobs on hosts with either checkout newline convention."""
+    for path, pin in PINNED.items():
+        data = subprocess.check_output(["git", "--no-replace-objects", "-C", str(policy),
+                                        "cat-file", "blob", POLICY + ":" + path])
+        require(digest(data) == pin, "checker drift")
+        target = destination / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open("xb") as stream:
+            stream.write(data)
+    return destination / CHECKER
 
 
 def selection(root, pin, ancestor):
@@ -182,15 +200,14 @@ def run(root, engine, policy, archive, output, pin):
     for path, data in ((artifact, package), (tests, corpus), (output / "library.zip", lib)):
         with path.open("xb") as stream:
             stream.write(data)
-    checker = policy / "tools/qualification/knowledge.py"
-    require(digest(checker.read_bytes()) == CHECKER and
-            digest(read(policy, "knowledge/v1/schema.json")) == SCHEMA, "checker drift")
-    raw = subprocess.check_output([sys.executable, "-I", "-B", str(checker), str(artifact), str(tests),
-                                   "--index", str(root), "--report-sha256", pin])
+    with TemporaryDirectory() as temp:
+        checker = extract(policy, Path(temp))
+        raw = subprocess.check_output([sys.executable, "-I", "-B", str(checker), str(artifact), str(tests),
+                                       "--index", str(root), "--report-sha256", pin])
+        adverse(root, checker, artifact, tests, pin)
     checked = parse(raw)
     reader, _ = Engine.open_product(artifact, sha256=identity)
     no_authority(artifact, identity, routes)
-    adverse(root, checker, artifact, tests, pin)
     require(encode(checked) == encode(dict(candidate=reader.identity, interpreter=reader.identity["engine"],
             selected_bindings=219, published=False, report_sha256=pin, cases=28,
             cases_sha256=digest(corpus))), "different common result")

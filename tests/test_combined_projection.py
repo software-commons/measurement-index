@@ -1,12 +1,22 @@
 """The structural statement can support only the recorded fourth inventory."""
 
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from research.release import combined_projection as c
 
 
 class Combined(unittest.TestCase):
+    def test_wrong_checker_bytes(self):
+        with TemporaryDirectory() as folder, patch.object(c.subprocess, "check_output", return_value=b"other"):
+            root = Path(folder)
+            with self.assertRaisesRegex(ValueError, "checker drift"):
+                c.extract(root, root)
+            self.assertFalse((root / c.CHECKER).exists())
+
     def test_case_oracle(self):
         raw = (c.lab.REPO / "research/third-cases.json").read_bytes()
         result = c.parse(c.cases(raw))
