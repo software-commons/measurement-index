@@ -2,48 +2,13 @@
 
 from commons_engine import UnsupportedOperation, digest, encode, parse
 
-from .exact import Arithmetic, parse_rational, render
+from .exact import Arithmetic, render
 from .expression import fields, name, pointer, require
+from .linear import _axes, _dot, _matrix
 from .method import check_ref
 from .units import ZERO, UnitSystem
 
 PROFILE = "measurement/linear-covariance/1"
-LIMIT = 64
-
-
-def _axes(data, system, path):
-    require(type(data) is dict and data, path, "expected nonempty axis table")
-    if len(data) > LIMIT:
-        raise UnsupportedOperation(f"{path}: axis count")
-    axes = {}
-    for label in sorted(data):
-        unit = name(data[label], pointer(path, label))
-        require(unit in system.units, path, "unknown coordinate unit")
-        axes[name(label, path)] = unit
-    return axes
-
-
-def _matrix(table, rows, cols, path, gaps):
-    fields(table, rows, path)
-    result = []
-    for row in rows:
-        base = pointer(path, row)
-        fields(table[row], cols, base)
-        values = []
-        for col in cols:
-            cell = table[row][col]
-            loc = pointer(base, col)
-            require(type(cell) is dict, loc, "expected entry")
-            if "missing" in cell:
-                fields(cell, ("missing",), loc)
-                gaps[loc] = name(cell["missing"], loc)
-                values.append(None)
-            else:
-                fields(cell, ("units", "value"), loc)
-                require(cell["units"] == [rows[row], cols[col]], loc, "wrong coordinate units")
-                values.append(parse_rational(cell["value"]))
-        result.append(values)
-    return result
 
 
 def _validate(matrix, math):
@@ -82,13 +47,6 @@ def _validate(matrix, math):
                 for j in range(i, n):
                     delta = math.apply("multiply", factor, a[k][j])
                     a[i][j] = math.apply("subtract", a[i][j], delta)
-
-
-def _dot(a, b, math):
-    total = ZERO
-    for x, y in zip(a, b, strict=True):
-        total = math.apply("add", total, math.apply("multiply", x, y))
-    return total
 
 
 def propagate(raw, expected_digest, system_bytes):

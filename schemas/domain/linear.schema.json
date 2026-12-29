@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Named coordinates and coordinate maps (development)",
+  "$defs": {
+    "axes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "vector": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "missing"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "missing": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "unit",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "unit": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "value": {
+                "$ref": "rational.schema.json"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "matrix": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minProperties": 1,
+      "maxProperties": 64,
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "minProperties": 1,
+        "maxProperties": 64,
+        "additionalProperties": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "units",
+                "value"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "units": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                },
+                "value": {
+                  "$ref": "rational.schema.json"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "op",
+        "system",
+        "axes",
+        "evidence",
+        "vector",
+        "key"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/linear/1"
+        },
+        "op": {
+          "const": "component"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "axes": {
+          "$ref": "#/$defs/axes"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "vector": {
+          "$ref": "#/$defs/vector"
+        },
+        "key": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "op",
+        "system",
+        "axes",
+        "evidence",
+        "left",
+        "right",
+        "combine"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/linear/1"
+        },
+        "op": {
+          "const": "zip"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "axes": {
+          "$ref": "#/$defs/axes"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "left": {
+          "$ref": "#/$defs/vector"
+        },
+        "right": {
+          "$ref": "#/$defs/vector"
+        },
+        "combine": {
+          "enum": [
+            "add",
+            "subtract"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "op",
+        "system",
+        "axes",
+        "evidence",
+        "left",
+        "vector",
+        "outputs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/linear/1"
+        },
+        "op": {
+          "const": "dot"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "axes": {
+          "$ref": "#/$defs/axes"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "left": {
+          "$ref": "#/$defs/matrix"
+        },
+        "vector": {
+          "$ref": "#/$defs/vector"
+        },
+        "outputs": {
+          "$ref": "#/$defs/axes",
+          "maxProperties": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "op",
+        "system",
+        "axes",
+        "evidence",
+        "left",
+        "right",
+        "inputs",
+        "outputs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/linear/1"
+        },
+        "op": {
+          "const": "matmul"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "axes": {
+          "$ref": "#/$defs/axes"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "left": {
+          "$ref": "#/$defs/matrix"
+        },
+        "right": {
+          "$ref": "#/$defs/matrix"
+        },
+        "inputs": {
+          "$ref": "#/$defs/axes"
+        },
+        "outputs": {
+          "$ref": "#/$defs/axes"
+        }
+      }
+    }
+  ]
+}

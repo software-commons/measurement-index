@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_de6595e77cf44b30bd377df4f1020edd",
+      "dependency": {
+        "id": "gum-implicit-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:57:34Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-implicit-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM-hosted English JCGM 102:2011 PDF identifies the edition. Numbered sections and equations match the printed pages despite text extraction of superscripts on separate lines. For h=3Y-X and input variance 18, the equation gives 9 times the output variance equal to 18. Omitting the output derivative gives a wrong answer of 18. At zero for h=Y squared minus X the output derivative vanishes. The note explicitly limits the equation."
+    }
+  ],
+  "claim": {
+    "id": "gum-implicit",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "34e353dfc55a94ff33c1a376923932d8e126711b6e425f020c6f9816488c7cb6",
+  "conclusion": "supported",
+  "id": "gum-implicit-research",
+  "kind": "verification",
+  "limitations": [
+    "This restriction concerns equation (8) only. No general nonexistence claim about the underlying distribution.",
+    "Web inspection without publisher PDF byte digest."
+  ],
+  "phase": "research",
+  "reasoning": "For h=3Y-X and input variance 18, the equation gives 9 times the output variance equal to 18. Omitting the output derivative gives a wrong answer of 18. At zero for h=Y squared minus X the output derivative vanishes. The note explicitly limits the equation.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:58:28Z",
+    "execution": "01a2bf4d-06f9-7082-91d5-daf482b09eb8",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:57:20Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-models-research.jsonl",
+      "sha256": "78e0dff05608b1050f5a657b478ac6247fe3da6684f4bbcdea08f3275014ac77"
+    }
+  }
+}

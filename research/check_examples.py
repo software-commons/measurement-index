@@ -7,6 +7,8 @@ from commons_engine import digest, encode, parse
 from jsonschema import Draft202012Validator, RefResolver
 
 from measurement.expression import evaluate
+from measurement.linear import calculate, PROFILE as LINEAR
+from measurement.covariance import propagate, PROFILE as COVARIANCE
 from measurement.method import PROFILE, derive
 from measurement.units import PROFILE as UNITS
 
@@ -51,11 +53,37 @@ def check(root):
                         "/definitions/half": {"output": "duration", "evidence": reference,
                                               "factor": {"numerator": "1", "denominator": "1"}}},
               "output": "duration"}
-    for filename, example in (("unit-system", system), ("quantity-method", method)):
+    def validate(filename, example):
         uri = (directory / (filename + ".schema.json")).as_uri()
         resolver = RefResolver(uri, resources[uri], store=resources,
                                handlers={scheme: offline for scheme in ("https", "http", "file")})
         Draft202012Validator(resources[uri], resolver=resolver).validate(example)
+    validate("unit-system", system)
+    validate("quantity-method", method)
+    axis = {"elapsed": "s"}
+    one = {"numerator": "1", "denominator": "1"}
+    matrix = {"elapsed": {"elapsed": {"units": ["s", "s"], "value": one}}}
+    vector = {"elapsed": {"unit": "s", "value": one}}
+    binding = {"system": digest(encode(system))}
+    cases = [
+        ("component", dict(vector=vector, key="elapsed"), vector["elapsed"]),
+        ("zip", dict(left=vector, right=vector, combine="add"),
+         {"elapsed": {"unit": "s", "value": {"numerator": "2", "denominator": "1"}}}),
+        ("dot", dict(left=matrix, vector=vector, outputs=axis), vector),
+        ("matmul", dict(left=matrix, right=matrix, outputs=axis, inputs=axis), matrix),
+    ]
+    for op, args, expected in cases:
+        request = dict(profile=LINEAR, op=op, axes=axis, evidence=reference, **binding, **args)
+        validate("linear", request)
+        raw = encode(request)
+        if calculate(raw, digest(raw), encode(system))["result"] != expected:
+            raise ValueError(f"incorrect linear example {op}")
+    model = dict(profile=COVARIANCE, inputs=axis, outputs=axis, covariance=matrix,
+                 linear=matrix, model_evidence=reference, covariance_evidence=reference, **binding)
+    validate("linear-covariance", model)
+    raw = encode(model)
+    if propagate(raw, digest(raw), encode(system))["covariance"] != matrix:
+        raise ValueError("incorrect identity propagation")
     values["n"] = {"type": "duration", "unit": "s", "value": values["n"]}
     result = derive(encode(method), digest(encode(method)), encode(system), encode(values))
     if result["value"] != {"numerator": "3", "denominator": "2"} or result["unit"] != "s":

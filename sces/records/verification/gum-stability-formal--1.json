@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_abfa6ff36b16447f8c1c7454c6bcf6c8",
+      "dependency": {
+        "id": "gum-stability-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:59:58Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-stability-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM copy bears the October 2011 JCGM title and WG 1 attribution. The English text, running edition and equation numbering agree across the cited pages. Section 6.1.3 covers real models. On p. 17 sections 6.3.1.3-5 separate the formal inverse in (10) and covariance in (9) from the warning about that computation order. Annex B.1 gives a factorization procedure consistent with the referral."
+    }
+  ],
+  "challenge": {
+    "method": "I tested a regular case with Cy=diag(2,4), Cx=[[2,4],[4,-4]] and identity input covariance. I multiplied the formal inverse by Cx, formed (9), then independently compared both sides of (8). I checked the sign from implicit differentiation. I also searched BIPM for JCGM 102:2011 errata, corrections and corrigenda.",
+    "results": "C=[[1,2],[1,-1]] yields [[5,-1],[-1,2]]. Both sides of (8) equal [[20,-8],[-8,32]]. Negating C leaves the covariance unchanged. This direct calculation succeeds exactly, ruling out an inevitable error interpretation. The search surfaced no applicable correction.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "gum-stability",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "bc51609beb362950fd1fe4d08e48b7c8d628824cff8baaa2abf4a428f5d0db5a",
+  "conclusion": "supported",
+  "id": "gum-stability-formal",
+  "kind": "verification",
+  "limitations": [
+    "This checks the reported recommendation for invertible Cy. It does not benchmark algorithms or establish an error bound.",
+    "The web view supplied PDF text without a digest of the original bytes."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The guide gives numerical advice about a sequence of evaluations. Exact agreement in a simple case is compatible with that advice.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:01:02Z",
+    "execution": "01a2bf4e-704c-7803-b326-93f0e1b0b0ad",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:58:38Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-models-review.jsonl",
+      "sha256": "1be27d2fff02bb5912e99213bd85054966a9b2e8b0c6a05613d8951a7652e114"
+    }
+  }
+}

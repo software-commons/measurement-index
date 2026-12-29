@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "gum-stability",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "gum-stability",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent exact evaluation verified the formal relation and distinguished the numerical caution from a claim of inevitable failure.",
+  "finding": "none",
+  "recorded": "2026-12-29T01:01:26Z",
+  "research": {
+    "kind": "verification",
+    "id": "gum-stability-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "gum-stability-formal",
+    "revision": 1
+  }
+}

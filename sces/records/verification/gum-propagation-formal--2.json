@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_abfa6ff36b16447f8c1c7454c6bcf6c8",
+      "dependency": {
+        "id": "gum-propagation-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:59:58Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-propagation-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM copy bears the October 2011 JCGM title and WG 1 attribution. The English text, running edition and equation numbering agree across the cited pages. Section 6.1.3 covers real models. On pp. 14-15, sections 6.1.2 and 6.2.1 give the input covariance and the explicit model. Equation (3) puts the m by N derivative matrix on the left and its transpose on the right. The line after the array fixes X at x. Page 17 separately treats implicit models."
+    }
+  ],
+  "challenge": {
+    "method": "I multiplied C U C transpose using C=[[1,2,0],[0,1,-1]] and U=[[2,1,0],[1,3,0],[0,0,4]]. I also tested a squared component at zero for a standard Gaussian input against section 5.6.2. I also searched BIPM for JCGM 102:2011 errata, corrections and corrigenda.",
+    "results": "The product is [[18,7],[7,7]]. Reversing the transpose placement fails dimensionally. The square has derivative zero at zero but variance 3 minus 1 equals 2. This limits the linearization. The search surfaced no applicable correction.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "gum-propagation",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "35838a79e8ebd14ee401c73bb78001844653ccd9e6c3aa41ad895293f612e565",
+  "conclusion": "supported",
+  "id": "gum-propagation-formal",
+  "kind": "verification",
+  "limitations": [
+    "Exact nonlinear covariance and derivatives that fail to exist at x fall outside this finding.",
+    "The web view supplied PDF text without a digest of the original bytes."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The claim accurately describes how the guide forms the covariance associated with the estimate, including the evaluation point.",
+  "revision": 2,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:01:02Z",
+    "execution": "01a2bf4e-704c-7803-b326-93f0e1b0b0ad",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:58:38Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-models-review.jsonl",
+      "sha256": "1be27d2fff02bb5912e99213bd85054966a9b2e8b0c6a05613d8951a7652e114"
+    }
+  }
+}

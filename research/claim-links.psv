@@ -19,3 +19,6 @@ gum-matrix|1|09 16 search/model|Constraint on covariance for a real vector estim
 gum-entries|1|09 16 search/model|Distinguish diagonal and paired entries
 gum-propagation|1|09 16 24 search/model|Sensitivity matrix for explicit measurement models
 gum-adequacy|1|09 24 search/model|Limits on linearization and distributional claims
+gum-propagation|2|09 16 24 search/model|Input derivatives for explicit real multivariate models
+gum-implicit|1|09 16 24 search/model|Implicit output sensitivity and singularity
+gum-stability|1|09 16 24 search/model|Formal identity versus numerical recommendation
