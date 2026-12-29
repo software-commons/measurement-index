@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_7a29c3519aa1466098b5cfa396e664bc",
+      "dependency": {
+        "id": "limits-stopping-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm",
+      "retrieved_at": "2026-12-29T02:07:27Z",
+      "source": {
+        "id": "nist-censoring",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-stopping-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST section 8.1.3.1 and its Censoring heading match the registered handbook page and cited text. The Type I and II paragraphs distinguish a predetermined duration from a predetermined failure count with the endpoint at the selected failure."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a fixed deadline imposed before the selected failure and checked the example of fifty failures among one hundred units. Searched publisher sites for errata by handbook section or book title and chapter (call_31e1ce51e5f14666a4669ec763b92144).",
+    "results": "An early deadline could leave the count unmet. The described Type II example waits for the fiftieth failure with unknown elapsed time. No applicable correction surfaced in this search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "limits-stopping",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "d97ec4221bddc47204ce27da92a975407bdcce3855fbad97abfd76cee26efab1",
+  "conclusion": "supported",
+  "id": "limits-stopping-review",
+  "kind": "verification",
+  "limitations": [
+    "The comparison does not cover hybrid stopping rules or tied failures.",
+    "The web rendering supplied no original file digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The Type I and II paragraphs distinguish a predetermined duration from a predetermined failure count with the endpoint at the selected failure.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:08:23Z",
+    "execution": "01a2bf8c-e4bb-7572-8fbb-dbbf0e5b0909",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:06:51Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/limits-independent.jsonl",
+      "sha256": "ee686846ddaacf63d4e6dfe0620f775eab147f973b14bb6ba6c898b6f2d1b9f0"
+    }
+  }
+}

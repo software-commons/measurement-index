@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "limits-robustness-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "limits-robustness",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nrc-sensitivity",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Chapter 5, opening paragraph on principles and methods",
+    "modality": "descriptive"
+  }
+}

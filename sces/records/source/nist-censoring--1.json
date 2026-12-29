@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "nist-censoring",
+  "revision": 1,
+  "title": "8.1.3.1. Censoring",
+  "publisher": "NIST/SEMATECH e-Handbook of Statistical Methods",
+  "release": "English web section inspected 2026-12-29",
+  "published": "Undated section",
+  "locator": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm",
+  "role": "official-documentation",
+  "origin": "nist-handbook",
+  "scope": {
+    "authority": "nist-sematech",
+    "edition": "handbook-web-20261229",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Cite and paraphrase only. No source bytes distributed.",
+  "preservation_limit": "Web view supplies no original byte digest. Reopen by locator and verify the cited passage before reuse.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Revised applicability or conflicting reading of the passage"
+    ]
+  }
+}

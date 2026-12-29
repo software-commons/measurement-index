@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "limits-interval-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "limits-interval",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-censoring",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "8.1.3.1, Readout or Interval Data",
+    "modality": "descriptive"
+  }
+}

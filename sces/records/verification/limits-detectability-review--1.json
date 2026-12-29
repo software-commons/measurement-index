@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_80e37c24b5c64507bdbe05a4fd2cff7e",
+      "dependency": {
+        "id": "limits-detectability-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://itl.nist.gov/div898/handbook/prc/section2/prc232.htm",
+      "retrieved_at": "2026-12-29T02:07:31Z",
+      "source": {
+        "id": "nist-variance-detection",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-detectability-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST section 7.2.3.2 matches the registered sample size page and includes both cited paragraphs. The alternatives paragraph defines delta on the variance scale. Interpretation explicitly links required N to delta, alpha and beta."
+    }
+  ],
+  "challenge": {
+    "method": "Compared the heading about standard deviations, displayed nulls, unchanged-variance prose, quantiles and risk table with the claimed input list. Searched publisher sites for errata by handbook section or book title and chapter (call_31e1ce51e5f14666a4669ec763b92144).",
+    "results": "The shifted nulls conflict with the prose. Case 1 uses the complementary quantile while the example writes the alpha quantile. The tabulated 0.0101 at 169 degrees of freedom exceeds 0.01. None changes the explicit input list. No applicable correction surfaced in this search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "limits-detectability",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ab12caf2c6c751d633ac995f13f5be1ea5c9a0c1700d39c8b5314b5b4a561691",
+  "conclusion": "supported",
+  "id": "limits-detectability-review",
+  "kind": "verification",
+  "limitations": [
+    "Inputs only. The nominal variance also enters the ratio. No computed size, risk guarantee or formula is qualified or needed for this textual claim.",
+    "The web rendering supplied no original file digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The alternatives paragraph defines delta on the variance scale. Interpretation explicitly links required N to delta, alpha and beta.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:08:23Z",
+    "execution": "01a2bf8c-e4bb-7572-8fbb-dbbf0e5b0909",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:06:51Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/limits-independent.jsonl",
+      "sha256": "ee686846ddaacf63d4e6dfe0620f775eab147f973b14bb6ba6c898b6f2d1b9f0"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "limits-detectability",
+  "revision": 1,
+  "subject": "observation-limits",
+  "predicate": "method",
+  "statement": "In the handbook's variance example, the stated sample size requirement depends on the specified variance discrepancy, significance level and beta risk.",
+  "value": "variance-detection-inputs",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "nist-sematech",
+    "edition": "handbook-web-20261229",
+    "language": "en",
+    "target": "detectability"
+  },
+  "conditions": [
+    "Report of stated inputs in this variance example only."
+  ],
+  "limitations": [
+    "Displayed null labels and unchanged-variance wording require reconciliation before using any formula. No test or sample size endorsed."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Revised applicability or conflicting reading of the passage"
+    ]
+  }
+}

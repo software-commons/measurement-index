@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_7a29c3519aa1466098b5cfa396e664bc",
+      "dependency": {
+        "id": "limits-fixed-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm",
+      "retrieved_at": "2026-12-29T02:07:27Z",
+      "source": {
+        "id": "nist-censoring",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-fixed-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST section 8.1.3.1 and its Censoring heading match the registered handbook page and cited text. Type I fixes duration, records exact failures and counts survivors. The following note identifies missing later failure times as right censored."
+    }
+  ],
+  "challenge": {
+    "method": "Tested the zero-failure case and whether survival should be coded as failure at the endpoint. Searched publisher sites for errata by handbook section or book title and chapter (call_31e1ce51e5f14666a4669ec763b92144).",
+    "results": "Zero observed failures is expressly allowed. A survivor contributes time under observation without an exact failure at the endpoint. No applicable correction surfaced in this search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "limits-fixed",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "f0069e37e266be709e8c197238837124dc047be272220d09c77761ea075e4fda",
+  "conclusion": "supported",
+  "id": "limits-fixed-review",
+  "kind": "verification",
+  "limitations": [
+    "Restricted to the stated non-repairable units with exact observation of failures during the test.",
+    "The web rendering supplied no original file digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Type I fixes duration, records exact failures and counts survivors. The following note identifies missing later failure times as right censored.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:08:23Z",
+    "execution": "01a2bf8c-e4bb-7572-8fbb-dbbf0e5b0909",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:06:51Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/limits-independent.jsonl",
+      "sha256": "ee686846ddaacf63d4e6dfe0620f775eab147f973b14bb6ba6c898b6f2d1b9f0"
+    }
+  }
+}

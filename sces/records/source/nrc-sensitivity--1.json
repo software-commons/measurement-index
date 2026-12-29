@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "nrc-sensitivity",
+  "revision": 1,
+  "title": "The Prevention and Treatment of Missing Data in Clinical Trials, Chapter 5. Principles and Methods of Sensitivity Analyses",
+  "publisher": "The National Academies Press",
+  "release": "2010, DOI 10.17226/12955",
+  "published": "2010",
+  "locator": "https://www.nationalacademies.org/read/12955/chapter/7",
+  "role": "official-documentation",
+  "origin": "nrc-12955",
+  "scope": {
+    "authority": "national-research-council",
+    "edition": "nap-12955-2010",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Cite and paraphrase only. No source bytes distributed.",
+  "preservation_limit": "Web view supplies no original byte digest. Reopen by locator and verify the cited passage before reuse.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Revised applicability or conflicting reading of the passage"
+    ]
+  }
+}

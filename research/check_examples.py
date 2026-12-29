@@ -13,6 +13,7 @@ from measurement.sample import summarize, PROFILE as SAMPLE
 from measurement.method import PROFILE, derive
 from measurement.units import PROFILE as UNITS
 from research.matched_example import example as matched_example
+from research.limits_example import example as bounded_example, missing
 
 
 def check(root):
@@ -61,6 +62,8 @@ def check(root):
                                handlers={scheme: offline for scheme in ("https", "http", "file")})
         Draft202012Validator(resources[uri], resolver=resolver).validate(example)
     validate("matched", matched_example())
+    validate("observation-limits", bounded_example())
+    validate("observation-limits", missing())
     validate("unit-system", system)
     validate("quantity-method", method)
     axis = {"elapsed": "s"}

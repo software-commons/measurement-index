@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "limits-detectability-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "limits-detectability",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-variance-detection",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "7.2.3.2, Alternatives are specific departures and Interpretation",
+    "modality": "descriptive"
+  }
+}

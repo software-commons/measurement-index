@@ -23,3 +23,4 @@ Run `python -B -m research.coverage` after the official registry validation to a
 - [State, lineage and comparability](discovery/lineage.md)
 - [Instruments and judgment](discovery/instruments.md)
 - [Experimental design](discovery/design.md)
+- [Missingness, censoring and detection](discovery/limits.md)

@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "limits-stopping",
+  "revision": 1,
+  "subject": "observation-limits",
+  "predicate": "method",
+  "statement": "The handbook contrasts a fixed test duration with a Type II design that fixes the number of failures in advance and ends at the corresponding failure.",
+  "value": "failure-count-stop",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "nist-sematech",
+    "edition": "handbook-web-20261229",
+    "language": "en",
+    "target": "stopping"
+  },
+  "conditions": [
+    "Handbook reliability testing example for non-repairable units only."
+  ],
+  "limitations": [
+    "No automatic transfer of assumptions, estimation procedure or particular inference to another setting."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Revised applicability or conflicting reading of the passage"
+    ]
+  }
+}
