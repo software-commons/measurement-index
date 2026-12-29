@@ -4,7 +4,7 @@ from fractions import Fraction
 
 from commons_engine import UnsupportedOperation, digest, encode, parse
 
-from .exact import Arithmetic, parse_rational, render
+from .exact import Arithmetic, parse_rational, render, stable_order
 from .expression import fields, name, pointer, require, STATES
 from .method import check_ref
 from .units import ONE, ZERO, UnitSystem
@@ -16,27 +16,7 @@ ESTIMATORS = ("inverse-empirical", "jump-average", "linear-end-knots")
 
 
 def _ordered(pairs, math):
-    """Fixed merge schedule. Input IDs already sorted. Equal values keep ID order."""
-    width = 1
-    n = len(pairs)
-    while width < n:
-        merged = []
-        for start in range(0, n, width * 2):
-            i = start
-            mid = j = min(start + width, n)
-            end = min(start + 2*width, n)
-            while i < mid and j < end:
-                if math.apply("compare", pairs[i][0], pairs[j][0]) <= 0:
-                    merged.append(pairs[i])
-                    i += 1
-                else:
-                    merged.append(pairs[j])
-                    j += 1
-            merged.extend(pairs[i:mid])
-            merged.extend(pairs[j:end])
-        pairs = merged
-        width *= 2
-    return pairs
+    return stable_order(pairs, lambda left, right: math.apply("compare", left[0], right[0]))
 
 
 def _rank(n, p, estimator, math):

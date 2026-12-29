@@ -2,24 +2,23 @@
 
 from collections import defaultdict
 from fractions import Fraction
-from functools import cmp_to_key
 
 from commons_engine import UnsupportedOperation, digest, encode, parse
 
-from .exact import Arithmetic, parse_rational, render
+from .exact import Arithmetic, parse_rational, render, stable_order
 from .expression import fields, name, pointer, require
 
 PROFILE = "measurement/time-support/1"
 LIMIT = 4096
 
 
-def _coverage(intervals, math):
+def _union_duration(intervals, math):
     def compare(left, right):
         return (math.apply("compare", left[0], right[0]) or
                 math.apply("compare", left[1], right[1]))
 
     merged = []
-    for start, end in sorted(intervals, key=cmp_to_key(compare)):
+    for start, end in stable_order(intervals, compare):
         if not merged or math.apply("compare", merged[-1][1], start) < 0:
             merged.append((start, end))
         elif math.apply("compare", merged[-1][1], end) < 0:
@@ -27,6 +26,11 @@ def _coverage(intervals, math):
     total = Fraction(0)
     for start, end in merged:
         total = math.apply("add", total, math.apply("subtract", end, start))
+    return total, merged
+
+
+def _coverage(intervals, math):
+    total, merged = _union_duration(intervals, math)
     span = math.apply("subtract", merged[-1][1], merged[0][0]) if merged else None
     return total, span, [[render(a), render(b)] for a, b in merged]
 
