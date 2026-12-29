@@ -117,3 +117,13 @@ class Successors(unittest.TestCase):
                 link["verification" if mode == "unreviewed" else "evidence"] = "unresolved"
             with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, "supersession"):
                 self.verify(item)
+
+    def test_level_reporting_correction_keeps_prior_review(self):
+        basis = capture("03", ())
+        edge, = [e for e in basis["supersessions"] if e["target"]["id"] == "level-reference"]
+        self.assertEqual(edge["target"]["revision"], 1)
+        self.assertEqual(edge["successor"]["revision"], 2)
+        for r in (1, 2):
+            self.assertIn(f"sces/records/verification/level-reference-review--{r}.json",
+                          basis["records"])
+        self.assertIn("sces/records/disposition/level-reference-r2--1.json", basis["records"])

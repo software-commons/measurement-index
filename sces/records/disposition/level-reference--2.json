@@ -1,0 +1,35 @@
+{
+  "evidence": "superseded",
+  "finding": "ambiguous",
+  "id": "level-reference",
+  "kind": "disposition",
+  "reason": "The earlier statement omitted the express notice condition. Retain its negative finding. The independently inspected second revision binds the context and both disclosure requirements.",
+  "recorded": "2026-12-29T06:14:36Z",
+  "replaces": {
+    "id": "level-reference",
+    "kind": "disposition",
+    "revision": 1
+  },
+  "research": {
+    "id": "level-reference-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "level-reference-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 2,
+  "successor": {
+    "id": "level-reference",
+    "kind": "claim",
+    "revision": 2
+  },
+  "target": {
+    "id": "level-reference",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

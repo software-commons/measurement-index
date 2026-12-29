@@ -59,3 +59,17 @@ Merged returned order, with temporary delivery parameters removed.
 
 No correction displacing the four specific single-level attributions
 was found in this frame. Preserve the open reporting issue separately.
+
+## Reporting correction on 2026-12-29
+
+At 06:12:10 UTC a new research execution reopened the chapter, checked
+the update date and read the general reporting paragraph together with
+Note 2. The [replacement](../../sces/records/claim/level-reference--2.json)
+requires the same reference in the same context, a clear initial value
+and explicit notice that later repetitions will be omitted. A private
+intention is insufficient. Independent inspection also challenged a
+changed reference, notice without a value and a change of context.
+None qualifies. The [first disposition](../../sces/records/disposition/level-reference--1.json)
+remains in the record. The replacement resolves only the reporting
+attribution. It neither corrects the source's power difference nor
+changes the requirement for explicit computational references.

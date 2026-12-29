@@ -157,3 +157,21 @@ dispositions even where individual investigations use their findings.
 
 [Logarithmic level discovery](discovery/levels.md) records the single-level
 definitions, a conflicting adjacent expression and the reporting limitation.
+
+### Replaced claims in an investigation
+
+The investigation basis includes all direct assignments, including
+the claim bytes, previous dispositions, contrary assessments and traces
+for superseded revisions. When present, each supersession records the
+exact old claim, its current disposition, its reason and its successor.
+Review the mapping and every use before accepting a new fingerprint.
+Only a directly assigned, independently reviewed and supported successor
+of the same identity at a higher revision can supply current support.
+The pinned registry must separately clear eligibility and edition checks.
+Chained replacements, unassigned successors, unresolved disputes and
+unreviewed changes require adjudication before closure. Never discard
+a failed claim from the assignment table to clear this check.
+
+The [reporting correction](discovery/levels.md) illustrates the rule.
+A superseded revision stays visible and confers no authority. Questions
+03 and 05 still require decisions about transformations and uses.
