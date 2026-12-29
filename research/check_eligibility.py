@@ -9,6 +9,9 @@ import re
 import sys
 
 EDITION_LIMIT = "2026-12-28T23:36:41Z"
+# Exact inspected revisions. Later evidence requires its own decision.
+DISCOVERY_ONLY = frozenset(("claim", key, 1) for key in (
+    "metrology-single", "operational-calibration", "inference-perturb", "composite-importance"))
 VALIDATOR = "d9cc54c045722a9449f9dcdecfa0c1a73f15e7cf14a27e8b79b56cce6157822f"
 BUNDLE = "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce"
 
@@ -74,12 +77,18 @@ def edition_report(registry, keys):
                 stamp = record["published"]
                 sources.append(dict(source=node, published=stamp, status=date_state(stamp)))
             pending.extend(registry.graph.get(node, ()))
-        rows.append(dict(claim=claim, sources=sorted(sources, key=lambda x: x["source"]),
+        rows.append(dict(claim=claim, discovery_only=sorted(seen & DISCOVERY_ONLY),
+                         sources=sorted(sources, key=lambda x: x["source"]),
                          pending=not sources or any(x["status"] != "within" for x in sources)))
     return rows
 
 
 def require_editions(report, claims):
+    claims = set(claims)
+    restricted = sorted(key for row in report if row["claim"] in claims
+                        for key in row.get("discovery_only", ()))
+    if restricted or claims & DISCOVERY_ONLY:
+        raise ValueError(f"discovery-only premise {sorted(set(restricted) | (claims & DISCOVERY_ONLY))}")
     cleared = {row["claim"] for row in report if not row["pending"]}
     blocked = sorted(set(claims) - cleared)
     if blocked:
@@ -111,9 +120,14 @@ if __name__ == "__main__":
     keys, report = assess(Path(__file__).resolve().parents[1], Path(sys.argv[1]))
     for row in report:
         _, name, revision = row["claim"]
+        if row["discovery_only"]:
+            print(f"{name} r{revision} - discovery only {row['discovery_only']}")
+            continue
         issues = [f"{x['source'][1]} r{x['source'][2]} {x['status']}"
                   for x in row["sources"] if x["status"] != "within"]
         label = ", ".join(issues) or ("missing source" if row["pending"] else "within date frame")
         print(f"{name} r{revision} - {label}")
     pending = sum(row["pending"] for row in report)
-    print(f"{len(keys)} SCES eligible, {pending} pending edition review. No release decision.")
+    restricted = sum(bool(row["discovery_only"]) for row in report)
+    print(f"{len(keys)} SCES eligible, {restricted} discovery only, "
+          f"{pending} pending edition review. No release decision.")

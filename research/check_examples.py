@@ -33,6 +33,8 @@ from research.pareto_example import example as pareto_example
 from research.conformity_example import example as conformity_example
 from research.product_example import example as product_example
 from research.replication_example import example as replication_example
+from research.ratings_example import example as ratings_example
+from measurement.paired_ratings import summarize as summarize_ratings
 from research.sampling_example import method as sampling_method
 from research.outcome_example import example as outcome_example
 from research.specialist_example import example as specialist_example
@@ -127,6 +129,13 @@ def check(root):
     validate("conformity", conformity_example())
     validate("product", product_example()[0])
     validate("replication", replication_example())
+    ratings, rubric = ratings_example()
+    validate("rubric", rubric)
+    validate("paired-ratings", ratings)
+    encoded = encode(ratings)
+    summary = summarize_ratings(encoded, digest(encoded), encode(rubric))
+    if summary["agreement"]["equal"] or summary["ordering"]["concordant"] != 1:
+        raise ValueError("unexpected rater statistics")
     validate("expression", sampling_method())
     validate("specialist", specialist_example())
     cost, ledger, cost_units, frame = outcome_example()

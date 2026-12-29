@@ -52,6 +52,13 @@ The command rejects a selection containing a pending or ineligible claim. A reco
 
 ## Search log
 
+The [MI-1 authority correction](discovery/abstract-scope.md) restricts
+four independently inspected revisions to discovery. The [independent
+reassessment](decisions/abstract-scope-review.md) covers revised premises
+and indirect dependencies in 01, 02, 04, 08, 10, 11 and V. Preserve the
+original reviews as records of their respective commits. The edition
+check also excludes transitive reliance on discovery-only revisions.
+
 The coverage view locates exact query mentions in these logs by file digest and line number. It does not infer that a search ran, that the review window was exhausted or that the leads have been resolved. Inspect the log and the linked evidence before any closure decision.
 
 - [Vocabulary and target identity](discovery/vocabulary.md)
@@ -229,7 +236,7 @@ reference release or time-series model.
 [inference decision](decisions/08.md) follows the [discovery review](discovery/inference-scope.md)
 and [survey pass](discovery/survey.md). The [independent challenge](decisions/08-review.md)
 identified a superseded HTML premise. The [addendum](decisions/08-addendum.md)
-confirms selection of the dated PDF revision. Thirty active links inform
+confirms selection of the dated PDF revision. Twenty-nine active links inform
 the [plan check](../docs/inference.md). The reader cannot authorize a
 statistical procedure or compute a result.
 
@@ -242,8 +249,14 @@ Approval of any particular model or interval requires separate evidence.
 
 **10 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [calibration decision](decisions/10.md) and [discovery follow-up](discovery/calibration.md)
-use 13 active links. The [independent assessment](decisions/10-review.md)
+use 12 active links. The [independent assessment](decisions/10-review.md)
 records the original timing error and successful retest. A subsequent
 test also preserves the reviewer's unrelated fitness control. The
 [reader](../docs/calibration.md) cannot certify an instrument or infer
 experimental effects.
+
+**12 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[decision](decisions/12.md) and [search reconciliation](discovery/reliability.md)
+use eight premises. The [review](decisions/12-review.md) and [retest](decisions/12-addendum.md)
+exclude an ISO abstract from support. The [rating summaries](../docs/paired-ratings.md)
+are conditional on the submitted roster.

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Paired ratings on one rubric (development)",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "measurement/paired-ratings/1"
+    },
+    "rubric": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "roster": {
+      "$ref": "judgment.schema.json#/$defs/pin"
+    },
+    "design": {
+      "$ref": "judgment.schema.json#/$defs/pin"
+    },
+    "uncertainty": {
+      "$ref": "judgment.schema.json#/$defs/pin"
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": {
+        "$ref": "judgment.schema.json#/$defs/side"
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "rubric",
+    "roster",
+    "design",
+    "uncertainty",
+    "rows"
+  ],
+  "additionalProperties": false
+}
