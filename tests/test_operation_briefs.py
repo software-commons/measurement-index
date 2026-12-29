@@ -66,6 +66,33 @@ class Briefs(unittest.TestCase):
                 self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
 
+    def test_static_class_agreement_preserves_path_discrepancies(self):
+        from research.operation_briefs import static_review
+        scalar = self.receipt["scalar"]
+        reviews = static_review(scalar)
+        self.assertEqual(len(reviews), 30)
+        for row in scalar["controls"]:
+            key = row["id"]
+            if key not in reviews:
+                continue
+            review = reviews[key]
+            self.assertEqual(row["actual"]["error"], review["predicted_class"])
+            self.assertNotEqual(review["predicted_path"], review["observed_path"])
+            self.assertIsNone(review["release_decision"])
+            branch = "malformed" if key.startswith("arity/") else "unsupported"
+            brief = self.receipt["briefs"]["op/" + row["operation"]]
+            control, = brief["branches"][branch]["controls"]
+            self.assertEqual(control["origin"], "developer")
+            self.assertEqual(control["independent_replay"], review)
+        changed = deepcopy(scalar)
+        edited = next(r for r in changed["controls"] if r["id"] == "type/add")
+        edited["actual"]["message"] = "/result/args/0/type: type future"
+        with self.assertRaisesRegex(ValueError, "changed static scalar replay"):
+            static_review(changed)
+        changed["controls"].remove(edited)
+        with self.assertRaisesRegex(ValueError, "missing static scalar replay"):
+            static_review(changed)
+
     def test_adverse_controls(self):
         cases = self.receipt["adverse"]["controls"]
         self.assertEqual(len(cases), 25)
@@ -811,6 +838,6 @@ class Briefs(unittest.TestCase):
             r = report()
             self.assertEqual(r["failed"], ["add-mixed"])
             self.assertEqual(r["briefs"]["op/add"]["branches"]["supported"]["sample"], "failed")
-            scalar["controls"].pop()
+            scalar["controls"].pop(1)
             with self.assertRaisesRegex(ValueError, "unreconciled"):
                 report()

@@ -22,8 +22,16 @@ diagnostics as well as the prospective refusal classes.
 
 Every branch now has at least one development sample. Inspect the
 boundary and origin of each case before relying on that count. In
-particular, the developer-supplied malformed and unsupported scalar
-controls still require independent verification for qualification.
+particular, the 30 developer-supplied scalar checks retain that origin.
+Their [independent replay](scalar-static-review.md) agreed with each
+error class. The [observed row pins](scalar-static-pins.psv) bind the
+actual diagnostics. All 30 path predictions differed. The reader
+identifies the operator for an arity error and the affected literal
+for an unsupported type. The reviewer predicted the argument array
+and the type field respectively. Neither profile promises those exact
+field paths. Retain both observations under independent_replay and
+reassess any stronger path requirement before approving an edition.
+The matched flag compares the original developer expectations.
 
 Read mixed_grants.controls by operator with the [paired cases](mixed-grant-oracle.psv)
 and [predictions](mixed-grant-oracle.md). The sample, linear and specialist
