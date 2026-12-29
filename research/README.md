@@ -1,5 +1,8 @@
 # Measurement research
 
+Trace [scientific dependencies](impact.md) from each reference or
+operation to its research decisions and outstanding prerequisites.
+
 The [common operation dossiers](common-dossiers.md) trace proposed
 consequences through the evidence registry and retained replay. The
 [independent review](common-dossier-review.md) checked the source blob,
