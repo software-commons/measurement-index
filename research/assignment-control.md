@@ -1,0 +1,11 @@
+# Independent assignment control review
+
+Codex GPT-6 /root/assignment_control, UTC 2026-12-29T09:40:32Z. Reviewed software-commons/measurement-index commit 035e73e72431feccc8fd788830a41663555f74d7 against main. Pass for bounded reconciliation. No material unreviewed discovery or challenge credit identified.
+
+I read AGENTS.md, governance, the pinned SCES standard and research protocol and reused the independent scientific reviews. The reviewed challenge matrix at f8905743398b85ef51338703c878049c6a3cccd9 and search matrix and referral at d3f39ff820ada5347084778b8a6161ea8fc77dc1 remain unchanged. All three SHA-256 values match their review texts. The search assessment matches the independent copy byte for byte. The challenge assessment matches after CRLF to LF normalization. The pins include the committed review files. No underlying subject evidence changed between the reviewed candidates and this commit.
+
+Using ../mi-env/Scripts/python.exe -B, three tests in tests.test_assignments passed. I ran reconciled against ../sces at ab26f278422772f2d9e5d4dd016407d14372a710 and compared with coverage after accounting for the 37 subject decisions. Exactly 13 challenge and 34 search rows changed. All 500 remaining obligations stayed open, including 21, search/process and search/governance and every operation, branch and reference. Five restricted links remain discovery only. Other direct links require matching parent identity, bytes and disposition. The integrated path verifies parent evidence before assignment reconciliation. The helper alone assumes a verified input ledger.
+
+In separate in-memory trials I appended a byte to each of 40 distinct table, review, referral and follow-up inputs at digest read time and removed each of the 37 required parents in turn. Every trial raised and left the ledger unchanged. An absent key can raise KeyError. The focused tests also exercise changed query location evidence, open parents, altered basis, retired links, missing inventory and duplicates. Both groups must pass before applying updates.
+
+This control assessment grants no fresh source verification, search exhaustion, campaign result, operation qualification or publication approval. Reassess affected rows before changing pins. No full suite or campaign run.
