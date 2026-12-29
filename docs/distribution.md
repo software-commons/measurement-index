@@ -10,6 +10,9 @@ exceptions and retained third-party terms.
 
 ## Archive boundaries
 
+The [disconnected rebuild record](../research/disconnected.md) binds
+the inspection archives and both offline reader runs to exact inputs.
+
 | Object | ZIP members | Contents |
 |---|---:|---|
 | Third inspection package | 118 | Common document, profile and 116 records |
