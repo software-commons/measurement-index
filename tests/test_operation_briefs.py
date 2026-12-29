@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (385, 355, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (409, 379, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 156)
+        self.assertEqual(len(r["ungraded"]), 138)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 54)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 57)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -31,6 +31,52 @@ class Briefs(unittest.TestCase):
         self.assertEqual(r["briefs"]["op/add"]["branches"]["malformed"]["controls"][0]["origin"],
                          "developer")
         self.assertEqual(r["briefs"]["op/get"]["independent_answers"], 7)
+
+    def test_order_profiles(self):
+        from research import order_controls as oc
+        from research.series import BRANCHES
+        controls = self.receipt["order"]["controls"]
+        self.assertEqual(len(controls), 24)
+        for f, op in oc.OPS.items():
+            brief = self.receipt["briefs"]["op/" + op]
+            self.assertEqual(brief["independent_answers"], 8)
+            for i, branch in enumerate(BRANCHES, 1):
+                key = f + str(i)
+                label = "order-" + key
+                cases = brief["conflicts"] if i == 8 else brief["branches"][branch]["controls"]
+                self.assertIn(label, [c["id"] for c in cases])
+                row = controls[label]
+                actual = deepcopy(row["actual"])
+                if i == 7:
+                    self.assertEqual(row["request"], oc.request(f + "1"))
+                    actual["after"]["value"] = False
+                elif i in (5, 6):
+                    actual["detail"] = "unrelated"
+                elif f == "R":
+                    actual["value"] = int(actual.get("value", False))
+                elif f == "G":
+                    actual["guards"]["c"]["t"] = 0
+                else:
+                    actual["frontier"] = ["b"]
+                self.assertFalse(oc.matches(key, row["request"], actual), key)
+        with patch.object(oc, "ORACLE", "0"*64):
+            with self.assertRaisesRegex(ValueError, "changed order"):
+                oc.report()
+
+    def test_conflicting_host_premise_prevents_ordering(self):
+        from research import order_controls as oc
+        from commons_engine import encode
+        for f, premise in (("R", "endpoint-support"), ("G", "guards")):
+            case = oc.request(f + "1")
+            reader = oc.reader(f)
+            host = oc.decisions(f, case)
+            key = oc.fingerprint(case)
+            host[reader.binding(key, premise)] = "conflicting"
+            actual = reader.assess(encode(case), key, decisions=host)
+            expected = oc.envelope(f, case)
+            expected["review"][premise] = "conflicting"
+            expected["outcome"] = "insufficient-evidence"
+            self.assertEqual(encode(actual), encode(expected))
 
     def test_history_profiles(self):
         from research import history_controls as hc

@@ -10,6 +10,22 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read order.controls with the [independent cases](order-oracle.psv) and
+[derivations](order-oracle.md). R3 returns a valid false result. R8 and G8
+test mixed truth with supported bounds. Separate host conflict regressions
+withhold the Boolean or screening before arithmetic. Those two additional
+checks and the interval preference enumeration are outside the case counts.
+G3 keeps a known guard violation alongside a missing objective. G4 and G8
+return a frontier over the two complete alternatives only, with insufficient
+evidence for the entire roster. P2 reverses one preference without changing
+the measure's direction. P3 permits equality and cannot establish dominance.
+
+The synthetic host supplies premises for the exact original request outside
+the measurement data. Each seventh case binds these premises to a named
+historical operation. Substituting an endpoint flag or preference under
+the old grant must prevent admission and release. The controls make no
+claims about real evidence, preferences, eligibility or current approval.
+
 Read history.controls against the [independent history expectations](history-oracle.psv)
 and [scope notes](history-oracle.md). S2 keeps work on a parallel branch
 that finished before the baseline and entered through the join. S4 checks
