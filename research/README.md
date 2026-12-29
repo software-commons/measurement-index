@@ -470,3 +470,23 @@ the candidate rules from the synthetic controls and retain adverse
 predictions, independent replay and disagreements.
 The [sample decisions](sample-assessment.md) record the scientific
 limits of all 80 controls and link the separate five-family replay.
+The [scalar assessment](scalar-science.md) retains the independent
+mathematical review, control-specific decisions and all 30 diagnostic
+location disagreements.
+
+For the scalar decision record use the [scalar dossier](scalar-dossiers.md),
+[combined register](operation-reconciliation.md) and [projection](projection-review.md).
+Run the command below with byte-preserving stdout. Expected SHA-256
+is `d507a03574eebfd7ef50b2f93bd269e9aa34135dc72b693cce7130eee2a82f42`.
+
+```powershell
+python -B -m research.scalar_assessment ../proposal-baseline/scalar.json ../operation-reconciliation.json ../projection-review.json > ../scalar-assessment.json
+```
+
+The [decision table](scalar-science.psv) addresses scientific roles.
+Each decision resolves to the exact receipt in the scalar packet.
+Read diagnostics against the [location convention](../docs/scalar-diagnostics.md).
+The 30 developer controls retain independent class predictions only.
+Their observed locations remain distinct from suggested inspection
+locations. Replay the [additional challenges](diagnostic-review.md)
+separately from the 136 controls. Neither set authorizes an operation.

@@ -1,0 +1,137 @@
+control|decision|reason
+abs-conflict|accept|Result conflicting. Retain /inputs/x0 conflicting.  No affirmative use of unresolved evidence.
+abs-gap|accept|Result unknown. Retain /inputs/x0 unknown.  No affirmative use of unresolved evidence.
+abs-negative|accept|Result 13/17. Aligned differences and positive scaling only.
+abs-positive|accept|Result 2/9. Aligned differences and positive scaling only.
+abs-zero|accept|Result 0. Aligned differences and positive scaling only.
+add-first|accept|Result conflicting. Retain /inputs/x0 conflicting, /inputs/x1 unknown.  No affirmative use of unresolved evidence.
+add-gap|accept|Result unknown. Retain /inputs/x1 unknown.  No affirmative use of unresolved evidence.
+add-mixed|accept|Result -2/15. Aligned differences and positive scaling only.
+add-opposites|accept|Result 0. Aligned differences and positive scaling only.
+and-conflict|accept|Result conflicting. Retain /inputs/x0 conflicting, /inputs/x1 unknown. Cartesian Boolean completions determine possible values only. No affirmative use of unresolved evidence.
+and-false|accept|Result False. Cartesian Boolean completions determine possible values only.
+and-gap|accept|Result unknown. Retain /inputs/x1 unknown. Cartesian Boolean completions determine possible values only. No affirmative use of unresolved evidence.
+and-mask-left|accept|Result False. Retain /inputs/x1 conflicting. Cartesian Boolean completions determine possible values only.
+and-mask-right|accept|Result False. Retain /inputs/x0 unknown. Cartesian Boolean completions determine possible values only.
+and-true|accept|Result True. Cartesian Boolean completions determine possible values only.
+arity/abs|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/add|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/and|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/divide|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/eq|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/ge|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/gt|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/if|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/le|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/lt|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/multiply|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/not|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/or|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/power|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+arity/subtract|accept|DataError for empty arguments. Field and reported object disagree, /result/args vs /result. No mathematical role.
+challenge/abs-counterexample|accept|Result 9007199254740993. Aligned differences and positive scaling only.
+challenge/add-counterexample|accept|Result 9007199254740993. Aligned differences and positive scaling only.
+challenge/and-counterexample|accept|Result False. Retain /inputs/x1 unknown. Cartesian Boolean completions determine possible values only.
+challenge/eq-counterexample|accept|Result False. Exact order under shared strict increase.
+challenge/ge-counterexample|accept|Result False. Exact order under shared strict increase.
+challenge/gt-counterexample|accept|Result True. Exact order under shared strict increase.
+challenge/if-counterexample|accept|Result conflicting. Retain /inputs/x0 conflicting. Selection theorem requires known guard and two defined alternatives. Local guard policy governs visits. No affirmative use of unresolved evidence.
+challenge/le-counterexample|accept|Result False. Exact order under shared strict increase.
+challenge/lt-counterexample|accept|Result True. Exact order under shared strict increase.
+challenge/multiply-counterexample|accept|Result 3002399751580331. Positive factor scales compose on the defined domain.
+challenge/not-counterexample|accept|Result failed. Retain /inputs/x0 failed. Cartesian Boolean completions determine possible values only. No affirmative use of unresolved evidence.
+challenge/or-counterexample|accept|Result True. Retain /inputs/x1 conflicting. Cartesian Boolean completions determine possible values only.
+challenge/subtract-counterexample|accept|Result 1. Aligned differences and positive scaling only.
+divide-both-zero|accept|Result undefined. Retain /result undefined. Zero divisor outside quotient law.
+divide-conflict|accept|Result conflicting. Retain /inputs/x0 conflicting.  No affirmative use of unresolved evidence.
+divide-gap|accept|Result unknown. Retain /inputs/x1 unknown.  No affirmative use of unresolved evidence.
+divide-negative|accept|Result -3/4. Positive factor scales compose on the defined domain.
+divide-zero-bottom|accept|Result undefined. Retain /result undefined. Zero divisor outside quotient law.
+divide-zero-top|accept|Result 0. Positive factor scales compose on the defined domain.
+eq-boolean|accept|Result True. Common injection preserves Boolean equality.
+eq-close|accept|Result False. Exact order under shared strict increase.
+eq-conflict|accept|Result conflicting. Retain /inputs/x1 conflicting.  No affirmative use of unresolved evidence.
+eq-gap|accept|Result unknown. Retain /inputs/x0 unknown, /inputs/x1 conflicting.  No affirmative use of unresolved evidence.
+eq-opposite|accept|Result False. Common injection preserves Boolean equality.
+eq-tie|accept|Result True. Exact order under shared strict increase.
+ge-conflict|accept|Result conflicting. Retain /inputs/x0 conflicting, /inputs/x1 unknown.  No affirmative use of unresolved evidence.
+ge-gap|accept|Result unknown. Retain /inputs/x1 unknown.  No affirmative use of unresolved evidence.
+ge-sign|accept|Result False. Exact order under shared strict increase.
+ge-tie|accept|Result True. Exact order under shared strict increase.
+gt-conflict|accept|Result conflicting. Retain /inputs/x1 conflicting.  No affirmative use of unresolved evidence.
+gt-gap|accept|Result unknown. Retain /inputs/x0 unknown.  No affirmative use of unresolved evidence.
+gt-negative|accept|Result True. Exact order under shared strict increase.
+gt-tie|accept|Result False. Exact order under shared strict increase.
+if-conflict|accept|Result conflicting. Retain /inputs/x0 conflicting. Selection theorem requires known guard and two defined alternatives. Local guard policy governs visits. No affirmative use of unresolved evidence.
+if-false|accept|Result False. Selection theorem requires known guard and two defined alternatives. Local guard policy governs visits.
+if-gap|accept|Result unknown. Retain /inputs/x0 unknown. Selection theorem requires known guard and two defined alternatives. Local guard policy governs visits. No affirmative use of unresolved evidence.
+if-selected-conflict|accept|Result conflicting. Retain /inputs/x2 conflicting. Selection theorem requires known guard and two defined alternatives. Local guard policy governs visits. No affirmative use of unresolved evidence.
+if-selected-gap|accept|Result unknown. Retain /inputs/x1 unknown. Selection theorem requires known guard and two defined alternatives. Local guard policy governs visits. No affirmative use of unresolved evidence.
+if-true|accept|Result -5/8. Selection theorem requires known guard and two defined alternatives. Local guard policy governs visits.
+le-conflict|accept|Result conflicting. Retain /inputs/x1 conflicting.  No affirmative use of unresolved evidence.
+le-gap|accept|Result unknown. Retain /inputs/x0 unknown.  No affirmative use of unresolved evidence.
+le-reverse|accept|Result False. Exact order under shared strict increase.
+le-tie|accept|Result True. Exact order under shared strict increase.
+lt-conflict|accept|Result conflicting. Retain /inputs/x0 conflicting.  No affirmative use of unresolved evidence.
+lt-gap|accept|Result unknown. Retain /inputs/x1 unknown.  No affirmative use of unresolved evidence.
+lt-negative|accept|Result True. Exact order under shared strict increase.
+lt-tie|accept|Result False. Exact order under shared strict increase.
+multiply-conflict|accept|Result conflicting. Retain /inputs/x1 conflicting.  No affirmative use of unresolved evidence.
+multiply-gap|accept|Result unknown. Retain /inputs/x0 unknown.  No affirmative use of unresolved evidence.
+multiply-reduce|accept|Result 10/9. Positive factor scales compose on the defined domain.
+multiply-sign|accept|Result -1/6. Positive factor scales compose on the defined domain.
+not-conflict|accept|Result conflicting. Retain /inputs/x0 conflicting. Cartesian Boolean completions determine possible values only. No affirmative use of unresolved evidence.
+not-false|accept|Result True. Cartesian Boolean completions determine possible values only.
+not-gap|accept|Result unknown. Retain /inputs/x0 unknown. Cartesian Boolean completions determine possible values only. No affirmative use of unresolved evidence.
+not-true|accept|Result False. Cartesian Boolean completions determine possible values only.
+or-conflict|accept|Result conflicting. Retain /inputs/x1 conflicting. Cartesian Boolean completions determine possible values only. No affirmative use of unresolved evidence.
+or-false|accept|Result False. Cartesian Boolean completions determine possible values only.
+or-gap|accept|Result unknown. Retain /inputs/x0 unknown, /inputs/x1 conflicting. Cartesian Boolean completions determine possible values only. No affirmative use of unresolved evidence.
+or-mask-left|accept|Result True. Retain /inputs/x1 unknown. Cartesian Boolean completions determine possible values only.
+or-mask-right|accept|Result True. Retain /inputs/x0 conflicting. Cartesian Boolean completions determine possible values only.
+or-true|accept|Result True. Cartesian Boolean completions determine possible values only.
+power-conflict|accept|Result conflicting. Retain /inputs/x0 conflicting.  No affirmative use of unresolved evidence.
+power-empty|accept|Result 1. Defined fixed integer exponent under positive rescaling.
+power-gap|accept|Result unknown. Retain /inputs/x0 unknown.  No affirmative use of unresolved evidence.
+power-inverse|accept|Result 64/729. Defined fixed integer exponent under positive rescaling.
+power-lower|accept|Result 1. Defined fixed integer exponent under positive rescaling.
+power-minus-one|accept|Result -7/4. Defined fixed integer exponent under positive rescaling.
+power-odd|accept|Result -32/243. Defined fixed integer exponent under positive rescaling.
+power-upper|accept|Result 1. Defined fixed integer exponent under positive rescaling.
+power-zero-negative|accept|Result undefined. Retain /result undefined. Local zero-base exclusion for nonpositive exponent limits the power law.
+power-zero-positive|accept|Result 0. Defined fixed integer exponent under positive rescaling.
+power-zero-zero|accept|Result undefined. Retain /result undefined. Local zero-base exclusion for nonpositive exponent limits the power law.
+scalar-grant/abs|accept|Original vs replacement 13/17 vs 0. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/add|accept|Original vs replacement -2/15 vs 0. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/and|accept|Original vs replacement True vs False. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/divide|accept|Original vs replacement -3/4 vs 0. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/eq|accept|Original vs replacement True vs False. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/ge|accept|Original vs replacement True vs False. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/gt|accept|Original vs replacement False vs True. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/if|accept|Original vs replacement -5/8 vs False. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/le|accept|Original vs replacement True vs False. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/lt|accept|Original vs replacement False vs True. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/multiply|accept|Original vs replacement 10/9 vs -1/6. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/not|accept|Original vs replacement False vs True. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/or|accept|Original vs replacement False vs True. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/power|accept|Original vs replacement -32/243 vs 64/729. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+scalar-grant/subtract|accept|Original vs replacement 1/6 vs -1/2. Historical pair only, crossed and final recheck withheld. Current receipt, approval and refresh remain prerequisites.
+subtract-conflict|accept|Result conflicting. Retain /inputs/x1 conflicting.  No affirmative use of unresolved evidence.
+subtract-gap|accept|Result unknown. Retain /inputs/x0 unknown.  No affirmative use of unresolved evidence.
+subtract-negative|accept|Result 1/6. Aligned differences and positive scaling only.
+subtract-order|accept|Result -1/2. Aligned differences and positive scaling only.
+type/abs|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/add|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/and|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/divide|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/eq|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/ge|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/gt|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/if|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/le|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/lt|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/multiply|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/not|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/or|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/power|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
+type/subtract|accept|UnsupportedOperation for future type. Field and reported payload disagree, /result/args/0/type vs /result/args/0/literal. Host requires refusal only.
