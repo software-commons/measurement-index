@@ -104,3 +104,38 @@ of measurement and tests when matching durations conceal different procedures.
 
 The [timing analysis](discovery/timing.md) distinguishes procedure
 identity, equivalent clock coordinates and unresolved physical time.
+
+## Scoped investigation review
+
+For [question 01](decisions/01.md), follow the [citation dispositions](discovery/realization.md).
+Run `python -B -m research.decision_basis ../sces` with the pinned policy
+checkout after registry validation. The command reconstructs direct links,
+dependency histories, method and receipt artifacts, scope controls, cited
+search logs, local calculations and relevant code from one clean snapshot.
+It checks the combined fingerprint and independently queries SCES eligibility
+and the discovery cutoff. The unit tests use simulated eligibility to exercise
+the refusal paths. Only the policy command checks actual eligibility.
+
+A changed input requires impact assessment. Preserve previous decisions
+with their commits and review material. Check for new contrary evidence
+even when the fingerprint matches. A new shared search assignment or
+a change to a supporting test can require renewed review. The fingerprint
+cannot detect an omitted lead, authenticate an assessor, establish an
+instrument's validity or confer publication authority.
+
+**01 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[specialist assessment](decisions/01-review.md) accepted substance and
+challenge, withholding discovery pending a missing result log. The
+[recovered frames](discovery/operational-frame.md) and
+[review addendum](decisions/01-addendum.md) resolve that condition.
+The principal confirmed the omitted IOP locator and excluded video
+identifier against the original reader frames. The reviewer relied on
+the principal's host times. Preserve both reports, including the gap.
+The accepted finding is the bounded judgment in the reviewed proposal.
+No additional scientific premise was admitted by the supplement.
+
+The initial ledger remains an immutable list of open assignments at
+baseline. Apply this disposition only to 01 after checking the decision
+basis. The shared searches remain open for their other subjects. In
+particular the acknowledgment of an affine bridge here cannot qualify
+the conversion operator or authorize substitution of actual observations.
