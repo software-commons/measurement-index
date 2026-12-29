@@ -12,6 +12,8 @@ separate owner can depend on a shared reference. Run the
 [isolated example](consumer/README.md) without installing project packages.
 
 Inspect the [seven draft reference measurements](docs/definitions.md) and their [worked examples](research/reference-cases.md). Their scientific qualification remains open.
+Use the [strict design adapter](docs/reference-design.md) to check
+conditional agreement under the current reference rules.
 
 Start with the [investigation charter](research/charter.md) and the [independent discovery questions](research/reconciliation.md). For a working synthetic demonstration see the [offline comparison probe](docs/probe.md).
 
