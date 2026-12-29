@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the normalization model and its stated scope in series-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Both differences gain the same positive slope factor and lose the offset. The denominator remains positive and cancellation preserves every ratio, hence the weighted sum. With anchors 0 and 10 a reading 2 gives 1/5. Doubling the reading without converting the anchors gives 2/5. Equal anchors cannot determine a unique quotient.",
+  "id": "series-normalization",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/series-1.md",
+    "sha256": "b2ba25e8c9660a669bff3bdc5d5432757fc9775711fd5941cfab7da3eb64e988"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "normalization",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "A common positive affine transformation within each axis, including both anchors, preserves the normalized coordinates and their fixed weighted sum.",
+  "subject": "finite-procedure",
+  "value": "normalization"
+}

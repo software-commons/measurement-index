@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the membership model and its stated scope in series-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Union and intersection preserve containment in each argument. Difference preserves it in A and reverses it in B. Substitution of the indicated extrema therefore encloses every result. Each extreme is attained by the corresponding pair of choices. If both inputs denote the same pending set, its difference from itself is empty although independent upper bounds may include all pending elements.",
+  "id": "series-membership",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/series-1.md",
+    "sha256": "b2ba25e8c9660a669bff3bdc5d5432757fc9775711fd5941cfab7da3eb64e988"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "membership",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "The tight lower and upper sets for union and intersection are the corresponding operations on lower and upper operands respectively. For A minus B they are L_A minus U_B and U_A minus L_B.",
+  "subject": "finite-procedure",
+  "value": "membership"
+}
