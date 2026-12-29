@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Per-use historical release pair (development)",
+  "$defs": {
+    "release": {
+      "type": "object",
+      "required": [
+        "owner",
+        "dataset",
+        "edition",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "owner": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "dataset": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "edition": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "assessment",
+    "left",
+    "right"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/historical-pair/1"
+    },
+    "assessment": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "left": {
+      "$ref": "#/$defs/release"
+    },
+    "right": {
+      "$ref": "#/$defs/release"
+    }
+  }
+}
