@@ -92,7 +92,16 @@
             "minLength": 1,
             "type": "string"
           },
-          "minProperties": 1,
+          "required": [
+              "supported",
+              "counterexample",
+              "missing",
+              "malformed",
+              "unsupported",
+              "unauthorized",
+              "conflict"
+            ],
+            "maxProperties": 7,
           "type": "object"
         },
         "kind": {
