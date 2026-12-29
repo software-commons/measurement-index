@@ -1,0 +1,44 @@
+id|edits|mode|expected|hits
+cold|none|regular|pass|0
+warm|none|regular|pass|37
+related|target|regular|changed investigation inputs|4
+recover|none|regular|pass|0
+add|alias|regular|duplicate-claim|-
+delete|withdraw|regular|unqualified-claim|-
+rename|move|regular|record-path|-
+edge|incoming|regular|review-coverage|-
+cycle|cycle|regular|provenance-cycle|-
+dangling|cross|regular|unresolved-reference|-
+record|claim|regular|review-revision|-
+history|history|regular|history-rewrite|-
+malformed|schema|regular|schema|-
+scope|scope|regular|changed investigation inputs|0
+denominator|denominator|regular|changed investigation inputs|0
+assignment|review|regular|changed review basis for gap|0
+inverse|link|regular|changed investigation inputs|0
+query|query|regular|missing or ambiguous query log|0
+start|none|regular|pass|0
+expired|none|expired|stale-claim|-
+fresh|none|regular|pass|0
+unrelated|unrelated|regular|pass|37
+compound|unrelated scope|regular|changed investigation inputs|28
+restart|unrelated|regular|pass|0
+reverse|none|regular|pass|37
+alternate-base|none|early|pass|0
+base-restored|none|regular|pass|0
+corrupt|none|cache|pass|0
+removed|none|missing|pass|0
+missing-edge|none|edge|pass|34
+interrupt|none|interrupt|interrupt|-
+interrupted-recovery|none|regular|pass|0
+wrong-policy|none|policy|policy|-
+wrong-reader|none|reader|reader|-
+blocked|none|disabled|disabled|-
+selection|selection|selection|selection|-
+injection-seed|none|regular|pass|0
+stale-success|target|stale|divergence|-
+disabled|none|disabled|disabled|-
+retry|none|regular|pass|0
+omission|none|omission|divergence|-
+stopped|none|disabled|disabled|-
+full-recovery|none|regular|pass|0

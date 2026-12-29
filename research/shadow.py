@@ -196,6 +196,7 @@ class Session:
                 or full["ok"] and trace["witnesses"] != expected):
             self.disabled = True
             raise Divergence({"full": full, "shadow": alternate, "trace": trace,
+                              "full_trace": full_trace, "context": context, "inputs": manifest,
                               "expected": expected})
         if full["ok"] and full.get("inputs") == {
                 k: fingerprint(v) for k, v in records.items()}:
@@ -205,7 +206,7 @@ class Session:
         return dict(context=context, inputs=manifest, changed=sorted(changed), full=full_trace,
                     snapshot_graph=self.decisions[0] if self.decisions else None,
                     exercised=bool(trace.get("batch")) and bool(trace["witnesses"]),
-                    shadow=trace, result=full, sha256=fingerprint(a))
+                    shadow=trace, result=full, alternate=alternate, sha256=fingerprint(a))
 
 
 def main():
