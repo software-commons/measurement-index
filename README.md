@@ -4,6 +4,10 @@ Measurement Index is intended to make numerical and qualitative comparisons inte
 
 ## Development status
 
+[Rebuild the offline inspection candidate](research/scoped-package.md)
+and follow its [reading rule](docs/reviewed-foundation.md). The product
+preserves reviewed evidence restrictions and has no release authority.
+
 Inspect the [seven draft reference measurements](docs/definitions.md) and their [worked examples](research/reference-cases.md). Their scientific qualification remains open.
 
 Start with the [investigation charter](research/charter.md) and the [independent discovery questions](research/reconciliation.md). For a working synthetic demonstration see the [offline comparison probe](docs/probe.md).

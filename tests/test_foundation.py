@@ -351,7 +351,25 @@ def check_resolution(test, manifest, combined, references, assessments):
 def check_bodies(test, manifest, resolution, combined, references):
     from commons_engine import DataError
     from measurement import reviewed
-    from research import reviewed_bodies
+    from research import reviewed_bodies, scoped_package, scoped_review
+    raw, receipt = scoped_package.package(manifest, resolution, combined, references)
+    test.assertEqual(receipt["archive"], scoped_review.ARCHIVE)
+    test.assertEqual(receipt["knowledge"], scoped_review.DOCUMENT)
+    test.assertFalse(receipt["published"])
+    with TemporaryDirectory() as directory:
+        path = Path(directory) / "successor.zip"
+        path.write_bytes(raw)
+        report = scoped_review.review(path)
+        test.assertEqual(digest(encode(report)),
+                         "13e80ce6801ca1a7a8d84a7eb08fd7657db860d8475d32cea4e264595153fee8")
+        test.assertEqual(len(report["runs"]), 28)
+        test.assertEqual(sum(len(cases) for cases in report["trials"].values()), 14)
+        test.assertEqual(report["summary"]["pending"], ["21"])
+        test.assertIsNone(report["approval"])
+        test.assertIsNone(report["selection"])
+        path.write_bytes(raw + b" ")
+        with test.assertRaisesRegex(ValueError, "different reviewed archive"):
+            scoped_review.inspect_archive(path)
     _, bodies, sources, _ = reviewed_bodies.prepare(manifest, resolution, combined, references)
     expected = "b7b6811521bd59124e03d8eab641ea5d514bfe56d75140b3a3808c6724820399"
     test.assertEqual(digest(sources[reviewed_bodies.SCHEMA].encode()),

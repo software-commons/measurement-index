@@ -114,7 +114,12 @@ def project(inputs):
         raise ValueError("different allocation inventory")
     records = identities.verify(inputs, registry)
     tasks, sources = build(), documents()
-    ledger = {POLICY: dict(status="policy", revision=str(REVISION), locator=RULE)}
+    bodies = {slot: body(item, tasks, inputs, sources) for slot, item in records.items()}
+    return render(records, bodies, tasks, inputs, sources, REVISION, SCHEMA, RULE, EDITION, SOURCE)
+
+
+def render(records, bodies, tasks, inputs, sources, revision, schema, rule, edition, source):
+    ledger = {POLICY: dict(status="policy", revision=str(revision), locator=rule)}
     claims = {}
     for p in inputs["claims"]:
         claim = parse(text(p, inputs["records"][p]).encode())
@@ -128,7 +133,7 @@ def project(inputs):
     common, files = [], {}
     for slot, item in sorted(records.items(), key=lambda pair: pair[1]["id"]):
         key = item["id"]
-        data = body(item, tasks, inputs, sources)
+        data = bodies[slot]
         raw = encode(data)
         files["measurement/records/" + key + ".json"] = raw
         labels = sorted(claims.values()) if slot == identities.SPEC else sorted(claims[p] for p in item["claims"])
@@ -140,31 +145,32 @@ def project(inputs):
             target = records[parent]
             links.append(dict(relation="needs", id=target["id"], **structural))
             edges.append(dict(role="needs", id=target["id"], namespace=target["kind"],
-                              kind=target["kind"], revision=REVISION, dependency=True, external=None))
-        metadata = dict(namespace=item["kind"], kind=item["kind"], revision=REVISION)
+                              kind=target["kind"], revision=revision, dependency=True, external=None))
+        metadata = dict(namespace=item["kind"], kind=item["kind"], revision=revision)
         facts = {k: dict(value=v, **structural) for k, v in dict(metadata, body_sha256=digest(raw)).items()}
         common.append(dict(id=key, label=item["label"], aliases=item["aliases"], facts=facts,
                            links=links, evidence=basis))
         mapping = {}
         for field in data:
             refs = basis if field in ("task", "finding", "definition", "branches",
-                                      "evidence", "bindings", "methods", "guides") else [POLICY]
+                                      "evidence", "bindings", "methods", "guides",
+                                      "controls", "design", "comparison_guide") else [POLICY]
             mapping[field] = {label: ledger[label]["revision"] for label in refs}
-        profile["records"][key] = dict(**metadata, schema=feature(SCHEMA, sources),
-                                       rule=feature(RULE, sources), evidence=mapping, links=edges,
+        profile["records"][key] = dict(**metadata, schema=dict(feature(schema, sources), revision=revision),
+                                       rule=dict(feature(rule, sources), revision=revision), evidence=mapping, links=edges,
                                        operations={"inspect": dict(required=[feature(FEATURE, sources)],
                                                                    optional=[], computation=[])})
     files[FILE] = encode(profile)
     rules = operations()
-    doc = dict(contract="software-commons/1.0", dataset="measurement-index", edition=EDITION,
-               source=SOURCE, requires=sorted(op["kind"] for op in rules.values()),
+    doc = dict(contract="software-commons/1.0", dataset="measurement-index", edition=edition,
+               source=source, requires=sorted(op["kind"] for op in rules.values()),
                coverage=dict(scope="MI-1 identity and prerequisite projection for offline review.",
                              limitations=["Pre-seal. All evidence uses await independent publication review.",
                                           "Read the domain attachments before interpreting a definition."],
                              exclusions={"rank": "No preference or utility model.",
                                          "compose": "No text composition rules."}),
-               schema=dict(id=PROFILE, edition=EDITION, fields=PROJECTION.copy()),
-               rules=dict(edition=EDITION, operations=rules), evidence=ledger, records=common,
+               schema=dict(id=PROFILE, edition=edition, fields=PROJECTION.copy()),
+               rules=dict(edition=edition, operations=rules), evidence=ledger, records=common,
                attachments={name: digest(raw) for name, raw in files.items()})
     Engine(doc)
     return doc, files
