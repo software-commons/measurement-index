@@ -62,6 +62,29 @@ class Matched(unittest.TestCase):
                 self.assertEqual(result["outcome"], expected)
                 self.assertFalse(result["contrasts"])
 
+    def test_decisive_evidence_for_mismatches(self):
+        d = example()
+        row = d["rows"]["first-treatment"]
+        row["controls"]["site"] = "west"
+        self.assertEqual(check(d, {})["outcome"], "insufficient-evidence")
+        for premise in ("roster", "assignment", "matching", "environment"):
+            for state in ("unresolved", "conflicting", "unsupported"):
+                result = check(d, support(d, **{premise: state}))
+                self.assertEqual(result["outcome"], "unsupported-interpretation"
+                                 if state == "unsupported" else "insufficient-evidence")
+                self.assertFalse(result["mismatch_review"][0]["decisive"])
+                self.assertFalse(result["contrasts"])
+        self.assertEqual(check(d, support(d, carryover="conflicting"))["outcome"],
+                         "invalid-comparison")
+        row["units"]["block"] = "other"
+        result = check(d, support(d, environment="unresolved"))
+        self.assertEqual(result["outcome"], "invalid-comparison")
+        self.assertEqual([r["key"] for r in result["mismatch_review"] if r["decisive"]],
+                         ["block"])
+        result = check(d, support(d, matching="conflicting"))
+        self.assertEqual(result["outcome"], "insufficient-evidence")
+        self.assertEqual(len(result["mismatch"]), 2)
+
     def test_stale_approval(self):
         for key in DESIGN:
             d = example()

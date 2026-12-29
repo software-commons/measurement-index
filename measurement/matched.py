@@ -108,7 +108,16 @@ def assess(raw, expected_digest, *, decisions):
             elif values[0] != values[1]:
                 mismatch.append([pair, "controls", key])
     states = {review[key] for key in PREMISES}
-    if mismatch or "excluded" in states:
+    # Role and control labels are local to the submitted records. A token
+    # difference is decisive only under the relevant verified mapping.
+    reasons = []
+    for pair, field, key in mismatch:
+        needs = ["roster", "assignment", "matching"]
+        if field == "controls":
+            needs.append("environment")
+        reasons.append(dict(pair=pair, field=field, key=key, requires=needs,
+                            decisive=all(review[k] == "supported" for k in needs)))
+    if any(r["decisive"] for r in reasons) or "excluded" in states:
         outcome = "invalid-comparison"
     elif "unsupported" in states:
         outcome = "unsupported-interpretation"
@@ -119,6 +128,6 @@ def assess(raw, expected_digest, *, decisions):
     valid = outcome == "valid-comparison"
     independent = valid and review["independence"] == "supported"
     return dict(request=pin, outcome=outcome, review=review, missing=missing,
-                mismatch=mismatch, rows=len(doc["rows"]), units=counts,
+                mismatch=mismatch, mismatch_review=reasons, rows=len(doc["rows"]), units=counts,
                 contrasts=ordered if valid else {},
                 independent_replications=counts["replication"] if independent else None)
