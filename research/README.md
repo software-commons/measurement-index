@@ -239,3 +239,11 @@ use 22 active links. See the [edition check](discovery/uncertainty.md)
 and [independent review](decisions/09-review.md). The [citation pass](discovery/propagation.md)
 and [addendum](decisions/09-addendum.md) resolve the attribution question.
 Approval of any particular model or interval requires separate evidence.
+
+**10 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[calibration decision](decisions/10.md) and [discovery follow-up](discovery/calibration.md)
+use 13 active links. The [independent assessment](decisions/10-review.md)
+records the original timing error and successful retest. A subsequent
+test also preserves the reviewer's unrelated fitness control. The
+[reader](../docs/calibration.md) cannot certify an instrument or infer
+experimental effects.

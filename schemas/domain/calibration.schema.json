@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calibration chain (development)",
+  "$defs": {
+    "premise": {
+      "anyOf": [
+        {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "use": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "time",
+        "value"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "time": {
+          "$ref": "rational.schema.json"
+        },
+        "value": {
+          "$ref": "#/$defs/premise"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "inputs",
+    "links",
+    "references",
+    "result",
+    "application",
+    "time_basis",
+    "inventory",
+    "dependence",
+    "uncertainty_budget",
+    "fitness",
+    "control_plan",
+    "observed_controls",
+    "confounding"
+  ],
+  "properties": {
+    "profile": {
+      "const": "measurement/calibration/1"
+    },
+    "inputs": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 256,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/use"
+      }
+    },
+    "links": {
+      "type": "object",
+      "minProperties": 0,
+      "maxProperties": 256,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start",
+          "end",
+          "parents",
+          "instrument",
+          "conditions",
+          "standard_relation",
+          "result_relation",
+          "contribution",
+          "resolution",
+          "drift",
+            "validity",
+          "correction",
+          "residual"
+        ],
+        "properties": {
+          "start": {
+            "$ref": "rational.schema.json"
+          },
+          "end": {
+            "$ref": "rational.schema.json"
+          },
+          "parents": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 256,
+            "propertyNames": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/use"
+            }
+          },
+          "instrument": {
+            "$ref": "#/$defs/premise"
+          },
+          "conditions": {
+            "$ref": "#/$defs/premise"
+          },
+          "standard_relation": {
+            "$ref": "#/$defs/premise"
+          },
+          "result_relation": {
+            "$ref": "#/$defs/premise"
+          },
+          "contribution": {
+            "$ref": "#/$defs/premise"
+          },
+          "resolution": {
+            "$ref": "#/$defs/premise"
+          },
+          "drift": {
+            "$ref": "#/$defs/premise"
+          },
+            "validity": {
+              "$ref": "#/$defs/premise"
+            },
+          "correction": {
+            "$ref": "#/$defs/premise"
+          },
+          "residual": {
+            "$ref": "#/$defs/premise"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "object",
+      "minProperties": 0,
+      "maxProperties": 256,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/premise"
+      }
+    },
+    "result": {
+      "$ref": "#/$defs/premise"
+    },
+    "application": {
+      "$ref": "#/$defs/premise"
+    },
+    "time_basis": {
+      "$ref": "#/$defs/premise"
+    },
+    "inventory": {
+      "$ref": "#/$defs/premise"
+    },
+    "dependence": {
+      "$ref": "#/$defs/premise"
+    },
+    "uncertainty_budget": {
+      "$ref": "#/$defs/premise"
+    },
+    "fitness": {
+      "$ref": "#/$defs/premise"
+    },
+    "control_plan": {
+      "$ref": "#/$defs/premise"
+    },
+    "observed_controls": {
+      "$ref": "#/$defs/premise"
+    },
+    "confounding": {
+      "$ref": "#/$defs/premise"
+    }
+  }
+}

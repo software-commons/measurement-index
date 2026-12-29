@@ -236,6 +236,18 @@ UNCERTAINTY = (
     "research/covariance-oracle.psv",
 )
 
+CALIBRATION = (
+    "research/decisions/10.md", "research/decisions/10-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "calibration", "metrology", "resource", "design", "handbook", "unit-citations",
+        "uncertainty", "operational", "timing", "vocabulary-comparison")),
+    "docs/calibration.md", "schemas/domain/calibration.schema.json",
+    "schemas/domain/linear-covariance.schema.json", "schemas/domain/rational.schema.json",
+    "research/calibration_example.py", "measurement/calibration.py", "measurement/exact.py",
+    "measurement/expression.py", "measurement/method.py", "measurement/proxy.py",
+    "tests/test_calibration.py",
+)
+
 DECISIONS = {
     "01": (REALIZATION, REALIZATION_PIN),
     "02": (TARGET, "1f9569745d352608d2e2b4a3554b290d2f8dafb81bc3bd303eca4d550d387c29"),
@@ -244,6 +256,7 @@ DECISIONS = {
     "07": (DESCRIPTIVE, "cede194f6579bf0d21c93cda6bdf85801bde985c2379ad576b320250f9081a63"),
     "08": (INFERENCE, "f2f9d64f5b24dea96f4a89442d7815f62b34950a02540d4c6636cf64fe8e03d7"),
     "09": (UNCERTAINTY, "eee8fa6eace16d558d1e02c963630b6db61365bf9f3c2feff1da48054ca4fbf3"),
+    "10": (CALIBRATION, "2b72eb303cb3a498493c2cefbcbf93abd81bdbf804a6cfafd6164175987f1cc1"),
     "11": (VALIDITY, "6d59576e1a2d6ebb43b3072ab72bc215d0936bfbbecb0e3ca0a3a761bc2c3e52"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
     "23": (TRANSFER, "5709e46580c58b5eea7aa7caf465ae01079e39fe706d106e89b3e302538e81e0"),
