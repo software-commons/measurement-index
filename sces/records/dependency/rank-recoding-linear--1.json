@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "hf-linear",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "rank-recoding",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "rank-recoding-linear",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

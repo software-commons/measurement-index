@@ -1,0 +1,38 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Finite real samples with repetitions retained, n at least two, exact arithmetic, interior rational probability and the stated order conventions."
+  ],
+  "corroboration_required": false,
+  "derivation": "At n = 20 the product np equals 19. Definition 1 selects zero and Definition 2 averages ranks 19 and 20 to give 10. Definition 7 uses the position 1 + 19p = 19 + 1/20, giving 1. At p = 9/10 all three give zero, so disagreement is conditional.",
+  "id": "rank-tail",
+  "kind": "claim",
+  "limitations": [
+    "No population inference, universal estimator choice or authorization for use of a specific instrument."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/finite-quantiles-1.md",
+    "sha256": "614436534d7cb978cabb16ed61c2b50f3c12daa98d5529353d52ca92d3e544d9"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "statistic",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Author correction, withdrawal, changed scan or reuse conditions",
+      "Method, endpoint, population, tie or interpretation change"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "edition": "american-statistician-50-4-1996",
+    "target": "tail"
+  },
+  "statement": "For nineteen zeros followed by 20 at p = 19/20, the inverse empirical, jump average and linear end knot quantiles are respectively 0, 10 and 1.",
+  "subject": "sample-quantile",
+  "value": "tail"
+}

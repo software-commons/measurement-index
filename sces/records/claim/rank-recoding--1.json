@@ -1,0 +1,38 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Finite real samples with repetitions retained, n at least two, exact arithmetic, interior rational probability and the stated order conventions."
+  ],
+  "corroboration_required": false,
+  "derivation": "The recoding preserves order including equality, leaving the selected rank unchanged. With (1,3) and p = 1/2 the inverse gives 1. Both averages give 2. Cubing gives (1,27) with inverse 1 and averages 14, whereas cubing 2 gives 8. Translation by one preserves both averages in this example.",
+  "id": "rank-recoding",
+  "kind": "claim",
+  "limitations": [
+    "No population inference, universal estimator choice or authorization for use of a specific instrument."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/finite-quantiles-1.md",
+    "sha256": "614436534d7cb978cabb16ed61c2b50f3c12daa98d5529353d52ca92d3e544d9"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "statistic",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Author correction, withdrawal, changed scan or reuse conditions",
+      "Method, endpoint, population, tie or interpretation change"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "edition": "american-statistician-50-4-1996",
+    "target": "recoding"
+  },
+  "statement": "Strictly increasing recoding commutes with inverse empirical selection. It can fail to commute with jump averaging and linear end knot interpolation.",
+  "subject": "sample-quantile",
+  "value": "recoding"
+}

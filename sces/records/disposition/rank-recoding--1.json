@@ -1,0 +1,25 @@
+{
+  "evidence": "insufficient",
+  "finding": "inapplicable",
+  "id": "rank-recoding",
+  "kind": "disposition",
+  "reason": "Exclude this revision. The mathematical checks passed but the claim scope omits the English language and replaces the estimator target required by its premise. Reassess under matching scope. The rank proof holds for strictly increasing maps. The independently reproduced cubic example refutes the corresponding universal claim for the two averaging rules.",
+  "recorded": "2026-12-29T05:04:51Z",
+  "research": {
+    "id": "rank-recoding-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "rank-recoding-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "rank-recoding",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

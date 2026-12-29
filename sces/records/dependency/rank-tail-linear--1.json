@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "hf-linear",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "rank-tail",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "rank-tail-linear",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

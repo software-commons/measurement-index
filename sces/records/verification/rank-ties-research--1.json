@@ -1,0 +1,83 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_02f0aa9673e742959051dfd2fb128c29",
+      "dependency": {
+        "id": "rank-ties-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T04:58:59Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-ties-inverse",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The inverse-empirical rule applies within the stated sample and probability domain. For k = ceiling(np), at most k−1 observations are strictly below the selected value, and k−1 < np. At least k are at or below it and k ≥ np. For (1,2,2) and p = 1/2, rank 2 has counts 1 and 3. With distinct values (1,2,3), the counts are 1 and 2."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-ties-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Reopened the matching author scan and inspected Printed p. 361 equation (1), p. 362 left Definition 1. These rules determine the input convention. The author corrections to frequency identities and property counts do not change the cited ranks. No equality between rank and cumulative count is assumed."
+    }
+  ],
+  "claim": {
+    "id": "rank-ties",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "454a4d234855b4af2667fa7fc5cb7901ac802f39640039e3cc99f8f3024b043d",
+  "conclusion": "supported",
+  "id": "rank-ties-research",
+  "kind": "verification",
+  "limitations": [
+    "No population inference, universal estimator choice or authorization for use of a specific instrument."
+  ],
+  "phase": "research",
+  "reasoning": "For k = ceiling(np), at most k−1 observations are strictly below the selected value, and k−1 < np. At least k are at or below it and k ≥ np. For (1,2,2) and p = 1/2, rank 2 has counts 1 and 3. With distinct values (1,2,3), the counts are 1 and 2. Algebra and exact Fraction checks agree for the stated cases.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:00:09Z",
+    "execution": "01a2c028-bf61-7d93-9759-57202818493e",
+    "harness": "Codex desktop, PowerShell, pdftoppm, visual inspection and Python Fraction",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:57:13Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/rank-research.jsonl",
+      "sha256": "5a8e85964cb8db1b4e2ee9c4669aaf4c8bceb8d7fa4bdcf12a3664792ed73a38"
+    }
+  }
+}

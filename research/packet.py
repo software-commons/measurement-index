@@ -49,6 +49,13 @@ def check_artifact(root, artifact):
     return raw
 
 
+def require_premise_scope(claim, premise):
+    """Check dimension inheritance before sending a proposed derivation to review."""
+    mismatch = sorted(k for k, v in premise["scope"].items() if claim["scope"].get(k) != v)
+    if mismatch:
+        raise ValueError("inapplicable premise " + premise["id"] + " dimensions " + ", ".join(mismatch))
+
+
 def assemble(root, packet):
     """Bind each assessment to an inspected source or a pinned premise."""
     run = packet["run"]
@@ -98,6 +105,8 @@ def assemble(root, packet):
                         or "capture" in assessment or assessment.get("premise_sha256") != pin
                         or key(premise) == key(claim) or pin in premises):
                     raise ValueError("invalid premise binding")
+                if packet["phase"] == "research" and decision["conclusion"] == "supported":
+                    require_premise_scope(claim, premise)
                 premises.add(pin)
                 assessments.append({k: v for k, v in assessment.items() if k != "premise_sha256"})
                 continue

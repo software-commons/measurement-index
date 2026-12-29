@@ -1,0 +1,131 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_cdf30517edec4a57a228c78fce311388",
+      "dependency": {
+        "id": "rank-recoding-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://robjhyndman.com/papers/sample_quantiles.pdf",
+      "retrieved_at": "2026-12-29T05:01:17Z",
+      "sha256": "c3ae245d4fff12466d3c849503d3f0ec7ffaec90c0c2adce07cd3c163ffcb6b6",
+      "source": {
+        "id": "hf-1996",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-recoding-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The author-hosted scan matches the registered digest, byline and November 1996 issue. Equation (1) and Definitions 1 and 2 on p. 362 and Definition 7 on p. 363 supply the interior order rules. The errata restrict frequency equalities to distinct data and leave these rules intact. This context shares the premise origin. A strictly increasing map preserves all comparisons and multiplicities, so it takes the first crossing to the transformed observation. Arithmetic midpoints need not transform this way."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-recoding-inverse",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The supported and independently reviewed revision matches the printed rule for this edition, sample size and interior probability. Definition 1 sets the upper weight to zero at integral np and one otherwise, selecting the first cumulative crossing. A strictly increasing map preserves all comparisons and multiplicities, so it takes the first crossing to the transformed observation. Arithmetic midpoints need not transform this way."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-recoding-jump",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The supported and independently reviewed revision matches the printed rule for this edition, sample size and interior probability. Definition 2 changes that zero to one half, which averages adjacent ranks exactly at an integral np. A strictly increasing map preserves all comparisons and multiplicities, so it takes the first crossing to the transformed observation. Arithmetic midpoints need not transform this way."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "rank-recoding-linear",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The supported and independently reviewed revision matches the printed rule for this edition, sample size and interior probability. Definition 7 places ranks at (k-1)/(n-1). The interpolation in section 3 yields the weighted value between neighboring knots. A strictly increasing map preserves all comparisons and multiplicities, so it takes the first crossing to the transformed observation. Arithmetic midpoints need not transform this way."
+    }
+  ],
+  "challenge": {
+    "method": "Cubed (1,3) and compared translation by one at p = 1/2. Also checked cubing on the finite grid including negative observations and ties.",
+    "results": "Both averaging rules change from 2 to 14 under cubing, whereas the cube of 2 is 8. Translation gives 3 as expected. Inverse selection gives 1 before and after cubing and 2 after translation. All 1,138 inverse checks passed.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "rank-recoding",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "cb6121ae17455c12943fa479ad260460210e413e529a99852b7690cc880cad97",
+  "conclusion": "supported",
+  "id": "rank-recoding-review",
+  "kind": "verification",
+  "limitations": [
+    "Exact finite samples with repetitions retained and rational interior probabilities only. No population inference, software rounding claims or estimator recommendation.",
+    "One primary origin shared by context and premises. The scan was inspected privately."
+  ],
+  "phase": "independent-review",
+  "reasoning": "A strictly increasing map preserves all comparisons and multiplicities, so it takes the first crossing to the transformed observation. Arithmetic midpoints need not transform this way.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/rank-1.md",
+      "sha256": "d55dc75e5884b468125c66dfa033842422db1b8c6ab4fad4445a3983de9adeaa"
+    },
+    "reason": "Both averaging rules change from 2 to 14 under cubing, whereas the cube of 2 is 8. Translation gives 3 as expected. Inverse selection gives 1 before and after cubing and 2 after translation. All 1,138 inverse checks passed.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:02:56Z",
+    "execution": "01a2c02b-aa66-7771-8374-4d2583115639",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:00:16Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/rank-independent.jsonl",
+      "sha256": "dc59ada0dce87a23a9f7527c82f1ebdd637cee97052d40c312fe1b79f071079d"
+    }
+  }
+}

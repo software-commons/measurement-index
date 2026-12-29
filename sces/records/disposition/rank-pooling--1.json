@@ -1,0 +1,25 @@
+{
+  "evidence": "insufficient",
+  "finding": "inapplicable",
+  "id": "rank-pooling",
+  "kind": "disposition",
+  "reason": "Exclude this revision. The mathematical checks passed but the claim scope omits the English language and replaces the estimator target required by its premise. Reassess under matching scope. The two constructions have identical group summaries and different pooled ranks. Independent enumeration of sorted binary triples corroborates both possibilities.",
+  "recorded": "2026-12-29T05:04:51Z",
+  "research": {
+    "id": "rank-pooling-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "rank-pooling-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "rank-pooling",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

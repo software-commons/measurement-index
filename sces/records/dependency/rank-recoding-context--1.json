@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "hf-1996",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "Printed p. 361 equation (1), p. 362 left Definition 1 and 2, p. 363 right Definition 7",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "rank-recoding",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "rank-recoding-context",
+  "kind": "dependency",
+  "relation": "context",
+  "revision": 1
+}
