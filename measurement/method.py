@@ -29,6 +29,15 @@ def check_ref(ref, path):
             path, "expected record digest")
 
 
+def consistent_pins(refs):
+    """Check already parsed, fully qualified references within a request."""
+    pins = {}
+    for ref in refs:
+        key = ref["id"], ref["revision"]
+        require(pins.setdefault(key, ref["sha256"]) == ref["sha256"], "/pins",
+                "conflicting identity digest")
+
+
 def quantity_types(table, system):
     require(type(table) is dict, "/types", "expected quantity type map")
     if len(table) > 4096:
