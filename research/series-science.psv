@@ -1,0 +1,225 @@
+control|decision|reason
+access-C1|accept|Historical A describes get only
+access-C2|accept|Unapproved B still has an inspectable interface
+access-C3|accept|Catalog lookup grants no arithmetic
+access-C4|accept|Missing profile stops opening
+access-C5|accept|Duplicate key prevents description
+access-C6|accept|Unknown required kind blocks opening
+access-C7|accept|Raw B receipt fails A pin first
+access-C8|accept|X cannot satisfy digest A
+access-D1|accept|Exact edition retains A historical only
+access-D2|accept|Both grants yield historical set independent of preference
+access-D3|accept|B cannot substitute for A
+access-D4|accept|No approval leaves eligibility empty
+access-D5|accept|Duplicate edition key blocks package
+access-D6|accept|Grant cannot supply future capability
+access-D7|accept|B grant under A digest fails identity
+access-D8|accept|Both input orders reject ambiguous A
+access-O1|accept|Archive inspection under A historical only
+access-O2|accept|B bytes do not prove qualification
+access-O3|accept|Host withholds qualified use of B
+access-O4|accept|Missing declared body prevents file return
+access-O5|accept|Raw body mutation defeats attachment digest
+access-O6|accept|Byte access survives while domain meaning remains unsupported
+access-O7|accept|B grant cannot authorize A
+access-O8|accept|Digest mismatch precludes X even without approval
+binding-A1|accept|Agreement only on three declared labels
+binding-A2|accept|Changing both loads preserves local equality only
+binding-A3|accept|Relationship exclusion leaves direct observation intact
+binding-A4|accept|Missing load remains distinct from method mismatch
+binding-A5|accept|Shared omission violates request shape
+binding-A6|accept|Unknown meaning coexists with denominator mismatch
+binding-A7|accept|Burst request falls outside steady grant
+binding-A8|accept|Successes and attempts differ under declared rule
+binding-C1|accept|Exact 2 equals 2 without traceability inference
+binding-C2|accept|1500 divided by 1000 is below 2
+binding-C3|accept|2001 divided by 1000 exceeds 2
+binding-C4|accept|Load gap preempts conversion
+binding-C5|accept|Omitted denominator fails before conversion
+binding-C6|accept|Unknown method blocks conversion
+binding-C7|accept|Conversion request differs from approved direct request
+binding-C8|accept|CPU and wall disagree before conversion
+binding-M1|accept|Half weights yield one half on normalized axes
+binding-M2|accept|One third and two thirds yield three fifths
+binding-M3|accept|Level sum introduces a second offset and fails signature
+binding-M4|accept|Missing result rule blocks evaluation
+binding-M5|accept|Unused rule violates exact binding
+binding-M6|accept|Unknown profile yields no calculation
+binding-M7|accept|Changing weights changes the approved input
+binding-M8|accept|Conflicting x-diff digests invalidate binding
+bounds-B1|accept|Reciprocal power gives 32/243. Dispatch plus reciprocal plus two squares and two products cost six calls locally.
+bounds-B2|accept|Each magnitude is 3/2. Only the local budget licenses the last of 2^20 calls.
+bounds-B3|accept|Attempt 1048577 exceeds the shared budget. Magnitude remains mathematically defined.
+bounds-B4|accept|One charged call preserves the unobserved input.
+bounds-B5|accept|Empty abs fails arity before charging.
+bounds-B6|accept|Square root is absent from the profile. No conclusion about the existence of roots follows.
+bounds-B7|accept|Base 3/2 to 5/2 changes scope before the replacement calculation.
+bounds-B8|accept|One charged call preserves conflict.
+bounds-P1|accept|Magnitude of negative M is M. Use the difference model only for the numeric identity. The bit ceiling is local.
+bounds-P2|accept|Denominator 2H is 2^4095 and fits. Multiplication gives 1/(2H).
+bounds-P3|accept|5H overflows before cancellation even though the true difference is zero.
+bounds-P4|accept|The missing factor prevents a product after dispatch.
+bounds-P5|accept|One half lies outside integer exponents. Compile rejection carries no general real-power claim.
+bounds-P6|accept|Denominator 4H equals the excluded threshold. The rational product still exists.
+bounds-P7|accept|Replacing one half by one third changes scope.
+bounds-P8|accept|Conflict prevents a numeric product after dispatch.
+diff-R1|accept|Same closure yields empty change set only
+diff-R2|accept|Projection changed and dependent flagged without compatibility claim
+diff-R3|accept|Evidence locator changes record identity despite stable body
+diff-R4|accept|Missing foundation defeats closure
+diff-R5|accept|False body digest defeats projection
+diff-R6|accept|Unknown product edition gives no decision
+diff-R7|accept|Wrong owner fails mandate before comparison
+diff-R8|accept|Same edition cannot identify both contents
+history-D1|accept|Aligned endpoint difference is minus five
+history-D2|accept|Equal endpoints yield zero without proving continuity
+history-D3|accept|Continuity failure blocks delta independently of timing analogy
+history-D4|accept|Missing baseline precludes subtraction
+history-D5|accept|No baseline projection fails shape
+history-D6|accept|Unknown endpoint profile blocks calculation
+history-D7|accept|New end reading outside grant
+history-D8|accept|Same projection identity has conflicting digests
+history-I1|accept|Six occupied and eight worker seconds on aligned supports
+history-I2|accept|One worker covers seven within span nine
+history-I3|accept|Exact duplicate leaves union and worker totals unchanged
+history-I4|accept|Four known seconds do not determine total
+history-I5|accept|Missing endpoint invalidates interval
+history-I6|accept|Unsupported clock profile gives no result
+history-I7|accept|Scope change defeats replay grant
+history-I8|accept|Same event identity has incompatible ends
+history-S1|accept|Removing r leaves a b c without proving influence
+history-S2|accept|Removing a and r leaves b c only
+history-S3|accept|Sibling b is not an ancestor of a
+history-S4|accept|Unavailable history stops host before tracing
+history-S5|accept|Join requires reconciliation under local profile
+history-S6|accept|Unknown history profile blocks tracing
+history-S7|accept|Changing baseline changes grant scope
+history-S8|accept|One charge cannot pay two transitions under local rule
+mapping-L1|accept|Exact Red identifies low with no magnitude
+mapping-L2|accept|Distinct red identifies high
+mapping-L3|accept|Uppercase RED is outside finite domain
+mapping-L4|accept|No map bytes means no lookup
+mapping-L5|accept|Duplicate source violates label uniqueness
+mapping-L6|accept|Unknown scale profile blocks lookup
+mapping-L7|accept|Case change changes authorized key
+mapping-L8|accept|Two labels collapsing to low violate injectivity
+mapping-O1|accept|z a m preserves declared order
+mapping-O2|accept|first middle last preserves declared order
+mapping-O3|accept|Reverse mapping violates order
+mapping-O4|accept|Unobserved judgment stays unobserved
+mapping-O5|accept|Missing 1 leaves map incomplete
+mapping-O6|accept|Unknown profile blocks ordinal assessment
+mapping-O7|accept|Equivalent ordering does not transfer grant to C
+mapping-O8|accept|Disagreement survives valid mapping
+membership-D1|accept|Resolved a on four identities gives 1/4. Count opportunities once.
+membership-D2|accept|Resolved empty on four identities.
+membership-D3|accept|The denominator omits a from the numerator. Cardinality cannot establish containment.
+membership-D4|accept|Enumerating all completions gives a pending bc. Withhold a point share.
+membership-D5|accept|Missing rule invalidates the declaration.
+membership-D6|accept|Version 99 is unsupported. No set result follows.
+membership-D7|accept|Frame F becomes G. Identical counts would still lack the original scope.
+membership-D8|accept|Concurrent included and pending labels for a violate the three-way partition. Reject before forming bounds.
+membership-I1|accept|Resolved b on four identities gives 1/4. Count opportunities once.
+membership-I2|narrow|Apply finite-share to the resolved result and universe only. Pending operand choices all yield empty on four identities.
+membership-I3|accept|The denominator omits b from the numerator. Cardinality cannot establish containment.
+membership-I4|accept|Enumerating all completions gives a pending b. Withhold a point share.
+membership-I5|accept|Missing rule invalidates the declaration.
+membership-I6|accept|Version 99 is unsupported. No set result follows.
+membership-I7|accept|Frame F becomes G. Identical counts would still lack the original scope.
+membership-I8|accept|Concurrent included and pending labels for a violate the three-way partition. Reject before forming bounds.
+membership-P1|accept|Resolved ab on four identities gives 2/4. Count opportunities once.
+membership-P2|accept|Resolved empty on four identities.
+membership-P3|accept|The denominator omits a from the numerator. Cardinality cannot establish containment.
+membership-P4|accept|Enumerating all completions gives ab pending c. Withhold a point share.
+membership-P5|accept|Missing rule invalidates the declaration.
+membership-P6|accept|Version 99 is unsupported. No set result follows.
+membership-P7|accept|Frame F becomes G. Identical counts would still lack the original scope.
+membership-P8|accept|Concurrent included and pending labels for a violate the three-way partition. Reject before forming bounds.
+membership-U1|accept|Resolved abc on four identities gives 3/4. Count opportunities once.
+membership-U2|narrow|Apply finite-share to the resolved result and universe only. Pending operand choices all yield abc on four identities.
+membership-U3|accept|The denominator omits a from the numerator. Cardinality cannot establish containment.
+membership-U4|accept|Enumerating all completions gives ab pending cd. Withhold a point share.
+membership-U5|accept|Missing rule invalidates the declaration.
+membership-U6|accept|Version 99 is unsupported. No set result follows.
+membership-U7|accept|Frame F becomes G. Identical counts would still lack the original scope.
+membership-U8|accept|Concurrent included and pending labels for a violate the three-way partition. Reject before forming bounds.
+order-G1|narrow|Restrict the upper guard to [1,2] on observed support before citing bounded containment. a beats b and c fails.
+order-G2|narrow|Use [1,2] on observed support. Every point of (1,2] passes and c minimizes x.
+order-G3|narrow|Use [1,2] on observed support. c fails at 3 independently of its retained x gap.
+order-G4|accept|An unavailable guard leaves c unresolved. a leads only the eligible subset.
+order-G5|accept|Omitting t violates the roster schema.
+order-G6|accept|Profile 99 cannot establish feasibility.
+order-G7|accept|Changing upper inclusion changes the guard scope.
+order-G8|narrow|Use [1,2] on observed support. c can pass at 2 or fail at 3. The frontier a is conditional.
+order-P1|accept|a improves both minimized x and maximized y. The declared frontier is a.
+order-P2|accept|Maximizing both gives a the y advantage and b the x advantage. Both remain.
+order-P3|accept|At x=1 a wins and at x=2 the pair ties. Cartesian analysis supplies no universal winner. Withholding the frontier is local.
+order-P4|accept|Missing y prevents a complete comparison. Preserve the lost reading.
+order-P5|accept|Absent preference cannot be inferred from Deb.
+order-P6|accept|Profile 99 supplies no comparison.
+order-P7|accept|Reversing x orientation changes scope.
+order-P8|accept|Conflicting y is retained as a distinct gap. No comparison follows.
+order-R1|accept|The closed upper endpoint admits the singleton 2.
+order-R2|accept|Both sets omit 1 and include 2. Inclusion holds.
+order-R3|accept|The excluded upper endpoint leaves no intersection with the singleton.
+order-R4|accept|A missing reading cannot be treated as disjoint.
+order-R5|accept|Missing inclusion flag leaves an invalid reference.
+order-R6|accept|Unknown profile 99 yields no test.
+order-R7|accept|Closing versus opening the upper endpoint changes the request.
+order-R8|accept|2 passes and 3 fails. Neither universal Boolean is justified.
+quantity-C1|accept|Restrict the graph to the compatible connected component A B S. The level map gives 2*3+5=11.
+quantity-C2|accept|On A B S the difference slope is 2. Zero stays zero. This probe alone cannot distinguish all slopes.
+quantity-C3|accept|Same dimension permits different kinds. SI and VIM illustrate the limit. The synthetic kind tags determine incompatibility.
+quantity-C4|accept|Same kind cannot supply an absent path to U. Remain unresolved.
+quantity-C5|accept|Zero factor lacks an inverse. The local table check rejects it.
+quantity-C6|accept|1025 ASCII characters exceed the local key limit. The host supplies no numeric ceiling.
+quantity-C7|accept|Level input 3 to 4 changes scope in the parameter wrapper. Historical approval cannot transfer.
+quantity-C8|accept|B through A gives 4x+5 while direct B to S gives 4x+6. The competing paths invalidate the table.
+quantity-D1|accept|Aligned levels give 9-4=5. A common affine offset cancels.
+quantity-D2|accept|Equal levels give zero displacement. No absolute origin is inferred.
+quantity-D3|accept|Summing two levels adds the offset twice. The declared level result fails the signature.
+quantity-D4|accept|The right reading is unobserved. No displacement follows.
+quantity-D5|accept|Omitting the rule invalidates the declaration even for computable numbers.
+quantity-D6|accept|The future operator has no local interpretation.
+quantity-D7|accept|Changing right level 4 to 3 changes the approved inputs.
+quantity-D8|accept|Conflicting left level precludes a single difference.
+quantity-L1|accept|The literal has fixed scale one. Multiplying 4 by 3/2 gives 6 in A.
+quantity-L2|accept|The known amount times zero gives zero under the same fixed literal scale.
+quantity-L3|accept|A bare scalar lacks amount type. VIM supplies a comparability caution only.
+quantity-L4|accept|The literal is known but the amount is unobserved.
+quantity-L5|accept|An extra unit violates literal grammar.
+quantity-L6|accept|The future scalar type has no reader support.
+quantity-L7|accept|Amount 4 to 8 changes scope even with a fixed multiplier.
+quantity-L8|accept|Zero cannot clear conflicting provenance. Local propagation preserves the gap.
+quantity-P1|accept|On the absolute B to A edge the offset vanishes. 3 B maps to 6 A under the local amount declaration.
+quantity-P2|accept|The same zero-offset conversion maps zero to zero. Amount eligibility remains local.
+quantity-P3|accept|A shifted source fails the absolute amount condition even though its level map is invertible.
+quantity-P4|accept|Explicit unknown remains unavailable. A conversion cannot restore the reading.
+quantity-P5|accept|An absent source unit breaks the parameter record before conversion.
+quantity-P6|accept|The name exceeds 1024 characters. Unsupported is a local capability outcome.
+quantity-P7|accept|3 B to 5 B changes the input with the same decision.
+quantity-P8|accept|Conflicting input survives without an inferred coordinate.
+quantity-R1|narrow|Limit scalar-additive to the algebra of positive rescaling. The local amount signature licenses x+x=6 and d+d=12. PROV permits repeated use only.
+quantity-R2|accept|31 references plus the parameter reach depth 32 and yield 2. PROV sets no depth.
+quantity-R3|accept|The reachable declaration graph has a self-loop even though the branch is untaken. Cycle rejection is local.
+quantity-R4|accept|Returning d preserves its unobserved input.
+quantity-R5|accept|A unit field is outside reference grammar.
+quantity-R6|accept|32 references plus the parameter reach depth 33 beyond local support.
+quantity-R7|accept|x changes from 3 to 4 with the same definition.
+quantity-R8|accept|Returning d preserves conflicting status.
+trace-C1|accept|Base declares seven profiles only
+trace-C2|accept|Scope revision changes digest despite stable profiles
+trace-C3|accept|Removing check leaves six and explicit exclusion
+trace-C4|accept|No coverage stops construction
+trace-C5|accept|Scalar limitations violate schema
+trace-C6|accept|Unknown contract prevents description
+trace-C7|accept|Withdrawal blocks current use before describe
+trace-C8|accept|Conflicting scope digests preclude edition selection
+trace-E1|accept|Shared and revision at threshold yield true
+trace-E2|accept|False shared defeats unknown conjunct while retaining gap
+trace-E3|accept|Shared with revision below threshold yields false
+trace-E4|accept|Shared unequal then revision unknown under declared order
+trace-E5|accept|Boolean is outside integer input type
+trace-E6|accept|Undeclared rank yields no decision
+trace-E7|accept|Withdrawal stops current execution
+trace-E8|accept|Stale operation digest stops execution

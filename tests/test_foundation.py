@@ -63,10 +63,23 @@ def check_package(test, manifest, register, reports):
         with ZipFile(path) as archive:
             doc = parse(archive.read("knowledge.json"))
         check_answers(test, engine, doc)
-        check_common_review(test, reports["common"], report, doc)
-        check_sample_review(test, reports["sample"], register, report)
-        check_scalar_review(test, reports["scalar"], register, report)
-        check_coordinate_review(test, reports["coordinate"], register, report)
+        from research import branch_decisions as decisions
+        assessments = dict(
+            common=check_common_review(test, reports["common"], report, doc),
+            sample=check_sample_review(test, reports["sample"], register, report),
+            scalar=check_scalar_review(test, reports["scalar"], register, report),
+            coordinate=check_coordinate_review(test, reports["coordinate"], register, report),
+            series=check_series_review(test, reports["series"], register, report),
+        )
+        combined = decisions.join(register, report, assessments)
+        test.assertEqual(digest(encode(combined)),
+                         "60c8ab8710dcdcd01f7bb4c78da7f24cfb9968c12e0191c5f62a5a5e94c85f57")
+        test.assertEqual(combined["decisions"], {"accept": 550, "narrow": 23})
+        test.assertEqual(len(combined["controls"]), 573)
+        test.assertEqual(len(combined["diagnostics"]), 30)
+        test.assertIsNone(combined["approval"])
+        with test.assertRaisesRegex(ValueError, "different assessment"):
+            decisions.join(register, report, dict(assessments, series=dict(assessments["series"], approval=True)))
         case = next(row for row in report["runs"] if row["case"]["operation"] == "find")
         oracle = case["independent_trace"]
         for field, value in (("explanation", "misleading"), ("unknown", ["false gap"]), ("evidence", [])):
@@ -153,6 +166,25 @@ def check_package(test, manifest, register, reports):
                          "unsupported-interpretation")
 
 
+def check_series_review(test, packet, register, report):
+    from research import series_assessment as basis
+    result = basis.assess(packet, register, report)
+    test.assertEqual(result["counts"], {"accept": 217, "narrow": 7})
+    records = result["decisions"]
+    test.assertEqual(records["membership-I2"]["resolved"], [])
+    test.assertEqual(records["membership-U2"]["resolved"], ["a", "b", "c"])
+    test.assertIsNone(records["order-G8"]["bounded"]["c"]["t"])
+    changed = deepcopy(packet["receipts"]["order-G1"]["request"])
+    changed["alternatives"]["b"]["values"]["t"]["value"]["numerator"] = "0"
+    with test.assertRaisesRegex(ValueError, "outside reduction support"):
+        basis.reduce_guard(changed)
+    changed = deepcopy(packet["receipts"]["membership-U2"]["actual"])
+    changed["sets"]["B"]["included"].remove("b")
+    with test.assertRaisesRegex(ValueError, "unresolved share"):
+        basis.check_share(changed, True)
+    return result
+
+
 def check_coordinate_review(test, packet, register, report):
     from research import coordinate_assessment as basis
     result = basis.assess(packet, register, report)
@@ -170,6 +202,7 @@ def check_coordinate_review(test, packet, register, report):
             basis.check_specialist("fit", "supported", dict(descriptor, **change))
     with test.assertRaises(ValueError):
         basis.check_specialist("fit", "counterexample", dict(descriptor, interpretation="inapplicable"))
+    return result
 
 
 def check_scalar_review(test, packet, register, report):
@@ -190,6 +223,7 @@ def check_scalar_review(test, packet, register, report):
     del revised["arity/add"]
     with test.assertRaisesRegex(ValueError, "incomplete diagnostic"):
         basis.reconcile(register, dict(historical=revised))
+    return result
 
 
 def check_sample_review(test, sample, register, report):
@@ -210,6 +244,7 @@ def check_sample_review(test, sample, register, report):
         basis.restrict({}, "narrow", {})
     with test.assertRaisesRegex(ValueError, "ambiguous role"):
         basis.restrict({"a": ["x"], "b": ["x"]}, "narrow", {"x": "out-of-scope"})
+    return result
 
 
 def check_common_review(test, common, report, doc):
@@ -232,6 +267,7 @@ def check_common_review(test, common, report, doc):
         basis.thresholds(common, changed)
     with test.assertRaisesRegex(ValueError, "changed review basis"):
         basis.assess(common, report, dict(challenges, approval=True), doc)
+    return decisions
 
 
 def check_answers(test, engine, doc):

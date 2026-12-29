@@ -1,5 +1,10 @@
 # Measurement research
 
+The [branch evidence decisions](branch-decisions.md) join all five
+assessments. The [series assessment](series-science.md) covers 224
+controls. Its SHA-256 is
+`4f63e5edae21282f0e183ece9e8c36110102deb9c408bff6cc10dec5433296a2`.
+
 The [candidate input manifest](candidate-inputs.md) accounts for each
 claim revision and traces proposed uses to the underlying evidence.
 
