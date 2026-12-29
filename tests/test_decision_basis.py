@@ -5,6 +5,7 @@ from unittest.mock import patch
 from research.decision_basis import (capture, check, fingerprint, REALIZATION, REALIZATION_PIN,
                                      DECISIONS, reconciled)
 from research.ledger import build
+from research.coverage import coverage
 
 
 class DecisionBasis(unittest.TestCase):
@@ -32,17 +33,22 @@ class DecisionBasis(unittest.TestCase):
                   [dict(self.editions[0], pending=True), *self.editions[1:]])
 
     def test_scoped_overlay_does_not_close_related_rows(self):
-        eligible = set()
-        for subject, (files, pin) in DECISIONS.items():
-            snapshot = capture(subject, files)
-            self.assertEqual(fingerprint(snapshot), pin)
-            eligible.update(("claim", link["id"], link["revision"])
-                            for link in snapshot["question"]["claim_links"]
-                            if link["evidence"] == "supported")
+        inventory = coverage()
+        eligible = {("claim", link["id"], link["revision"])
+                    for subject in DECISIONS
+                    for link in inventory[subject]["claim_links"]
+                    if link["evidence"] == "supported"}
         editions = [dict(claim=x, pending=False) for x in eligible]
-        with patch("research.decision_basis.assess", return_value=(eligible, editions)) as assess:
+        # Inspect every actual reconciliation input without rebuilding the
+        # complete coverage index and registry once per question.
+        with patch("research.decision_basis.assess", return_value=(eligible, editions)) as assess, \
+                patch("research.decision_basis.check", wraps=check) as checks:
             current = reconciled(None)
             assess.assert_called_once()
+        self.assertCountEqual([call.args[0]["subject"] for call in checks.call_args_list], DECISIONS)
+        for call in checks.call_args_list:
+            snapshot = call.args[0]
+            self.assertEqual(fingerprint(snapshot), DECISIONS[snapshot["subject"]][1])
         initial = build()
         self.assertEqual(current["01"]["eligible_links"], 17)
         self.assertEqual(current["02"]["eligible_links"], 21)
@@ -63,6 +69,8 @@ class DecisionBasis(unittest.TestCase):
         self.assertEqual(current["20"]["eligible_links"], 11)
         self.assertEqual(current["B"]["eligible_links"], 3)
         self.assertEqual(current["23"]["eligible_links"], 9)
+        self.assertEqual(current["25"]["eligible_links"], 3)
+        self.assertEqual(current["M"]["eligible_links"], 5)
         self.assertEqual(current["V"]["eligible_links"], 3)
         self.assertEqual(set(initial), set(current))
         for key, row in current.items():

@@ -232,6 +232,16 @@ received a [conditional assessment](decisions/23-review.md). The
 [addendum](decisions/23-addendum.md) resolve the outstanding condition.
 The [reader](../docs/transfer.md) evaluates a directional argument only.
 
+**25 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[guard decision](decisions/25.md), [competing conventions](discovery/guard.md)
+and [independent review](decisions/25-review.md) cover one upper rule
+with an explicit uncertainty ceiling.
+
+**M closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[paired decision](decisions/M.md) and [initial challenge](decisions/M-review.md)
+led to a correction preserving unknown controls when a mate is missing.
+The [independent recheck](decisions/M-addendum.md) also covers 13 and I.
+
 **V closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [indicator assessment](decisions/V-review.md) depends on the acceptance
 of 23 with unchanged premises. Its addendum satisfies that condition.

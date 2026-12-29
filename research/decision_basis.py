@@ -159,7 +159,9 @@ def capture(subject, inputs, root=ROOT.parent):
 
 
 def _snapshot(subject, inputs, root, ledger, basis):
-    question = ledger[subject]
+    # Keep the captured pre-decision status when reconciliation later
+    # replaces the row's blocker, review and basis fields.
+    question = dict(ledger[subject])
     links = question["claim_links"]
     entries = basis.collect(key(link) for link in links)
     for link in links:
@@ -276,6 +278,7 @@ RELIABILITY = (
 )
 
 EXPERIMENT = (
+    "research/decisions/M-review.md", "research/decisions/M-addendum.md", "tests/test_pair_order.py",
     "research/decisions/13.md", "research/decisions/13-review.md",
     *(f"research/discovery/{name}.md" for name in (
         "experimental", "design", "lineage", "inference", "inference-scope", "distribution",
@@ -289,6 +292,7 @@ EXPERIMENT = (
 )
 
 EXPERIMENTAL_UNITS = (
+    "research/decisions/M-review.md", "research/decisions/M-addendum.md", "tests/test_pair_order.py",
     *SOURCE_REVIEW,
     "research/decisions/I.md", "research/decisions/I-review.md",
     "research/discovery/inference-scope.md", "research/discovery/experimental.md",
@@ -334,6 +338,27 @@ HISTORICAL = (
     "tests/test_reuse.py", "tests/test_history.py", "docs/reuse.md",
 )
 
+GUARD = (
+    "research/decisions/25.md", "research/decisions/25-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "guard", "metrology", "calibration", "orientation")),
+    "research/conformity_example.py", "research/limits_example.py",
+    "research/discrimination_example.py", "measurement/conformity.py",
+    "measurement/intervals.py", "measurement/exact.py", "measurement/expression.py",
+    "measurement/method.py", "schemas/domain/conformity.schema.json",
+    "docs/conformity.md", "tests/test_guard.py", "tests/test_conformity.py",
+)
+
+MATCHED = (
+    "research/decisions/M-addendum.md",
+    "research/decisions/M.md", "research/decisions/M-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "experimental", "design", "inference", "inference-scope")),
+    "measurement/matched.py", "measurement/expression.py", "measurement/method.py",
+    "tests/test_matched.py", "tests/test_pair_order.py", "research/matched_example.py",
+    "schemas/domain/matched.schema.json", "docs/matched.md",
+)
+
 DECISIONS = {
     "01": (REALIZATION, REALIZATION_PIN),
     "02": (TARGET, "82dee99737253948e0abff99ced78d4d58cd11293dee6ffb31cf5d44e6afebfa"),
@@ -345,13 +370,15 @@ DECISIONS = {
     "10": (CALIBRATION, "84d58b6ee6341bad6210dc1d6aac36df9922430fcfee39d2087f6349f7f066fb"),
     "11": (VALIDITY, "c21872b4f9dc8d9111984f8209da80bdfe1f4256623f6f9582a667bff7b0a714"),
     "12": (RELIABILITY, "b8e247ca7806b8c12945ac7a5417872ff0dcb7d468998a9deaff7ff54b9e81cc"),
-    "13": (EXPERIMENT, "56f43ae847463a3c023fd370dd6ff314174c7718b6310943f2f97065ffd38029"),
+    "13": (EXPERIMENT, "78222244cffec1692c0e2c0b8b04c7719fb2920947773e58dbd2f98b769c7f0f"),
     "14": (COMPARABILITY, "7d645ee853752d7483a8415c6d89449e3c68ec50554926aed8aa1dec4d81e0b9"),
-    "I": (EXPERIMENTAL_UNITS, "b0ddf9c225e60b338b860b06a028482813ba7c320ec2e955870634c30c790f07"),
+    "I": (EXPERIMENTAL_UNITS, "7996cb732dceca8d4e9039e19ef18ad4d2655862812eaa731bbc1a99b6b7ffa3"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
     "20": (AUTHORITY, "70b02d67ad803815cb102c3a2de22d3e7505ec333bd57949abff6f5cf653424d"),
     "B": (HISTORICAL, "d021021283ff2d5a764b251f864910b66b6b2aa60f7a7f8b223dec6bee179110"),
     "23": (TRANSFER, "5709e46580c58b5eea7aa7caf465ae01079e39fe706d106e89b3e302538e81e0"),
+    "25": (GUARD, "f0221df028a41f9edf4fda34a85f51f46637371c4e724bf1f2e192d8cb90cfed"),
+    "M": (MATCHED, "2bfcc0a36b469adf047e855db48a9b7fba02a5e674ec9541700cea0f11d11fd4"),
     "V": (INDICATOR, "d388fc5e6605d1b6ed51d9f412d70d1b8f8d8f3dfa2664483d11cb9a41a69d2f"),
 }
 
