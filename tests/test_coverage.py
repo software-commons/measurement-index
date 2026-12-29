@@ -7,6 +7,18 @@ from research.coverage import coverage, ROOT
 
 
 class Coverage(unittest.TestCase):
+    def test_handbook_history_keeps_both_editions(self):
+        inventory = coverage()
+        for key, names in (("M", ("design-pair", "design-block", "design-balance")),
+                           ("C", ("limits-fixed", "limits-stopping", "limits-interval")),
+                           ("S", ("limits-detectability",))):
+            for name in names:
+                revisions = {r["revision"]: r for r in inventory[key]["claim_links"]
+                             if r["id"] == name}
+                self.assertEqual(revisions[1]["evidence"], "superseded")
+                self.assertEqual(revisions[2]["verification"], "independently-reviewed")
+                self.assertNotEqual(revisions[1]["sha256"], revisions[2]["sha256"])
+
     def test_corrected_scales_are_separate_revisions(self):
         mapped = coverage()["03"]["claim_links"]
         for topic in ("interval", "ordinal"):

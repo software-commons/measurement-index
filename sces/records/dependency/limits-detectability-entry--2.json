@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "limits-detectability-entry",
+  "revision": 2,
+  "claim": {
+    "kind": "claim",
+    "id": "limits-detectability",
+    "revision": 2
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-prc-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 39, section 7.2.3.2, Alternatives are specific departures and Interpretation",
+    "modality": "descriptive"
+  }
+}

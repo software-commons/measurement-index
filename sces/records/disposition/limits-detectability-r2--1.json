@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "limits-detectability-r2",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "limits-detectability",
+    "revision": 2
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both inspections confirm the publisher's June 2012 PDF edition and the narrow prose attribution. The prose identifies the discrepancy in variance, significance and beta. A change in standard deviation is not the stated discrepancy. Formula images are missing from this view. Neither the calculation nor its adequacy is assessed.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:22:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "limits-detectability-pdf-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "limits-detectability-pdf-review",
+    "revision": 1
+  }
+}

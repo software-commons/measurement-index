@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "limits-stopping-entry",
+  "revision": 2,
+  "claim": {
+    "kind": "claim",
+    "id": "limits-stopping",
+    "revision": 2
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-apr-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 21, section 8.1.3.1, Censored Type I Data and Censored Type II Data",
+    "modality": "descriptive"
+  }
+}

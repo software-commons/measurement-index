@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_f5a901ac28524c6d89f59a1868bb3905",
+      "dependency": {
+        "id": "design-balance-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/pri.pdf",
+      "retrieved_at": "2026-12-29T02:18:31Z",
+      "source": {
+        "id": "nist-pri-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-balance-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "Publisher chapter, section and footer agree with the PDF update listing. The specific prose is readable. No competing correction to that passage identified in the scanned change log. The definition relates counts across nuisance levels for each primary level. Balanced totals alone would not suffice. This is a description of the cited design only."
+    }
+  ],
+  "claim": {
+    "id": "design-balance",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d4bc6982b6d44e0507a3b162fde00801cb19cfbf8d61b0058def670091460f4e",
+  "conclusion": "supported",
+  "id": "design-balance-pdf-research",
+  "kind": "verification",
+  "limitations": [
+    "June 2012 PDF scope only. No original byte digest in the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The definition relates counts across nuisance levels for each primary level. Balanced totals alone would not suffice. This is a description of the cited design only.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:19:46Z",
+    "execution": "01a2bf96-1354-7511-bd78-22459ea13673",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:17:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/handbook-research.jsonl",
+      "sha256": "6bed3d015bbd0b9fcd3df52d5e70877dc8631286b3fdb5e5592bb418ae23332f"
+    }
+  }
+}

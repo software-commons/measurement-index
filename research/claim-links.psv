@@ -48,3 +48,10 @@ limits-fixed|1|19 22 C search/censor|Separate observed events from surviving a f
 limits-stopping|1|19 22 C search/censor|Identify fixed-time and event-count stopping rules
 limits-interval|1|19 22 C search/censor|Preserve interval containment without midpoint imputation
 limits-detectability|1|08 S search/detection|Variance detection inputs only, no endorsed formula
+design-pair|2|13 M search/pair|Dated natural correspondence definition
+design-block|2|10 13 M search/design|Dated controlled nuisance factor example
+design-balance|2|13 M search/design|Dated blocking factor definition
+limits-fixed|2|19 22 C search/censor|Dated distinction between exact times and right censoring
+limits-stopping|2|19 22 C search/censor|Dated distinction between duration and event-count rules
+limits-interval|2|19 22 C search/censor|Dated interval observation definition
+limits-detectability|2|08 S search/detection|Dated variance example inputs only

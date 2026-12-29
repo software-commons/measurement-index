@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "design-block-r2",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "design-block",
+    "revision": 2
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both inspections confirm the publisher's June 2012 PDF edition and the narrow prose attribution. The PDF holds nuisance factors fixed inside a block while the primary factor varies. Varying nuisance levels across blocks does not contradict the within-block restriction.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:22:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "design-block-pdf-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "design-block-pdf-review",
+    "revision": 1
+  }
+}

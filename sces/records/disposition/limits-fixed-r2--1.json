@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "limits-fixed-r2",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "limits-fixed",
+    "revision": 2
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both inspections confirm the publisher's June 2012 PDF edition and the narrow prose attribution. Exact observed times and survival throughout a fixed window are distinct. The text places unobserved later failures beyond the end of the window. An unavailable record alone supplies no such information.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:22:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "limits-fixed-pdf-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "limits-fixed-pdf-review",
+    "revision": 1
+  }
+}

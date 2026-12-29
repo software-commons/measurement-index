@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "design-pair-entry",
+  "revision": 2,
+  "claim": {
+    "kind": "claim",
+    "id": "design-pair",
+    "revision": 2
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-prc-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 69, section 7.3.1.1, Definition of paired comparisons, opening paragraph",
+    "modality": "descriptive"
+  }
+}
