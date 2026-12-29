@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_fef83399a24247cea545a380ef4ff2a4",
+      "dependency": {
+        "id": "operational-procedure-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:30:41Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "operational-procedure-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM hosts the corrected third edition of JCGM 200:2012. English entry numbers and printed pagination match the citation. Section 2.6 ties the detailed description to one or more principles, a given method, a model and the calculations required for a result."
+    }
+  ],
+  "challenge": {
+    "method": "Compared the definition with Note 1 on usual documentation and tested the single-principle case. Searched for corrections and contrary readings in call_05269acdc7ab4fc68de1d30fa29d50a5.",
+    "results": "One principle suffices. The definition covers needed calculations even though the note describes ordinary documentation practice. No material correction surfaced in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "operational-procedure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "eded5fa50ab990a85f1bcac6f2832655275d46f252902ebe8792443a51b400ca",
+  "conclusion": "supported",
+  "id": "operational-procedure-review",
+  "kind": "verification",
+  "limitations": [
+    "Plural principles includes one. No mandatory documentation format or nontrivial computation follows.",
+    "Web extraction supplied no original byte digest. Reopen the cited passage for review."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Section 2.6 ties the detailed description to one or more principles, a given method, a model and the calculations required for a result.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:31:40Z",
+    "execution": "01a2c046-9684-7931-b3b9-94d818cadb2b",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:29:41Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/operational-independent.jsonl",
+      "sha256": "415bd00ca8efc23cc6bc1d8bc6556a2fae2f575f46e0bd9102c21d8fc8dd582f"
+    }
+  }
+}

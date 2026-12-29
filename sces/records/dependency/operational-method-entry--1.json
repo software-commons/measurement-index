@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "operational-method-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "operational-method",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-200-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "2.5, printed p. 18",
+    "modality": "descriptive"
+  }
+}

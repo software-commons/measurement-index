@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "operational-indication-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "operational-indication",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-200-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "4.1 and Note 2, printed p. 37",
+    "modality": "descriptive"
+  }
+}

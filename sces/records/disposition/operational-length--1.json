@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "operational-length",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "operational-length",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection supports this attribution. The contrast concerns terrestrial measurements. The text makes the practical naming argument conditional on then detectable differences. This is no equivalence proof.",
+  "finding": "none",
+  "recorded": "2026-12-29T05:31:59Z",
+  "research": {
+    "kind": "verification",
+    "id": "operational-length-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "operational-length-review",
+    "revision": 1
+  }
+}

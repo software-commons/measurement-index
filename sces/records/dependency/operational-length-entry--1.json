@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "operational-length-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "operational-length",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "bridgman-excerpt",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Paragraphs beginning We thus see and Strictly speaking, length",
+    "modality": "descriptive"
+  }
+}

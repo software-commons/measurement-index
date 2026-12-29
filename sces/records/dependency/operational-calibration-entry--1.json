@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "operational-calibration-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "operational-calibration",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "tal-2017",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PMID 29195647, Abstract, first paragraph",
+    "modality": "descriptive"
+  }
+}

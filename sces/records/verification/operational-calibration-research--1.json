@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_8e0c584cf34c4482937cc57c5f9ab083",
+      "dependency": {
+        "id": "operational-calibration-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/29195647/",
+      "retrieved_at": "2026-12-29T05:25:45Z",
+      "source": {
+        "id": "tal-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "operational-calibration-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Indexed author abstract with DOI and bibliographic identity. The closing challenge to necessity of standards limits transfer but does not retract the account. The opening paragraph both distinguishes the endpoints and sets out the modeling account. No wider assertion about standards follows here."
+    }
+  ],
+  "claim": {
+    "id": "operational-calibration",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "1cb5d04bb7e6c27628ba7ee88c1cf333210c34d435dc73f5721f1d698d59f5cb",
+  "conclusion": "supported",
+  "id": "operational-calibration-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The opening paragraph both distinguishes the endpoints and sets out the modeling account. No wider assertion about standards follows here.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:29:32Z",
+    "execution": "01a2c042-70bc-7db1-90e7-f75fd3c7355a",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:25:17Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/operational-research.jsonl",
+      "sha256": "983e93c245be6cde34b4ac34b887569f74d12cbc3f37004abb65683549e999a5"
+    }
+  }
+}

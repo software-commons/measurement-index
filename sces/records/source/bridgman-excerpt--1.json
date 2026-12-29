@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "bridgman-excerpt",
+  "revision": 1,
+  "title": "The Logic of Modern Physics",
+  "publisher": "MacMillan, excerpt transcribed at Marxists Internet Archive",
+  "release": "1927 text as transmitted in the public excerpt",
+  "published": "1927",
+  "locator": "https://www.marxists.org/reference/subject/philosophy/works/us/bridgman.htm",
+  "role": "primary-study",
+  "origin": "bridgman-excerpt",
+  "scope": {
+    "edition": "bridgman-excerpt",
+    "language": "en",
+    "authority": "bridgman"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

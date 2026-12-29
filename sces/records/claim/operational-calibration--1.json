@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "operational-calibration",
+  "revision": 1,
+  "subject": "calibration-account",
+  "predicate": "method",
+  "statement": "Tal describes calibration as linking indications to outcomes by constructing, predicting with and testing theoretical and statistical models of the measurement process.",
+  "value": "model-based-calibration",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "tal-2017",
+    "language": "en",
+    "authority": "tal",
+    "target": "calibration"
+  },
+  "conditions": [
+    "Description limited to DOI 10.1016/j.shpsa.2017.09.001, indexed abstract."
+  ],
+  "limitations": [
+    "Author abstract only. No waiver of standards or qualification of any calibration."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

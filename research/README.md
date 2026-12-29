@@ -74,3 +74,6 @@ This development check assumes the project's JSON Lines receipt convention
 and a complete checkout. It neither authenticates the inspector nor grades
 the research, checks the historical registry or confers release authority.
 Keep the pinned SCES checks and independent inspection.
+
+The [operational analysis](discovery/operational.md) compares three accounts
+of measurement and tests when matching durations conceal different procedures.
