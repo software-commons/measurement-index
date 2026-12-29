@@ -40,7 +40,7 @@ such claim obtain the methods, evidence and appropriate independent review.
 
 For the twenty instrument metadata leads, keep differential functioning,
 constructed response, automated scoring and adaptation (1, 2, 9, 15)
-as transfer challenges. Model and rater choices (6, 7, 11, 17, 18)
+as transfer challenges. Model and rater choices (6, 7, 10, 11, 17, 18)
 remain with agreement and instrument investigations. The remaining
 application and sample leads furnish no controlling premise for the
 logical counterexample. Retain all for their original search obligations.
