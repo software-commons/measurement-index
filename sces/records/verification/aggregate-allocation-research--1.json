@@ -1,0 +1,83 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_3b4df50617db4b4f8444b1b549d019a3",
+      "dependency": {
+        "id": "aggregate-allocation-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:10:24Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-allocation-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The active operational-procedure revision 1 matches English JCGM 200:2012 and the procedure target. Its inclusion of result calculations agrees with 2.6. In aggregation-1 this covers describing the per-charge fraction rule and component summation. The mathematical stipulations are local."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-allocation-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM publisher PDF identifies the third edition, JCGM 200:2012. English 2.6 on printed page 18 includes calculations within a model-based procedure. Note 1 describes customary documentation for operators. Neither passage conflicts with the premise or prescribes the per-charge fraction rule and component summation. This is the same authority as the premise."
+    }
+  ],
+  "claim": {
+    "id": "aggregate-allocation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "209ec2bcd0f54c40a6c3dc37f57dcc8755e6d4fa0c3f5488ff57a878221c6efb",
+  "conclusion": "supported",
+  "id": "aggregate-allocation-research",
+  "kind": "verification",
+  "limitations": [
+    "Agreement of totals cannot certify allocation. Use a common additive kind and unit with resolved nonnegative amounts.",
+    "Closed finite inputs only. No population inference or empirical validation. Publisher text inspected via web reader without retaining PDF bytes."
+  ],
+  "phase": "research",
+  "reasoning": "Collecting terms by charge gives a total error of sum_j x_j (sum_i f_ij - 1). Complete columns give zero. One excess column with positive amount gives positive error if the others are complete. Python Fraction checked 81 two-charge splits with amounts in {0,1/3,12}, first shares in {0,1/3,1} and complementary second shares, then added the first charge again. Excess was strict exactly when that amount was positive. Thirds of 12 gave 4 and 8, two full assignments gave 24, and duplicate zero remained zero.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:11:27Z",
+    "execution": "01a2c1eb-a27d-7523-a47b-b91f97094475",
+    "harness": "Codex 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:09:35Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/aggregation-research.jsonl",
+      "sha256": "5cc51edec41cadf722fff1de65eb6f49603e234c3e053f4a74b41ae433b04a8c"
+    }
+  }
+}

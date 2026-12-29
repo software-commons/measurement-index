@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "aggregate-fixed-weights",
+  "kind": "disposition",
+  "reason": "The two derivations and exact challenges agree under fixed nonnegative weights of positive mass with common permitted coordinate changes. Choosing weights is outside the proof.",
+  "recorded": "2026-12-29T13:14:40Z",
+  "research": {
+    "id": "aggregate-fixed-weights-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "aggregate-fixed-weights-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "aggregate-fixed-weights",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

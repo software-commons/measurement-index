@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from commons_engine import DataError, VERSION, digest, encode
+from measurement import pooling
 from measurement.sample import summarize
 from . import operation_briefs, sample_controls as sample
 from .check_eligibility import BUNDLE, EDITION_LIMIT, assess, require_editions
@@ -18,8 +19,8 @@ REPLAY = "9d2271c7ff46b62f165c7f133ccb5a2415daebc0e36de4ef551e6cc98a7047c8"
 HEADER = "id status result numerator denominator ids ranks upper"
 # Local choice of method and its limits always remain visible separately.
 MATH = {"count": "finite-distinct", "sum": "scale-ratio",
-        "min": "scale-ordinal", "max": "scale-ordinal",
-        "mean": "summary-mean finite-center", "weighted-mean": "",
+        "min": "scale-ordinal aggregate-extrema", "max": "scale-ordinal aggregate-extrema",
+        "mean": "summary-mean finite-center", "weighted-mean": "aggregate-fixed-weights",
         "median": "hf-median", "quantile": "hf-three"}
 LIMITS = {"count": "", "sum": "finite-union", "min": "summary-range", "max": "summary-range",
           "mean": "stevens-caution scale-method-choice",
@@ -67,6 +68,26 @@ def compare(row, expected):
             raise ValueError("invalid zero-mass trace")
     if encode(projection) != encode(expected) or not row["matched"]:
         raise ValueError("independent sample trace mismatch")
+
+
+def pool_witness(samples):
+    """One synthetic partition consistent with w08. Never infer it from two means."""
+    group = samples["controls"]["w08"]["request"]
+    readings = dict(i="6", j="1", k="1", l="1", m="1")
+    people = dict(profile=group["profile"], op="mean", frame=sample.reference("individuals"),
+                  method=sample.reference("individual-mean"), eligible=list(readings), closed=True,
+                  values={k: sample.q(v) for k, v in readings.items()}, scale="ratio", grain="individual",
+                  unit="u", system=pin(samples["system"]))
+    request = dict(profile=pooling.PROFILE, individual=pin(people), grouped=pin(group),
+                   membership=dict(i="a", j="b", k="b", l="b", m="b"))
+    actual = pooling.verify(encode(request), pin(request), encode(people), encode(group),
+                            encode(samples["system"]))
+    if (actual["status"] != "conditional" or actual["counts"] != {"a": 1, "b": 4}
+            or any(actual[k] != samples["controls"]["w08"]["actual"][k]
+                   for k in ("numerator", "denominator", "value"))):
+        raise ValueError("unreconciled group evidence")
+    return dict(scope="synthetic partition", control="w08", individual=people,
+                request=request, actual=actual)
 
 
 def membership_conflict():
@@ -117,7 +138,12 @@ def roles(op, branch, case):
     if branch == "supported":
         basis = MATH[op].split()
         limits = LIMITS[op].split()
-        if op == "median" and len(case["request"]["eligible"]) == 1:
+        if op == "sum":
+            # A reported sum alone cannot establish complete allocation.
+            limits.append("aggregate-allocation")
+        elif op == "weighted-mean" and case["request"]["weight_kind"] == "group-size":
+            basis.append("aggregate-pooled-means")
+        elif op == "median" and len(case["request"]["eligible"]) == 1:
             basis, limits = [], []
         elif op == "quantile":
             doc = case["request"]
@@ -209,14 +235,17 @@ def assemble(run, eligibility):
     files = ["research/sample_dossiers.py", "research/sample-trace.psv", "research/sample-dossiers.md",
              "research/adverse_controls.py", "research/mixed_grants.py", "research/check_eligibility.py",
              "research/reference_replay.py", "research/reference_inputs.py",
-             "research/reference_inventory.py", "research/exposure_example.py"]
+             "research/reference_inventory.py", "research/exposure_example.py",
+             "measurement/pooling.py", "measurement/accounting.py", "tests/test_aggregate_methods.py",
+             "tests/test_pooling.py", "tests/test_accounting.py", "tests/test_sample.py"]
     sources = dict(run["sources"])
     sources.update({k: digest((ROOT.parent / k).read_bytes()) for k in files})
     return dict(scope="proposal-only", policy=operation_briefs.POLICY, engine=VERSION,
                 engine_commit=run["common"]["required_engine_commit"], sces=BUNDLE, cutoff=EDITION_LIMIT,
                 sources=sources, system=samples["system"], predictions=predicted, receipts=receipts,
                 evidence=evidence(names, eligibility), dossiers=dossiers, selected_branches=0,
-                conflicts=conflicts(samples), tested=len(seen), branches=len(dossiers)*len(BRANCHES))
+                conflicts=conflicts(samples), pooled=pool_witness(samples),
+                tested=len(seen), branches=len(dossiers)*len(BRANCHES))
 
 
 if __name__ == "__main__":

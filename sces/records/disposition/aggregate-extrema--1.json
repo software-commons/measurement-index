@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "aggregate-extrema",
+  "kind": "disposition",
+  "reason": "Strict recoding preserves both winning sets, with stable member selection under the fixed ID convention. A constant map can break it.",
+  "recorded": "2026-12-29T13:14:40Z",
+  "research": {
+    "id": "aggregate-extrema-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "aggregate-extrema-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "aggregate-extrema",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

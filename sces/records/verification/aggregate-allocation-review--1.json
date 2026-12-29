@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_fb7a55319345467bae4602acf4e1a841",
+      "dependency": {
+        "id": "aggregate-allocation-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:12:21Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-allocation-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM publisher PDF identifies JCGM 200:2012, third edition. English 2.6 on printed page 18 includes result calculations in the model-based procedure. Note 1 describes usual operator documentation and imposes no allocation rule. The definition agrees with the premise within this terminology-only context."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-allocation-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Checked the active operational-procedure revision 1 and its disposition against the English definition. A single principle suffices. Authority, edition, language and procedure target carry over unchanged. The allocation restriction specifies a local calculation only. Subtract the elementary total from the component sum. By finite distributivity the difference is the sum of charges times their respective share excess over one. Complete shares null every term. A single excess on a positive charge leaves one strictly positive term."
+    }
+  ],
+  "challenge": {
+    "method": "Split two charges over two components, perturb each share total separately by a quarter, and test zero, empty, duplicated and omitted charges.",
+    "results": "288 perturbations gave exactly a quarter of the affected amount in excess. Splitting 12 gave 4 and 8. Two full copies gave 24. Omitting another 12 concealed the duplication. Empty sums agreed.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "aggregate-allocation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "209ec2bcd0f54c40a6c3dc37f57dcc8755e6d4fa0c3f5488ff57a878221c6efb",
+  "conclusion": "supported",
+  "id": "aggregate-allocation-review",
+  "kind": "verification",
+  "limitations": [
+    "Only additive charges in a common unit. Agreement of totals cannot certify individual allocation fractions.",
+    "Closed synthetic rational frames only. The premise and contextual citation share one source. Publisher text inspected without original bytes or digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Subtract the elementary total from the component sum. By finite distributivity the difference is the sum of charges times their respective share excess over one. Complete shares null every term. A single excess on a positive charge leaves one strictly positive term.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/aggregation-1.md",
+      "sha256": "a3e0cffad1255ff1ae490eba583ed64adb6ce7fe0c7f6c4a85abbc244c5fc839"
+    },
+    "reason": "288 perturbations gave exactly a quarter of the affected amount in excess. Splitting 12 gave 4 and 8. Two full copies gave 24. Omitting another 12 concealed the duplication. Empty sums agreed.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:14:04Z",
+    "execution": "01a2c1ed-a0d0-7252-a1aa-57cf7d73f2af",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:11:45Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/aggregation-independent.jsonl",
+      "sha256": "d54c387bf63612c6dff9f334ec8cdfac667e2a488a6061068bdbe54faeb37779"
+    }
+  }
+}

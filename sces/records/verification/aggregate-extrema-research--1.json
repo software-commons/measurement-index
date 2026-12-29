@@ -1,0 +1,83 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_3b4df50617db4b4f8444b1b549d019a3",
+      "dependency": {
+        "id": "aggregate-extrema-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:10:24Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-extrema-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The active operational-procedure revision 1 matches English JCGM 200:2012 and the procedure target. Its inclusion of result calculations agrees with 2.6. In aggregation-1 this covers describing the ordered comparison and fixed choice among tied identifiers. The mathematical stipulations are local."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "aggregate-extrema-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM publisher PDF identifies the third edition, JCGM 200:2012. English 2.6 on printed page 18 includes calculations within a model-based procedure. Note 1 describes customary documentation for operators. Neither passage conflicts with the premise or prescribes the ordered comparison and fixed choice among tied identifiers. This is the same authority as the premise."
+    }
+  ],
+  "claim": {
+    "id": "aggregate-extrema",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "038be7c5f23caa8b508442235db2e2a8eb7e024c49ea0634ca1cb8a7c70b5145",
+  "conclusion": "supported",
+  "id": "aggregate-extrema-research",
+  "kind": "verification",
+  "limitations": [
+    "Requires a nonempty frame and unchanged tie order. Weakly increasing maps can merge distinct values.",
+    "Closed finite inputs only. No population inference or empirical validation. Publisher text inspected via web reader without retaining PDF bytes."
+  ],
+  "phase": "research",
+  "reasoning": "A common strictly increasing map preserves each equality class and their order, so the first identifier in each extreme class stays fixed. Python Fraction checked the cube map on all 27 ordered triples over {-2,1/3,4}, including repetitions with distinct ordered IDs. Mapping both readings to zero switches the minimum from b to a for (2,1) and the maximum from b to a for (1,2) in ID order a,b.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:11:27Z",
+    "execution": "01a2c1eb-a27d-7523-a47b-b91f97094475",
+    "harness": "Codex 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:09:35Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/aggregation-research.jsonl",
+      "sha256": "5cc51edec41cadf722fff1de65eb6f49603e234c3e053f4a74b41ae433b04a8c"
+    }
+  }
+}
