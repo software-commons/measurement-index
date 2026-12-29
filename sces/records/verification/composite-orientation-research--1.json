@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_7bc493e523e346d6b88b5c5301641cae",
+      "dependency": {
+        "id": "composite-orientation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.egr.msu.edu/~kdeb/papers/k2011003.pdf",
+      "retrieved_at": "2026-12-29T02:37:42Z",
+      "source": {
+        "id": "deb-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "composite-orientation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Author-hosted university copy identifies the dated report, author and definition. The prose is legible despite symbol extraction artifacts. No applicable correction appeared in the screened search. Objective directions can differ across axes. The author does not infer a direction from a unit or prescribe the consumer's feasibility criteria."
+    }
+  ],
+  "claim": {
+    "id": "composite-orientation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "10d30a6aa02967b3a385774a5ef3e63c9df5e37295aafab015960cfb5f7288e7",
+  "conclusion": "supported",
+  "id": "composite-orientation-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Objective directions can differ across axes. The author does not infer a direction from a unit or prescribe the consumer's feasibility criteria.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:38:54Z",
+    "execution": "01a2bfa7-a5a8-7a92-9c20-8e71e636cf39",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:36:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/composite-research.jsonl",
+      "sha256": "465072d6efb3aeb20b9400eaef44165e8624bfb8313cd6706d8c2594e9bf744f"
+    }
+  }
+}

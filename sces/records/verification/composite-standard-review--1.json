@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_aa366431671a4e3ea3569fa750f7fb93",
+      "dependency": {
+        "id": "composite-standard-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf",
+      "retrieved_at": "2026-12-29T02:39:54Z",
+      "source": {
+        "id": "oecd-indicators-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "composite-standard-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The OECD hosted English PDF matches the handbook title and 2008 imprint. The cited passage appears in the numbered method sequence or surrounding discussion. Method 2 states both target moments for z-scores."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether the same moments must hold under a different reference distribution or constant input. Searched for corrections by publication identifier (call_a770b48069a74b29b3aadd08827ea895).",
+    "results": "A constant has zero spread and cannot be scaled this way. Reference moments need not carry over to new observations. No relevant notice surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "composite-standard",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "1953eb2fc9f087aaa334ce4e70e057fbd51407f595741ce4f8f6d87d05469885",
+  "conclusion": "supported",
+  "id": "composite-standard-review",
+  "kind": "verification",
+  "limitations": [
+    "The description assumes a defined positive standard deviation and the same reference and convention.",
+    "Web rendering did not provide a source byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Method 2 states both target moments for z-scores.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:41:19Z",
+    "execution": "01a2bfaa-610f-7e51-890d-b3b7beaf4fc3",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:39:03Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/composite-independent.jsonl",
+      "sha256": "02299807328ab31ea58645f6deed54802c0d52e8f076e26747604f17dd8cbbd7"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "claim",
+  "id": "composite-variation",
+  "revision": 1,
+  "subject": "composite-interpretation",
+  "predicate": "method",
+  "statement": "The handbook distinguishes propagation of input uncertainty into composite values from assessing contributions of uncertainty sources to output variance.",
+  "value": "propagation-versus-attribution",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "oecd-9789264043466",
+    "language": "en",
+    "target": "variation"
+  },
+  "conditions": [
+    "Description of the 2008 handbook's methods only."
+  ],
+  "limitations": [
+    "No universal method, empirical performance, validity of a particular comparison or choice of consumer preferences established."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, retraction, changed access or contrary reading",
+      "Change in method conditions, applicability or scope"
+    ]
+  }
+}

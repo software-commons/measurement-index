@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "composite-offset-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "composite-offset",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "oecd-indicators-2008",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 35, paragraph beginning In both linear and geometric aggregations",
+    "modality": "descriptive"
+  }
+}

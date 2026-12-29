@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "composite-overlap",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "composite-overlap",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent reading confirms the scoped description. The caution is conditional. High correlation between distinct phenomena does not by itself prove duplicate content, nor can the reader infer independence from different labels.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:41:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "composite-overlap-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "composite-overlap-review",
+    "revision": 1
+  }
+}

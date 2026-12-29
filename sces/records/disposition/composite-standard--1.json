@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "composite-standard",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "composite-standard",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent reading confirms the scoped description. The passage describes a scale, not a universal reference population. A constant reference series cannot be divided by its zero spread.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:41:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "composite-standard-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "composite-standard-review",
+    "revision": 1
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "source",
+  "id": "becker-2017",
+  "revision": 1,
+  "title": "Weights and importance in composite indicators: Closing the gap",
+  "publisher": "Becker et al. Ecological Indicators, Elsevier",
+  "release": "80, 12–22. Indexed abstract, DOI 10.1016/j.ecolind.2017.03.056",
+  "published": "2017-09",
+  "locator": "https://pubmed.ncbi.nlm.nih.gov/28867964/",
+  "role": "primary-study",
+  "origin": "becker-2017",
+  "scope": {
+    "edition": "ecolind-80-12",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No republication of original bytes.",
+  "preservation_limit": "Reopen by edition and passage. Web reader supplies no original byte digest.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, retraction, changed access or contrary reading",
+      "Change in method conditions, applicability or scope"
+    ]
+  }
+}

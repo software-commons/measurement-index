@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_12863f3cc0e34e61a2ade4de7e47959b",
+      "dependency": {
+        "id": "composite-offset-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf",
+      "retrieved_at": "2026-12-29T02:40:04Z",
+      "source": {
+        "id": "oecd-indicators-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "composite-offset-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The OECD hosted English PDF matches the handbook title and 2008 imprint. The cited passage appears in the numbered method sequence or surrounding discussion. The handbook describes compensating one dimension through another under both aggregation rules."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether lower compensation for geometric aggregation precludes all trade-offs. Searched for corrections by publication identifier (call_a770b48069a74b29b3aadd08827ea895).",
+    "results": "The passage allows offsets but distinguishes constant linear compensation from reduced compensation at low geometric scores. No relevant notice surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "composite-offset",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "15a8a822ef9e8465c68bc3d074b9a61f21549053b710054aecee766b316caf43",
+  "conclusion": "supported",
+  "id": "composite-offset-review",
+  "kind": "verification",
+  "limitations": [
+    "No guarantee of full recovery for arbitrary deficits or zero factors follows.",
+    "Web rendering did not provide a source byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The handbook describes compensating one dimension through another under both aggregation rules.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:41:19Z",
+    "execution": "01a2bfaa-610f-7e51-890d-b3b7beaf4fc3",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:39:03Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/composite-independent.jsonl",
+      "sha256": "02299807328ab31ea58645f6deed54802c0d52e8f076e26747604f17dd8cbbd7"
+    }
+  }
+}

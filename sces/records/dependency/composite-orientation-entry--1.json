@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "composite-orientation-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "composite-orientation",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "deb-2011",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Page 5, opening paragraph of section 3 on objectives and feasibility",
+    "modality": "descriptive"
+  }
+}

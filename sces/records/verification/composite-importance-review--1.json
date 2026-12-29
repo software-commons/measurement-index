@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_c27176d493a64ebeb9f80e9b2863d341",
+      "dependency": {
+        "id": "composite-importance-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pubmed.ncbi.nlm.nih.gov/28867964/",
+      "retrieved_at": "2026-12-29T02:39:51Z",
+      "source": {
+        "id": "becker-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "composite-importance-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "PubMed 28867964 identifies Becker et al., the journal volume, pages and DOI. The abstract lists all three tools in sequence. The first tool in the abstract uses the nonlinear correlation ratio for importance. The last fits weights by optimization given desired importance."
+    }
+  ],
+  "challenge": {
+    "method": "Checked for confusion with ordinary Pearson coefficients in the figure captions and with the intervening regression step. Searched for corrections by publication identifier (call_a770b48069a74b29b3aadd08827ea895).",
+    "results": "The abstract specifies the ratio explicitly and separates regression from fitting weights. No relevant notice surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "composite-importance",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "65ccaa22ce7ee06a0888c4520aee8857d70ef4e801002c324612ac1ec1ade0f6",
+  "conclusion": "supported",
+  "id": "composite-importance-review",
+  "kind": "verification",
+  "limitations": [
+    "The indexed abstract proposes a method without guaranteeing a fit for every target.",
+    "Web rendering did not provide a source byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The first tool in the abstract uses the nonlinear correlation ratio for importance. The last fits weights by optimization given desired importance.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:41:19Z",
+    "execution": "01a2bfaa-610f-7e51-890d-b3b7beaf4fc3",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:39:03Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/composite-independent.jsonl",
+      "sha256": "02299807328ab31ea58645f6deed54802c0d52e8f076e26747604f17dd8cbbd7"
+    }
+  }
+}

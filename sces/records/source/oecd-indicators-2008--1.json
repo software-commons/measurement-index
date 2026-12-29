@@ -1,0 +1,27 @@
+{
+  "kind": "source",
+  "id": "oecd-indicators-2008",
+  "revision": 1,
+  "title": "Handbook on Constructing Composite Indicators: Methodology and User Guide",
+  "publisher": "OECD Publishing",
+  "release": "2008 edition, DOI 10.1787/9789264043466-en",
+  "published": "2008",
+  "locator": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf",
+  "role": "official-documentation",
+  "origin": "oecd-indicators-2008",
+  "scope": {
+    "edition": "oecd-9789264043466",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No republication of original bytes.",
+  "preservation_limit": "Reopen by edition and passage. Web reader supplies no original byte digest.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, retraction, changed access or contrary reading",
+      "Change in method conditions, applicability or scope"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "composite-importance",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "composite-importance",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent reading confirms the scoped description. The authors distinguish an importance measure and a weight-fitting procedure. The abstract does not establish universal performance or uniqueness of fitted weights.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:41:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "composite-importance-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "composite-importance-review",
+    "revision": 1
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1c2ef34e225041a88fe583747377dbfa",
+      "dependency": {
+        "id": "composite-offset-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf",
+      "retrieved_at": "2026-12-29T02:37:50Z",
+      "source": {
+        "id": "oecd-indicators-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "composite-offset-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "OECD PDF title, copyright year and cited sections match the 2008 edition. The prose is legible. No applicable correction appeared in the screened search. The passage concerns compensating aggregations. It gives no authority to offset violation of an independently mandatory constraint or treat all weights as empirical influence."
+    }
+  ],
+  "claim": {
+    "id": "composite-offset",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "15a8a822ef9e8465c68bc3d074b9a61f21549053b710054aecee766b316caf43",
+  "conclusion": "supported",
+  "id": "composite-offset-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The passage concerns compensating aggregations. It gives no authority to offset violation of an independently mandatory constraint or treat all weights as empirical influence.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:38:54Z",
+    "execution": "01a2bfa7-a5a8-7a92-9c20-8e71e636cf39",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:36:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/composite-research.jsonl",
+      "sha256": "465072d6efb3aeb20b9400eaef44165e8624bfb8313cd6706d8c2594e9bf744f"
+    }
+  }
+}

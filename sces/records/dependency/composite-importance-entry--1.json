@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "composite-importance-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "composite-importance",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "becker-2017",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PubMed indexed abstract, paragraphs beginning This work presents and Finally",
+    "modality": "descriptive"
+  }
+}

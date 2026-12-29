@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "composite-variation",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "composite-variation",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent reading confirms the scoped description. The described variance attribution is one use of sensitivity analysis. It does not define all forms of sensitivity or guarantee unique attribution with dependent inputs.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:41:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "composite-variation-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "composite-variation-review",
+    "revision": 1
+  }
+}

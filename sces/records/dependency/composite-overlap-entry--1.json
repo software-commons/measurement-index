@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "composite-overlap-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "composite-overlap",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "oecd-indicators-2008",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 34, paragraphs beginning When using equal weights and ending capture",
+    "modality": "descriptive"
+  }
+}
