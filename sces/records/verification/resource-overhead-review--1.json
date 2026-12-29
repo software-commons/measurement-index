@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_d88684bd85f04adf8ade2e3844bdee59",
+      "dependency": {
+        "id": "resource-overhead-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1911.03282",
+      "retrieved_at": "2026-12-29T03:16:29Z",
+      "source": {
+        "id": "abel-2020",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-overhead-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The arXiv PDF identifies Abel and Reineke and carries the 1911.03282v2 stamp dated 6 March 2020. Section III-C explicitly pairs unroll counts u and 2u in its default procedure and attributes overhead removal to differencing the runs."
+    }
+  ],
+  "challenge": {
+    "method": "Checked the empty baseline option and the normalization in Algorithm 1 against an interpretation of guaranteed cancellation. Searched for corrections by source and topic (call_1c7ea6c46c5d4505bc7c18c89fcc6b4a).",
+    "results": "Zero is an alternative baseline. The prose supports the intended treatment, while normalized per-repetition quantities alone do not establish exact cancellation. No applicable correction surfaced in the inspected search results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "resource-overhead",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "1a7ca36e75885600b1667e630fd2dbe67a13ff76d47289863c1a0d97c8d6fbed",
+  "conclusion": "supported",
+  "id": "resource-overhead-review",
+  "kind": "verification",
+  "limitations": [
+    "No code execution or numerical claim about residual overhead.",
+    "Web rendering supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Section III-C explicitly pairs unroll counts u and 2u in its default procedure and attributes overhead removal to differencing the runs.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:18:03Z",
+    "execution": "01a2bfcc-2447-7222-bd81-e9ab515046f5",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:15:57Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/resource-independent.jsonl",
+      "sha256": "24776984960f6bf2a354923c8197c7f83c8f34d9e8b20603104f03c079aede65"
+    }
+  }
+}

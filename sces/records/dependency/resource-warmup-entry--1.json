@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "resource-warmup-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "resource-warmup",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "abel-2020",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Section III-C, Running the Generated Code, PDF page 3",
+    "modality": "descriptive"
+  }
+}

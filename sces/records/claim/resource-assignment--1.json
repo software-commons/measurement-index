@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "resource-assignment",
+  "revision": 1,
+  "subject": "cost-assignment",
+  "predicate": "method",
+  "statement": "SFFAS 4 describes an order of preference for assignment to outputs, starting with economically feasible direct tracing, then causal assignment, then allocation on a reasonable consistent basis.",
+  "value": "assignment-method",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "fasab-cost-24",
+    "language": "en",
+    "authority": "fasab",
+    "target": "assignment"
+  },
+  "conditions": [
+    "Description limited to FASAB Handbook version 24, SFFAS 4."
+  ],
+  "limitations": [
+    "No prescription for other domains, verified implementation behavior, measured performance or downstream scientific qualification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

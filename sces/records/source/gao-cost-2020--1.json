@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "gao-cost-2020",
+  "revision": 1,
+  "title": "Cost Estimating and Assessment Guide: Best Practices for Developing and Managing Program Costs",
+  "publisher": "US Government Accountability Office",
+  "release": "GAO-20-195G, March 2020",
+  "published": "2020-03",
+  "locator": "https://www.gao.gov/assets/gao-20-195g.pdf",
+  "role": "official-documentation",
+  "origin": "gao-cost-2020",
+  "scope": {
+    "edition": "gao-cost-2020",
+    "language": "en",
+    "authority": "gao"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

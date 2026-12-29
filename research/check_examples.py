@@ -20,6 +20,7 @@ from research.conformity_example import example as conformity_example
 from research.product_example import example as product_example
 from research.replication_example import example as replication_example
 from research.sampling_example import method as sampling_method
+from research.outcome_example import example as outcome_example
 from research.composite_example import method as composite_method
 
 
@@ -77,6 +78,11 @@ def check(root):
     validate("product", product_example()[0])
     validate("replication", replication_example())
     validate("expression", sampling_method())
+    cost, ledger, cost_units, frame = outcome_example()
+    validate("outcome-cost", cost)
+    validate("event-allocation", ledger)
+    validate("unit-system", cost_units)
+    validate("population", frame)
     parent = dict(dataset="a", edition="0.1.0", digest="0"*64, owner="unit-publisher")
     validate("product", product_example(parent, "other")[0])
     composite_system, composite = composite_method()

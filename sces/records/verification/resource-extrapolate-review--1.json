@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_0bb9ef0064e744fa91d3ee22b8059865",
+      "dependency": {
+        "id": "resource-extrapolate-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.gao.gov/assets/gao-20-195g.pdf",
+      "retrieved_at": "2026-12-29T03:16:36Z",
+      "source": {
+        "id": "gao-cost-2020",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-extrapolate-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The GAO PDF cover identifies GAO-20-195G, March 2020. The subsection lists variants immediately after its definition. The actual-cost subsection on PDF page 130 defines projection from observations of the same item across time."
+    }
+  ],
+  "challenge": {
+    "method": "Tested a production redesign against the adjacent validity discussion. Searched for corrections by source and topic (call_1c7ea6c46c5d4505bc7c18c89fcc6b4a).",
+    "results": "Substantial changes call for adjustments or another method. The definition remains accurate. No applicable correction surfaced in the inspected search results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "resource-extrapolate",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9e9bb8edb18958444c8b321aeea5b276984050d9f4ce5f7ecdc5f61b736eb0dd",
+  "conclusion": "supported",
+  "id": "resource-extrapolate-review",
+  "kind": "verification",
+  "limitations": [
+    "Predictive use depends on validated, normalized data and adequate comparability.",
+    "Web rendering supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The actual-cost subsection on PDF page 130 defines projection from observations of the same item across time.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:18:03Z",
+    "execution": "01a2bfcc-2447-7222-bd81-e9ab515046f5",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:15:57Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/resource-independent.jsonl",
+      "sha256": "24776984960f6bf2a354923c8197c7f83c8f34d9e8b20603104f03c079aede65"
+    }
+  }
+}

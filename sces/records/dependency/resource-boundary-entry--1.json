@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "resource-boundary-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "resource-boundary",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "gao-cost-2020",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 139, step 7 activities, bullets on summation and validation",
+    "modality": "descriptive"
+  }
+}

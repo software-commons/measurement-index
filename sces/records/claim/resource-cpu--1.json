@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "resource-cpu",
+  "revision": 1,
+  "subject": "linux-clock-basis",
+  "predicate": "method",
+  "statement": "The Linux manual distinguishes CPU time consumed by all threads in a process from CPU time consumed by the selected thread.",
+  "value": "cpu-grain",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "linux-clocks-507",
+    "language": "en",
+    "authority": "linux-man-pages",
+    "target": "cpu"
+  },
+  "conditions": [
+    "Description limited to Linux man-pages 5.07, page dated April 11, 2020."
+  ],
+  "limitations": [
+    "No prescription for other domains, verified implementation behavior, measured performance or downstream scientific qualification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

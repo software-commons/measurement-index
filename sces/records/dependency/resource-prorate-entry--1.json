@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "resource-prorate-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "resource-prorate",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "fasab-cost-24",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Paragraphs 133–134, page 40",
+    "modality": "descriptive"
+  }
+}

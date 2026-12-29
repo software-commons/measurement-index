@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "resource-resolution-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "resource-resolution",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "linux-clocks-507",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "DESCRIPTION, clock_getres and CLOCK_MONOTONIC",
+    "modality": "descriptive"
+  }
+}
