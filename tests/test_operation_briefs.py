@@ -6,10 +6,80 @@ from research.operation_briefs import SCOPED, checked_scalar, report
 from research.scalar_controls import wire
 
 
+def simulated_eligibility():
+    # Only exercise the join. No registry authority in this test.
+    import json
+    from types import SimpleNamespace
+    from collections import defaultdict
+    from research.check_eligibility import edition_report
+    from research.ledger import ROOT
+
+    def key(r):
+        return r["kind"], r["id"], r["revision"]
+
+    records, edges = {}, defaultdict(list)
+    for kind in ("claim", "source", "dependency"):
+        for path in (ROOT.parent / "sces/records" / kind).glob("*.json"):
+            row = json.loads(path.read_bytes())
+            records[key(row)] = row
+            if kind == "dependency":
+                edges[key(row["claim"])].append(key(row["basis"]))
+    claims = sorted(k for k in records if k[0] == "claim")
+    return claims, edition_report(SimpleNamespace(records=records, graph=edges), claims)
+
+
 class Briefs(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.receipt = report()
+
+    def test_joint_proposals(self):
+        from research import operation_reconciliation as join
+        run = self.receipt
+        reports = join.packets(run, simulated_eligibility())
+        result = join.reconcile(run, reports)
+        self.assertEqual((len(result["operations"]), len(result["claims"]), result["tested"]),
+                         (70, 95, 573))
+        self.assertEqual(result["origins"], {"independent-answer": 543, "developer": 30})
+        self.assertEqual(len(result["discrepancies"]), 30)
+        self.assertTrue(all(p["observed_path"] != p["predicted_path"] and p["agreement"] == "class-only"
+                            for p in result["discrepancies"].values()))
+        self.assertEqual(len(result["conflicts"]["direct"]), 56)
+        self.assertEqual(len(result["conflicts"]["developer"]), 8)
+        self.assertEqual(result["conflicts"]["absent"],
+                         ["op/" + s for s in ("component", "covariance", "dot", "matmul", "propagate", "zip")])
+        self.assertEqual(result["operations"]["op/rule"]["opening_constraints"],
+                         ["predicate-conjunction-input"])
+        self.assertEqual(result["claims"]["gum-propagation"]["revision"], 2)
+        self.assertEqual(result["controls"]["access-O6"]["boundary"], "domain-inspection")
+        self.assertEqual(result["controls"]["op/fit/baseline"]["boundary"], "inspection-only")
+        self.assertEqual(result["selected_branches"], 0)
+        self.assertEqual(result["approved_operations"], 0)
+        with self.assertRaisesRegex(ValueError, "different brief"):
+            join.reconcile(dict(run, tested=572), reports)
+        for family, packet in reports.items():
+            with self.subTest(family=family), self.assertRaisesRegex(ValueError, "changed proposal"):
+                join.reconcile(run, {**reports, family: dict(packet, selected_branches=1)})
+
+        # Exercise binding checks independently of the outer byte seals.
+        with patch.object(join, "check_sources", return_value={}):
+            bad = deepcopy(reports["series"])
+            row = bad["dossiers"]["convert"]["branches"]["supported"]["cases"]["quantity-C1"]
+            row["receipt"] = "0"*64
+            with self.assertRaisesRegex(ValueError, "incorrect or repeated receipt"):
+                join.reconcile(run, dict(reports, series=bad))
+            bad = deepcopy(reports["common"])
+            bad["dossiers"]["op/get"]["protected_decision"] = "approved"
+            with self.assertRaisesRegex(ValueError, "unexpected decision"):
+                join.reconcile(run, dict(reports, common=bad))
+            bad = deepcopy(reports["coordinate"])
+            bad["evidence"]["index"]["gum-propagation"]["record"] = bad["evidence"]["index"]["gum-matrix"]["record"]
+            with self.assertRaisesRegex(ValueError, "wrong claim"):
+                join.reconcile(run, dict(reports, coordinate=bad))
+            bad = deepcopy(reports["scalar"])
+            bad["dossiers"]["count"] = reports["sample"]["dossiers"]["count"]
+            with self.assertRaisesRegex(ValueError, "incorrect operation assignment"):
+                join.reconcile(run, dict(reports, scalar=bad))
 
     def test_coordinate_dossiers(self):
         from research import coordinate_dossiers as cd
