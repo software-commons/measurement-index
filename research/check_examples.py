@@ -16,6 +16,8 @@ from measurement.orientation import describe as describe_orientation
 from research.orientation_example import example as orientation_example
 from measurement.linear import calculate, PROFILE as LINEAR
 from measurement.covariance import propagate, PROFILE as COVARIANCE
+from measurement.uncertainty import assess as assess_budget
+from research.uncertainty_example import example as budget_example
 from measurement.sample import summarize, PROFILE as SAMPLE
 from measurement.exposure import rate
 from research.agreement_example import example as agreement_example
@@ -158,6 +160,12 @@ def check(root):
     model = dict(profile=COVARIANCE, inputs=axis, outputs=axis, covariance=matrix,
                  linear=matrix, model_evidence=reference, covariance_evidence=reference, **binding)
     validate("linear-covariance", model)
+    budget = budget_example(model)
+    validate("uncertainty", budget)
+    request = encode(budget)
+    checked = assess_budget(request, digest(request), encode(model), encode(system), decisions={})
+    if not checked["variance_checked"] or checked["outcome"] != "insufficient-evidence":
+        raise ValueError("unexpected budget evidence or arithmetic")
     raw = encode(model)
     if propagate(raw, digest(raw), encode(system))["covariance"] != matrix:
         raise ValueError("incorrect identity propagation")
