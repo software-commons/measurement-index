@@ -2,7 +2,7 @@
 
 Start a claim's independent execution only after its research run
 finishes. Parallel reviews may address other completed research.
-Call `research.packet.require_separate_runs(research, review)` before
+Call `research.pair_preflight.require_separate_runs(research, review)` before
 assembling a pair. This catches overlapping intervals and reused
 identifiers early. The pinned SCES validator still governs eligibility.
 

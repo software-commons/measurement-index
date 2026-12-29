@@ -55,7 +55,7 @@ class Packet(unittest.TestCase):
                            receipts=receipts, decisions=decisions)
 
     def test_review_preflight(self):
-        from research.packet import require_separate_runs
+        from research.pair_preflight import require_separate_runs
         research = dict(phase="research", id="a", receipts=[dict(capture="one")],
                         run=dict(execution="first", started="2026-01-01T01:00:00Z",
                                  completed="2026-01-01T01:15:00Z"))
