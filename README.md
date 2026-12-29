@@ -27,6 +27,10 @@ These are illustrative modeling examples, not qualified research findings:
 
 Measurement owns shared principles, the specification and its finite reference collection. Domain owners independently define and qualify specialized methods, formulas, measurements and comparison rules. Context owns reusable population definitions. Workload owns parameter sets, Observation owns results, and Atlas owns user thresholds and preferences. References to entities governed elsewhere should identify the owner and immutable release or revision; they do not transfer authority. Distinguish an external source citation from a cross-index data dependency.
 
+## Offline development contract
+
+The [package guide](docs/product.md) describes how an independent owner can pin the foundation, attach a measurement and inspect the evidence and capabilities needed to interpret it. The example uses provisional synthetic data. Release qualification remains open.
+
 ## Dependencies
 
 Required inputs apply to the named cross-index output at the proposed scope, not to all independent research. Conditional inputs become necessary for the specific assertion or question that activates them. An external source can be consulted without requiring a Commons release.
