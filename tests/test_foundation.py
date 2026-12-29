@@ -312,6 +312,7 @@ def check_answers(test, engine, doc):
 def check_resolution(test, manifest, combined, references, assessments):
     from research import use_resolution
     resolution = use_resolution.resolve(manifest, combined, references, assessments)
+    check_bodies(test, manifest, resolution, combined, references)
     test.assertEqual(digest(encode(resolution)),
                      "78244d15a2bdb1569f90d833f254c148fa0bff68e47a72063191cb98673a6e09")
     test.assertEqual(sum(map(len, resolution["slots"].values())), 1107)
@@ -345,6 +346,40 @@ def check_resolution(test, manifest, combined, references, assessments):
         use_resolution.resolve(manifest, combined, dict(references, approval=True), assessments)
     with test.assertRaisesRegex(ValueError, "different family decision"):
         use_resolution.resolve(manifest, combined, references, dict(assessments, common={}))
+
+
+def check_bodies(test, manifest, resolution, combined, references):
+    from commons_engine import DataError
+    from measurement import reviewed
+    from research import reviewed_bodies
+    _, bodies, sources, _ = reviewed_bodies.prepare(manifest, resolution, combined, references)
+    expected = "b7b6811521bd59124e03d8eab641ea5d514bfe56d75140b3a3808c6724820399"
+    test.assertEqual(digest(sources[reviewed_bodies.SCHEMA].encode()),
+                     "c46ccdb0dd0bae4a6a5f4cc040ffd8ae872ba95ff5261a08af87a9ee9d3967f2")
+    decision = reviewed.check(bodies, owner=identities.OWNER, expected_digest=expected)
+    test.assertEqual(decision["pending"], ["21"])
+    test.assertEqual(decision["admission"], "inspection-only")
+    test.assertEqual((len(decision["references"]), len(decision["claims"]), decision["uses"]),
+                     (7, 218, 2359))
+    with test.assertRaisesRegex(DataError, "changed body set"):
+        reviewed.check(bodies, owner=identities.OWNER, expected_digest="0"*64)
+    for name in ("stale design", "role transfer", "lost limit", "pending finding", "amendment"):
+        changed = deepcopy(bodies)
+        if name == "stale design":
+            changed["ref/duration"]["design"] = references["references"]["ref/duration"]["design"]
+        elif name == "role transfer":
+            roles = changed["op/rule"]["controls"]["op/rule/supported"]["roles"]
+            roles["host"].append(roles["controlling"].pop())
+        elif name == "lost limit":
+            claim = changed["specification"]["bindings"]["sces/records/claim/resource-resolution--1.json"]
+            use = next(u for u in claim["uses"] if u.get("reference") == "ref/duration")
+            use["reason"] = "All clocks are verified."
+        elif name == "pending finding":
+            changed["21"]["finding"] = "Complete"
+        else:
+            changed["I"]["finding"] += " Automatic independence."
+        with test.subTest(change=name), test.assertRaises(DataError):
+            reviewed.check(changed, owner=identities.OWNER, expected_digest=digest(encode(changed)))
 
 
 class AllocationTests(unittest.TestCase):
