@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "lu-ordinal-2018",
+  "revision": 1,
+  "title": "Treatment effects on ordinal outcomes: Causal estimands and sharp bounds",
+  "publisher": "Lu, Ding and Dasgupta, hosted by arXiv",
+  "release": "arXiv:1507.01542v3",
+  "published": "2018-04-05",
+  "locator": "https://arxiv.org/pdf/1507.01542",
+  "role": "primary-study",
+  "origin": "lu-ordinal-2018",
+  "scope": {
+    "edition": "lu-ordinal-2018",
+    "language": "en",
+    "authority": "lu"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

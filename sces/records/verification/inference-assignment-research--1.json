@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_fe92e1c64393435b998124b10e76bf08",
+      "dependency": {
+        "id": "inference-assignment-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1508.06948",
+      "retrieved_at": "2026-12-29T03:22:59Z",
+      "source": {
+        "id": "yang-propensity-2015",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-assignment-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "arXiv v2 includes the numbered definition and separate support assumption. Directly read author text. No applicable contrary correction surfaced in the searches. The vector condition differs from separate assumptions for individual potential outcomes. Matching does not independently verify the assumption."
+    }
+  ],
+  "claim": {
+    "id": "inference-assignment",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "482f14db0315217a91ed75ff5747ef6389310fb86492de993bd1b63e1ce7ebfc",
+  "conclusion": "supported",
+  "id": "inference-assignment-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The vector condition differs from separate assumptions for individual potential outcomes. Matching does not independently verify the assumption.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:24:20Z",
+    "execution": "01a2bfd1-9c8d-7a91-900b-93b42d991003",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:22:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-research.jsonl",
+      "sha256": "66c40e5a80352b2342cc3136da32aa052ea14cd016fd80c343607258c8c75b11"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_8a85ed0e6438411e8013aab09b7de081",
+      "dependency": {
+        "id": "inference-identification-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1507.01542",
+      "retrieved_at": "2026-12-29T03:23:31Z",
+      "source": {
+        "id": "lu-ordinal-2018",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-identification-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "arXiv v3 author paper matches the indexed title. A correction about Wilcoxon-Mann-Whitney estimands is a different work. Directly read author text. No applicable contrary correction surfaced in the searches. The sums involve joint cells. Different pairings with equal marginals can change them. This is not a claim that every marginal pair permits multiple answers."
+    }
+  ],
+  "claim": {
+    "id": "inference-identification",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9c8f4b3dae906e272e0bd92c690cd0d49a3d2d3f768fa5d9d209cb456bc4a33d",
+  "conclusion": "supported",
+  "id": "inference-identification-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The sums involve joint cells. Different pairings with equal marginals can change them. This is not a claim that every marginal pair permits multiple answers.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:24:20Z",
+    "execution": "01a2bfd1-9c8d-7a91-900b-93b42d991003",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:22:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-research.jsonl",
+      "sha256": "66c40e5a80352b2342cc3136da32aa052ea14cd016fd80c343607258c8c75b11"
+    }
+  }
+}

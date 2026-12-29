@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "inference-perturb",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "inference-perturb",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the scoped description. These are separate perturbations. A diagnostic indication is not an established diagnosis or a general guarantee of accuracy.",
+  "finding": "none",
+  "recorded": "2026-12-29T03:27:10Z",
+  "research": {
+    "kind": "verification",
+    "id": "inference-perturb-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "inference-perturb-review",
+    "revision": 1
+  }
+}

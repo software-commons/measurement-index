@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "inference-ties",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "inference-ties",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the scoped description. If both potentials coincide for every unit the probabilities become one and zero. Independent draws from the two distributions answer a different question.",
+  "finding": "none",
+  "recorded": "2026-12-29T03:27:10Z",
+  "research": {
+    "kind": "verification",
+    "id": "inference-ties-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "inference-ties-review",
+    "revision": 1
+  }
+}

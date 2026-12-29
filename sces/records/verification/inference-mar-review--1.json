@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_09ceaa448c074064b21e4101a0bfd6f0",
+      "dependency": {
+        "id": "inference-mar-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1306.2812",
+      "retrieved_at": "2026-12-29T03:26:11Z",
+      "source": {
+        "id": "seaman-mar-2013",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-mar-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The arXiv PDF title and version stamp match arXiv:1306.2812v1 dated 2013-06-12. Definitions 1 and 2 on pp. 2-3 quantify over completions at a fixed observed record and across all such records respectively. Restriction gives the stated implication."
+    }
+  ],
+  "challenge": {
+    "method": "Tested the converse with X observed and Y sometimes missing, where missingness probability depends on Y only when X equals one. Searched by paper title for corrections and contrary notices (call_2f6b96d4dab841e08ceb4aa5ea040011).",
+    "results": "A realised incomplete record with X zero can satisfy the local condition while records at X one defeat the universal condition. No applicable correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "inference-mar",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "92370857804eaf3d04ce95a1eda12c2b2f05138087942918768ad104eb5c32ba",
+  "conclusion": "supported",
+  "id": "inference-mar-review",
+  "kind": "verification",
+  "limitations": [
+    "The definitions concern a hypothesised model.",
+    "The web reader supplied no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Definitions 1 and 2 on pp. 2-3 quantify over completions at a fixed observed record and across all such records respectively. Restriction gives the stated implication.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:26:55Z",
+    "execution": "01a2bfd3-f42b-7b22-ba7a-00f18bc34237",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:24:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-independent.jsonl",
+      "sha256": "518e222135b7a98db4f2b2e1faafadd9c8b4102402fe30618562eab4260bb002"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_70ff99cdf7ce4e64bf0c6aa3c6ac1dd8",
+      "dependency": {
+        "id": "inference-dominance-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/2107.14054",
+      "retrieved_at": "2026-12-29T03:26:08Z",
+      "source": {
+        "id": "kallioinen-2023",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-dominance-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The arXiv PDF title and version stamp match arXiv:2107.14054v4 dated 2023-05-26. The paragraph immediately before 2.5.1 on p. 9 allows weak response to likelihood scaling when prior information dominates."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a normal prior with precision 10000 and a normal likelihood with precision 1 at the same center. Searched by paper title for corrections and contrary notices (call_2f6b96d4dab841e08ceb4aa5ea040011).",
+    "results": "Doubling likelihood power changes posterior precision from 10001 to 10002. Weak response need not indicate defective data. No applicable correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "inference-dominance",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "0e018e90051aacc99279d5677c395bce4caefd59329701d2b4c5f68984c2742c",
+  "conclusion": "supported",
+  "id": "inference-dominance-review",
+  "kind": "verification",
+  "limitations": [
+    "Relative insensitivity is possible, with no universal magnitude asserted.",
+    "The web reader supplied no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The paragraph immediately before 2.5.1 on p. 9 allows weak response to likelihood scaling when prior information dominates.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:26:55Z",
+    "execution": "01a2bfd3-f42b-7b22-ba7a-00f18bc34237",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:24:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-independent.jsonl",
+      "sha256": "518e222135b7a98db4f2b2e1faafadd9c8b4102402fe30618562eab4260bb002"
+    }
+  }
+}

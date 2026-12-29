@@ -96,3 +96,12 @@ resource-assignment|1|06 A E search/allocation|Distinguish assignment methods
 resource-prorate|1|06 H A E search/allocation|Pin shared cost allocation basis
 resource-overhead|1|10 22 search/clock|Pin overhead correction assumptions
 resource-warmup|1|10 22 D search/clock|Initial run exclusions
+inference-mar|1|08 19 C search/nonresponse|Quantify over the intended pattern space
+inference-factor|1|08 19 search/nonresponse|Check parameter separation for the specified likelihood
+inference-posterior|1|08 19 24 search/nonresponse|Prior independence is a separate hypothesis
+inference-ties|1|03 08 13 search/causal|Distinguish two ordinal causal estimands
+inference-identification|1|08 24 search/causal|Challenge identification from marginal data
+inference-perturb|1|08 24 search/prior|Pin which component was perturbed
+inference-dominance|1|08 24 search/prior|Avoid interpreting weak sensitivity in isolation
+inference-overlap|1|08 13 M search/causal|Require treatment support or disclose extrapolation
+inference-assignment|1|08 13 M search/causal|State joint assignment assumption separately

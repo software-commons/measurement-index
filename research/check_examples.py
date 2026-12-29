@@ -21,6 +21,7 @@ from research.product_example import example as product_example
 from research.replication_example import example as replication_example
 from research.sampling_example import method as sampling_method
 from research.outcome_example import example as outcome_example
+from research.specialist_example import example as specialist_example
 from research.composite_example import method as composite_method
 
 
@@ -78,6 +79,7 @@ def check(root):
     validate("product", product_example()[0])
     validate("replication", replication_example())
     validate("expression", sampling_method())
+    validate("specialist", specialist_example())
     cost, ledger, cost_units, frame = outcome_example()
     validate("outcome-cost", cost)
     validate("event-allocation", ledger)

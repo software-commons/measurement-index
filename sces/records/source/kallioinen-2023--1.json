@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "kallioinen-2023",
+  "revision": 1,
+  "title": "Detecting and diagnosing prior and likelihood sensitivity with power-scaling",
+  "publisher": "Kallioinen et al., hosted by arXiv",
+  "release": "arXiv:2107.14054v4",
+  "published": "2023-05-26",
+  "locator": "https://arxiv.org/pdf/2107.14054",
+  "role": "primary-study",
+  "origin": "kallioinen-2023",
+  "scope": {
+    "edition": "kallioinen-2023",
+    "language": "en",
+    "authority": "kallioinen"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

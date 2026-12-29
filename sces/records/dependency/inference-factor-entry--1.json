@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "inference-factor-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "inference-factor",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "seaman-mar-2013",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Theorem 1(i), PDF page 7",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "inference-assignment",
+  "revision": 1,
+  "subject": "assignment-conditions",
+  "predicate": "method",
+  "statement": "Yang and colleagues define strong unconfoundedness by conditional independence of treatment assignment and the joint vector of potential outcomes given covariates.",
+  "value": "joint-assignment",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "yang-propensity-2015",
+    "language": "en",
+    "authority": "yang",
+    "target": "assignment"
+  },
+  "conditions": [
+    "Description limited to arXiv:1508.06948v2."
+  ],
+  "limitations": [
+    "No validation of an actual model, independence warrant, identification, numerical method or inference for another design."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

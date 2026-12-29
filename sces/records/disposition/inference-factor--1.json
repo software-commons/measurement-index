@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "inference-factor",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "inference-factor",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the scoped description. Both assumptions are present. This does not assert necessity or guarantee frequentist operating characteristics.",
+  "finding": "none",
+  "recorded": "2026-12-29T03:27:10Z",
+  "research": {
+    "kind": "verification",
+    "id": "inference-factor-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "inference-factor-review",
+    "revision": 1
+  }
+}

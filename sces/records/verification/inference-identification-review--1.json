@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_b3eb96cfbfe544eeb7cec50e374f6342",
+      "dependency": {
+        "id": "inference-identification-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1507.01542",
+      "retrieved_at": "2026-12-29T03:26:14Z",
+      "source": {
+        "id": "lu-ordinal-2018",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-identification-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The arXiv PDF title and version stamp match arXiv:1507.01542v3 dated 2018-04-05. The abstract identifies dependence on the joint law. Equation (3) sums joint probabilities for treatment outcomes at least as high as control for tau and strictly higher for eta."
+    }
+  ],
+  "challenge": {
+    "method": "Held both binary marginals fair and compared equal outcomes with opposite outcomes in every pair. Searched by paper title for corrections and contrary notices (call_2f6b96d4dab841e08ceb4aa5ea040011).",
+    "results": "Equal pairs give weak and strict probabilities (1,0). Opposite pairs give (0.5,0.5). Marginals alone cannot generally determine either. No applicable correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "inference-identification",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9c8f4b3dae906e272e0bd92c690cd0d49a3d2d3f768fa5d9d209cb456bc4a33d",
+  "conclusion": "supported",
+  "id": "inference-identification-review",
+  "kind": "verification",
+  "limitations": [
+    "Degenerate marginals can identify these probabilities in special cases.",
+    "The web reader supplied no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The abstract identifies dependence on the joint law. Equation (3) sums joint probabilities for treatment outcomes at least as high as control for tau and strictly higher for eta.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:26:55Z",
+    "execution": "01a2bfd3-f42b-7b22-ba7a-00f18bc34237",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:24:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-independent.jsonl",
+      "sha256": "518e222135b7a98db4f2b2e1faafadd9c8b4102402fe30618562eab4260bb002"
+    }
+  }
+}

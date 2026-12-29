@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_556cc74edd184d62a156e388a97484ba",
+      "dependency": {
+        "id": "inference-overlap-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1508.06948",
+      "retrieved_at": "2026-12-29T03:26:04Z",
+      "source": {
+        "id": "yang-propensity-2015",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-overlap-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The arXiv PDF title and version stamp match arXiv:1508.06948v2 dated 2015-12-14. Assumption 1 on p. 6 quantifies strict positivity over both levels and covariate values."
+    }
+  ],
+  "challenge": {
+    "method": "Compared probabilities (0.5,0.5,0) and (0.5,0.499,0.001) at one X. Searched by paper title for corrections and contrary notices (call_2f6b96d4dab841e08ceb4aa5ea040011).",
+    "results": "The absent arm violates overlap. The rare arm passes this local inequality even though estimation can be unstable. No applicable correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "inference-overlap",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a4713352b068d78d6cd4170a44865c4bf5e738ed5f0345ff202846209262e578",
+  "conclusion": "supported",
+  "id": "inference-overlap-review",
+  "kind": "verification",
+  "limitations": [
+    "No uniform practical threshold or sample guarantee follows.",
+    "The web reader supplied no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Assumption 1 on p. 6 quantifies strict positivity over both levels and covariate values.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:26:55Z",
+    "execution": "01a2bfd3-f42b-7b22-ba7a-00f18bc34237",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:24:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-independent.jsonl",
+      "sha256": "518e222135b7a98db4f2b2e1faafadd9c8b4102402fe30618562eab4260bb002"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "inference-factor",
+  "revision": 1,
+  "subject": "missingness-assumptions",
+  "predicate": "method",
+  "statement": "Theorem 1(i) in Seaman and colleagues gives a factorization separating the two parameter components under realised MAR and a Cartesian product parameter space.",
+  "value": "likelihood-separation",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "seaman-mar-2013",
+    "language": "en",
+    "authority": "seaman",
+    "target": "factor"
+  },
+  "conditions": [
+    "Description limited to arXiv:1306.2812v1."
+  ],
+  "limitations": [
+    "No validation of an actual model, independence warrant, identification, numerical method or inference for another design."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

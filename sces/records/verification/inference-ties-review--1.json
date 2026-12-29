@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_b3eb96cfbfe544eeb7cec50e374f6342",
+      "dependency": {
+        "id": "inference-ties-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://arxiv.org/pdf/1507.01542",
+      "retrieved_at": "2026-12-29T03:26:14Z",
+      "source": {
+        "id": "lu-ordinal-2018",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "inference-ties-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The arXiv PDF title and version stamp match arXiv:1507.01542v3 dated 2018-04-05. Equation (3) on p. 6 compares the same unit under both conditions and includes the diagonal only in tau."
+    }
+  ],
+  "challenge": {
+    "method": "Evaluated both indicators when every unit has equal potential outcomes and checked the sharp null example. Searched by paper title for corrections and contrary notices (call_2f6b96d4dab841e08ceb4aa5ea040011).",
+    "results": "Every weak comparison succeeds and every strict comparison fails, matching the example. No applicable correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "inference-ties",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2a4c2660cd9451b39cbdfc358ac80b6b7d75edddce1de6c725065899b676d0c9",
+  "conclusion": "supported",
+  "id": "inference-ties-review",
+  "kind": "verification",
+  "limitations": [
+    "These probabilities concern paired potential outcomes, with larger outcomes favored.",
+    "The web reader supplied no PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Equation (3) on p. 6 compares the same unit under both conditions and includes the diagonal only in tau.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:26:55Z",
+    "execution": "01a2bfd3-f42b-7b22-ba7a-00f18bc34237",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:24:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/inference-independent.jsonl",
+      "sha256": "518e222135b7a98db4f2b2e1faafadd9c8b4102402fe30618562eab4260bb002"
+    }
+  }
+}
