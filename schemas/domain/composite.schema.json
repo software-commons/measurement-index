@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Paired linear sensitivity (development)",
+  "$defs": {
+    "panel": {
+      "type": "object",
+      "required": [
+        "vector",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "vector": {
+          "$ref": "linear.schema.json#/$defs/vector"
+        },
+        "sources": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 64,
+          "propertyNames": {
+            "pattern": "\\S"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4096,
+            "items": {
+              "$ref": "linear.schema.json#/$defs/evidence"
+            }
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "system",
+    "axes",
+    "outputs",
+    "left",
+    "right",
+    "primary",
+    "alternative",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/linear-sensitivity/1"
+    },
+    "system": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "axes": {
+      "$ref": "linear.schema.json#/$defs/axes"
+    },
+    "outputs": {
+      "$ref": "linear.schema.json#/$defs/axes",
+      "maxProperties": 1
+    },
+    "left": {
+      "$ref": "#/$defs/panel"
+    },
+    "right": {
+      "$ref": "#/$defs/panel"
+    },
+    "primary": {
+      "$ref": "linear.schema.json#/$defs/matrix"
+    },
+    "alternative": {
+      "$ref": "linear.schema.json#/$defs/matrix"
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "components",
+        "coverage",
+        "alignment",
+        "compensation",
+        "dependence",
+        "primary",
+        "alternative"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "components": {
+          "$ref": "linear.schema.json#/$defs/evidence"
+        },
+        "coverage": {
+          "$ref": "linear.schema.json#/$defs/evidence"
+        },
+        "alignment": {
+          "$ref": "linear.schema.json#/$defs/evidence"
+        },
+        "compensation": {
+          "$ref": "linear.schema.json#/$defs/evidence"
+        },
+        "dependence": {
+          "$ref": "linear.schema.json#/$defs/evidence"
+        },
+        "primary": {
+          "$ref": "linear.schema.json#/$defs/evidence"
+        },
+        "alternative": {
+          "$ref": "linear.schema.json#/$defs/evidence"
+        }
+      }
+    }
+  }
+}
