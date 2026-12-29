@@ -10,6 +10,18 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Use quantity.controls with the [independent answers](quantity-oracle.psv)
+and [scope notes](quantity-oracle.md). Each of five operations has two
+positive controls, five other required branches and a separate conflict.
+For literals the missing or conflicting operand belongs to the enclosing
+product. R3 checks a cycle in the skipped branch. C8 challenges consistency
+of the conversion table. The five authorization cases replay synthetic
+historical grants through reviewed_derive. Each first confirms the known
+result, then changes an argument under the same grant. Only the input pin
+may change in scope. No real approval is issued. Exact diagnostics, trace
+details and receipt checks are developer assertions. These development
+samples give no operation admission or release credit.
+
 Use linear.controls with the [coordinate expectations](linear-oracle.psv)
 and [covariance expectations](covariance-oracle.psv). Each operation has
 two numerical answers, a missing case, a malformed case, a counterexample
