@@ -51,6 +51,14 @@ class Briefs(unittest.TestCase):
             self.assertNotIn("calculation", actual["after"])
             actual["after"]["calculation"] = actual["before"]["calculation"]
             self.assertFalse(qc.matches(key, probe["request"], actual))
+            del actual["after"]["calculation"]
+            actual["after"]["scope_sha256"] = actual["before"]["scope_sha256"]
+            self.assertFalse(qc.matches(key, probe["request"], actual))
+            actual = dict(controls["quantity-" + key]["actual"], receipts=[])
+            self.assertFalse(qc.matches(key, probe["request"], actual))
+        probe = deepcopy(controls["quantity-P1"])
+        probe["actual"]["conversions"][0]["declared_role"] = "level"
+        self.assertFalse(qc.matches("P1", probe["request"], probe["actual"]))
         with patch.object(qc, "ORACLE", "0"*64):
             with self.assertRaisesRegex(ValueError, "changed quantity"):
                 qc.report()

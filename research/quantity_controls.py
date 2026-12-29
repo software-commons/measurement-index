@@ -192,6 +192,19 @@ def matches(k, case, result):
         before, after = r["before"], r["after"]
         new = digest(encode(r["replacement"]))
         old = digest(encode(case["inputs"]))
+        who, amount = dict(D=("y", 3), P=("x", 5), L=("x", 8), R=("x", 4), C=("x", 4))[family]
+        revised = dict(case["inputs"])
+        revised[who] = dict(revised[who], value=q(amount))
+        if revised != r["replacement"] or len(r["receipts"]) != 2:
+            return False
+        packages = [dict(owner=p["dataset"], document=p["document"], receipt=digest(encode(p)))
+                    for p in r["receipts"]]
+        for attempt, inputs in ((before, old), (after, new)):
+            if not (attempt["mode"] == "historical" and attempt["inputs"] == inputs
+                    and attempt["evaluated_at"] == "2026-01-01T10:00:00+00:00"
+                    and attempt["scope"]["packages"] == packages
+                    and attempt["scope_sha256"] == digest(encode(attempt["scope"]))):
+                return False
         if not (before["admission"] == "historical" and before["outcome"] == "known"
                 and not before["issues"] and before["scope"]["inputs"] == old != new
                 and before["decision"] == after["decision"] == digest(encode(r["decision"]))
@@ -233,6 +246,9 @@ def matches(k, case, result):
             return "value" not in r and r["gaps"] == [gap] and all(r[a] == b for a, b in gap.items())
         if family in "PC":
             step, = r["conversions"]
+            if (step["declared_role"] != r["role"] or step["semantic_type"] != r["output"]
+                    or step["input"] != case["inputs"]["x"]["value"] or step["value"] != r["value"]):
+                return False
             if (step["from"], step["to"], step["factor"], step["offset"]) != (
                     ("B", "A", q(2), q(0)) if family == "P" else ("A", "S", q(2), q(5))):
                 return False
