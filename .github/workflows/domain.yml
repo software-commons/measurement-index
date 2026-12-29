@@ -71,6 +71,13 @@ jobs:
           done
           python -I -B -S research/extended_replay.py "$out/1.extended.zip" "$out/1.reader.zip" "$out/1.zip" "$out/1.rows.json" > "$out/extended.json"
           echo "f27f756155bbb14b70a368e787ba6a50910f8d3e9100d103005e96c530aa87c7  $out/extended.json" | sha256sum -c -
+          python -I -B -S research/reader_agreement.py "$out/1.extended.zip" "$out/1.zip" > "$out/agreement.json"
+          echo "8650a0d741cfd601d164b6d81ff3d60b7c6d6e730f8b6e14a9aafeda82f78fc0  $out/agreement.json" | sha256sum -c -
+          for mode in source kit; do
+            python -I -B -S research/preseal_examples.py "$out/1.extended.zip" "$mode" > "$out/$mode.stress"
+            echo "f572cf0726f4133c9cff17710a738142bbdf1ed6ea0b638f2a25b7209bdf2339  $out/$mode.stress" | sha256sum -c -
+          done
+          cmp "$out/source.stress" "$out/kit.stress"
           python -I -B -S research/reader_replay.py "$out/1.reader.zip" "$out/1.zip" "$out/1.rows.json" > "$out/controls.json"
           echo "23b4cb921a93d9668688c7ef763c1aeffd5496d527c8ae8e348c06c4461630bb  $out/controls.json" | sha256sum -c -
           python -B -m research.design_checks "$out/1.zip" "$out/1.rows.json" > "$out/design.json"
