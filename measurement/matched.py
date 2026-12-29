@@ -95,6 +95,9 @@ def assess(raw, expected_digest, *, decisions):
     for pair, group in sorted(pairs.items()):
         if len(group) != 2:
             missing.append([pair, "mate"])
+            remaining = doc["rows"][next(iter(group.values()))]
+            missing.extend([pair, "controls", key] for key in sorted(controls)
+                           if remaining["controls"][key] is None)
             continue
         ordered[pair] = [group[k] for k in ARMS]
         left, right = (doc["rows"][key] for key in ordered[pair])

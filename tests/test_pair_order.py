@@ -5,6 +5,23 @@ from tests.test_matched import check, support
 
 
 class Order(unittest.TestCase):
+    def test_incomplete_pair_preserves_control_gaps(self):
+        for arm in ("comparator", "treatment"):
+            doc = example()
+            del doc["rows"]["first-" + arm]
+            for row in doc["rows"].values():
+                if row["pair"] == "first":
+                    row["controls"].update(site=None, task=None)
+            missing = [["first", "mate"], ["first", "controls", "site"],
+                       ["first", "controls", "task"]]
+            for block, expected in (("one", "insufficient-evidence"),
+                                    ("other", "invalid-comparison")):
+                doc["rows"]["second-treatment"]["units"]["block"] = block
+                result = check(doc)
+                self.assertEqual(result["missing"], missing)
+                self.assertEqual(result["outcome"], expected)
+                self.assertFalse(result["contrasts"])
+
     def test_balanced_permutation(self):
         doc = example()
         rows = doc["rows"]
