@@ -30,4 +30,6 @@ A scalar program can represent ratios of elapsed times, a temperature change or 
 
 ## Decision boundary
 
+Each conversion preserves the semantic type and declared role separately from the unit converter's role. An amount with a common zero uses the converter's level equation. A Boolean result must still distinguish that amount from a position level. Repeated references retain all visits in evaluation order.
+
 `measurement.method.derive` takes method bytes, the expected method digest, unit system bytes and input bytes. It returns the scalar trace, semantic output, bindings, unit digest, role, unit and executed conversions. The static and runtime budgets are distinct. The runtime scalar budget is shared with each conversion and factor application. Every result carries conditional authority and unverified evidence. Structural checking of a reference is insufficient for approval. No source status, approval or experimental result is inferred from a calculation.

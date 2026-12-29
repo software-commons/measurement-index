@@ -167,6 +167,22 @@ class Methods(unittest.TestCase):
         with self.assertRaisesRegex(DataError, "identity power"):
             self.call(doc, inputs)
 
+    def test_repeated_dependency_preserves_semantic_role(self):
+        self.types["position"] = dict(unit="m", role="level", difference="displacement")
+        self.types["displacement"] = dict(unit="m", role="difference")
+        ref = {"dependency": "point"}
+        for kind, role in (("length", "amount"), ("position", "level")):
+            inputs = {"x": quantity(kind, "m", q(8))}
+            doc = self.method(op("eq", ref, ref), inputs, "boolean")
+            doc["program"]["definitions"]["point"] = self.x
+            result = self.call(doc, inputs)
+            self.assertIs(result["value"], True)
+            self.assertEqual(len(result["conversions"]), 2)
+            for entry in result["conversions"]:
+                self.assertEqual(entry["role"], "level")
+                self.assertEqual(entry["declared_role"], role)
+                self.assertEqual(entry["semantic_type"], kind)
+
     def test_pins_types_and_evidence(self):
         inputs = {"x": quantity("length", "m", q(-1))}
         doc = self.method(op("abs", self.x), inputs, "length")

@@ -216,7 +216,8 @@ class QuantityEvaluation(Evaluation):
                 role = "difference" if info.role == "difference" else "level"
                 converted = self.method.system.convert(render(value), source, info.unit,
                                                        role, arithmetic=self.arithmetic)
-                self.conversions.append(dict(converted, path=node.path, parameter=key))
+                self.conversions.append(dict(converted, path=node.path, parameter=key,
+                                             semantic_type=kind, declared_role=info.role))
                 if converted["status"] != "known":
                     missing = Missing("unavailable", converted["reason"], node.path)
                     self.gaps.append(missing)
