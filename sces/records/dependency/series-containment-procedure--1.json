@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "operational-procedure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "series-containment",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "series-containment-procedure",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

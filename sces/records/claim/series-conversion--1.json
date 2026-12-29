@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the conversion model and its stated scope in series-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Composing (a,b) then (c,d) gives (ca,cb+d), with inverse (1/a,-b/a) for the first edge. A path followed by another reverse path is closed. If it acts identically, composing with the forward second path shows the two maps agree. Conversely compare every closed walk to the empty path. Subtracting two mapped levels cancels the offset. The maps 4x+5 and 4x+6 disagree even with identical slopes.",
+  "id": "series-conversion",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/series-1.md",
+    "sha256": "b2ba25e8c9660a669bff3bdc5d5432757fc9775711fd5941cfab7da3eb64e988"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "conversion",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Conversion is path independent exactly when every closed walk gives the identity map. On a given path a difference transforms by the product of slopes.",
+  "subject": "finite-procedure",
+  "value": "conversion"
+}

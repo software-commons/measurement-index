@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the dominance model and its stated scope in series-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "One fixed strict axis and the weak comparisons suffice for every combination. Conversely any single weak violation extends to a full violating realization. If all axes are universally weak but none universally strict, each admits an equality pair. Combining those pairs yields a full tie. This argument fails under constraints. Against (1,1) the alternatives (0,1) and (1,0) always dominate in minimization, yet neither axis is always strict.",
+  "id": "series-dominance",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/series-1.md",
+    "sha256": "b2ba25e8c9660a669bff3bdc5d5432757fc9775711fd5941cfab7da3eb64e988"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "dominance",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Under Cartesian choices universal dominance is equivalent to universally weak improvement on each axis and universally strict improvement on at least one fixed axis.",
+  "subject": "finite-procedure",
+  "value": "dominance"
+}

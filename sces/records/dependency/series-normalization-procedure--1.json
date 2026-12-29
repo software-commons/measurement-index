@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "operational-procedure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "series-normalization",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "series-normalization-procedure",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

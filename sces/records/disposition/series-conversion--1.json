@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "series-conversion",
+  "kind": "disposition",
+  "reason": "Invertible compatible affine edges give route independence exactly under closed walk identity. Subtraction cancels offsets.",
+  "recorded": "2026-12-29T13:40:36Z",
+  "research": {
+    "id": "series-conversion-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "series-conversion-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "series-conversion",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

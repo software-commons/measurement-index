@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "series-containment",
+  "kind": "disposition",
+  "reason": "Nonempty intervals partition into passing and failing cells. Contact requires both intervals to include the point.",
+  "recorded": "2026-12-29T13:40:36Z",
+  "research": {
+    "id": "series-containment-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "series-containment-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "series-containment",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

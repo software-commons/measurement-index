@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_abb6461d72344e71834620f9cc3114fd",
+      "dependency": {
+        "id": "series-containment-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:37:33Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "series-containment-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM delivered the JCGM 200:2012 third edition with matching title and printed page 18 header. English 2.6 places result calculations within a model-based procedure. Note 1 describes usual operator documentation. The distinction from generic method in 2.5 is consistent with this use. The entry provides terminology only and leaves the local containment rule open."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "series-containment-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Operational-procedure revision 1 has an active supported independent disposition. Its description agrees with the inspected definition allowing one or more principles, a method, model and result calculations. The JCGM English 200-2012 procedure scope is unchanged. Only the local containment calculation is added under series-1. Passing and failing points partition the nonempty input into its intersection with the allowed set and its relative complement. Either cell can be empty, never both. Touching leaves just one candidate point and each interval must admit it."
+    }
+  ],
+  "challenge": {
+    "method": "Compare endpoint algebra with evaluation on every endpoint and one point in each intervening open cell. Include singletons and all touching directions.",
+    "results": "All 225 pairs agreed. For example [1,2] can pass or fail against [0,1], while (1,2] always fails.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "series-containment",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ebc1559a2b8b19ac994dc74656e1fb540564c923460f1be0c5e9616a32e2cb3a",
+  "conclusion": "supported",
+  "id": "series-containment-review",
+  "kind": "verification",
+  "limitations": [
+    "The intervals enumerate possibilities without assigning probabilities.",
+    "The premise and context trace to one authority. Web extraction gave no original PDF bytes for hashing. No empirical suitability, independence or preference is inferred."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Passing and failing points partition the nonempty input into its intersection with the allowed set and its relative complement. Either cell can be empty, never both. Touching leaves just one candidate point and each interval must admit it.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/series-1.md",
+      "sha256": "d40364c510263c287f7b7c21e19a93ff0599f916849b5bc26c3ef41d0cc711a0"
+    },
+    "reason": "All 225 pairs agreed. For example [1,2] can pass or fail against [0,1], while (1,2] always fails.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:39:33Z",
+    "execution": "01a2c204-aa89-74a1-8649-481c15bd0935",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:36:55Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/series-independent.jsonl",
+      "sha256": "95e554ba644d5cc5daab3057f4591ec4af9a4677859d32de73c3ad70c6e7f91c"
+    }
+  }
+}

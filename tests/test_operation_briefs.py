@@ -11,6 +11,68 @@ class Briefs(unittest.TestCase):
     def setUpClass(cls):
         cls.receipt = report()
 
+    def test_series_dossiers(self):
+        from research import series_dossiers as sd
+        # Synthetic eligibility only. The command checks actual SCES decisions.
+        ids = set("""aggregate-fixed-weights authority-capability authority-compare authority-extension
+            authority-gaps authority-historical authority-receipt authority-rule composite-dominance
+            composite-offset composite-orientation composite-range finite-exposure finite-share finite-union
+            guard-approval guard-canonical guard-decisive guard-exclusion guard-refresh guard-replay guard-trace
+            metrological-pairs metrological-reference operational-procedure process-approval process-extension
+            process-omission process-rebind process-reference process-replay process-withdrawal prov-influence
+            prov-usage scalar-additive scalar-multiplicative scalar-order scalar-power series-containment
+            series-conversion series-dominance series-membership series-normalization si-torque-energy
+            stevens-nominal stevens-ordinal target-dimension target-kind timing-events vim-measurand
+            vim-nominal-property vim-ordinal-quantity""".split())
+        keys = {("claim", name, 1) for name in ids}
+        editions = [dict(claim=k, pending=False) for k in sorted(keys)]
+        r = sd.assemble(self.receipt, (keys, editions))
+        self.assertEqual((len(r["dossiers"]), r["branches"], r["tested"], r["selected_branches"]),
+                         (28, 168, 224, 0))
+        self.assertEqual(set(r["evidence"]["index"]), ids - {"operational-procedure"})
+        seen = {}
+        for op, item in r["dossiers"].items():
+            self.assertIsNone(item["protected_decision"])
+            self.assertIsNone(item["selection"])
+            self.assertEqual(set(item["branches"]), set(sd.BRANCHES) | {"conflict"})
+            for branch, entry in item["branches"].items():
+                self.assertEqual(len(entry["cases"]), 2 if branch == "supported" else 1)
+                for key, case in entry["cases"].items():
+                    self.assertNotIn(key, seen)
+                    seen[key] = case
+                    receipt = r["receipts"][key]
+                    self.assertEqual(receipt["answer"]["operation"], op)
+                    self.assertEqual(sd.fingerprint(receipt), case["receipt"])
+                    role = case["proposed"]
+                    self.assertTrue(set(role["context"]).isdisjoint(role["limits"]))
+                    self.assertTrue({"guard-replay", "guard-trace"} <= set(role["host"]))
+                    if branch in ("unauthorized", "unsupported", "malformed"):
+                        self.assertFalse(role["context"])
+        self.assertEqual(set(seen), set(r["receipts"]))
+        self.assertEqual({k for k, v in seen.items() if v["boundary"] == "host-only"},
+                         {"history-S4", "mapping-L4"})
+        self.assertEqual(seen["access-O6"]["boundary"], "domain-inspection")
+        self.assertEqual(seen["order-R8"]["proposed"]["context"], ["series-containment"])
+        self.assertIn("series-dominance", seen["order-P3"]["proposed"]["context"])
+        self.assertEqual(seen["quantity-C8"]["proposed"]["limits"], ["series-conversion"])
+        test = r["receipts"]["binding-C3"]["actual"]
+        self.assertEqual(test["context"]["outcome"], "valid-comparison")
+        self.assertIs(test["le"], False)
+        with self.assertRaisesRegex(ValueError, "ineligible series"):
+            sd.assemble(self.receipt, (keys - {("claim", "series-conversion", 1)}, editions))
+
+    def test_series_binding_corruption(self):
+        from research import series_dossiers as sd
+        for family in sd.FAMILIES:
+            changed = deepcopy(self.receipt[family])
+            next(iter(changed["controls"].values()))["actual"] = None
+            with self.subTest(family=family), self.assertRaisesRegex(ValueError, "changed replay"):
+                sd.check_table({**self.receipt, family: changed})
+        changed = deepcopy(self.receipt["briefs"])
+        changed["op/convert"]["branches"]["supported"]["controls"][0]["id"] = "quantity-P1"
+        with self.assertRaisesRegex(ValueError, "wrong series binding"):
+            sd.assemble(dict(self.receipt, briefs=changed), ([], []))
+
     def test_scalar_dossiers(self):
         from research import scalar_dossiers as sd
         # Simulated registry only. Publication checks require actual pinned eligibility.

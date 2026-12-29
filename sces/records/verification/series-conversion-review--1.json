@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_abb6461d72344e71834620f9cc3114fd",
+      "dependency": {
+        "id": "series-conversion-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:37:33Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "series-conversion-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM delivered the JCGM 200:2012 third edition with matching title and printed page 18 header. English 2.6 places result calculations within a model-based procedure. Note 1 describes usual operator documentation. The distinction from generic method in 2.5 is consistent with this use. The entry provides terminology only and leaves the local conversion rule open."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "series-conversion-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Operational-procedure revision 1 has an active supported independent disposition. Its description agrees with the inspected definition allowing one or more principles, a method, model and result calculations. The JCGM English 200-2012 procedure scope is unchanged. Only the local conversion calculation is added under series-1. A path yields an affine function with slope equal to the product of the edge slopes. Subtraction removes its intercept. For paths P and Q with common endpoints, Q inverse after P is a closed walk. Identity of this walk implies P equals Q by invertibility. Conversely each closed walk must agree with the empty path."
+    }
+  ],
+  "challenge": {
+    "method": "Compare two routes at two distinct inputs, which determine an affine map. Close the triangle by reversing the direct edge. Include equal slopes with different offsets.",
+    "results": "Of 729 triangles, 27 agreed and exactly those returned both inputs unchanged. Differences scaled correctly throughout. Reversing 4x+6 after 4x+5 sent zero to -1/4.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "series-conversion",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "227e25e10032c0fc2f6e0e12934d28c9860bb31c9d7ecdd13e65154427ce73b8",
+  "conclusion": "supported",
+  "id": "series-conversion-review",
+  "kind": "verification",
+  "limitations": [
+    "Paths must share compatible endpoints and allow exact inverse traversal.",
+    "The premise and context trace to one authority. Web extraction gave no original PDF bytes for hashing. No empirical suitability, independence or preference is inferred."
+  ],
+  "phase": "independent-review",
+  "reasoning": "A path yields an affine function with slope equal to the product of the edge slopes. Subtraction removes its intercept. For paths P and Q with common endpoints, Q inverse after P is a closed walk. Identity of this walk implies P equals Q by invertibility. Conversely each closed walk must agree with the empty path.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/series-1.md",
+      "sha256": "d40364c510263c287f7b7c21e19a93ff0599f916849b5bc26c3ef41d0cc711a0"
+    },
+    "reason": "Of 729 triangles, 27 agreed and exactly those returned both inputs unchanged. Differences scaled correctly throughout. Reversing 4x+6 after 4x+5 sent zero to -1/4.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:39:33Z",
+    "execution": "01a2c204-aa89-74a1-8649-481c15bd0935",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:36:55Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/series-independent.jsonl",
+      "sha256": "95e554ba644d5cc5daab3057f4591ec4af9a4677859d32de73c3ad70c6e7f91c"
+    }
+  }
+}

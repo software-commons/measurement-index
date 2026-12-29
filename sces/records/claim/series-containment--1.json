@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the containment model and its stated scope in series-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "An included set has no failing point and conversely. Empty intersection is equivalent to no passing point. If neither holds there are witnesses in the intersection and the set difference. For touching intervals the only possible common point is the endpoint, requiring both flags. Thus [2,3] against [1,2] has both outcomes while (2,3] against [1,2] has only failure.",
+  "id": "series-containment",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/series-1.md",
+    "sha256": "b2ba25e8c9660a669bff3bdc5d5432757fc9775711fd5941cfab7da3eb64e988"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "containment",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Every reading passes exactly for set inclusion and every reading fails exactly for disjointness. A shared touching endpoint contributes to the intersection exactly when both intervals include it.",
+  "subject": "finite-procedure",
+  "value": "containment"
+}

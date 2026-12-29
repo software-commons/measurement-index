@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_a9e258324ff54394915dc295b290c67e",
+      "dependency": {
+        "id": "series-containment-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:34:40Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "series-containment-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Checked active operational-procedure revision 1 and its disposition against the English definition. Authority, language, edition and procedure target match exactly. The added containment calculation specifies a model step under series-1. The premise supplies that procedural framing only. The local argument below establishes the mathematical result."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "series-containment-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "insufficient",
+      "reasoning": "BIPM PDF cover and printed page 18 identify the corrected third edition JCGM 200:2012. English 2.6 includes necessary calculations in an account based on a model, method and one or more principles. Note 1 describes usual documentation for an operator. This fits the premise without imposing a duty or establishing containment. Same origin as the premise, context only. Checked extracted text by edition and page without original bytes. Link and paraphrase only."
+    }
+  ],
+  "claim": {
+    "id": "series-containment",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ebc1559a2b8b19ac994dc74656e1fb540564c923460f1be0c5e9616a32e2cb3a",
+  "conclusion": "supported",
+  "id": "series-containment-research",
+  "kind": "verification",
+  "limitations": [
+    "Possibility over nonempty rational intervals gives no confidence or frequency."
+  ],
+  "phase": "research",
+  "reasoning": "Passing readings form I intersect J and failing readings form I minus J. Their union is nonempty, so emptiness of either determines the opposite universal result. A common point at the sole contact requires both inclusion flags. Python checked all 225 pairs of 15 nonempty intervals with endpoints 0,1,2 against endpoint inequalities. Sampling endpoints and each intervening midpoint covers every constant-membership region. Opening the lower end of [1,2] removes its only pass against [0,1].",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:36:18Z",
+    "execution": "01a2c201-ce38-7f80-bb6a-a0c322e8dd90",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:33:48Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/series-research.jsonl",
+      "sha256": "5057907fe214355d06a87915cce41a78aea6684f96c2ca6ccd3b935f868888f3"
+    }
+  }
+}
