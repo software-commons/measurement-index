@@ -1,0 +1,24 @@
+{
+  "aliases": [
+    "25"
+  ],
+  "claims": [
+    "sces/records/claim/composite-orientation--1.json",
+    "sces/records/claim/metrology-fitness--1.json",
+    "sces/records/claim/metrology-guard--1.json"
+  ],
+  "id": "d3c097d012e14b5d90378ef262608471",
+  "kind": "theory",
+  "label": "Separate scientific conformity decisions from user preferences and account for decision uncertainty.",
+  "lead": "533d88c75fdf456ba66a5829beb7757b",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "25",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

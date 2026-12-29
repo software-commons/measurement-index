@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "R"
+  ],
+  "claims": [
+    "sces/records/claim/process-rebind--1.json",
+    "sces/records/claim/process-replay--1.json",
+    "sces/records/claim/process-withdrawal--1.json",
+    "sces/records/claim/prov-generation--1.json",
+    "sces/records/claim/prov-influence--1.json",
+    "sces/records/claim/prov-revision--1.json",
+    "sces/records/claim/prov-usage--1.json",
+    "sces/records/claim/resource-extrapolate--1.json",
+    "sces/records/claim/resource-revise--1.json",
+    "sces/records/claim/survey-coverage--1.json",
+    "sces/records/claim/survey-family--1.json"
+  ],
+  "id": "9a3f13ccf1ab4f82b813285604e4ec90",
+  "kind": "theory",
+  "label": "Retrospective derivation",
+  "lead": "0ccb923d827f42499fa33c5b8783e9e2",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "R",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

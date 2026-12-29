@@ -1,0 +1,30 @@
+{
+  "aliases": [
+    "23"
+  ],
+  "claims": [
+    "sces/records/claim/sampling-adjust--1.json",
+    "sces/records/claim/sampling-frame--1.json",
+    "sces/records/claim/testing-linking--1.json",
+    "sces/records/claim/testing-translation--1.json",
+    "sces/records/claim/transfer-bias--1.json",
+    "sces/records/claim/transfer-design--1.json",
+    "sces/records/claim/transfer-item--1.json",
+    "sces/records/claim/transfer-levels--1.json",
+    "sces/records/claim/transfer-test--1.json"
+  ],
+  "id": "1b61bc8b991649f0b70f017bb0b2d128",
+  "kind": "theory",
+  "label": "Study measurement invariance, differential functioning, selection effects and transportability.",
+  "lead": "41edb2485aa64916b7f1407a2fa559a4",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "23",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

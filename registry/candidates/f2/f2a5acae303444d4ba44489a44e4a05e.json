@@ -1,0 +1,15 @@
+{
+  "disposition": "allocated",
+  "entity": "c98b823f190f400a92279688fa4e468a",
+  "id": "f2a5acae303444d4ba44489a44e4a05e",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "registry/candidates/reference/exposure-rate.json",
+    "selector": "ref/exposure-rate",
+    "sha256": "f0ba6a5752ad0b1c2018d696e42258462badfc1d81239d909cb207407a91719c"
+  },
+  "owner": "software-commons/measurement-index",
+  "reason": "In declared MI-1 scope. Identity only.",
+  "record": "candidates",
+  "revision": 1
+}

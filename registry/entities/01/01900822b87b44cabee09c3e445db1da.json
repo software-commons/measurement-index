@@ -1,0 +1,38 @@
+{
+  "aliases": [
+    "01"
+  ],
+  "claims": [
+    "sces/records/claim/metrological-model--1.json",
+    "sces/records/claim/operational-function--1.json",
+    "sces/records/claim/operational-indication--1.json",
+    "sces/records/claim/operational-length--1.json",
+    "sces/records/claim/operational-method--1.json",
+    "sces/records/claim/operational-principle--1.json",
+    "sces/records/claim/operational-procedure--1.json",
+    "sces/records/claim/representation-existence--1.json",
+    "sces/records/claim/representation-statements--1.json",
+    "sces/records/claim/representation-sufficiency--1.json",
+    "sces/records/claim/representation-truth--1.json",
+    "sces/records/claim/representation-uniqueness--1.json",
+    "sces/records/claim/timing-events--1.json",
+    "sces/records/claim/timing-origin--1.json",
+    "sces/records/claim/timing-resolution--1.json",
+    "sces/records/claim/vim-measurand--1.json",
+    "sces/records/claim/vim-measurement--1.json"
+  ],
+  "id": "01900822b87b44cabee09c3e445db1da",
+  "kind": "theory",
+  "label": "Compare representational, operational and model-based accounts. Identify what an observation procedure realizes.",
+  "lead": "a88e1d86832d4bed838a3b8f96e75858",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "01",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

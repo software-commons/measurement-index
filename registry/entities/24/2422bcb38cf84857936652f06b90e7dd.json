@@ -1,0 +1,25 @@
+{
+  "aliases": [
+    "ref/eligible-count"
+  ],
+  "claims": [
+    "sces/records/claim/finite-distinct--1.json",
+    "sces/records/claim/resource-boundary--1.json",
+    "sces/records/claim/sampling-eligibility--1.json",
+    "sces/records/claim/sampling-frame--1.json"
+  ],
+  "id": "2422bcb38cf84857936652f06b90e7dd",
+  "kind": "reference",
+  "label": "Eligible event count",
+  "lead": "aca2811f56d143cdb7ced3614cbb0493",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "registry/candidates/reference/eligible-count.json",
+    "selector": "ref/eligible-count",
+    "sha256": "6c974408a3f91def51d5482061839232b123df54006ae216a37a539b8ad5c1f1"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

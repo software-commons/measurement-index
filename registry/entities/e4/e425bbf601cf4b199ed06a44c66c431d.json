@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "op/covariance"
+  ],
+  "claims": [
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/authority-historical--1.json",
+    "sces/records/claim/coordinates-matrix--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/gum-matrix--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-replay--1.json"
+  ],
+  "id": "e425bbf601cf4b199ed06a44c66c431d",
+  "kind": "operation",
+  "label": "uncertainty / covariance",
+  "lead": "009d2bd42134498395e5e61cc2c425b3",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/covariance",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

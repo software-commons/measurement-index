@@ -1,0 +1,33 @@
+{
+  "aliases": [
+    "op/assess"
+  ],
+  "claims": [
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/metrological-pairs--1.json",
+    "sces/records/claim/metrological-reference--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-replay--1.json",
+    "sces/records/claim/scalar-order--1.json",
+    "sces/records/claim/series-conversion--1.json",
+    "sces/records/claim/vim-measurand--1.json"
+  ],
+  "id": "e3900c2774504713b0b311a19ac7fddb",
+  "kind": "operation",
+  "label": "comparison / assess",
+  "lead": "19181855be4141a5af448c4c5f66f278",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/assess",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

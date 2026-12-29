@@ -1,0 +1,28 @@
+{
+  "aliases": [
+    "ref/exposure-rate"
+  ],
+  "claims": [
+    "sces/records/claim/finite-distinct--1.json",
+    "sces/records/claim/finite-exposure--1.json",
+    "sces/records/claim/finite-union--1.json",
+    "sces/records/claim/resource-boundary--1.json",
+    "sces/records/claim/resource-suspend--1.json",
+    "sces/records/claim/sampling-frame--1.json",
+    "sces/records/claim/si-dimensional-product--1.json"
+  ],
+  "id": "c98b823f190f400a92279688fa4e468a",
+  "kind": "reference",
+  "label": "Event rate per exposure",
+  "lead": "f2a5acae303444d4ba44489a44e4a05e",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "registry/candidates/reference/exposure-rate.json",
+    "selector": "ref/exposure-rate",
+    "sha256": "f0ba6a5752ad0b1c2018d696e42258462badfc1d81239d909cb207407a91719c"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

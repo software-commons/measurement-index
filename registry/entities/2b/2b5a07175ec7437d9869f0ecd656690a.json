@@ -1,0 +1,33 @@
+{
+  "aliases": [
+    "10"
+  ],
+  "claims": [
+    "sces/records/claim/design-block--2.json",
+    "sces/records/claim/metrological-reference--1.json",
+    "sces/records/claim/metrology-branch--1.json",
+    "sces/records/claim/metrology-calibration--1.json",
+    "sces/records/claim/metrology-chain--1.json",
+    "sces/records/claim/metrology-fitness--1.json",
+    "sces/records/claim/resource-overhead--1.json",
+    "sces/records/claim/resource-resolution--1.json",
+    "sces/records/claim/resource-warmup--1.json",
+    "sces/records/claim/timing-resolution--1.json",
+    "sces/records/claim/uncertainty-bias--1.json",
+    "sces/records/claim/uncertainty-systematic--1.json"
+  ],
+  "id": "2b5a07175ec7437d9869f0ecd656690a",
+  "kind": "theory",
+  "label": "Examine calibration, traceability, drift, resolution, systematic error, bias and confounding.",
+  "lead": "cba0e12bcd554aea8cf82cd94f767b93",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "10",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

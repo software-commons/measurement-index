@@ -1,0 +1,47 @@
+{
+  "aliases": [
+    "03"
+  ],
+  "claims": [
+    "sces/records/claim/inference-ties--1.json",
+    "sces/records/claim/level-decimal--1.json",
+    "sces/records/claim/level-field--1.json",
+    "sces/records/claim/level-power--1.json",
+    "sces/records/claim/level-reference--2.json",
+    "sces/records/claim/level-square--1.json",
+    "sces/records/claim/rank-recoding--2.json",
+    "sces/records/claim/representation-families--1.json",
+    "sces/records/claim/representation-symmetry--1.json",
+    "sces/records/claim/representation-uniqueness--1.json",
+    "sces/records/claim/scale-interval--2.json",
+    "sces/records/claim/scale-meaningfulness--1.json",
+    "sces/records/claim/scale-method-choice--1.json",
+    "sces/records/claim/scale-ordinal--2.json",
+    "sces/records/claim/scale-ratio--1.json",
+    "sces/records/claim/stevens-caution--1.json",
+    "sces/records/claim/stevens-interval--1.json",
+    "sces/records/claim/stevens-nominal--1.json",
+    "sces/records/claim/stevens-ordinal--1.json",
+    "sces/records/claim/stevens-percentile--1.json",
+    "sces/records/claim/stevens-ratio--1.json",
+    "sces/records/claim/translation-difference--1.json",
+    "sces/records/claim/translation-midpoint--1.json",
+    "sces/records/claim/translation-quotient--1.json",
+    "sces/records/claim/vim-nominal-property--1.json",
+    "sces/records/claim/vim-ordinal-quantity--1.json"
+  ],
+  "id": "c75297ddbfde49819a2ee92991860e43",
+  "kind": "theory",
+  "label": "Establish nominal, ordinal, interval, ratio, absolute and other applicable structures including partial orders, cyclic and logarithmic representations.",
+  "lead": "a80249163cbb478483c1c9d5955b96d9",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "03",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

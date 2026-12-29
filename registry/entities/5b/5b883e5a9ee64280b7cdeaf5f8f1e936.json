@@ -1,0 +1,27 @@
+{
+  "aliases": [
+    "S"
+  ],
+  "claims": [
+    "sces/records/claim/limits-detectability--2.json",
+    "sces/records/claim/sensitivity-coexistence--1.json",
+    "sces/records/claim/sensitivity-containment--1.json",
+    "sces/records/claim/sensitivity-joint--1.json",
+    "sces/records/claim/sensitivity-undetermined--1.json",
+    "sces/records/claim/timing-resolution--1.json"
+  ],
+  "id": "5b883e5a9ee64280b7cdeaf5f8f1e936",
+  "kind": "theory",
+  "label": "Discrimination",
+  "lead": "1e79ff1f4cc04af084622c7c4bd76cef",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "S",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

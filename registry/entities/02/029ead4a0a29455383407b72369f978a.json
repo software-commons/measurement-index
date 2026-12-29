@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "op/discover"
+  ],
+  "claims": [
+    "sces/records/claim/authority-capability--1.json",
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/authority-historical--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-canonical--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-extension--1.json"
+  ],
+  "id": "029ead4a0a29455383407b72369f978a",
+  "kind": "operation",
+  "label": "access / discover",
+  "lead": "3c09828210a24436943847e1bc4ed7d2",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/discover",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "op/convert"
+  ],
+  "claims": [
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-replay--1.json",
+    "sces/records/claim/series-conversion--1.json",
+    "sces/records/claim/si-torque-energy--1.json",
+    "sces/records/claim/target-dimension--1.json",
+    "sces/records/claim/target-kind--1.json"
+  ],
+  "id": "5bd27769fa3147ad998be652d9db2417",
+  "kind": "operation",
+  "label": "unit / convert",
+  "lead": "57230a92bbe8490da0236481d1519609",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/convert",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

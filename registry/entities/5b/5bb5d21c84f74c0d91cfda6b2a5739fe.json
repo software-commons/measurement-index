@@ -1,0 +1,47 @@
+{
+  "aliases": [
+    "21"
+  ],
+  "claims": [
+    "sces/records/claim/authority-capability--1.json",
+    "sces/records/claim/authority-compare--1.json",
+    "sces/records/claim/authority-dependencies--1.json",
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/authority-external--1.json",
+    "sces/records/claim/authority-filter--1.json",
+    "sces/records/claim/authority-gaps--1.json",
+    "sces/records/claim/authority-get--1.json",
+    "sces/records/claim/authority-historical--1.json",
+    "sces/records/claim/authority-projection--1.json",
+    "sces/records/claim/authority-receipt--1.json",
+    "sces/records/claim/authority-rule--1.json",
+    "sces/records/claim/authority-search--1.json",
+    "sces/records/claim/authority-traverse--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-arguments--1.json",
+    "sces/records/claim/guard-canonical--1.json",
+    "sces/records/claim/guard-decisive--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-refresh--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-extension--1.json",
+    "sces/records/claim/process-rebind--1.json",
+    "sces/records/claim/process-reference--1.json"
+  ],
+  "id": "5bb5d21c84f74c0d91cfda6b2a5739fe",
+  "kind": "theory",
+  "label": "Identify invariants needed for previously unknown domains.",
+  "lead": "8ec6960d2a9e420c8b30c749ee6f4d4d",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "21",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

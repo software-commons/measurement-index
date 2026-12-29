@@ -1,0 +1,25 @@
+{
+  "aliases": [
+    "P"
+  ],
+  "claims": [
+    "sces/records/claim/composite-dominance--1.json",
+    "sces/records/claim/composite-offset--1.json",
+    "sces/records/claim/composite-orientation--1.json",
+    "sces/records/claim/composite-overlap--1.json"
+  ],
+  "id": "782096600f15440989a190cf06bcf355",
+  "kind": "theory",
+  "label": "Multiple objectives",
+  "lead": "5b87aca7c6544d5da8561f3ce2353115",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "P",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

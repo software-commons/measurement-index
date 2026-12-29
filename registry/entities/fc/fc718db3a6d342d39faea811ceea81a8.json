@@ -1,0 +1,24 @@
+{
+  "aliases": [
+    "V"
+  ],
+  "claims": [
+    "sces/records/claim/testing-construct--1.json",
+    "sces/records/claim/testing-translation--1.json",
+    "sces/records/claim/testing-validity--1.json"
+  ],
+  "id": "fc718db3a6d342d39faea811ceea81a8",
+  "kind": "theory",
+  "label": "Proxies",
+  "lead": "423f1c2f3f5b447d9e96000551a42120",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "V",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

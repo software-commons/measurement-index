@@ -1,0 +1,29 @@
+{
+  "aliases": [
+    "12"
+  ],
+  "claims": [
+    "sces/records/claim/metrology-repeat--1.json",
+    "sces/records/claim/metrology-vary--1.json",
+    "sces/records/claim/sampling-consistency--1.json",
+    "sces/records/claim/sampling-replay--1.json",
+    "sces/records/claim/sampling-replicate--1.json",
+    "sces/records/claim/testing-ranking--1.json",
+    "sces/records/claim/testing-scorers--1.json",
+    "sces/records/claim/uncertainty-precision--1.json"
+  ],
+  "id": "c9685e36b1e042689eefb50bf3c979ec",
+  "kind": "theory",
+  "label": "Distinguish reliability, repeatability, reproducibility, replication and agreement.",
+  "lead": "07cb95f98c9a408e948d7d9e94ba675a",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "12",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

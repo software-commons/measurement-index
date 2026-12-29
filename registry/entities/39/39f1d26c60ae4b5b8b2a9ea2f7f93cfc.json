@@ -1,0 +1,33 @@
+{
+  "aliases": [
+    "op/specialized-test"
+  ],
+  "claims": [
+    "sces/records/claim/authority-capability--1.json",
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/authority-historical--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/inference-overlap--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-extension--1.json",
+    "sces/records/claim/process-replay--1.json",
+    "sces/records/claim/sensitivity-units--1.json"
+  ],
+  "id": "39f1d26c60ae4b5b8b2a9ea2f7f93cfc",
+  "kind": "operation",
+  "label": "external / specialized-test",
+  "lead": "24a003687b0a4e8bbcdb13e1ac98d31f",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/specialized-test",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

@@ -1,0 +1,36 @@
+{
+  "aliases": [
+    "13"
+  ],
+  "claims": [
+    "sces/records/claim/design-assignment--1.json",
+    "sces/records/claim/design-balance--2.json",
+    "sces/records/claim/design-block--2.json",
+    "sces/records/claim/design-dependence--1.json",
+    "sces/records/claim/design-pair--2.json",
+    "sces/records/claim/inference-assignment--1.json",
+    "sces/records/claim/inference-overlap--1.json",
+    "sces/records/claim/inference-ties--1.json",
+    "sces/records/claim/operational-function--1.json",
+    "sces/records/claim/operational-indication--1.json",
+    "sces/records/claim/operational-length--1.json",
+    "sces/records/claim/operational-method--1.json",
+    "sces/records/claim/operational-principle--1.json",
+    "sces/records/claim/operational-procedure--1.json",
+    "sces/records/claim/timing-events--1.json"
+  ],
+  "id": "e002717a4bf2473ba1fc82cc49ef8155",
+  "kind": "theory",
+  "label": "Study randomization, controls, blocking, blinding, order, learning, confounding and deviations.",
+  "lead": "7740de43787643deab23d1dbe5ad9dc1",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "13",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

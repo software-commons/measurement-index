@@ -1,0 +1,29 @@
+{
+  "aliases": [
+    "op/if"
+  ],
+  "claims": [
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/authority-gaps--1.json",
+    "sces/records/claim/authority-historical--1.json",
+    "sces/records/claim/authority-receipt--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-refresh--1.json",
+    "sces/records/claim/scalar-selection--1.json"
+  ],
+  "id": "be189b7ea6c840a386554be342c29fde",
+  "kind": "operation",
+  "label": "logic / if",
+  "lead": "73672a9684384348ab15dac6cbe6fd4c",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/if",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

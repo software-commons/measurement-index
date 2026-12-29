@@ -1,0 +1,15 @@
+{
+  "disposition": "allocated",
+  "entity": "39f1d26c60ae4b5b8b2a9ea2f7f93cfc",
+  "id": "24a003687b0a4e8bbcdb13e1ac98d31f",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/specialized-test",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "reason": "In declared MI-1 scope. Identity only.",
+  "record": "candidates",
+  "revision": 1
+}

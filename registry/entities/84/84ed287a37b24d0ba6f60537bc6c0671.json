@@ -1,0 +1,42 @@
+{
+  "aliases": [
+    "02"
+  ],
+  "claims": [
+    "sces/records/claim/inference-ties--1.json",
+    "sces/records/claim/operational-function--1.json",
+    "sces/records/claim/operational-indication--1.json",
+    "sces/records/claim/operational-length--1.json",
+    "sces/records/claim/operational-method--1.json",
+    "sces/records/claim/operational-principle--1.json",
+    "sces/records/claim/operational-procedure--1.json",
+    "sces/records/claim/representation-existence--1.json",
+    "sces/records/claim/resource-cpu--1.json",
+    "sces/records/claim/resource-suspend--1.json",
+    "sces/records/claim/si-torque-energy--1.json",
+    "sces/records/claim/target-count--1.json",
+    "sces/records/claim/target-dimension--1.json",
+    "sces/records/claim/target-kind--1.json",
+    "sces/records/claim/target-one--1.json",
+    "sces/records/claim/target-quantity--1.json",
+    "sces/records/claim/target-unit--1.json",
+    "sces/records/claim/timing-events--1.json",
+    "sces/records/claim/vim-measurand--1.json",
+    "sces/records/claim/vim-measurement--1.json",
+    "sces/records/claim/vim-nominal-property--1.json"
+  ],
+  "id": "84ed287a37b24d0ba6f60537bc6c0671",
+  "kind": "theory",
+  "label": "Distinguish object, property, quantity kind, attribute, measurand, estimand and realization.",
+  "lead": "19934329dd544fd2974fe0c2da966146",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "02",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

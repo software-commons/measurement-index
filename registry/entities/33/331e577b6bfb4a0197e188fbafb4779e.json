@@ -1,0 +1,39 @@
+{
+  "aliases": [
+    "14"
+  ],
+  "claims": [
+    "sces/records/claim/metrological-correlation--1.json",
+    "sces/records/claim/metrological-magnitude--1.json",
+    "sces/records/claim/metrological-pairs--1.json",
+    "sces/records/claim/metrological-reference--1.json",
+    "sces/records/claim/representation-statements--1.json",
+    "sces/records/claim/representation-sufficiency--1.json",
+    "sces/records/claim/representation-truth--1.json",
+    "sces/records/claim/sampling-consistency--1.json",
+    "sces/records/claim/scale-meaningfulness--1.json",
+    "sces/records/claim/sensitivity-coexistence--1.json",
+    "sces/records/claim/sensitivity-containment--1.json",
+    "sces/records/claim/sensitivity-joint--1.json",
+    "sces/records/claim/sensitivity-undetermined--1.json",
+    "sces/records/claim/testing-linking--1.json",
+    "sces/records/claim/timing-events--1.json",
+    "sces/records/claim/timing-origin--1.json",
+    "sces/records/claim/timing-resolution--1.json",
+    "sces/records/claim/uncertainty-coverage--1.json"
+  ],
+  "id": "331e577b6bfb4a0197e188fbafb4779e",
+  "kind": "theory",
+  "label": "Separate comparability, compatibility, equality, equivalence, substitution and conformity.",
+  "lead": "4f0f924c8c774ae8a46fc201d8f48406",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "14",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}
