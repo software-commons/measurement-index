@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_efbc7c213c934b2299b62bb2a598c132",
+      "dependency": {
+        "id": "metrological-model-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T04:25:29Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrological-model-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM's JCGM 200:2012 E/F cover identifies the corrected third edition. Printed pagination and adjacent English entries agree with the citation. Entry 2.48 relates the full set of quantities known to participate. The two notes allow implicit relations and systems of equations."
+    }
+  ],
+  "challenge": {
+    "method": "Considered omitting a known input and requiring a single explicit output function. Compared the neighboring 2.49. Searched BIPM for corrections and checked JCGM's online VIM3 entries in call_405dbdfec6a44b5aa3ee948315787e1f, call_5679af8a81384f2080928c8f99ffe7a1 and call_7e2670790b4d4f0bbf50074c43fcbf68.",
+    "results": "Omission conflicts with the full set in the definition. An implicit relation with several outputs can count as a model. Entry 2.49 separately addresses functions. No contrary correction surfaced. The online vocabulary shares the PDF's authority.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrological-model",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "c7c58a2eea41f176e23a15dd77dcb28cc7c061c073cc9c48b73697d6686d520e",
+  "conclusion": "supported",
+  "id": "metrological-model-review",
+  "kind": "verification",
+  "limitations": [
+    "This reading includes every known participant. It confers no empirical validation.",
+    "English terminology only. Checked publisher text and edition visually through web extraction without a PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Entry 2.48 relates the full set of quantities known to participate. The two notes allow implicit relations and systems of equations.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:26:22Z",
+    "execution": "01a2c00b-7893-76e0-8cee-3c483eadb14d",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:25:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrological-independent.jsonl",
+      "sha256": "bfd951e24219bcbee0919707561fd5b40cc6c6e976e7daafad67f2342332ae3e"
+    }
+  }
+}

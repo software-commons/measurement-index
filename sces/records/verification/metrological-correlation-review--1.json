@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_efbc7c213c934b2299b62bb2a598c132",
+      "dependency": {
+        "id": "metrological-correlation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T04:25:29Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrological-correlation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM's JCGM 200:2012 E/F cover identifies the corrected third edition. Printed pagination and adjacent English entries agree with the citation. Entry 2.47 Note 2 compares the uncertainty of a difference against the uncorrelated case. Its two directions agree with the claim for unchanged individual uncertainties."
+    }
+  ],
+  "challenge": {
+    "method": "Tested the reversed sign rule for sums and the zero covariance boundary. With unit marginal variances, computed 1 + 1 - 2c for c equal to 0, 0.5 and -0.5. Searched BIPM for corrections and checked JCGM's online VIM3 entries in call_405dbdfec6a44b5aa3ee948315787e1f, call_5679af8a81384f2080928c8f99ffe7a1 and call_7e2670790b4d4f0bbf50074c43fcbf68.",
+    "results": "The respective difference variances are 2, 1 and 3. Taking square roots preserves this ordering. Zero supplies the baseline. No contrary correction surfaced. The online vocabulary shares the PDF's authority.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrological-correlation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "7ff2c0dca6e3c17e29e03c6fb6c7d75e040b6108d5d38532d5f332a34eea963e",
+  "conclusion": "supported",
+  "id": "metrological-correlation-review",
+  "kind": "verification",
+  "limitations": [
+    "The note supplies directions only for this claim. No covariance estimate or numerical acceptance rule is endorsed.",
+    "English terminology only. Checked publisher text and edition visually through web extraction without a PDF byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Entry 2.47 Note 2 compares the uncertainty of a difference against the uncorrelated case. Its two directions agree with the claim for unchanged individual uncertainties.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:26:22Z",
+    "execution": "01a2c00b-7893-76e0-8cee-3c483eadb14d",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:25:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrological-independent.jsonl",
+      "sha256": "bfd951e24219bcbee0919707561fd5b40cc6c6e976e7daafad67f2342332ae3e"
+    }
+  }
+}

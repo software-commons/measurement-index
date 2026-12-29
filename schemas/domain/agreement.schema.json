@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pairwise difference uncertainty criterion (development)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "system",
+    "basis",
+    "axes",
+    "values",
+    "covariance",
+    "factor"
+  ],
+  "properties": {
+    "profile": {
+      "const": "measurement/pairwise-agreement/1"
+    },
+    "system": {
+      "$ref": "linear-covariance.schema.json#/properties/system"
+    },
+    "basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "measurand",
+        "reference",
+        "traceability",
+        "model",
+        "covariance_basis",
+        "factor_basis"
+      ],
+      "properties": {
+        "measurand": {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        "reference": {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        "traceability": {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        "model": {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        "covariance_basis": {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        },
+        "factor_basis": {
+          "$ref": "linear-covariance.schema.json#/properties/model_evidence"
+        }
+      }
+    },
+    "axes": {
+      "$ref": "linear.schema.json#/$defs/axes",
+      "minProperties": 2
+    },
+    "values": {
+      "$ref": "linear.schema.json#/$defs/vector"
+    },
+    "covariance": {
+      "$ref": "linear.schema.json#/$defs/matrix"
+    },
+    "factor": {
+      "$ref": "rational.schema.json"
+    }
+  }
+}

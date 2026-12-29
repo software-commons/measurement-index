@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "metrological-reference-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "metrological-reference",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-200-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "JCGM 200:2012 English entry 2.46 and example, printed pp. 31–32",
+    "modality": "descriptive"
+  }
+}

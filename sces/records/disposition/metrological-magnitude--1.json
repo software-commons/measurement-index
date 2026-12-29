@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "metrological-magnitude",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "metrological-magnitude",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenge confirms the English entry within its stated scope. The note removes this restriction for both quantities compared and their uncertainties. It does not eliminate the traceability condition or demonstrate fitness for a use.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:26:43Z",
+  "research": {
+    "kind": "verification",
+    "id": "metrological-magnitude-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "metrological-magnitude-review",
+    "revision": 1
+  }
+}

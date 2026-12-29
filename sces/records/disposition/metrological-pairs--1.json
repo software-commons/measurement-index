@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "metrological-pairs",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "metrological-pairs",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenge confirms the English entry within its stated scope. The strict comparison excludes equality. Any single failed pair prevents meeting the stated set criterion. Neither a default multiplier nor a statistical confidence level follows.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:26:43Z",
+  "research": {
+    "kind": "verification",
+    "id": "metrological-pairs-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "metrological-pairs-review",
+    "revision": 1
+  }
+}
