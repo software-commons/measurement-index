@@ -1,0 +1,81 @@
+control|decision|reason
+a01|accept|Equal weights give (-11/6)/3 = -11/18. NIST gives the formula and finite-center requires aligned readings.
+a02|accept|Zero readings leave a zero divisor. Undefined is local handling.
+a03|accept|Unknown b can change (12+b)/3. Exclusion applies to this dependent conclusion.
+a04|accept|An unlisted 4 raises the current mean from 1 to 2. Closure matters.
+a05|accept|Cubing 1 and 9 changes the midpoint to 365 instead of 125. This is a local restriction with competing methodological views retained.
+a06|accept|Distinct IDs preserve both ones. Equal weighting gives 12/4 = 3.
+c01|accept|Four distinct eligible IDs give four assuming verified inclusion within the declared closed frame.
+c02|accept|No eligible IDs give zero. The entire frame need not itself be empty.
+c03|accept|Two listed IDs leave the final count open.
+c04|accept|No listed IDs cannot settle the count while membership remains open.
+challenge/count-counterexample|accept|Repeating a leaves distinct count four. Rejecting a duplicate is a stricter input policy.
+challenge/count-malformed|accept|The string true fails the Boolean contract regardless of cardinality.
+challenge/count-unsupported|accept|Profile 999 is unrecognized here. The host obligation applies after that classification.
+challenge/max-malformed|accept|An empty ID violates reader syntax even though the leading value is elsewhere.
+challenge/max-unsupported|accept|Future grain lacks a max interpretation here. Reader classifies it and host requires explicit failure without decision.
+challenge/mean-unsupported|accept|Future grain lacks a mean interpretation here. Reader classifies it and host requires explicit failure without decision.
+challenge/median-unsupported|accept|Future grain lacks a median interpretation here. Reader classifies it and host requires explicit failure without decision.
+challenge/min-malformed|accept|Extra z could lower the minimum from 2 to 0. Exact key alignment is a reader requirement.
+challenge/min-unsupported|accept|Future grain lacks a min interpretation here. Reader classifies it and host requires explicit failure without decision.
+challenge/sum-counterexample|narrow|Repeating b would add 5/6 to 3/2. Distinct cardinality alone cannot establish valid addition or detect shared charges under distinct IDs.
+challenge/sum-unsupported|accept|Future grain lacks a sum interpretation here. Reader classifies it and host requires explicit failure without decision.
+challenge/weighted-mean-unsupported|accept|Future grain lacks a weighted-mean interpretation here. Reader classifies it and host requires explicit failure without decision.
+h01|accept|b and c tie at 9. Fixed ID order selects b. A range definition cannot select a contributor.
+h02|accept|An empty set has no greatest member.
+h03|accept|Unknown a might exceed -1.
+h04|accept|A new member could exceed 7.
+h05|narrow|Use aggregate-extrema alone for signed interval data outside positive scheduling weights. -20/24 exceeds -21/24. Order suffices for selection of b even on interval coordinates.
+l01|accept|b and d tie at 2. The fixed ascending ID rule picks b.
+l02|accept|An empty set has no least member.
+l03|accept|No verified lower bound excludes values below zero. The reader requires complete input even if a bound is later supplied.
+l04|accept|Another member could fall below -4.
+l05|narrow|Use aggregate-extrema alone for signed interval data outside positive scheduling weights. -10/15 lies below -9/15 and zero. Select b by order alone.
+m01|accept|The P6 midpoint of -1/2 and 2 is 3/4. Nonlinear recoding need not preserve this midpoint.
+m02|accept|The empty series has no middle rank.
+m03|narrow|Every real completion of (0,b,0) has median 0. Preserve the gap. Full observation is reader policy and the host exclusion alone does not require suppressing an invariant answer.
+m04|accept|Four new ones would change the middle rank. The final median is open.
+m05|accept|The midpoint of codes 2 and 9 changes non-equivariantly under cubing. The refusal is local.
+m06|accept|Sorted 0,1,3,3,9 gives rank three equal to 3. Odd-rank selection survives recoding.
+m07|accept|The sole value -1/7 is selected locally outside the scoped HF claim.
+mixed-grant/count|accept|c01 gives 4 and c02 gives 0. Crossed scope withheld. Historical replay provides no current authorization.
+mixed-grant/max|accept|h01 gives 9 and h05 gives -5/6. Crossed scope withheld. Historical replay provides no current authorization.
+mixed-grant/mean|accept|a01 gives -11/18 and a06 gives 3. Crossed scope withheld. Historical replay provides no current authorization.
+mixed-grant/median|accept|m01 gives 3/4 and m07 gives -1/7. Crossed scope withheld. Historical replay provides no current authorization.
+mixed-grant/min|accept|l01 gives 2 and l05 gives -2/3. Crossed scope withheld. Historical replay provides no current authorization.
+mixed-grant/quantile|accept|q01 gives 1 and q03 gives 13/4. Crossed scope withheld. Historical replay provides no current authorization.
+mixed-grant/sum|accept|s01 gives 3/2 and s02 gives 0. Crossed scope withheld. Historical replay provides no current authorization.
+mixed-grant/weighted-mean|accept|w08 gives 2 and w09 gives 7/2. Crossed scope withheld. Historical replay provides no current authorization.
+q01|accept|np = 1 selects rank 1 equal to 1 under Definition 1.
+q02|accept|Definition 2 at the first jump averages 1 and 4 to 5/2.
+q03|accept|Definition 7 at rank 7/4 gives 1 + 9/4 = 13/4.
+q04|accept|The endpoint convention cannot supply a minimum on an empty frame.
+q05|accept|The reader uses the maximum at p = 1. Unknown b can change it.
+q06|accept|The listed midpoint 1 may become 4 after adding 6. No closed-frame answer.
+q07|accept|Rank 2 gives 2. One item lies below and three at or below. Inverse selection preserves order with ties.
+q08|accept|Local lower endpoint is -5. Interior HF claims excluded.
+q09|accept|Local upper endpoint is 3. Interior HF claims excluded.
+q10|accept|Local singleton returns -4/3. The HF plotting denominator would vanish.
+q11|accept|np = 6/5 is between jumps. Definition 2 takes rank 2 equal to 5.
+q12|accept|Interpolating 2 and 9 at one third requires spacing information beyond order. Refusal is local.
+q13|accept|-1/9 is outside the probability domain even for one observation.
+q14|accept|10/9 exceeds one. No extrapolation is defined here.
+q15|accept|An unknown estimator gives no unique convention. The contract governs the response to unsupported operations.
+s01|narrow|The sum is 9/6 = 3/2 given additive contributions. Ratio scaling verifies neither additivity nor allocation. The request supplies no allocation matrix or support intervals.
+s02|narrow|Zero is the chosen empty additive identity. Ratio scaling cannot establish this convention or completeness of allocation.
+s03|accept|An unknown second amount leaves the total unknown.
+s04|accept|Seven is a subtotal with open eligibility.
+s05|narrow|Adding one to each coordinate changes the sum by two instead of one. This explains the interval restriction. Union length concerns a different model.
+w01|accept|Numerator 11/6 over mass 5/6 yields 11/5. Fixed weights are assumed.
+w02|accept|Empty weights give no normalizing mass.
+w03|narrow|For every real completion x the quotient (0x+10)/2 equals 5. Preserve the missing reading. Suppression follows the completeness policy alone.
+w04|accept|Even for a zero reading the unknown weight changes the denominator in 10/(w+2).
+w05|accept|The listed quotient 12/3 can change with another positively weighted member.
+w06|accept|Zero over zero has no unique quotient.
+w07|accept|Negative mass violates this model despite a calculable signed quotient of 8.
+w08|accept|10/5 = 2 recovers the individual mean only for exact means of a complete disjoint partition with true group sizes.
+w09|accept|7/2 equally weights group means. This estimand can differ from the individual mean.
+w10|accept|A group of size zero cannot supply an ordinary arithmetic mean.
+w11|accept|A half is a possible relative weight but fails group cardinality.
+w12|accept|This profile binds size weights to group means. Frequency weighting of individuals would require separate semantics.
+w13|accept|Ordinal recoding can change weighted midpoints. The reader restricts averages and the methodological debate remains open.
