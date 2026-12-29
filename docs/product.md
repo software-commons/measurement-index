@@ -1,5 +1,9 @@
 # Offline Measurement products (development)
 
+For the two-record units and formula case see [reviewed quantity use](quantity-access.md).
+An unavailable common lookup raises WithheldLookup with the original engine
+result. The reviewed adapter retains it and withholds calculation.
+
 [Profile schema](../schemas/domain/product.schema.json) · [Reader](../measurement/product.py) · [Synthetic publishers](../research/product_example.py) · [Conformance examples](../tests/test_product.py)
 
 This version supports structural inspection and feature negotiation. The common view exposes identity, provenance and links. The rich view retains the definition and the evidence map. A consumer still needs a separately installed reader for that definition, an authenticated release decision, applicable scientific reviews and authorization for the actual operation. Never treat an inspection result as a release decision.
