@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
@@ -127,5 +128,10 @@ jobs:
           python -B -m research.operation_decisions "$out/1.zip" "$out/1.rows.json" "$out/controls.json" > "$out/trace.json"
           cd "$live"
           cmp sces/artifacts/structural/mi-projection-four.json "$out/op-1/structure.json"
+          python -B -m research.release.combined_lab "$out/selected" .evidence-policy "$out/1.zip" | tee "$out/builder.log"
+          report=$(awk '/^[0-9a-f]+ / && length($1)==64 {print $1}' "$out/builder.log")
+          [[ "$report" =~ ^[0-9a-f]{64}$ ]]
+          python -B -m research.release.combined_projection "$out/selected" .engine .action-policy "$out/1.zip" "$out/combined" "$report"
+          echo "a11770666fc6f1f15dbf25e25d6d7c7f2bc34d00801afa8d091a030bb9190d87  $out/combined/foundation.zip" | sha256sum -c -
           echo "9c5485453df63244d95d5b9e1c39c284431685c4e7a68673a9c8748370e29764  $out/trace.json" | sha256sum -c -
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
