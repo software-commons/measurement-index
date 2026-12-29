@@ -2,3 +2,4 @@
 sces/** -text
 sces/artifacts/sources/*.pdf binary
 knowledge/** -text
+research/reference-reexecution.py -text whitespace=cr-at-eol

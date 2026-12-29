@@ -500,3 +500,7 @@ The [coordinate assessment](coordinate-assessment.md) covers 84 controls
 and separates calculation from specialist descriptor inspection.
 Expected assessment SHA-256
 `efd0663b76bdc96c425ec0e05cc33d3146bc298e29c31cd102f4f4736889c226`.
+
+The [reference assessment](reference-assessment.md) joins the seven
+definition reviews to the branch decisions, independent synthetic
+predictions, replay results and conditional design rules.

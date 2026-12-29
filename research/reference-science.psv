@@ -1,0 +1,38 @@
+reference|claim|revision|decision|reason
+duration|resource-resolution|1|narrow|Linux 5.07 permits repeated monotonic readings. No resolution or accuracy follows for a selected clock.
+duration|resource-suspend|1|narrow|Linux BOOTTIME versus MONOTONIC illustrates a policy difference only.
+duration|metrology-calibration|1|accept|VIM 2.39 relates standard and indication uncertainties to results without certifying the clock.
+duration|timing-events|1|accept|Two distinct event pair rules can coincide on one trace and separate on another.
+duration|timing-origin|1|accept|Positive affine recoding cancels a shared origin under reciprocal scale adjustment.
+duration|timing-resolution|1|accept|Separate floors on a common grid can mask a positive span within one tick.
+eligible-count|sampling-frame|1|narrow|Household selection lists illustrate why the recorded frame may miss target opportunities.
+eligible-count|sampling-eligibility|1|narrow|Unknown occupancy illustrates incomplete eligibility without assigning a local exclusion.
+eligible-count|resource-boundary|1|narrow|GAO checks cost components only. A local event reconciliation rule remains necessary.
+eligible-count|finite-distinct|1|accept|Repeated reports add no new element after identity and membership resolution.
+empirical-quantile|hf-inverse|1|accept|Definition 1 selects ceiling of np for interior p and n at least two.
+empirical-quantile|hf-jump|1|narrow|Definition 2 is a competing convention only. Averaging changes this method.
+empirical-quantile|sampling-frame|1|narrow|Household frames illustrate selection coverage only and supply no sample ordering rule.
+empirical-quantile|rank-ties|2|accept|The weak count can exceed the selected rank for tied values.
+empirical-quantile|rank-pooling|2|narrow|The half-quantile counterexample defeats general recovery. Special cases including extrema remain recoverable.
+empirical-quantile|rank-tail|2|accept|The 19/20 calculation separates three estimators on one finite sample.
+empirical-quantile|rank-recoding|2|accept|Increasing recoding preserves rank while scale admissibility remains separate.
+exposure-rate|resource-boundary|1|narrow|Cost aggregation is an analogy only and supplies no event capture check.
+exposure-rate|resource-suspend|1|narrow|Linux clock choices illustrate possible changes in time at risk without defining risk.
+exposure-rate|sampling-frame|1|narrow|Survey materials illustrate coverage only and cannot prove complete subject-time.
+exposure-rate|si-dimensional-product|1|narrow|SI powers motivate dimension notation only. Subject identity and event kind require local semantics.
+exposure-rate|finite-distinct|1|accept|Count unique resolved event IDs once after checking complete membership and support.
+exposure-rate|finite-union|1|accept|Union cells remove repeated coverage on a single aligned subject axis.
+exposure-rate|finite-exposure|1|accept|Tagged subject unions add across subjects even when wall time overlaps.
+ordered-judgment|vim-ordinal-quantity|1|narrow|VIM ordinal quantities illustrate order without distances. Actual rubric status needs justification.
+ordered-judgment|testing-validity|1|narrow|Testing Standard 1.0 motivates use-specific evidence without validating inspection or usability.
+ordered-judgment|testing-scorers|1|narrow|Testing Standard 4.20 motivates training and monitoring. No rater drift result follows.
+ordered-judgment|testing-linking|1|narrow|Testing Standard 5.12 concerns interchangeable alternate test scores only and supplies no rubric bridge.
+proportion|sampling-frame|1|narrow|Household frame coverage is illustrative only. Local denominator closure needs proof.
+proportion|sampling-eligibility|1|narrow|Unresolved dwelling status illustrates why unknown membership cannot be treated as exclusion.
+proportion|finite-distinct|1|accept|Apply distinct membership separately to each reconciled set before division.
+proportion|finite-share|1|accept|Containment implies boundedness only for positive size. A plausible quotient cannot verify IDs.
+sample-mean|summary-mean|1|accept|NIST defines the arithmetic formula without selecting IDs or justifying weights.
+sample-mean|translation-midpoint|1|narrow|The midpoint example covers two positive kelvin levels converted to Celsius only.
+sample-mean|scale-meaningfulness|1|accept|The authors test statement truth under permissible transformations rather than coordinate equality.
+sample-mean|sampling-frame|1|narrow|Survey source materials motivate distinguishing observed IDs from the target population only.
+sample-mean|finite-center|1|accept|Normalization gives one common shift under permitted affine changes for fixed IDs.
