@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "operational-procedure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "aggregate-pooled-means",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "aggregate-pooled-means-procedure",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

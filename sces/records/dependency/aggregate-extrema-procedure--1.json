@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "operational-procedure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "aggregate-extrema",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "aggregate-extrema-procedure",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the extrema model and its stated scope in aggregation-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Every strict comparison remains strict and every equality remains equality. Thus both sets of winning IDs are unchanged, and the first ID in each is unchanged. With a=2 and b=1 a constant recoding turns b from the unique minimum into a tied member losing to a. Reversing the readings gives the analogous failure for the maximum.",
+  "id": "aggregate-extrema",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/aggregation-1.md",
+    "sha256": "e2b4197851a5db29e1576ab61a59782c42e4fd1dc8a357c7fd1095465863ea99"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "extrema",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Strictly increasing recoding preserves the selected minimum and maximum member identities under a fixed ID tie order.",
+  "subject": "finite-procedure",
+  "value": "extrema"
+}

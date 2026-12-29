@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the fixed-weights model and its stated scope in aggregation-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Write N for the weighted numerator and W for mass. The mapped numerator is a N + b W. Dividing by W gives a times the original mean plus b. Multiplying every weight by c positive multiplies both N and W by c, leaving their quotient unchanged. At zero mass there is no unique quotient. Changing relative weights on 0 and 6 from (1,1) to (2,1) changes the mean from 3 to 2.",
+  "id": "aggregate-fixed-weights",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/aggregation-1.md",
+    "sha256": "e2b4197851a5db29e1576ab61a59782c42e4fd1dc8a357c7fd1095465863ea99"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "fixed-weights",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "The normalized mean with fixed nonnegative weights of positive total commutes with a common permitted positive affine transformation and is invariant to common positive rescaling of weights.",
+  "subject": "finite-procedure",
+  "value": "fixed-weights"
+}
