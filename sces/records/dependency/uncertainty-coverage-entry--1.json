@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "uncertainty-coverage-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "uncertainty-coverage",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-200-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "JCGM 200:2012 English entry 2.36 and Notes 1 and 2",
+    "modality": "descriptive"
+  }
+}

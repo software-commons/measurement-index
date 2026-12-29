@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "uncertainty-accuracy-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "uncertainty-accuracy",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-200-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "JCGM 200:2012 English entry 2.13 and Note 1",
+    "modality": "descriptive"
+  }
+}

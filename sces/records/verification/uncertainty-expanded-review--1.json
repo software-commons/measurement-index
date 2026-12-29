@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_74cae1b919174bf6bc3627f616073010",
+      "dependency": {
+        "id": "uncertainty-expanded-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T07:25:16Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-expanded-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover (call_9a238711f0734cc49d28a4c45a047fef) identifies JCGM 200:2012, third edition with minor corrections. English entry numbering and surrounding notes match the registered edition. 2.35 and Notes 1 and 2 specify a product with a coverage factor above unity, dependent on the output distribution and chosen probability."
+    }
+  ],
+  "challenge": {
+    "method": "Tested unity and a fixed factor of two against 2.35 and its first note. Checked the factor name in call_04be166ea3eb416f96077353870b049f.",
+    "results": "Unity fails the strict inequality. A fixed factor cannot be inferred independently of the model and coverage choice.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "uncertainty-expanded",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "01c841ad4e8d3c66ac202582d14829b239ccdc0af9a18c083bf1fa1c86c6d132",
+  "conclusion": "supported",
+  "id": "uncertainty-expanded-review",
+  "kind": "verification",
+  "limitations": [
+    "No numerical probability or factor is calculated.",
+    "Descriptive vocabulary review only. The publisher web reader exposed text without original PDF bytes for hashing."
+  ],
+  "phase": "independent-review",
+  "reasoning": "2.35 and Notes 1 and 2 specify a product with a coverage factor above unity, dependent on the output distribution and chosen probability.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:26:28Z",
+    "execution": "01a2c0af-59a1-7d70-a90c-d789acd2f242",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:24:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/uncertainty-independent.jsonl",
+      "sha256": "95d3cf182fe9c75a1d09abd1f7bbd449822ed3a026ac58b2ab1d39ac84617933"
+    }
+  }
+}

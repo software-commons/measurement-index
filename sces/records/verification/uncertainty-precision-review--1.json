@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_04be166ea3eb416f96077353870b049f",
+      "dependency": {
+        "id": "uncertainty-precision-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T07:25:03Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-precision-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover (call_9a238711f0734cc49d28a4c45a047fef) identifies JCGM 200:2012, third edition with minor corrections. English entry numbering and surrounding notes match the registered edition. 2.15 concerns agreement among replicate indications or measured values for the same or similar objects under stated conditions."
+    }
+  ],
+  "challenge": {
+    "method": "Considered tightly clustered readings all displaced from a true value and compared 2.15 Note 4 with 2.13.",
+    "results": "Agreement among readings can remain close despite displacement. The claim concerns replicate results under specified conditions.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "uncertainty-precision",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "3e947157e4dcc9d2fbba19f3ee7197a149216e2b04a0a689c888518e394b51f3",
+  "conclusion": "supported",
+  "id": "uncertainty-precision-review",
+  "kind": "verification",
+  "limitations": [
+    "Measurements here means their resulting indications or values.",
+    "Descriptive vocabulary review only. The publisher web reader exposed text without original PDF bytes for hashing."
+  ],
+  "phase": "independent-review",
+  "reasoning": "2.15 concerns agreement among replicate indications or measured values for the same or similar objects under stated conditions.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:26:28Z",
+    "execution": "01a2c0af-59a1-7d70-a90c-d789acd2f242",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:24:07Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/uncertainty-independent.jsonl",
+      "sha256": "95d3cf182fe9c75a1d09abd1f7bbd449822ed3a026ac58b2ab1d39ac84617933"
+    }
+  }
+}

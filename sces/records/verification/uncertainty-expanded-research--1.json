@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_f9f2eba1d6074057b202959de85b6b41",
+      "dependency": {
+        "id": "uncertainty-expanded-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T07:21:47Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-expanded-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Inspected the English entries of the official BIPM-hosted JCGM 200:2012 PDF, using the definitions with adjacent notes. No applicable amendment surfaced in the publisher search. The definition does not set a universally correct multiplier."
+    }
+  ],
+  "claim": {
+    "id": "uncertainty-expanded",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "01c841ad4e8d3c66ac202582d14829b239ccdc0af9a18c083bf1fa1c86c6d132",
+  "conclusion": "supported",
+  "id": "uncertainty-expanded-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The definition does not set a universally correct multiplier.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:22:27Z",
+    "execution": "01a2c0a9-659a-7160-9537-d549cc0d8b69",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:21:21Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/uncertainty-research.jsonl",
+      "sha256": "0bd293b22ec69df55201582dcb3d41a505cf50ebb39d15574521f33cb38c1326"
+    }
+  }
+}
