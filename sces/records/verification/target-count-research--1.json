@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_6601b1e4ea6c4f868856aefe22551149",
+      "dependency": {
+        "id": "target-count-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:55:30Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "target-count-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM English edition and adjacent notes inspected. The draft and competing modeling proposals do not change this historical wording. The adjacent notes give two classes and examples. They do not prescribe an event identity or authorize combining counts and ratios."
+    }
+  ],
+  "claim": {
+    "id": "target-count",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "7b801b63dd39a812fe075de40c943378f2e789d00efa886b977f1c8f2587713d",
+  "conclusion": "supported",
+  "id": "target-count-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The adjacent notes give two classes and examples. They do not prescribe an event identity or authorize combining counts and ratios.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:56:12Z",
+    "execution": "01a2c05d-b692-70c3-8354-5cd8e9c7645c",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:55:04Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/target-research.jsonl",
+      "sha256": "2f795d41d2546036d65e304c3fa1fa73725f2d1533cc206f883550747ae74289"
+    }
+  }
+}

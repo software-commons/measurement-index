@@ -1,0 +1,27 @@
+# Independent decision review · MI-1 question 02
+
+Codex GPT-6, independent subagent /root/identity_assessment, harness thread 01a2c062-71f4-7831-be21-3fdd650a1b06. Review active at 2026-12-29T06:00:35Z. Completion below. Reviewed software-commons/measurement-index commit de236ba6f130b6a18dab19e28a5bd610ec19e97a. Git blob bytes matched both working copies. Changes under way to research/decision_basis.py are outside this assessment.
+
+| File | SHA-256 |
+| --- | --- |
+| research/decisions/02.md | 3bc59a7ec3d47f151cebc75c2b3a66eb8381d1e5c0dbd06c184caa3e7d655afc |
+| research/discovery/target.md | e8fffcbf2f45dfb473411a0840f46e82f8050226be0b111cc0737c5d3efb7b5c |
+
+**Pass for question 02.** Scope, discovery, substantive investigation and independent adverse challenge satisfy the plan for this decision. No material blocker found. This judgment grants no operation approval, other row closure, protected approval, publication authority or downstream credit.
+
+## Independent case before reading the decision and discovery argument
+
+I read the 22 revision-one claim statements linked directly to 02. The object can persist while the state, intended attribute, event or selection changes. A classification code can be observed and its occurrences counted without giving the code magnitude. A quantity kind restricts interpretation but cannot uniquely select a bearer or population. Realization can disturb the bearer. Agreement on one observation cannot establish agreement of intended procedures. I reused 01 on representation, procedure, calibration and realization. All 22 disposition records report supported, independently reviewed, no finding. I relied on those existing scoped source reviews for eligibility. This decision review does not replace their SCES acquisition records.
+
+I reopened [VIM 3](https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf) and checked the publisher's online entries 1.1, 1.2, 1.7–1.9, 1.30 and 2.3. The same-system restriction matters. Heat capacity and entropy can share J/K, and cancellation to dimension one cannot recover which entities were counted. The grouping is conventional. The SI torque example is consistent with VIM 1.2 note 2. The [Linux clock manual](https://man7.org/linux/man-pages/man3/clock_gettime.3.html) illustrates how suspension and process membership change support. I used the online manual only as a cross-check of the reviewed edition. The two probabilities in [Lu et al. v3](https://arxiv.org/pdf/1507.01542v3), equation (3), concern joint potential outcomes of the same unit. Marginal observations alone need not identify them.
+
+I chose two wins, one tie and one loss, giving weak 3/4 and strict 1/2. All ties give 1 and 0. Restriction of (2,4,6) to its middle member leaves both means at 4. Windows [2,6] and [8,12] both span 4, yet moving the second end to 14 changes only its span to 6. For the overlapping event pairs in timing-events, (1,3,6,8) yields (5,5) while (1,3,6,9) yields (5,6). Thus equality on one trace cannot justify erasing a boundary. After reading 02 I also recomputed its (2,8) attempt and success means as 5 and 2, and (2,2) as 2 and 2. Python Fraction checks confirmed the means and tie probabilities. Two thread contributions of 2 and 3 included in a process total of 5 would give 10 if added again.
+
+## Challenge and closure
+
+The charter's vocabulary and resource searches have ordered lead records in vocabulary.md and resource.md, including the dated OpenAlex interval query. The vocabulary follow-up, realization citation work, unit and inference records and target.md bound the reused examples and the added definitions. The links back to the quantity definition, forward to TN 1943 and the correction and competing classification searches cover the relevant distinction. The 15 follow-up results distinguish copies, draft editions, alternatives and access gaps. Alternative type systems could authorize mappings. They do not make dimensions or numerical coincidence sufficient for strict identity. Unavailable comparisons would matter to a universal ontology claim, which this decision excludes. No further material lead identified.
+
+I compared docs/target.md and the descriptor schema with measurement/target.py and the context matcher. The form and nine roles cover the intended distinctions. A role change breaks strict identity even when units and values agree. Identity of resolved references remains conditional on host validation of the actual referents, their joint applicability and aliases. Distinct revisions may still admit a bridge outside this rule. The target contains no observed result or display unit, so no positive result certifies their compatibility.
+
+I ran ../mi-env/Scripts/python.exe -B -m unittest discover -s tests -p test_target.py. All five tests passed. In separate synthetic probes I replaced each of nine references alone in both directions and observed exactly that exclusion in all 18 comparisons. For each role I substituted each of the ten declared gap states with a reason, comparing against both the same gap and a resolved descriptor. All 180 outcomes were insufficient-evidence. Changing form with an empty capability set returned unsupported-interpretation as required by the precedence rule. No tested path promoted uncertainty to identity. Reopen if host trust, pin semantics, interpretation, cited authority or matcher precedence changes. Longitudinal and eligibility reconstruction remain separate obligations.
+Completed 2026-12-29T06:02:38Z

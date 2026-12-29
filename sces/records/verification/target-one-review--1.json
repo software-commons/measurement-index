@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_220ff24c18884ca390ccd6d8746b4c32",
+      "dependency": {
+        "id": "target-one-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:57:47Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "target-one-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM hosts the JCGM text. The title page and numbered English passages match the corrected 2012 third edition and the cited pagination. Entry 1.8 and Note 2 on page 6 distinguish zero dimensional exponents from the information carried by the quantity."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether numeric units and values in Note 2 exhaust the meaning of a dimension-one quantity. Searched BIPM for corrections and checked its DOI record and WG2 history in call_1b6f46b4c64046d8b12dbc8f698da4c4.",
+    "results": "Note 2 expressly preserves additional information. The zeroes concern dimensional factors and say nothing about the magnitude being zero. The 2012 corrections concern the 2008 text. No contrary correction surfaced for this passage.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "target-one",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "d437559b5c7097d78709ab502f1ac5f6b7a8a08a24744aa5f9f41026ade88894",
+  "conclusion": "supported",
+  "id": "target-one-review",
+  "kind": "verification",
+  "limitations": [
+    "No particular metadata representation is prescribed.",
+    "English terminology only. Web inspection supplied extracted text without PDF bytes for hashing."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Entry 1.8 and Note 2 on page 6 distinguish zero dimensional exponents from the information carried by the quantity.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:58:25Z",
+    "execution": "01a2c05f-10e9-7490-bef0-b062d11fa2da",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:56:25Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/target-independent.jsonl",
+      "sha256": "c868f8365c9a5c4c721a9bf2c0ecaa98f8d0b4ae060026cd355b45c959f6e84c"
+    }
+  }
+}

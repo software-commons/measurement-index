@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_220ff24c18884ca390ccd6d8746b4c32",
+      "dependency": {
+        "id": "target-dimension-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T05:57:47Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "target-dimension-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM hosts the JCGM text. The title page and numbered English passages match the corrected 2012 third edition and the cited pagination. Entry 1.2 Note 2 on page 3 and 1.7 Note 4 on page 5 both make equality of dimension necessary within a given system."
+    }
+  ],
+  "challenge": {
+    "method": "Reversed the implication and tested moment of force against energy in the example under 1.2. Searched BIPM for corrections and checked its DOI record and WG2 history in call_1b6f46b4c64046d8b12dbc8f698da4c4.",
+    "results": "Those two share a dimension yet convention distinguishes their kinds. Both notes reject the converse. The 2012 corrections concern the 2008 text. No contrary correction surfaced for this passage.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "target-dimension",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2200a371ab375e39a11af0eb5126134e61ee0c2a9cf06a244b63fdb69cfadfa4",
+  "conclusion": "supported",
+  "id": "target-dimension-review",
+  "kind": "verification",
+  "limitations": [
+    "Requires expresses logical necessity within one system. No normative obligation inferred.",
+    "English terminology only. Web inspection supplied extracted text without PDF bytes for hashing."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Entry 1.2 Note 2 on page 3 and 1.7 Note 4 on page 5 both make equality of dimension necessary within a given system.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:58:25Z",
+    "execution": "01a2c05f-10e9-7490-bef0-b062d11fa2da",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:56:25Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/target-independent.jsonl",
+      "sha256": "c868f8365c9a5c4c721a9bf2c0ecaa98f8d0b4ae060026cd355b45c959f6e84c"
+    }
+  }
+}

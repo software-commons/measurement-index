@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "target-unit-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "target-unit",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-200-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "1.9 Note 2, printed p. 6",
+    "modality": "descriptive"
+  }
+}

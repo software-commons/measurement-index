@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "target-quantity",
+  "revision": 1,
+  "subject": "measurement-vocabulary",
+  "predicate": "method",
+  "statement": "VIM describes a quantity as a property whose magnitude can be expressed using a number and a reference.",
+  "value": "magnitude-and-reference",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "200-2012",
+    "language": "en",
+    "authority": "jcgm",
+    "target": "quantity"
+  },
+  "conditions": [
+    "Description limited to JCGM 200:2012 (E/F), third edition."
+  ],
+  "limitations": [
+    "Metrological terminology only. No general equivalence, executable support or universal instrument model inferred."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}
