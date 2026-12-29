@@ -1,0 +1,52 @@
+# Reading the operation briefs
+
+Run `python -B -m research.operation_briefs` in the exact source checkout
+with the [pinned engine and policy](../docs/governance.md). Preserve full
+stdout as bytes, exit code, checkout identity, runtime identity and digest.
+Compare stdout byte for byte on replay from the same inputs. The report
+uses sorted UTF-8 JSON with compact separators and one final LF. A failed
+control gives a nonzero exit after writing the report. An aborted run has
+no usable report. Zero means the sampled controls matched at this stage.
+
+## Review path
+
+1. Find the operation in `briefs`. Its task gives the question, route,
+   premise IDs, intended result, adverse scenario and directly linked leads.
+   Use [the charter](charter.md) for premise scope. Every ledger branch
+   retains its own open requirement. Check the [common](common-review.md)
+   or [scalar](scalar-review.md) profile for input types, assumptions,
+   exclusions, numerical limits and user choices where available.
+2. Look up each case by ID in `common.controls` or by the id field in
+   `scalar.controls`. Inspect inputs, expected and observed outputs,
+   diagnostics, explanations and comparisons. The candidate claim keys on
+   common cases lead to the evidence map, including conditions, limitations,
+   rights, citations and revalidation triggers. Inspect artifacts in the
+   checkout using the [inventory](README.md#reproducing-the-review-inventory).
+   Links on a task are research leads. They cannot establish branch authority.
+3. Count cases, sampled branches and independent answers separately.
+   A common case names its intended branch. For flat scalar controls a
+   known value samples arithmetic or Boolean success, an unknown samples
+   missing input and an undefined result challenges the operation domain.
+   A false Boolean is a successful evaluation. The developer's wrong arity
+   and unfamiliar type checks sample malformed and unsupported inputs.
+   Conflict controls contribute to the case denominator separately. They
+   cannot satisfy the missing or unauthorized branch. The independent
+   answer label covers the supplied expectations only. Envelope construction,
+   supplemental assertions and local execution remain developer work.
+4. Read `ungraded` as branches with no sample here, even when other
+   development tests exist. A branch with any mismatch is failed. The global
+   failed list also includes conflict failures. Missing dispute and correction
+   histories are null. Retain failed reports and link corrections in a new
+   review. A matched example leaves the obligation open.
+
+## Release boundary
+
+This index of work in progress does not establish independent execution,
+scientific applicability, selected claims, qualification of a full operation
+edition or authorization. In particular the flat scalar examples cannot
+exercise measurement ownership, dimensional alignment or admission.
+Before admission complete the [operation review](https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/templates/OPERATION_REVIEW.md)
+against the exact proposed artifacts. Bind scope, cutoff, dataset, schemas,
+rules, evidence closure and reader. Require independent reproduction,
+disposition of all disagreements, protected approval and replay. Preserve
+each prior receipt and repeat affected review after material change.

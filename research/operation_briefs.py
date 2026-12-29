@@ -1,0 +1,110 @@
+"""Construct development briefs from local executions. Never issue a decision."""
+
+from hashlib import sha256
+import sys
+
+from . import common_controls as common
+from . import scalar_controls as scalar
+from .coverage import coverage
+from .ledger import ROOT, BRANCHES
+from .review_basis import inventory
+
+ORACLE = "da32005194afffa6800b1605fd8e7fc12c7454029cee0d0d7500e1bb814d3eaa"
+POLICY = "efaa64cf272f219f03ea78433f0db3d05182d8a3"
+
+
+def checked_scalar(report):
+    if report["sources"]["research/scalar-oracle.psv"] != ORACLE:
+        raise ValueError("scalar answer sheet changed")
+    original = {key: (op, reason, doc, inputs, expected)
+                for key, op, reason, doc, inputs, expected in scalar.cases(ROOT)}
+    seen = set()
+    for row in report["controls"]:
+        key = row["id"]
+        if key in seen:
+            raise ValueError("duplicate scalar control")
+        seen.add(key)
+        expected = row["expected"]
+        values = (row["operation"], row["explanation"], row["program"], row["inputs"], expected)
+        if key not in original or scalar.wire(values) != scalar.wire(original[key]):
+            raise ValueError("scalar control changed")
+        if "/" in key:
+            branch = {"arity": "malformed", "type": "unsupported"}[key.split("/")[0]]
+            origin = "developer"
+        else:
+            branch = {"known": "supported", "unknown": "missing", "conflicting": "conflict",
+                      "undefined": "counterexample"}[expected["status"]]
+            origin = "independent-answer"
+        yield "op/" + row["operation"], branch, key, origin, row["matched"]
+    if original.keys() != seen:
+        raise ValueError("unreconciled scalar inventory")
+
+
+def report():
+    ledger = coverage()
+    briefs = {}
+    for op, item in ledger.items():
+        if not op.startswith("op/") or op.count("/") != 1:
+            continue
+        briefs[op] = dict(task=item, branches={
+            b: dict(requirement=ledger[op + "/" + b], controls=[]) for b in BRANCHES
+        }, conflicts=[], independent_execution=None, protected_decision=None,
+            selection=None, release_edition=None)
+    common_run, scalar_run = common.report(), scalar.report()
+    if common_run["engine"] != "1.1.1" or scalar_run["engine"] != common_run["engine"]:
+        raise ValueError("unexpected interpreter")
+    for key, row in common_run["controls"].items():
+        op, branch = key.rsplit("/", 1)
+        brief = briefs[op]
+        brief["profile"] = "research/common-review.md"
+        control = dict(id=key, origin="independent-answer", matched=row["matched"],
+                       candidate_claims=row["claims"])
+        if branch == "conflict":
+            brief["conflicts"].append(control)
+        else:
+            brief["branches"][branch]["controls"].append(control)
+    for op, branch, key, origin, matched in checked_scalar(scalar_run):
+        brief = briefs[op]
+        brief["profile"] = "research/scalar-review.md"
+        control = dict(id=key, origin=origin, matched=matched)
+        if branch == "conflict":
+            brief["conflicts"].append(control)
+        else:
+            brief["branches"][branch]["controls"].append(control)
+    missing, failed, independent, tested = [], [], 0, 0
+    for op, brief in briefs.items():
+        for branch, entry in brief["branches"].items():
+            cases = entry["controls"]
+            if not cases:
+                missing.append(op + "/" + branch)
+            entry["sample"] = ("ungraded" if not cases else "matched" if
+                               all(c["matched"] for c in cases) else "failed")
+        controls = brief["conflicts"] + [c for e in brief["branches"].values() for c in e["controls"]]
+        brief["tested"] = len(controls)
+        brief["failed"] = [c["id"] for c in controls if not c["matched"]]
+        brief["independent_answers"] = sum(c["origin"] == "independent-answer" for c in controls)
+        tested += len(controls)
+        independent += brief["independent_answers"]
+        failed.extend(brief["failed"])
+    if (tested != common_run["tested"] + scalar_run["tested"] or
+            len(failed) != common_run["failed"] + scalar_run["failed"]):
+        raise ValueError("unreconciled case counts")
+    files = ["research/" + name for name in (
+        "operation_briefs.py", "operations.psv", "ledger.py", "coverage.py", "claim-links.psv",
+        "charter.md", "common_controls.py", "common_cases.py", "common_example.py",
+        "common-answers.json", "common-review.md", "scalar-review.md", "packet.py", "review_basis.py"
+    )] + ["AGENTS.md", "docs/governance.md"]
+    pins = {p: sha256((ROOT.parent / p).read_bytes()).hexdigest() for p in files}
+    pins.update(scalar_run["sources"])
+    return dict(scope="development-only", required_policy=POLICY, sources=pins,
+                operation_count=len(briefs), branch_count=len(briefs)*len(BRANCHES),
+                ungraded=sorted(missing), failed=sorted(failed), tested=tested,
+                independent_answers=independent, developer_answers=tested-independent,
+                disputed=None, corrected=None, briefs=briefs, inventory=inventory(),
+                common=common_run, scalar=scalar_run)
+
+
+if __name__ == "__main__":
+    result = report()
+    sys.stdout.buffer.write(scalar.wire(result))
+    raise SystemExit(int(bool(result["failed"])))
