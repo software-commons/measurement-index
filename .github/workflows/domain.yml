@@ -117,6 +117,7 @@ jobs:
             cmp "$out/op-1/$artifact" "$out/op-2/$artifact"
           done
           python -I -B -S research/release/operational_checks.py "$out/op-1" "$out/1.extended.zip" "$out/1.examples"
+          python -B -m research.release.structure_reconstruction "$out/1.zip" "$out/op-1/library.zip" "$out/op-1/structure.json"
           echo "673283939a5458d07c66ad6edbafd14baeaff5be2f18503f8efb1064155a3c49  $out/scope.json" | sha256sum -c -
           python -B -m research.release.coverage_snapshot "$out/scope.json" "$out/1.rows.json" "$out/premises.json"
           python -B -m research.operation_decisions "$out/1.zip" "$out/1.rows.json" "$out/controls.json" > "$out/trace.json"
