@@ -15,7 +15,7 @@ ANSWERS = "ee634089aec3308e62a4153b7649eca812dfc2e9dc64428068e7b212ccf34f25"
 FAMILIES = dict(d="duration", c="eligible-count", p="proportion", e="exposure-rate",
                 m="sample-mean", q="empirical-quantile", j="ordered-judgment")
 INPUTS = "ff9b27696f2b5862d86a7af4a9a50dfdb8412b2e3511b6d8aecaf3a2141b9cca"
-COLLECTION = "9cc3b9349f9a5dca3a87bcaf3b27daebf86e9da293743d05b2ee4ce52aa3aa14"
+COLLECTION = "743817ced1c17341d89dc2d78dc555cba819e0035350b06cebd31d0d8826f5ca"
 ERRORS = {"d3": "reversed pair", "d6": "unaligned clocks", "c5": "/sets/0/included: unknown member",
           "p4": "/proportions/share: numerator outside denominator",
           "e3": "/events/0: event outside subject support", "m5": "/eligible: duplicate opportunity",

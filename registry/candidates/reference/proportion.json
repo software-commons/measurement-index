@@ -17,6 +17,22 @@
         "sha256": "b1ac7f8c3755c7a329e05c30905ac2856a965be70ff184596b04679b398e2b26"
       },
       "use": "Distinguish unknown eligibility from exclusion"
+    },
+    {
+      "claim": {
+        "id": "finite-distinct",
+        "revision": 1,
+        "sha256": "e2a9f9fac28f0349d521229de1cf30bff3fc09c0a8a2cced95fd5b13422190db"
+      },
+      "use": "Count resolved IDs once under fixed membership. This assumes identity reconciliation."
+    },
+    {
+      "claim": {
+        "id": "finite-share",
+        "revision": 1,
+        "sha256": "5712dc3dabc0f16f24028e7054fc9e51e368ebc4f3f051be9081827f831e6af7"
+      },
+      "use": "A bounded share does not verify identity containment. Empty eligibility has no unique quotient."
     }
   ],
   "id": "proportion",
@@ -38,7 +54,7 @@
   },
   "profile": "measurement/definition/1",
   "requires": "Require identity-level containment of numerator in denominator and denominator in frame. Reject known violations even when counts appear plausible.",
-  "revision": 1,
+  "revision": 2,
   "scale": "ratio",
   "scope": "Fraction of a finite eligible population satisfying a specified condition."
 }

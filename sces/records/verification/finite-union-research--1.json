@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_a13224f5b29c48a490c8816f1ce8f6b0",
+      "dependency": {
+        "id": "finite-union-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T12:04:15Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "finite-union-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The procedure premise separates a calculation from selection of the model. Apply only the stated local assumptions. Sort distinct endpoints. On each consecutive half-open cell of width w the covering multiplicity m is constant. Summation counts mw while the union counts w if m is positive and zero otherwise. Excess is the sum of max(0,m−1)w. Touching endpoints add none. For [0,3), [1,2), [2,4) the sum is 6 and union 4. Empty support contributes zero. All 1000 ordered triples over integer endpoints zero through four gave excess exactly for multiplicity above one. The worked example covers all four units with summed length six."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "finite-union-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "JCGM 200:2012 section 2.6 includes model and calculation in procedure terminology. Note 1 qualifies the extent of documentation. No mathematical result or endorsement of the local policy is attributed to JCGM."
+    }
+  ],
+  "claim": {
+    "id": "finite-union",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "0157d5e564833b30846b61b090072fb3f697d3a30e7a0d9a0407c920899a636e",
+  "conclusion": "supported",
+  "id": "finite-union-research",
+  "kind": "verification",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "phase": "research",
+  "reasoning": "Sort distinct endpoints. On each consecutive half-open cell of width w the covering multiplicity m is constant. Summation counts mw while the union counts w if m is positive and zero otherwise. Excess is the sum of max(0,m−1)w. Touching endpoints add none. For [0,3), [1,2), [2,4) the sum is 6 and union 4. Empty support contributes zero. All 1000 ordered triples over integer endpoints zero through four gave excess exactly for multiplicity above one. The worked example covers all four units with summed length six.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T12:06:02Z",
+    "execution": "01a2c1af-97d6-7200-aede-6aa38a792841",
+    "harness": "Codex desktop, web reader, PowerShell and Python exact arithmetic",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T12:04:00Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/finite-research.jsonl",
+      "sha256": "dc1f40d458c1fbc40d6a03d91db6f519988f5f292b46126da016b8b9510c8b73"
+    }
+  }
+}

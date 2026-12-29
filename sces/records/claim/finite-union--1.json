@@ -1,0 +1,41 @@
+{
+  "kind": "claim",
+  "id": "finite-union",
+  "revision": 1,
+  "category": "derived",
+  "conditions": [
+    "Only the union calculation under the exact finite models and preconditions of finite-support-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Sort distinct endpoints. On each consecutive half-open cell of width w the covering multiplicity m is constant. Summation counts mw while the union counts w if m is positive and zero otherwise. Excess is the sum of max(0,m−1)w. Touching endpoints add none. For [0,3), [1,2), [2,4) the sum is 6 and union 4. Empty support contributes zero.",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/finite-support-1.md",
+    "sha256": "5968606aea6267dc8ce400cb7a654180fdfe535666fd311141e79202336c1db2"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "union",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "For finite aligned half-open intervals of one subject, summing individual lengths exceeds union length exactly when overlap has positive length.",
+  "subject": "finite-procedure",
+  "value": "union"
+}

@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_a13224f5b29c48a490c8816f1ce8f6b0",
+      "dependency": {
+        "id": "finite-exposure-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T12:04:15Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "finite-exposure-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The procedure premise separates a calculation from selection of the model. Apply only the stated local assumptions. Partition by distinct endpoint cells. The subject-time contribution is width times the number of covered subjects. Untagged elapsed coverage counts each covered cell once. With A [0,2), B [1,3) and one distinct event for each at 3/2, the same count 2 gives rates 2/4 and 2/3 respectively. An event for A at 2 lies outside A's support although B covers that instant. Separate unit cells gave subject-time four versus untagged time three. Both events lie inside their supports. Only B covers time two."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "finite-exposure-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "JCGM 200:2012 section 2.6 includes model and calculation in procedure terminology. Note 1 qualifies the extent of documentation. No mathematical result or endorsement of the local policy is attributed to JCGM."
+    }
+  ],
+  "claim": {
+    "id": "finite-exposure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "31aafb7f52ef6d0bd9f5e6bc164ac65557866ef35b35bbee8df016614360fe29",
+  "conclusion": "supported",
+  "id": "finite-exposure-research",
+  "kind": "verification",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "phase": "research",
+  "reasoning": "Partition by distinct endpoint cells. The subject-time contribution is width times the number of covered subjects. Untagged elapsed coverage counts each covered cell once. With A [0,2), B [1,3) and one distinct event for each at 3/2, the same count 2 gives rates 2/4 and 2/3 respectively. An event for A at 2 lies outside A's support although B covers that instant. Separate unit cells gave subject-time four versus untagged time three. Both events lie inside their supports. Only B covers time two.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T12:06:02Z",
+    "execution": "01a2c1af-97d6-7200-aede-6aa38a792841",
+    "harness": "Codex desktop, web reader, PowerShell and Python exact arithmetic",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T12:04:00Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/finite-research.jsonl",
+      "sha256": "dc1f40d458c1fbc40d6a03d91db6f519988f5f292b46126da016b8b9510c8b73"
+    }
+  }
+}

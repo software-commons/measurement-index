@@ -26,7 +26,7 @@ class ReferenceReplay(unittest.TestCase):
             definition = self.run_data["candidates"][row["reference"]]
             self.assertEqual(row["definition"], definition["sha256"])
             self.assertEqual(row["request_digest"], rr.fingerprints(row["request"]))
-            self.assertEqual(definition["revision"], 2 if key[0] in "dmq" else 1)
+            self.assertEqual(definition["revision"], {"j": 1, "m": 3}.get(key[0], 2))
             self.assertEqual(definition["admission"], "inspection-only")
             if row["result"]["status"] != "conditional":
                 self.assertNotIn("value", row["result"])

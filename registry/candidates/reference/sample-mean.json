@@ -33,6 +33,14 @@
         "sha256": "ceef9dc4e77e624f6a313e45fe53c4b471a56eb3ccb9f200c9cdba9a921c1d9a"
       },
       "use": "Distinguish target from source materials"
+    },
+    {
+      "claim": {
+        "id": "finite-center",
+        "revision": 1,
+        "sha256": "ee13e28820f865290d14574d64cd57373f7fa12f448f67d304d8b341b9a1347c"
+      },
+      "use": "Common permitted positive affine transformations of a fixed equally weighted sample."
     }
   ],
   "id": "sample-mean",
@@ -52,7 +60,7 @@
   },
   "profile": "measurement/definition/1",
   "requires": "Require a closed frame, identified observation grain and justification of equal weighting. Reject mixed units or duplicate observation IDs.",
-  "revision": 2,
+  "revision": 3,
   "scale": "inherited interval or ratio",
   "scope": "Equally weighted numerical center of an enumerated sample."
 }

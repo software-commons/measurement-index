@@ -220,3 +220,8 @@ predicate-observation|1|op/get/supported|Keep original observations for a resolv
 predicate-integer-order|1|op/filter/supported op/filter/counterexample op/rule/supported op/rule/counterexample|Integer ordering inside common predicates.
 predicate-conjunction|1|op/rule/supported op/rule/counterexample|False and unresolved operands of all.
 predicate-conjunction-input|1|op/rule|Check operand count when opening the rule.
+finite-distinct|1|op/intersection op/count ref/eligible-count ref/proportion ref/exposure-rate|Count resolved IDs once under fixed membership. This assumes identity reconciliation.
+finite-share|1|op/divide ref/proportion|A bounded share does not verify identity containment. Empty eligibility has no unique quotient.
+finite-union|1|op/sum ref/exposure-rate|Length of the within-subject union under a common aligned half-open convention.
+finite-exposure|1|op/divide ref/exposure-rate|Subject-time can differ from elapsed coverage. Check event support for the named subject.
+finite-center|1|op/mean ref/sample-mean|Common permitted positive affine transformations of a fixed equally weighted sample.

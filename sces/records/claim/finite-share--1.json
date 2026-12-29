@@ -1,0 +1,41 @@
+{
+  "kind": "claim",
+  "id": "finite-share",
+  "revision": 1,
+  "category": "derived",
+  "conditions": [
+    "Only the share calculation under the exact finite models and preconditions of finite-support-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Partition eligible IDs into qualifying and remaining IDs. Their nonnegative counts sum to the denominator, so dividing by the positive denominator proves the bound. With eligible {a} and qualifying {b} the count ratio is 1 despite failed containment. Two empty sets meet containment but the quotient has no unique value since every number times zero equals zero.",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/finite-support-1.md",
+    "sha256": "5968606aea6267dc8ce400cb7a654180fdfe535666fd311141e79202336c1db2"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "share",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "A qualifying subset of a nonempty finite eligible set has share in [0,1]. A value in this range does not establish containment.",
+  "subject": "finite-procedure",
+  "value": "share"
+}

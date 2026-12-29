@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_a13224f5b29c48a490c8816f1ce8f6b0",
+      "dependency": {
+        "id": "finite-center-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T12:04:15Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "finite-center-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The procedure premise separates a calculation from selection of the model. Apply only the stated local assumptions. For n positive, summing a x_i+b over the same n observation IDs gives a times the original sum plus n b. Dividing by n gives a times the original mean plus b. In (1,1,7) the mean is 3. Under 2x+5 the mean becomes 11. Collapsing the two equal readings before transforming would instead give 13. Checked all 343 triples on integers from minus three through three with two different rational affine maps. The worked mean changed to eleven, or thirteen after incorrectly collapsing ties."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "finite-center-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "JCGM 200:2012 section 2.6 includes model and calculation in procedure terminology. Note 1 qualifies the extent of documentation. No mathematical result or endorsement of the local policy is attributed to JCGM."
+    }
+  ],
+  "claim": {
+    "id": "finite-center",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ee13e28820f865290d14574d64cd57373f7fa12f448f67d304d8b341b9a1347c",
+  "conclusion": "supported",
+  "id": "finite-center-research",
+  "kind": "verification",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "phase": "research",
+  "reasoning": "For n positive, summing a x_i+b over the same n observation IDs gives a times the original sum plus n b. Dividing by n gives a times the original mean plus b. In (1,1,7) the mean is 3. Under 2x+5 the mean becomes 11. Collapsing the two equal readings before transforming would instead give 13. Checked all 343 triples on integers from minus three through three with two different rational affine maps. The worked mean changed to eleven, or thirteen after incorrectly collapsing ties.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T12:06:02Z",
+    "execution": "01a2c1af-97d6-7200-aede-6aa38a792841",
+    "harness": "Codex desktop, web reader, PowerShell and Python exact arithmetic",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T12:04:00Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/finite-research.jsonl",
+      "sha256": "dc1f40d458c1fbc40d6a03d91db6f519988f5f292b46126da016b8b9510c8b73"
+    }
+  }
+}

@@ -70,3 +70,29 @@ Only the mean revision, digest, evidence list, checked premises and five
 case definition digests changed. All requests, predictions, results and
 matches were identical. The revised inventory checks 30 links to 23
 distinct claim revisions.
+
+## Finite calculation models
+
+At `e07ef70a358c50963b70a01117a63a7c41ed856c` four candidates gained
+additional evidence. See the [models](../sces/artifacts/methods/finite-support-1.md)
+and [independent proofs and enumeration](../sces/artifacts/reproductions/finite-1.md).
+The terminology premise concerns measurement procedures. The mathematics
+depends on the stated local assumptions. Survey, platform and cost
+examples supply contextual limits only.
+
+| Candidate | Evidence use | Limits |
+| --- | --- | --- |
+| Eligible count r2 | Distinct IDs survive duplicate reports. | The procedure assumes reconciliation. It cannot infer whether two records identify the same event. |
+| Proportion r2 | Count distinct IDs on both sides and test containment. | The numeric range cannot validate membership. Empty eligibility gives no unique quotient. |
+| Exposure rate r2 | Count distinct enrolled events. Union time within subjects before summing across subjects. | Verify clocks, event coverage, at-risk boundaries and the intended denominator separately. A shared time window does not merge distinct subjects. |
+| Sample mean r3 | The equal-weight center transforms under a common permitted affine recoding. | Fix membership and multiplicity. Validate weighting and scale permissions separately. |
+
+Run `python -B -m unittest tests.test_finite_support` for product checks
+on the models. The revised report has SHA-256
+`a9e54a9f750e2e5e4b3aa42b83980a46f5d2029715b559e3689ae4fd6fbaeb7e`.
+Restoring only prior revisions, digests, evidence, checked premises
+and case definition pins reproduced the earlier report digest. The
+original inputs, outcomes and predictions are unchanged. The new
+inventory has 37 links to 28 distinct claim revisions.
+The independent verifier reproduced both digests and checked the seven
+new evidence assignments. Twenty case definition pins changed.

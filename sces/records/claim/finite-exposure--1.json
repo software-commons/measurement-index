@@ -1,0 +1,41 @@
+{
+  "kind": "claim",
+  "id": "finite-exposure",
+  "revision": 1,
+  "category": "derived",
+  "conditions": [
+    "Only the exposure calculation under the exact finite models and preconditions of finite-support-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Partition by distinct endpoint cells. The subject-time contribution is width times the number of covered subjects. Untagged elapsed coverage counts each covered cell once. With A [0,2), B [1,3) and one distinct event for each at 3/2, the same count 2 gives rates 2/4 and 2/3 respectively. An event for A at 2 lies outside A's support although B covers that instant.",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/finite-support-1.md",
+    "sha256": "5968606aea6267dc8ce400cb7a654180fdfe535666fd311141e79202336c1db2"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "exposure",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "A rate per subject-time using a sum of within-subject union lengths can differ from a rate per elapsed time using the untagged union, even with identical event IDs in the numerator.",
+  "subject": "finite-procedure",
+  "value": "exposure"
+}
