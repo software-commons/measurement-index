@@ -1,0 +1,9 @@
+id|operation|branch|scenario|expected|why
+R1|release-diff|supported|Compare the same units and formulas closure twice|packages=none records=none|Identical inventories have no direct changes to propagate
+R2|release-diff|supported|Republish combined units with only the SYSTEM projection label changed|packages=units:changed records=SYSTEM:changed,PROGRAM:dependent|The projection changed and the unchanged local formula depends on that record
+R3|release-diff|counterexample|Republish units alone with only the fixture evidence locator changed|packages=units:changed records=SYSTEM:changed|Equal bodies and revisions can hide changed evidence
+R4|release-diff|missing|Omit the pinned units foundation from the successor formulas closure|reject-incomplete-closure|A required import cannot be counted as a removal
+R5|release-diff|malformed|Give the successor SYSTEM a false projected body digest in a freshly pinned units archive|reject-invalid-projection|The common fact must agree with the attached body
+R6|release-diff|unsupported|Declare measurement/product/2 in the successor profile|unsupported-operation|The reader cannot interpret that profile version
+R7|release-diff|unauthorized|Supply the formulas owner as the successor units input mandate|reject-owner-mismatch|A correct digest cannot substitute for an external owner mandate
+R8|release-diff|conflict|Rewrite units coverage under the original edition with a fresh trusted digest|reject-edition-conflict|One owner dataset and edition cannot identify two distinct products
