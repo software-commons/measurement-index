@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_2522ea9389064c2680a2aec51ba59569",
+      "dependency": {
+        "id": "testing-validity-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+      "retrieved_at": "2026-12-29T01:35:40Z",
+      "source": {
+        "id": "testing-standards-2014",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "testing-validity-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English PDF title and imprint identify the joint committee and AERA publication in 2014. The registered passage matches the page and context. On PDF page 34, 1.0 ties the evidence to each interpretation in its intended use. The comment on 1.1 explicitly rejects unrestricted validity across situations."
+    }
+  ],
+  "challenge": {
+    "method": "Considered reusing evidence for instructional feedback to justify selection with the same score. Searched testingstandards.net and AERA for 2014 errata and checked the edition listing (call_0ae95271b463421fac6213f9c58614d1, call_bff577173781400d83d29cd46949a957, call_56bcce85c4c54488b025d745eec91949).",
+    "results": "A new use needs its own assessment of evidential fit. Section 1.3 cautions against unsupported interpretations even when likely. I found no applicable correction in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "testing-validity",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "4f6d1f5737b859a1c3657361b92ee5f3809894861226a64708847ccd23ea470c",
+  "conclusion": "supported",
+  "id": "testing-validity-review",
+  "kind": "verification",
+  "limitations": [
+    "The passage neither specifies a sufficient evidence set nor requires fresh data in every case.",
+    "Inspection used the publisher web text without a digest of the PDF bytes."
+  ],
+  "phase": "independent-review",
+  "reasoning": "On PDF page 34, 1.0 ties the evidence to each interpretation in its intended use. The comment on 1.1 explicitly rejects unrestricted validity across situations.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:36:26Z",
+    "execution": "01a2bf6f-1307-7f42-bc32-a5ee5b252b64",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:34:17Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/testing-independent.jsonl",
+      "sha256": "b542d20a4ec56bc8f59fb795ca9a460786e688a6e9f9dab56fe555a88b656d18"
+    }
+  }
+}

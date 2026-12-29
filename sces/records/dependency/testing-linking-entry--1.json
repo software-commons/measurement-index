@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "testing-linking-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "testing-linking",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "testing-standards-2014",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 116, Chapter 5 Cluster 3, Standard 5.12 and opening comment",
+    "modality": "descriptive"
+  }
+}

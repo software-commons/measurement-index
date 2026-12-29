@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "testing-validity",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "testing-validity",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both assessments distinguish intended interpretations and uses. New uses need an evidence assessment for the proposed interpretation.",
+  "finding": "none",
+  "recorded": "2026-12-29T01:37:06Z",
+  "research": {
+    "kind": "verification",
+    "id": "testing-validity-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "testing-validity-review",
+    "revision": 1
+  }
+}

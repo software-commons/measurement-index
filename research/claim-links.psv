@@ -31,3 +31,9 @@ prov-usage|1|20 R search/lineage|Repeated uses of an input
 prov-influence|1|20 R B search/lineage|Use versus influence in derivation
 prov-revision|1|20 R B search/lineage|Revision as a subtype of derivation
 prov-association|1|20 L search/lineage|Responsible agent and intended plan
+testing-validity|1|11 V search/instrument|Evidence for a stated interpretation and use
+testing-construct|1|11 17 V search/instrument|Construct and population scope
+testing-translation|1|17 23 V search/instrument|Translation and comparability limits
+testing-scorers|1|12 17 search/instrument|Training and drift controls
+testing-linking|1|14 23 search/instrument|Alternate form evidence
+testing-ranking|1|12 17 search/instrument search/judgment|Separate order consistency from exact agreement

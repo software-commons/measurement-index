@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "testing-translation-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "testing-translation",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "testing-standards-2014",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 71, Chapter 3, paragraph beginning with adaptations involving test translations",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_2522ea9389064c2680a2aec51ba59569",
+      "dependency": {
+        "id": "testing-scorers-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+      "retrieved_at": "2026-12-29T01:35:40Z",
+      "source": {
+        "id": "testing-standards-2014",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "testing-scorers-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English PDF title and imprint identify the joint committee and AERA publication in 2014. The registered passage matches the page and context. PDF page 103, 4.20 assigns the developer responsibility for specifying all four scorer processes. The final sentence before the comment explicitly includes consistency and possible drift over time."
+    }
+  ],
+  "challenge": {
+    "method": "Tested whether initial qualification suffices and whether local scoring transfers every responsibility to users under 4.21. Searched testingstandards.net and AERA for 2014 errata and checked the edition listing (call_0ae95271b463421fac6213f9c58614d1, call_bff577173781400d83d29cd46949a957, call_56bcce85c4c54488b025d745eec91949).",
+    "results": "Initial accuracy can coexist with later drift. Local user responsibilities leave the developer specification in 4.20 intact. I found no applicable correction in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "testing-scorers",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "226d50f905c6f853c8c92ef73c27a908fe9e4387737c474924d0adf196eed1c5",
+  "conclusion": "supported",
+  "id": "testing-scorers-review",
+  "kind": "verification",
+  "limitations": [
+    "The provision does not establish a universal agreement threshold or show drift occurred.",
+    "Inspection used the publisher web text without a digest of the PDF bytes."
+  ],
+  "phase": "independent-review",
+  "reasoning": "PDF page 103, 4.20 assigns the developer responsibility for specifying all four scorer processes. The final sentence before the comment explicitly includes consistency and possible drift over time.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:36:26Z",
+    "execution": "01a2bf6f-1307-7f42-bc32-a5ee5b252b64",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:34:17Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/testing-independent.jsonl",
+      "sha256": "b542d20a4ec56bc8f59fb795ca9a460786e688a6e9f9dab56fe555a88b656d18"
+    }
+  }
+}

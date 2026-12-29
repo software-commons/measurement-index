@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_7a0d7037d9a74c58acfec924360efa1c",
+      "dependency": {
+        "id": "testing-linking-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+      "retrieved_at": "2026-12-29T01:33:05Z",
+      "source": {
+        "id": "testing-standards-2014",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "testing-linking-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The official site serves the 2014 English text. Title and publisher pages identify the three organizations. The cited passage is legible despite hyphenation artifacts. The publisher search for corrections revealed no conflicting instruction for this reading. Shared category names on two forms provide neither an equating design nor a justification for interchangeability. This is limited to alternate-form scale scores."
+    }
+  ],
+  "claim": {
+    "id": "testing-linking",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "d810125651960005465bbc33b7ad311dabaf6deffa92985ffa0a91cf81963cd9",
+  "conclusion": "supported",
+  "id": "testing-linking-research",
+  "kind": "verification",
+  "limitations": [
+    "Report of the cited testing guidance only. No original file digest from the web text reader."
+  ],
+  "phase": "research",
+  "reasoning": "Shared category names on two forms provide neither an equating design nor a justification for interchangeability. This is limited to alternate-form scale scores.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T01:34:06Z",
+    "execution": "01a2bf6d-5a9f-7a20-b38e-4a26a61f3b54",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T01:32:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/testing-research.jsonl",
+      "sha256": "b125853ba382efee30016917de94a6d579031a721fbc5fe5ba2247d1c083f032"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "testing-linking",
+  "revision": 1,
+  "subject": "score-interpretation",
+  "predicate": "evidence-limit",
+  "statement": "Standard 5.12 calls for justification and evidence before claiming that scale scores from alternate test forms are interchangeable.",
+  "value": "form-link",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "aera-apa-ncme",
+    "edition": "testing-2014",
+    "language": "en",
+    "target": "linking"
+  },
+  "conditions": [
+    "Report only the English 2014 Standards within educational and psychological testing."
+  ],
+  "limitations": [
+    "No automatic transfer to other domains, validation of a specific instrument or choice of statistic."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, replacement edition or changed access rights",
+      "Revision of cited use, interpretation or scope"
+    ]
+  }
+}

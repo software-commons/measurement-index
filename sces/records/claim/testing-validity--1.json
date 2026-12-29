@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "testing-validity",
+  "revision": 1,
+  "subject": "score-interpretation",
+  "predicate": "evidence-limit",
+  "statement": "Standard 1.0 calls for articulating each intended interpretation of scores for its specified use and providing suitable validity evidence for that interpretation.",
+  "value": "interpretation-and-use",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "aera-apa-ncme",
+    "edition": "testing-2014",
+    "language": "en",
+    "target": "validity"
+  },
+  "conditions": [
+    "Report only the English 2014 Standards within educational and psychological testing."
+  ],
+  "limitations": [
+    "No automatic transfer to other domains, validation of a specific instrument or choice of statistic."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, replacement edition or changed access rights",
+      "Revision of cited use, interpretation or scope"
+    ]
+  }
+}

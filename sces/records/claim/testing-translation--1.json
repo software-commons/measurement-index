@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "testing-translation",
+  "revision": 1,
+  "subject": "score-interpretation",
+  "predicate": "evidence-limit",
+  "statement": "The 2014 Standards caution that translation alone does not establish comparable difficulty and content or equivalent reliability and validity of scores.",
+  "value": "translation-limits",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "aera-apa-ncme",
+    "edition": "testing-2014",
+    "language": "en",
+    "target": "translation"
+  },
+  "conditions": [
+    "Report only the English 2014 Standards within educational and psychological testing."
+  ],
+  "limitations": [
+    "No automatic transfer to other domains, validation of a specific instrument or choice of statistic."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, replacement edition or changed access rights",
+      "Revision of cited use, interpretation or scope"
+    ]
+  }
+}

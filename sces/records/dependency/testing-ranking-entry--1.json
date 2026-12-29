@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "testing-ranking-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "testing-ranking",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "testing-standards-2014",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 231, glossary entries interrater agreement/consistency and interrater reliability",
+    "modality": "descriptive"
+  }
+}
