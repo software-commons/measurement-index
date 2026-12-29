@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (441, 411, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (465, 435, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 114)
+        self.assertEqual(len(r["ungraded"]), 96)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 61)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 64)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -69,6 +69,85 @@ class Briefs(unittest.TestCase):
                     row["actual"][stage]["inspection"] = {}
                 self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
+    def test_access_profiles(self):
+        from research import access_controls as ac
+        from research.series import BRANCHES
+        rows = self.receipt["access"]["controls"]
+        self.assertEqual(len(rows), 24)
+        for f, operation in ac.OPS.items():
+            brief = self.receipt["briefs"]["op/" + operation]
+            self.assertEqual(brief["independent_answers"], 8)
+            for index, branch in enumerate(BRANCHES, 1):
+                key = f + str(index)
+                row = rows["access-" + key]
+                cases = brief["conflicts"] if index == 8 else brief["branches"][branch]["controls"]
+                control, = [c for c in cases if c["id"] == "access-" + key]
+                self.assertEqual(control["boundary"], ac.boundary(key))
+                actual = deepcopy(row["actual"])
+                if key == "D8":
+                    actual["reverse"] = dict(eligible={})
+                elif "error" in actual:
+                    actual["stage"] = "describe"
+                elif f == "D":
+                    actual["eligible"]["other"] = {}
+                elif f == "C":
+                    actual["catalog"]["records"] = True
+                else:
+                    actual["files"].pop(ac.BODY)
+                self.assertFalse(ac.matches(key, row["request"], actual), key)
+        with patch.object(ac, "ORACLE", "0"*64):
+            with self.assertRaisesRegex(ValueError, "changed access"):
+                ac.report()
+
+    def test_access_inputs_checked_before_loading(self):
+        from research import access_controls as ac
+        original = ac.request
+
+        def changed(k):
+            case = original(k)
+            if k == "D2":
+                case["archives"].reverse()
+            return case
+
+        with patch.object(ac, "execute") as execute:
+            with patch.object(ac, "REQUESTS", "0"*64):
+                with self.assertRaisesRegex(ValueError, "changed access request pins"):
+                    ac.report()
+            with patch.object(ac, "request", side_effect=changed):
+                with self.assertRaisesRegex(ValueError, "changed access request"):
+                    ac.report()
+            execute.assert_not_called()
+
+    def test_access_open_preconditions(self):
+        from research import access_controls as ac
+        with patch.object(ac.Engine, "describe", side_effect=AssertionError):
+            for k in ("C4", "C5", "C6", "C7", "C8"):
+                self.assertEqual(ac.execute(k, ac.request(k))["stage"], "approval" if k == "C7" else "open")
+        for k in ("O4", "O5", "O7", "O8"):
+            self.assertNotIn("files", self.receipt["access"]["controls"]["access-" + k]["actual"])
+
+    def test_open_product_snapshot_and_authority(self):
+        from base64 import b64decode
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from research import access_controls as ac
+        with TemporaryDirectory() as root:
+            path = Path(root, "input.zip")
+            for k, status in (("O1", "historical"), ("O2", "unqualified")):
+                case = ac.request(k)
+                path.write_bytes(b64decode(case["archives"][0]))
+                approval = None
+                if case["approvals"]:
+                    grant = case["approvals"][case["expected"]]
+                    approval = ac.Approval(wire(grant["record"]), expected_sha256=grant["trusted"],
+                                           replay_at=case["replay"])
+                reader, files = ac.Engine.open_product(path, sha256=case["expected"], approval=approval)
+                path.write_bytes(b64decode(ac.request("O5")["archives"][0]))
+                self.assertEqual(files, ac.package("A" if k == "O1" else "B")[1])
+                self.assertEqual(reader.run("lookup", id=ac.SYSTEM)["status"], status)
+                with self.assertRaisesRegex(ac.DataError, "attachment digest mismatch"):
+                    ac.Engine.open_product(path)
 
     def test_bounds_profiles(self):
         from research import bounds_controls as bc

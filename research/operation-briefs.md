@@ -10,6 +10,28 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read access.controls with the [offline scenarios](access-oracle.psv)
+and [assumptions](access-oracle.md). The requests retain exact ZIP bytes
+as base64 and separate synthetic receipt and trust inputs. Check the
+[reviewed input digests](access-requests.psv) before execution. C3 and
+O3 apply additional host checks to the unchanged inputs of C1 and O2.
+Use the pinned Commons Engine. D8 swaps the archives between the two
+fixed paths so the reader encounters both orderings. Neither ordering
+may resolve an ambiguous edition.
+
+Read the boundary on each control. C4 through C8 exercise prerequisites
+of describe. C7 stops at receipt construction. The other four stop during
+opening. C3 and O3 record narrow host decisions about the absent calculation
+and absent authorization. O6 obtains exact bytes, then makes a separate
+domain inspection of the same pinned package. The domain reader verifies
+its own bytes. Missing required meaning prevents interpretation even when
+the common operation is available. No unverified file supplies input.
+
+The access series checks package identity and capability boundaries.
+It grants no authority for scientific use. Separate regression tests
+replace the local ZIP after loading and check retained bytes, historical
+and unqualified retrieval, and failure on a fresh read of the altered ZIP.
+
 Read bounds.controls with the [budget and precision cases](bounds-oracle.psv)
 and [independent arithmetic](bounds-oracle.md). Verify all sixteen inputs
 and the two changed operands against the [reviewed request digests](bounds-requests.psv)

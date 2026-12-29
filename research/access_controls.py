@@ -11,9 +11,10 @@ from commons_engine import (Approval, DataError, Engine, UnsupportedOperation, d
 from measurement import product
 from .limits_example import pin
 from .product_example import SYSTEM, SPACE, SEMANTICS, COMPUTATIONS, example, project
-from .series import replay
+from .series import replay, request_pins
 
 OPS = dict(D="discover", C="describe", O="open_product")
+REQUESTS = "e3475656ea48824b19a42fd442f8bc946cb5ab754f44d7ab3795b0b3ab45f2fd"
 
 
 def fingerprint(data):
@@ -216,9 +217,16 @@ def expected(k):
     return result
 
 
-def matches(k, case, actual):
-    return fingerprint(case) == fingerprint(request(k)) and encode(actual) == encode(expected(k))
+def matches(k, case, actual, pins=None):
+    if pins is None:
+        pins = request_pins("access", REQUESTS, OPS)
+    return fingerprint(case) == pins[k] and encode(actual) == encode(expected(k))
 
 
 def report():
-    return replay("access", ORACLE, OPS, request, execute, matches)
+    pins = request_pins("access", REQUESTS, OPS)
+    cases = {k: request(k) for k in pins}
+    if any(fingerprint(case) != pins[k] for k, case in cases.items()):
+        raise ValueError("changed access request")
+    return replay("access", ORACLE, OPS, cases.__getitem__, execute,
+                  lambda k, case, actual: matches(k, case, actual, pins))

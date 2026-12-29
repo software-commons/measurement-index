@@ -167,7 +167,7 @@ def report():
                   "docs/quantity-methods.md", "docs/units.md", "schemas/domain/quantity-method.schema.json",
                   "schemas/domain/expression.schema.json", "schemas/domain/unit-system.schema.json",
                   "schemas/domain/rational.schema.json"])
-    files.extend(["docs/product.md", "schemas/domain/product.schema.json"])
+    files.extend(["docs/product.md", "schemas/domain/product.schema.json", "research/access-requests.psv"])
     files.extend(membership.FILES + ["research/scope_probe.py", "measurement/admission.py",
                   "research/admission_example.py", "docs/operation-admission.md"])
     for module in SCOPED.values():
