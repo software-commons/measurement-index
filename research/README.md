@@ -1,5 +1,11 @@
 # Measurement research
 
+The [common operation dossiers](common-dossiers.md) trace proposed
+consequences through the evidence registry and retained replay. The
+[independent review](common-dossier-review.md) checked the source blob,
+all 49 controls and the proposed roles. It records open questions about
+shared fixture evidence and expression semantics.
+
 The [offline access review](access-review.md) records the input substitution
 finding and independent retest of the corrected replay.
 
