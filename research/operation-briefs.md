@@ -10,6 +10,21 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read adverse.controls by case ID with the [challenge predictions](challenge-oracle.psv),
+[construction notes](challenge-oracle.md) and [independent replay](adverse-review.md).
+The arithmetic cases preserve differences of one around the first
+integer gap in binary64. The logical cases distinguish a decisive
+result with retained diagnostics from propagation of a missing guard.
+The frame cases reject duplicates before computing count or sum.
+No silent repair is allowed. An unfamiliar count profile and unfamiliar
+grains return unsupported interpretation. The report pin covers exact
+diagnostics as well as the prospective refusal classes.
+
+Every branch now has at least one development sample. Inspect the
+boundary and origin of each case before relying on that count. In
+particular, the developer-supplied malformed and unsupported scalar
+controls still require independent verification for qualification.
+
 Read mixed_grants.controls by operator with the [paired cases](mixed-grant-oracle.psv)
 and [predictions](mixed-grant-oracle.md). The sample, linear and specialist
 reports supply the underlying checked inputs and reference results.

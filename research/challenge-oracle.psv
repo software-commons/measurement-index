@@ -1,0 +1,26 @@
+id|operation|branch|scenario|expected|why
+abs-counterexample|abs|counterexample|-9007199254740993|9007199254740993|Removing the sign preserves the low bit that rounding to 2^53 would discard.
+add-counterexample|add|counterexample|9007199254740992 1|9007199254740993|The successor differs by one even when nearest-even binary64 addition would leave the first operand unchanged.
+and-counterexample|and|counterexample|F ?B|F|False fixes both completions but skipping the second operand would lose its unknown diagnostic.
+eq-counterexample|eq|counterexample|9007199254740993/9007199254740992 1|F|The left side exceeds one by 2^-53 even though nearest-even rounding would make a tie.
+ge-counterexample|ge|counterexample|-9007199254740993 -9007199254740992|F|The left integer is one lower and a rounded tie would wrongly satisfy the inclusive bound.
+gt-counterexample|gt|counterexample|9007199254740993 9007199254740992|T|The exact unit increment establishes strict increase even when rounded operands coincide.
+if-counterexample|if|counterexample|!B F F|!0|Equal false alternatives cannot decide the result when the guard conflicts. Neither alternative is visited.
+le-counterexample|le|counterexample|9007199254740993 9007199254740992|F|A rounded tie would admit an integer one above the limit.
+lt-counterexample|lt|counterexample|-9007199254740993 -9007199254740992|T|The larger magnitude is strictly lower on the negative side despite a rounded tie.
+multiply-counterexample|multiply|counterexample|9007199254740993 1/3|3002399751580331|Three copies of the result reconstruct the odd input exactly. Rounding that input down loses a third of a unit in the exact quotient.
+not-counterexample|not|counterexample|~B|~0|A failed observation can have either truth value. Negation preserves failure and cannot manufacture true by defaulting to false.
+or-counterexample|or|counterexample|T !B|T|True fixes both completions but skipping the second operand would lose its conflict diagnostic.
+subtract-counterexample|subtract|counterexample|9007199254740993 9007199254740992|1|Subtracting neighboring integers leaves a unit even though subtracting their nearest-even binary64 images gives zero.
+count-counterexample|count|counterexample|c01 duplicate-a|invalid|A repeated member invalidates the frame. Neither counting five slots nor silently deduplicating to four is permitted.
+sum-counterexample|sum|counterexample|s01 duplicate-b|invalid|Counting b twice would increase 3/2 to 7/3. The repeated ID invalidates membership even though distinct a and c legitimately share a reading.
+count-malformed|count|malformed|c01 closed-string|invalid|A string spelling true cannot establish Boolean closure.
+min-malformed|min|malformed|l01 extra-z|invalid|An out-of-frame zero cannot become the minimum or be ignored to return two.
+max-malformed|max|malformed|h01 empty-id|invalid|The empty ID violates the identifier constraint even when its reading is consistently keyed and below the maximum.
+count-unsupported|count|unsupported|c01 future-profile|unsupported|The four listed IDs cannot establish count semantics under an unrecognized profile.
+max-unsupported|max|unsupported|h01 future-grain|unsupported|The tied nines cannot authorize selection at an unimplemented grain.
+mean-unsupported|mean|unsupported|a01 future-grain|unsupported|The divisor three assumes the original observation grain.
+median-unsupported|median|unsupported|m01 future-grain|unsupported|The central pair belongs to the original frame interpretation and cannot settle a new grain.
+min-unsupported|min|unsupported|l01 future-grain|unsupported|The first tied minimum cannot establish applicability at an unfamiliar grain.
+sum-unsupported|sum|unsupported|s01 future-grain|unsupported|Addition at the individual grain gives no rule for totaling unfamiliar contributions.
+weighted-mean-unsupported|weighted-mean|unsupported|w01 future-grain|unsupported|Valid relative weights cannot supply the missing interpretation of a new grain.
