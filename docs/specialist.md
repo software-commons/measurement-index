@@ -30,6 +30,23 @@ Every reference carries an ID, revision and digest. Require 1–64 named semanti
 
 The report preserves the descriptor, declared_applicable list, unmet features and all decisions. Only an independently established exclusion of applicability gives inapplicable. Otherwise unsupported interpretation takes precedence over a failed premise, then insufficient evidence for conflicts or unresolved decisions. Complete support yields conditional-description. No interpretation authorizes a calculation. All six operations always return unsupported-computation and inspection-only. No implementation is loaded and no output value is emitted. An external application needs a separate capability decision and evidence for the exact run, inputs, outputs and scientific use.
 
+## Interpretation result names
+
+After structural validation apply the first matching row. Keep all premise
+decisions in the report even when a higher priority condition decides.
+
+| Condition | interpretation |
+| --- | --- |
+| applicability excluded | inapplicable |
+| required feature missing or decision unsupported | unsupported-interpretation |
+| any other premise excluded | failed-premise |
+| unresolved or conflicting decision | insufficient-evidence |
+| all supported | conditional-description |
+
+A missing required output unit reference raises DataError before any
+interpretation. Use an explicit inapplicability reference for a unitless
+concept such as a proof certificate.
+
 ## Small counterexamples
 
 The [tests](../tests/test_specialist.py) use finite arithmetic to challenge interpretation. They do not run the referenced procedures.

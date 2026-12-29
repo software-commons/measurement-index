@@ -10,6 +10,18 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+For the six specialist descriptions, use the [answer sheet](specialist-oracle.psv)
+and [independent reading](specialist-oracle-review.md). The reading preceded
+the explicit status table in the [contract](../docs/specialist.md).
+Each specialist.controls key identifies one scenario. Only the interpretation
+and common inspection restrictions have independent expectations. The
+developer additionally checks the trace, absence of extra fields, decision
+bindings and diagnostic location. Each descriptor is synthetic. The
+adverse premise is supplied by the host. No scientific method is run.
+Baseline samples description support, feature samples semantic refusal
+and conflict remains separate. Inspection alone never samples the
+authorization gate.
+
 1. Find the operation in `briefs`. Its task gives the question, route,
    premise IDs, intended result, adverse scenario and directly linked leads.
    Use [the charter](charter.md) for premise scope. Every ledger branch
