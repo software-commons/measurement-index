@@ -6,6 +6,7 @@ from research.decision_basis import (capture, check, fingerprint, REALIZATION, R
                                      DECISIONS, reconciled)
 from research.ledger import build
 from research.coverage import coverage
+from research.assignments import PINS, PENDING
 
 
 class DecisionBasis(unittest.TestCase):
@@ -96,6 +97,10 @@ class DecisionBasis(unittest.TestCase):
                 self.assertEqual(row["review"], "closed-within-scope")
                 self.assertNotIn("blocker", row)
                 self.assertEqual(row["basis"], DECISIONS[key][1])
+            elif key.startswith(("gap/", "search/")) and key not in PENDING:
+                self.assertEqual(row["review"], "closed-within-scope")
+                self.assertNotIn("blocker", row)
+                self.assertEqual(row["basis"], PINS[key.split("/")[0]])
             else:
                 self.assertEqual(row["review"], "open")
                 self.assertIn("blocker", row)

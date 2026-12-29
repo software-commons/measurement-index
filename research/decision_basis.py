@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from .check_eligibility import assess, require_editions
+from .assignments import apply_reviews
 from .coverage import coverage
 from .packet import encode, key
 from .question import CONTROLS, ROOT
@@ -586,6 +587,7 @@ def reconciled(policy, root=ROOT.parent):
         row = ledger[subject]
         del row["blocker"]
         row.update(review="closed-within-scope", basis=pin, eligible_links=len(claims))
+    apply_reviews(root / "research", ledger)
     return ledger
 
 
@@ -596,5 +598,9 @@ if __name__ == "__main__":
     for subject in DECISIONS:
         row = current[subject]
         print(subject, row["review"], row["basis"], row["eligible_links"], "eligible links")
+    for prefix in ("gap/", "search/"):
+        reviewed = [k for k, v in current.items()
+                    if k.startswith(prefix) and v["review"] == "closed-within-scope"]
+        print(prefix, len(reviewed), "reviewed assignments", current[reviewed[0]]["basis"])
     print(sum(row["review"] == "open" for row in current.values()),
           "open obligations. No operation or release decision.")

@@ -52,6 +52,25 @@ The command rejects a selection containing a pending or ineligible claim. A reco
 
 ## Search log
 
+The [challenge matrix](decisions/challenges.psv) and
+[independent assessment](decisions/challenge-review.md) address all
+13 MI-GAP-01 questions. The [search decisions](decisions/searches.psv)
+and [independent assessment](decisions/search-review.md) resolve 34 of
+36 assignments including the [rank weighting referral](decisions/aggregation-referral.md).
+Keep process and governance open pending 21. Preserve the original
+search records and their earlier requests for follow-up.
+
+The decision basis command checks the subject decisions first.
+[Assignment reconciliation](assignments.py) then verifies the mappings,
+reviewed files, query locations and parent fingerprints. A search
+can retain discovery-only leads without giving them support. Other
+direct links must occur under a reviewed parent with the same bytes
+and disposition. A row without direct links relies on its reviewed
+parent arguments. The two review packets are pinned independently.
+On change locate affected assignments and reassess them before
+replacing a pin. Neither the research decisions nor these assignments
+qualify any operation, branch or downstream measurement.
+
 The [MI-1 authority correction](discovery/abstract-scope.md) restricts
 four independently inspected revisions to discovery. The [independent
 reassessment](decisions/abstract-scope-review.md) covers revised premises
