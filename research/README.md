@@ -46,3 +46,27 @@ The coverage view locates exact query mentions in these logs by file digest and 
 - [Measurement process and governance](discovery/process.md)
 - [Derived temperature level transformations](discovery/translation.md)
 - [Obligations of the adopted common reader](discovery/authority.md)
+
+## Reproducing the review inventory
+
+From the repository root run `python -B -m research.review_basis` and retain
+the exact stdout bytes with the checkout identity. Repeat in a clean checkout
+of the same revision and compare the bytes. The [inventory](review_basis.py)
+starts at **every claim revision**, including superseded and unresolved claims.
+It follows all dependency roles and premises, upstream sources, conflicts,
+latest dispositions and their replacement history, and referenced verifications.
+Successor claims also enter as roots. Unlinked drafts are outside this traversal.
+
+The output binds the adoption bytes, record digests and local artifact
+digests, byte counts and referring record paths. It does not copy source
+contents. For each reached verification the collector checks the claim pin,
+any independent reproduction file and the run trace. Each recorded acquisition
+must match its dependency, source locator and exactly one direct inspection
+event for the same execution. The inspection log may include other claims
+from that run. A remote locator alone cannot verify publisher bytes.
+
+Treat a changed manifest as a prompt to investigate the affected records.
+This development check assumes the project's JSON Lines receipt convention
+and a complete checkout. It neither authenticates the inspector nor grades
+the research, checks the historical registry or confers release authority.
+Keep the pinned SCES checks and independent inspection.

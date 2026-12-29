@@ -20,6 +20,6 @@ Seven common kinds each receive six ledger controls and a conflict case. These 4
 
 The status for a decisive predicate with a gap and the encoding of an unavailable target by source ID and relation are reader conventions. The expected reasons explain the examples separately from the reader's declared explanations.
 
-[Evidence traversal](review_basis.py) resolves candidate claims, dependencies, premises, conflicts, sources and recorded dispositions with byte digests. Follow method, trace and reproduction references in the original checkout. The official validator retains authority over registry checks. Links include successful result requirements even when rejected inputs cannot reach that stage. No selection or authorization follows.
+[Evidence traversal](review_basis.py) resolves candidate claims, dependencies, premises, conflicts, sources and recorded dispositions with byte digests. The report checks local artifact bytes against their pins and includes a path, digest, size and referring record list for each file. Inspect the methods, traces and reproductions in the original checkout. The official validator retains authority over registry checks. Links include successful result requirements even when rejected inputs cannot reach that stage. No selection or authorization follows.
 
 Release still needs the actual projection and evidence inventory, independent execution, receipt and expiry checks, authenticated environment, protected decision and replay. A changed input or answer requires fresh review. Preserve original reports and disagreements.

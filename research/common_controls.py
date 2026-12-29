@@ -104,12 +104,14 @@ def report(reader=Engine):
                             obligation=key if key in ledger else "op/" + kind)
         if kind == "compare" and type(actual.get("value")) is dict:
             records[key]["field_order"] = list(actual["value"])
+    basis = ReviewBasis()
+    evidence = basis.collect(claims.values())
     return dict(scope="development-only", engine=VERSION, required_engine_commit=ENGINE,
                 inputs_sha256=INPUT, answers_sha256=sha256(answers).hexdigest(),
                 operations=len(operations), branches=len(operations)*len(BRANCHES),
                 tested=len(records), failed=sum(not c["matched"] for c in records.values()),
                 selection=None, admission="inspection-only", controls=records,
-                evidence=ReviewBasis().collect(claims.values()))
+                evidence=evidence, artifacts=basis.artifacts(evidence))
 
 
 if __name__ == "__main__":
