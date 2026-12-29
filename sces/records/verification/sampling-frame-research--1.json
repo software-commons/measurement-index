@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_e404a849dbc24b618e8a78854f44ee8b",
+      "dependency": {
+        "id": "sampling-frame-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://unstats.un.org/unsd/demographic/meetings/wshops/Jordan_21Nov10/Manuals/UN_DesigningHouseholdSurveys_E.pdf",
+      "retrieved_at": "2026-12-29T03:06:08Z",
+      "source": {
+        "id": "un-f98-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sampling-frame-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "UN Statistics Division workshop copy carries ST/ESA/STAT/SER.F/98 and New York 2008 on the title page. Read surrounding text to check extraction of fractions. No conflicting change to these passages surfaced in the publisher results. The area and list examples illustrate possible frames. A target label alone supplies neither the materials nor coverage assurance."
+    }
+  ],
+  "claim": {
+    "id": "sampling-frame",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ceef9dc4e77e624f6a313e45fe53c4b471a56eb3ccb9f200c9cdba9a921c1d9a",
+  "conclusion": "supported",
+  "id": "sampling-frame-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The area and list examples illustrate possible frames. A target label alone supplies neither the materials nor coverage assurance.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:07:00Z",
+    "execution": "01a2bfc2-2a58-7710-975e-50ef4efe15e8",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:05:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sampling-research.jsonl",
+      "sha256": "4e5c7f24df7d0f2f78e2aa7b235d2c067f30e5b1c53158a7e6280aabf70b9529"
+    }
+  }
+}

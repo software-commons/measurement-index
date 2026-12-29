@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "sampling-stages",
+  "revision": 1,
+  "subject": "household-sampling-design",
+  "predicate": "method",
+  "statement": "In the illustrated two-stage design, a household's inclusion probability is the product of the first-stage unit selection probability and the conditional household selection probability within that unit.",
+  "value": "conditional-product",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "un-f98-2008",
+    "language": "en",
+    "authority": "unstats",
+    "target": "stages"
+  },
+  "conditions": [
+    "Description limited to ST/ESA/STAT/SER.F/98, New York 2008."
+  ],
+  "limitations": [
+    "No inference about a specific population, response mechanism or estimator performance."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

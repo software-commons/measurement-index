@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_c677e2cd302049c1bb2c64739ee7926e",
+      "dependency": {
+        "id": "sampling-frame-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://unstats.un.org/unsd/demographic/meetings/wshops/Jordan_21Nov10/Manuals/UN_DesigningHouseholdSurveys_E.pdf",
+      "retrieved_at": "2026-12-29T03:07:56Z",
+      "source": {
+        "id": "un-f98-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sampling-frame-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The Statistics Division PDF title page identifies Series F 98, New York 2008. Section 4.1.1 paragraph 3 describes selection materials, with area frames early and area or list frames at the last stage."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a design using only area frames. Searched by publication identifier for corrections and competing readings (call_aee4b7f826354796adf57333a550181b).",
+    "results": "The guide allows that case and makes a change of material optional. No relevant correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sampling-frame",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ceef9dc4e77e624f6a313e45fe53c4b471a56eb3ccb9f200c9cdba9a921c1d9a",
+  "conclusion": "supported",
+  "id": "sampling-frame-review",
+  "kind": "verification",
+  "limitations": [
+    "An operational frame need not cover the target population completely.",
+    "The web reader supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Section 4.1.1 paragraph 3 describes selection materials, with area frames early and area or list frames at the last stage.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:08:49Z",
+    "execution": "01a2bfc4-1fbd-7160-968a-b77bf985e6b9",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:07:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sampling-independent.jsonl",
+      "sha256": "815e0eb89f3d7cddb3e90ec5eae0eccb120800393791409c5d642102a6041b40"
+    }
+  }
+}

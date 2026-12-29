@@ -77,3 +77,11 @@ metrology-guard|1|25 search/conformity|Upper limit and sign of guard width
 metrology-chain|1|10 search/trace|Traceability evidence at all steps
 metrology-fitness|1|10 25 search/trace|Separate use-specific uncertainty needs
 metrology-single|1|12 search/precision|Limit transfer to ordinal and vector results
+sampling-frame|1|08 D search/sample|Distinguish target from source materials
+sampling-base|1|08 search/sample|Check inverse selection probability
+sampling-stages|1|08 I search/sample|Conditional probability at the second stage
+sampling-adjust|1|08 D search/sample|Keep nonresponse and coverage adjustments separate
+sampling-eligibility|1|08 19 D search/sample|Distinguish unknown eligibility from exclusion
+sampling-replay|1|12 search/replication|Identify computational reproducibility conditions
+sampling-replicate|1|12 I search/replication|Independent data and shared question
+sampling-consistency|1|12 14 search/replication|Require a scoped criterion of agreement

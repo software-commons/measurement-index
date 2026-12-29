@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "sampling-consistency-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "sampling-consistency",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nas-replication-2019",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Executive Summary, paragraph beginning A variety of standards",
+    "modality": "descriptive"
+  }
+}

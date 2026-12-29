@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_c677e2cd302049c1bb2c64739ee7926e",
+      "dependency": {
+        "id": "sampling-adjust-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://unstats.un.org/unsd/demographic/meetings/wshops/Jordan_21Nov10/Manuals/UN_DesigningHouseholdSurveys_E.pdf",
+      "retrieved_at": "2026-12-29T03:07:56Z",
+      "source": {
+        "id": "un-f98-2008",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sampling-adjust-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The Statistics Division PDF title page identifies Series F 98, New York 2008. The continuation of paragraph 9 on page 111 assigns separate factors to the two adjustments and multiplies both into the base in equation 6.3."
+    }
+  ],
+  "challenge": {
+    "method": "Compared multiplicative and additive adjustments with base 10 and factors 1.2 and 1.5. Checked the next subsection for additional adjustments. Searched by publication identifier for corrections and competing readings (call_aee4b7f826354796adf57333a550181b).",
+    "results": "Sequential scaling gives 12 then 18. Adding the two increments to the base gives 17 and disagrees with the equation. Section 6.3.1 treats unknown eligibility separately. No relevant correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sampling-adjust",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "43e1f159c9f543a7d65bda214c6d7aea0a9c571560c80f4a6361d2456e4c871c",
+  "conclusion": "supported",
+  "id": "sampling-adjust-review",
+  "kind": "verification",
+  "limitations": [
+    "This illustration does not establish sufficiency of two adjustments for every survey.",
+    "The web reader supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The continuation of paragraph 9 on page 111 assigns separate factors to the two adjustments and multiplies both into the base in equation 6.3.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:08:49Z",
+    "execution": "01a2bfc4-1fbd-7160-968a-b77bf985e6b9",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:07:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sampling-independent.jsonl",
+      "sha256": "815e0eb89f3d7cddb3e90ec5eae0eccb120800393791409c5d642102a6041b40"
+    }
+  }
+}

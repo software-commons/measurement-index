@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "un-f98-2008",
+  "revision": 1,
+  "title": "Designing Household Survey Samples: Practical Guidelines",
+  "publisher": "United Nations, Department of Economic and Social Affairs, Statistics Division",
+  "release": "ST/ESA/STAT/SER.F/98, New York 2008",
+  "published": "2008",
+  "locator": "https://unstats.un.org/unsd/demographic/meetings/wshops/Jordan_21Nov10/Manuals/UN_DesigningHouseholdSurveys_E.pdf",
+  "role": "official-documentation",
+  "origin": "un-f98-2008",
+  "scope": {
+    "edition": "un-f98-2008",
+    "language": "en",
+    "authority": "unstats"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

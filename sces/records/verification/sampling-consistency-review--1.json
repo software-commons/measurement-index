@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_9ae20193238a47fdad395838e3ea8ee2",
+      "dependency": {
+        "id": "sampling-consistency-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nationalacademies.org/read/25303/chapter/2",
+      "retrieved_at": "2026-12-29T03:08:01Z",
+      "source": {
+        "id": "nas-replication-2019",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sampling-consistency-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The publisher identifies this Executive Summary as 2019, DOI 10.17226/25303. It acknowledges competing disciplinary usage. The paragraph on assessment standards explicitly links their choice to outcomes and permits expressing agreement by degree, with attention to uncertainty."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a prespecified pass threshold and a case with matching signs but very different magnitudes. Searched by publication identifier for corrections and competing readings (call_aee4b7f826354796adf57333a550181b).",
+    "results": "A binary decision remains possible. Directional and magnitude criteria can disagree, so the conditional language matters. No relevant correction surfaced in the inspected results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sampling-consistency",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "81d6521481654d4c2df0ba7a0080e76197b21978341de83f00bbd465aa7bf4c2",
+  "conclusion": "supported",
+  "id": "sampling-consistency-review",
+  "kind": "verification",
+  "limitations": [
+    "This passage does not choose a universal criterion or demonstrate a particular study outcome.",
+    "The web reader supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The paragraph on assessment standards explicitly links their choice to outcomes and permits expressing agreement by degree, with attention to uncertainty.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:08:49Z",
+    "execution": "01a2bfc4-1fbd-7160-968a-b77bf985e6b9",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:07:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sampling-independent.jsonl",
+      "sha256": "815e0eb89f3d7cddb3e90ec5eae0eccb120800393791409c5d642102a6041b40"
+    }
+  }
+}

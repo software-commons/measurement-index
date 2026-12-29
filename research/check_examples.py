@@ -18,6 +18,8 @@ from research.discrimination_example import example as discrimination_example
 from research.pareto_example import example as pareto_example
 from research.conformity_example import example as conformity_example
 from research.product_example import example as product_example
+from research.replication_example import example as replication_example
+from research.sampling_example import method as sampling_method
 from research.composite_example import method as composite_method
 
 
@@ -73,6 +75,8 @@ def check(root):
     validate("pareto", pareto_example())
     validate("conformity", conformity_example())
     validate("product", product_example()[0])
+    validate("replication", replication_example())
+    validate("expression", sampling_method())
     parent = dict(dataset="a", edition="0.1.0", digest="0"*64, owner="unit-publisher")
     validate("product", product_example(parent, "other")[0])
     composite_system, composite = composite_method()
