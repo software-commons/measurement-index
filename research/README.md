@@ -58,6 +58,9 @@ reassessment](decisions/abstract-scope-review.md) covers revised premises
 and indirect dependencies in 01, 02, 04, 08, 10, 11 and V. Preserve the
 original reviews as records of their respective commits. The edition
 check also excludes transitive reliance on discovery-only revisions.
+The [follow-up inspection](discovery/authority-scope.md) restricts four more
+revisions, bringing the total to eight. The [second independent review](decisions/source-authority-scope-review.md)
+reassesses the seven decisions above and I against the retained evidence.
 
 The coverage view locates exact query mentions in these logs by file digest and line number. It does not infer that a search ran, that the review window was exhausted or that the leads have been resolved. Inspect the log and the linked evidence before any closure decision.
 
@@ -266,6 +269,11 @@ the [design decision](decisions/13.md), [discovery record](discovery/experimenta
 and [independent challenge](decisions/13-review.md). The
 [stage check](../docs/protocol.md) and [paired comparison](../docs/matched.md)
 preserve deviations separately from established exclusions.
+
+**14 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** See the
+[comparison decision](decisions/14.md), [discovery record](discovery/comparability.md)
+and [independent challenge](decisions/14-review.md). The [reuse checks](../docs/reuse.md)
+require evidence specific to the proposed use of historical observations.
 
 **I closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [unit decision](decisions/I.md) and [independent review](decisions/I-review.md)
