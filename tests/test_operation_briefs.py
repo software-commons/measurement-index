@@ -36,8 +36,10 @@ class Briefs(unittest.TestCase):
     def test_joint_proposals(self):
         from research import operation_reconciliation as join
         run = self.receipt
-        reports = join.packets(run, simulated_eligibility())
+        eligibility = simulated_eligibility()
+        reports = join.packets(run, eligibility)
         result = join.reconcile(run, reports)
+        self.check_candidate_inputs(result, eligibility)
         self.assertEqual((len(result["operations"]), len(result["claims"]), result["tested"]),
                          (70, 95, 573))
         self.assertEqual(result["origins"], {"independent-answer": 543, "developer": 30})
@@ -90,6 +92,48 @@ class Briefs(unittest.TestCase):
             bad["dossiers"]["count"] = reports["sample"]["dossiers"]["count"]
             with self.assertRaisesRegex(ValueError, "incorrect operation assignment"):
                 join.reconcile(run, dict(reports, scalar=bad))
+
+    def check_candidate_inputs(self, register, simulated):
+        from collections import Counter
+        from research import candidate_inputs as ci
+        from research.decision_basis import _resolve, _snapshot
+        from research.ledger import ROOT
+        # Simulate supported dispositions for the join. The CLI uses pinned SCES.
+        ledger = ci.coverage()
+        keys = {("claim", row["id"], row["revision"]) for item in ledger.values()
+                for row in item.get("claim_links", []) if row["evidence"] == "supported"}
+        eligibility = keys, simulated[1]
+        _resolve(ROOT.parent, eligibility, ledger, _snapshot)
+        refs = ci.reference_replay.replay()
+        result = ci.assemble(ledger, register, refs, eligibility)
+        self.assertEqual(ci.fingerprint(result),
+                         "1bbe1bd43ace400e41e416259bef41c74aaaff497d821ba42520412a539595ad")
+        self.assertEqual(result["counts"], dict(claim=222, disposition=222, dependency=256,
+                                                verification=444, source=42))
+        self.assertEqual(len(result["artifacts"]), 99)
+        self.assertEqual(Counter(row["reason"] for row in result["excluded"].values()),
+                         {"discovery-only": 8, "superseded": 15})
+        self.assertFalse(result["excluded"].keys() & result["claims"].keys())
+        self.assertIsNone(result["selection"])
+        self.assertIsNone(result["approval"])
+        self.assertEqual(result["open"], 500)
+        unresolved = [x["subject"] for item in result["claims"].values()
+                      for x in item["uses"] if "subject" in x and x["basis"] is None]
+        self.assertEqual(unresolved, ["21"] * 26)
+        for name, item in result["claims"].items():
+            self.assertTrue(item["uses"])
+            self.assertTrue({name, item["disposition"], *item["dependencies"]} <= result["records"].keys())
+        with self.assertRaisesRegex(ValueError, "ineligible evidence"):
+            ci.assemble(ledger, register, refs, (keys - {("claim", "operational-procedure", 1)}, simulated[1]))
+        with self.assertRaisesRegex(ValueError, "different operation"):
+            ci.assignments(ledger, dict(register, approved_operations=1), refs)
+        with self.assertRaisesRegex(ValueError, "reference replay"):
+            ci.assignments(ledger, register, dict(refs, qualification="approved"))
+        ledger["21"]["basis"] = "0"*64
+        ledger["21"]["review"] = "closed-within-scope"
+        ledger["21"]["eligible_links"] = 26
+        with self.assertRaisesRegex(ValueError, "different pre-seal scope"):
+            ci.assignments(ledger, register, refs)
 
     def test_coordinate_dossiers(self):
         from research import coordinate_dossiers as cd
