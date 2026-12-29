@@ -10,6 +10,19 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read scalar_grants.controls by operator. The [paired selections](scalar-grant-oracle.psv)
+and [predictions](scalar-grant-oracle.md) use the same exact programs
+and answers as the flat scalar checks. Each historical decision covers
+one complete program and input object. The second case has an independently
+checked answer in the flat run. No replacement calculation is permitted
+in the historical probe. Inspect visits, admission, finish and changed
+scopes in the [replay review](scalar-grant-review.md). The full report
+pin covers both requests, both expected envelopes and the observed replay.
+The individual matcher checks the authorized calculation and refusal
+traces. Use the integrated report check for changes to alternate answers.
+Any change requires a new assessment. For if the unvisited branch carries
+a typed absence. Both selected results are known.
+
 Use binding.controls with the [predictions](binding-oracle.psv) and
 [assumptions](binding-oracle.md). The [independent review](binding-review.md)
 binds [inputs](binding-requests.psv) and [outputs](binding-results.psv).

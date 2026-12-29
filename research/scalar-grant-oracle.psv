@@ -1,0 +1,16 @@
+operation|original|replacement|why
+add|add-mixed|add-opposites|(-25+21)/30 reduces to -2/15 while 11/13 and -11/13 cancel to 0.
+subtract|subtract-negative|subtract-order|(-4+5)/6 gives 1/6 while (1-3)/4 gives -1/2.
+abs|abs-negative|abs-zero|Removing the minus sign gives 13/17 while zero stays 0.
+multiply|multiply-reduce|multiply-sign|Cancelling common factors gives (2/3)(5/3) = 10/9 while (3/8)(-4/9) = -1/6.
+divide|divide-negative|divide-zero-top|Multiplying by -9/8 gives -3/4 while a zero numerator with a nonzero divisor gives 0.
+power|power-odd|power-inverse|The fifth power is -32/243 while the sixth power of the reciprocal -2/3 is 64/729.
+eq|eq-tie|eq-close|Identical fractions give T while the two exact integers differ by one and give F.
+lt|lt-tie|lt-negative|A tie gives F while -21/35 is below -20/35 giving T.
+le|le-tie|le-reverse|Equal zeros give T while 25/40 exceeds 24/40 giving F.
+gt|gt-tie|gt-negative|A tie gives F while -20/35 exceeds -21/35 giving T.
+ge|ge-tie|ge-sign|Equal negatives give T while -1/99 is below zero giving F.
+and|and-true|and-false|With the first condition true the second determines T then F.
+or|or-false|or-true|With the first condition false the second determines F then T.
+not|not-true|not-false|Complementing T gives F and complementing F gives T.
+if|if-true|if-false|A true guard selects rational -5/8 at index 1 while a false guard selects Boolean F at index 2.
