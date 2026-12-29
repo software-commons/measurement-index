@@ -1,4 +1,5 @@
 from fractions import Fraction as Q
+from random import Random
 import unittest
 
 from commons_engine import DataError, UnsupportedOperation, encode
@@ -24,6 +25,36 @@ def graph(units, *edges):
 
 
 class Units(unittest.TestCase):
+    def test_generated_coordinate_systems(self):
+        rng = Random(2895)
+        for _ in range(35):
+            # Each coordinate is a direct function of an external scalar t.
+            coordinates = {str(i): (Q(rng.randint(1, 14), rng.randint(1, 8)),
+                                    Q(rng.randint(-9, 9), 7)) for i in range(9)}
+            units = {k: item("distance", "synthetic", "shifted", {"L": q(1)})
+                     for k in coordinates}
+            edges = []
+            for i in range(9):
+                for j in ((i+1) % 9, (i+3) % 9):
+                    a, b = coordinates[str(i)]
+                    c, d = coordinates[str(j)]
+                    edges.append(edge(str(i), str(j), render(c/a), render(d - c*b/a)))
+            rng.shuffle(edges)
+            system = graph(units, *edges)
+            for x, (a, b) in coordinates.items():
+                for y, (c, d) in coordinates.items():
+                    t = Q(rng.randint(-84, 84), 11)
+                    for role, source, expected in [("level", a*t+b, c*t+d),
+                                                   ("difference", a*t, c*t)]:
+                        result = system.convert(render(source), x, y, role)
+                        self.assertEqual(result["value"], render(expected))
+            bad = rng.choice(edges)
+            a, b = coordinates[bad["from"]]
+            c, d = coordinates[bad["to"]]
+            bad["offset"] = render(d - c*b/a + Q(1, 999999937))
+            with self.assertRaisesRegex(DataError, "inconsistent conversion cycle"):
+                graph(units, *edges)
+
     def setUp(self):
         self.units = {"kelvin": item(), "celsius": item(origin="shifted"),
                       "half": item(origin="shifted")}
