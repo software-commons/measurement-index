@@ -26,6 +26,8 @@ The [finite reference reader](docs/finite-references.md) covers counts,
 proportions, exposure rates, means, quantiles and ordered judgments.
 The [investigation decisions](research/dispositions.md) record the
 applicable restrictions and remaining work.
+The [scientific premise report](research/scientific-premises.md)
+connects the current findings to their reviews, evidence and exclusions.
 
 Start with the [investigation charter](research/charter.md) and the [independent discovery questions](research/reconciliation.md). For a working synthetic demonstration see the [offline comparison probe](docs/probe.md).
 
