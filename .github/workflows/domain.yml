@@ -65,4 +65,6 @@ jobs:
           for suffix in zip previous.zip build check previous.check review reader.zip reader-pin replay rows.json; do
             cmp "$out/1.$suffix" "$out/2.$suffix"
           done
+          python -I -B -S research/reader_replay.py "$out/1.reader.zip" "$out/1.zip" "$out/1.rows.json" > "$out/controls.json"
+          echo "23b4cb921a93d9668688c7ef763c1aeffd5496d527c8ae8e348c06c4461630bb  $out/controls.json" | sha256sum -c -
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
