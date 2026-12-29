@@ -99,7 +99,7 @@ resource-warmup|1|10 22 D search/clock|Initial run exclusions
 inference-mar|1|08 19 C search/nonresponse|Quantify over the intended pattern space
 inference-factor|1|08 19 search/nonresponse|Check parameter separation for the specified likelihood
 inference-posterior|1|08 19 24 search/nonresponse|Prior independence is a separate hypothesis
-inference-ties|1|03 08 13 search/causal|Distinguish two ordinal causal estimands
+inference-ties|1|02 03 08 13 search/causal|Distinguish two ordinal causal estimands
 inference-identification|1|08 24 search/causal|Challenge identification from marginal data
 inference-perturb|1|08 24 search/prior|Pin which component was perturbed
 inference-dominance|1|08 24 search/prior|Avoid interpreting weak sensitivity in isolation
@@ -178,3 +178,9 @@ operational-length|1|01 02 13 search/vocabulary|The transmitted Bridgman excerpt
 timing-events|1|01 02 13 14 22 B op/assess ref/duration|Equal elapsed results for two event pairs do not, in general, establish identical timing procedures or equal results on all admissible traces.
 timing-origin|1|01 04 05 14 22 op/subtract op/convert ref/duration|For the same events, positive affine clock recoding with a common offset preserves elapsed time after reciprocal scale adjustment. Unequal endpoint offsets can break that equality.
 timing-resolution|1|01 09 10 14 22 S op/subtract ref/duration|For separately floor-quantized endpoint readings on one ideal grid, equal indicated ticks can hide a positive elapsed interval. The error magnitude of the tick difference in time units is strictly less than one grid step.
+target-quantity|1|02 04 gap/1 search/vocabulary|VIM describes a quantity as a property whose magnitude can be expressed using a number and a reference.
+target-kind|1|02 04 gap/1 search/vocabulary|VIM describes kind by what mutually comparable quantities share and allows some discretion in dividing quantities into kinds.
+target-dimension|1|02 04 gap/1 search/vocabulary|In one system of quantities VIM requires a common dimension for quantities of one kind but allows multiple kinds with that dimension.
+target-unit|1|02 04 gap/1 search/vocabulary|VIM allows a common unit name and symbol across distinct quantity kinds, as in its example of heat capacity and entropy.
+target-one|1|02 04 gap/1 search/vocabulary|In VIM a quantity of dimension one has zero exponents for the base quantities and carries information beyond the numerical value.
+target-count|1|02 04 gap/1 gap/8 search/vocabulary|VIM includes numbers of entities among quantities of dimension one, alongside some ratios of like kinds.

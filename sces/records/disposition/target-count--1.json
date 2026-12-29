@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "target-count",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "target-count",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the edition-specific attribution. The adjacent notes give two classes and examples. They do not prescribe an event identity or authorize combining counts and ratios.",
+  "finding": "none",
+  "recorded": "2026-12-29T05:58:44Z",
+  "research": {
+    "kind": "verification",
+    "id": "target-count-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "target-count-review",
+    "revision": 1
+  }
+}
