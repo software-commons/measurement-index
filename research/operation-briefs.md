@@ -11,7 +11,9 @@ no usable report. Zero means the sampled controls matched at this stage.
 ## Review path
 
 Read bounds.controls with the [budget and precision cases](bounds-oracle.psv)
-and [independent arithmetic](bounds-oracle.md). B2 and B3 are consecutive
+and [independent arithmetic](bounds-oracle.md). Verify all sixteen inputs
+and the two changed operands against the [reviewed request digests](bounds-requests.psv)
+before spending the budget. B2 and B3 are consecutive
 observations of one execution on a fresh meter. Verify each result and
 counter, retain the last successful call and bind its summary to the next
 attempt. The refusal reason distinguishes budget exhaustion from excessive

@@ -104,6 +104,28 @@ class Briefs(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "changed bounds"):
                 bc.report()
 
+    def test_bounds_rejects_changed_inputs_before_spending_budget(self):
+        from research import bounds_controls as bc
+        with patch.object(bc, "boundary") as boundary:
+            with patch.object(bc, "REQUESTS", "0"*64):
+                with self.assertRaisesRegex(ValueError, "changed bounds request pins"):
+                    bc.report()
+            with patch.object(bc, "replacement", return_value=bc.request("P2")):
+                with self.assertRaisesRegex(ValueError, "changed bounds request"):
+                    bc.report()
+            original = bc.request
+
+            def drift(k):
+                case = original(k)
+                if k == "P4":
+                    case["program"]["result"]["args"][1] = bc.literal(1, 3)
+                return case
+
+            with patch.object(bc, "request", side_effect=drift):
+                with self.assertRaisesRegex(ValueError, "changed bounds request"):
+                    bc.report()
+            boundary.assert_not_called()
+
     def test_bounds_shared_prefix_and_diagnostics(self):
         from research import bounds_controls as bc
         controls = self.receipt["bounds"]["controls"]

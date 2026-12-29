@@ -5,7 +5,7 @@ from decimal import Decimal
 from commons_engine import DataError, UnsupportedOperation, encode, parse
 from measurement import exact, expression
 from .scope_probe import fingerprint, probe, verified
-from .series import replay
+from .series import replay, request_pins
 
 OPS = dict(B="budget", P="precision")
 SOURCES = ["measurement/exact.py", "measurement/expression.py", "docs/exact.md",
@@ -13,6 +13,7 @@ SOURCES = ["measurement/exact.py", "measurement/expression.py", "docs/exact.md",
            "schemas/domain/expression.schema.json"]
 FILES = dict.fromkeys(OPS, SOURCES)
 LIMIT = 1_048_576
+REQUESTS = "7a0e1980d7e49af3843865eacaaf68951d32a9499f1cfdf942ef3e173526fb50"
 ORACLE = "b53cf3cb09ebc3d40c0899f52c3e868620f861647e20ffa3c2a2b3f733f4181d"
 H = 1 << 4094
 M = (1 << 4096) - 1
@@ -131,10 +132,18 @@ def expected(k, case):
                 type="rational", steps=1, visited=visited, nodes=len(visited))
 
 
-def matches(k, case, actual):
-    if encode(case) != encode(request(k)):
+def pins():
+    return request_pins("bounds", REQUESTS, OPS, ("B7-new", "P7-new"))
+
+
+def matches(k, case, actual, reviewed=None):
+    if reviewed is None:
+        reviewed = pins()
+    if fingerprint(case) != reviewed[k]:
         return False
     if k.endswith("7"):
+        if fingerprint(actual["replacement"]) != reviewed[k + "-new"]:
+            return False
         if not verified(contract(k[0]), case, replacement(k[0]), actual):
             return False
         actual = actual["calculation"]
@@ -142,6 +151,10 @@ def matches(k, case, actual):
 
 
 def report():
+    reviewed = pins()
+    cases = {k: replacement(k[0]) if k.endswith("-new") else request(k) for k in reviewed}
+    if any(fingerprint(data) != reviewed[k] for k, data in cases.items()):
+        raise ValueError("changed bounds request")
     run = {}
 
     def execute(k, case):
@@ -153,9 +166,10 @@ def report():
                 run["B2"], run["B3"] = boundary(case)
             return run["B3" if case["continuation"] else "B2"]
         if k.endswith("7"):
-            return probe(contract(k[0]), case, replacement(k[0]), scalar)
+            return probe(contract(k[0]), case, cases[k + "-new"], scalar)
         if "program" in case:
             return evaluate(case)
         return scalar(encode(case))
 
-    return replay("bounds", ORACLE, OPS, request, execute, matches)
+    return replay("bounds", ORACLE, OPS, cases.__getitem__, execute,
+                  lambda k, case, actual: matches(k, case, actual, reviewed))

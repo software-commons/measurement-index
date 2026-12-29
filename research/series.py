@@ -9,6 +9,18 @@ BRANCHES = ("supported", "supported", "counterexample", "missing", "malformed",
             "unsupported", "unauthorized", "conflict")
 
 
+def request_pins(family, expected_digest, operations, extra=()):
+    raw = (ROOT / (family + "-requests.psv")).read_bytes()
+    if sha256(raw).hexdigest() != expected_digest:
+        raise ValueError("changed " + family + " request pins")
+    header, *lines = raw.decode("ascii").splitlines()
+    pins = dict(line.split("|") for line in lines)
+    expected = {f + str(i) for f in operations for i in range(1, 9)} | set(extra)
+    if header != "id|sha256" or len(lines) != len(pins) or set(pins) != expected:
+        raise ValueError("invalid " + family + " request pins")
+    return pins
+
+
 def replay(family, oracle, operations, request, execute, matches):
     name = family + "-oracle.psv"
     if sha256((ROOT / name).read_bytes()).hexdigest() != oracle:

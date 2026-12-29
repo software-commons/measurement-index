@@ -157,7 +157,8 @@ def report():
                   "schemas/domain/linear-covariance.schema.json"])
     for family in series:
         files.extend("research/" + family + suffix for suffix in ("_controls.py", "-oracle.psv", "-oracle.md"))
-    files.extend(["research/product_example.py", "research/pareto_example.py", "research/mapping-requests.psv",
+    files.extend(["research/product_example.py", "research/pareto_example.py",
+                  "research/mapping-requests.psv", "research/bounds-requests.psv",
                   "research/composite_example.py", "measurement/product.py",
                   "measurement/quantity_access.py", "docs/quantity-access.md",
                   "docs/quantity-methods.md", "docs/units.md", "schemas/domain/quantity-method.schema.json",
