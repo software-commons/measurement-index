@@ -1,0 +1,15 @@
+{
+  "disposition": "allocated",
+  "entity": "dfd5dfd44f624382ad9b16d57b61d02d",
+  "id": "b0afef1191a246b0ae21916c99a40e50",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "registry/candidates/reference/duration.json",
+    "selector": "ref/duration",
+    "sha256": "d6808564645f1d4588e6d300d381fb83df3545a9f66e1fb32ab429dbae926628"
+  },
+  "owner": "software-commons/measurement-index",
+  "reason": "In declared MI-1 scope. Identity only.",
+  "record": "candidates",
+  "revision": 1
+}

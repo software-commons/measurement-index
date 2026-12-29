@@ -1,0 +1,30 @@
+{
+  "aliases": [
+    "op/component"
+  ],
+  "claims": [
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/authority-historical--1.json",
+    "sces/records/claim/coordinates-pairing--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-replay--1.json"
+  ],
+  "id": "94a57f20a83c44d395b97e9b76679bdc",
+  "kind": "operation",
+  "label": "components / component",
+  "lead": "424c0ed4b2cf410faef3f06800e3ee81",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/component",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

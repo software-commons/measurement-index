@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "19"
+  ],
+  "claims": [
+    "sces/records/claim/inference-factor--1.json",
+    "sces/records/claim/inference-mar--1.json",
+    "sces/records/claim/inference-posterior--1.json",
+    "sces/records/claim/limits-alternatives--1.json",
+    "sces/records/claim/limits-fixed--2.json",
+    "sces/records/claim/limits-interval--2.json",
+    "sces/records/claim/limits-robustness--1.json",
+    "sces/records/claim/limits-stopping--2.json",
+    "sces/records/claim/sampling-eligibility--1.json",
+    "sces/records/claim/summary-outliers--1.json"
+  ],
+  "id": "6c24bf849cd147b39e5e857675de0490",
+  "kind": "theory",
+  "label": "Distinguish missing, unknown, untested, ambiguous, conflicting, inapplicable, censored, absent and disproven.",
+  "lead": "b58dd00cab75480a9406fc9060cd31ac",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "19",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

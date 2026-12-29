@@ -1,0 +1,18 @@
+{
+  "aliases": [],
+  "claims": [],
+  "id": "d4e0cdac9e5d427a89481a5521905b06",
+  "kind": "specification",
+  "label": "Measurement specification",
+  "lead": "22902fdf78dc4b9baf749ed07952ede3",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "docs/product.md",
+    "selector": "specification",
+    "sha256": "0164afa45aef5eccf5d1b1ce253b992d39aae54386327136813a66c85c0b88bc"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

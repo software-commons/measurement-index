@@ -1,0 +1,33 @@
+{
+  "aliases": [
+    "op/search"
+  ],
+  "claims": [
+    "sces/records/claim/authority-capability--1.json",
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/authority-historical--1.json",
+    "sces/records/claim/authority-receipt--1.json",
+    "sces/records/claim/authority-search--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-arguments--1.json",
+    "sces/records/claim/guard-canonical--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-refresh--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json"
+  ],
+  "id": "8195b220676a4dfbbc81171a11863037",
+  "kind": "operation",
+  "label": "identity / search",
+  "lead": "b0c984bc57dd4aeaa86d5c152fcd36e8",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/search",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

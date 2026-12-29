@@ -1,0 +1,26 @@
+{
+  "aliases": [
+    "M"
+  ],
+  "claims": [
+    "sces/records/claim/design-balance--2.json",
+    "sces/records/claim/design-block--2.json",
+    "sces/records/claim/design-pair--2.json",
+    "sces/records/claim/inference-assignment--1.json",
+    "sces/records/claim/inference-overlap--1.json"
+  ],
+  "id": "794758b98761477b961dd87bf9465f18",
+  "kind": "theory",
+  "label": "Matched comparisons",
+  "lead": "97aa3b2810b945498b06bc37627af4e2",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "M",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "16"
+  ],
+  "claims": [
+    "sces/records/claim/composite-dominance--1.json",
+    "sces/records/claim/composite-overlap--1.json",
+    "sces/records/claim/composite-variation--1.json",
+    "sces/records/claim/gum-entries--1.json",
+    "sces/records/claim/gum-implicit--1.json",
+    "sces/records/claim/gum-matrix--1.json",
+    "sces/records/claim/gum-propagation--2.json",
+    "sces/records/claim/gum-stability--1.json",
+    "sces/records/claim/metrological-model--1.json",
+    "sces/records/claim/uncertainty-budget--1.json"
+  ],
+  "id": "eecfb1b41b8a4cb09e972e5ed25f5f93",
+  "kind": "theory",
+  "label": "Study multivariate outputs, covariance, dependence, coordinate systems and partial order.",
+  "lead": "e3a4ef243a394439ac87be4b3761e686",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "16",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

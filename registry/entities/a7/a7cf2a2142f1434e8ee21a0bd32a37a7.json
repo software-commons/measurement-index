@@ -1,0 +1,24 @@
+{
+  "aliases": [
+    "11"
+  ],
+  "claims": [
+    "sces/records/claim/representation-sufficiency--1.json",
+    "sces/records/claim/testing-construct--1.json",
+    "sces/records/claim/testing-validity--1.json"
+  ],
+  "id": "a7cf2a2142f1434e8ee21a0bd32a37a7",
+  "kind": "theory",
+  "label": "Evaluate validity of construct, operationalization, interpretation and intended use.",
+  "lead": "62a73bca73e0442f83837279c967e3c4",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "11",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

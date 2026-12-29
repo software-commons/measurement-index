@@ -1,0 +1,22 @@
+{
+  "aliases": [
+    "L"
+  ],
+  "claims": [
+    "sces/records/claim/prov-association--1.json"
+  ],
+  "id": "3d3c8d2d186b47459bfdd5bee798e11b",
+  "kind": "theory",
+  "label": "Longitudinal state",
+  "lead": "12c3013fbb4f4727b3f72a016fad2c68",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "L",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

@@ -461,3 +461,5 @@ ten families of independent cases to scoped models and host duties.
 They leave all branch selections open for formal review.
 The [coordinate and specialist dossiers](coordinate-dossiers.md)
 separate finite arithmetic from inspection of external methods.
+The [offline foundation review](foundation-review.md) preserves both
+pre-seal builds and their independent answer sets.

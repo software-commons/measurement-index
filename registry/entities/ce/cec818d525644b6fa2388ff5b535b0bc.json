@@ -1,0 +1,33 @@
+{
+  "aliases": [
+    "op/fit"
+  ],
+  "claims": [
+    "sces/records/claim/authority-capability--1.json",
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/authority-historical--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/inference-dominance--1.json",
+    "sces/records/claim/inference-mar--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-extension--1.json",
+    "sces/records/claim/process-replay--1.json"
+  ],
+  "id": "cec818d525644b6fa2388ff5b535b0bc",
+  "kind": "operation",
+  "label": "external / fit",
+  "lead": "a9943f2c5e874032a5e05f5b5db57329",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/fit",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

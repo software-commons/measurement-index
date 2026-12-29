@@ -1,0 +1,27 @@
+{
+  "aliases": [
+    "C"
+  ],
+  "claims": [
+    "sces/records/claim/inference-mar--1.json",
+    "sces/records/claim/limits-alternatives--1.json",
+    "sces/records/claim/limits-fixed--2.json",
+    "sces/records/claim/limits-interval--2.json",
+    "sces/records/claim/limits-robustness--1.json",
+    "sces/records/claim/limits-stopping--2.json"
+  ],
+  "id": "4e8a84fcd9c84fbfa35b74a2b91c984e",
+  "kind": "theory",
+  "label": "Censoring and availability",
+  "lead": "4af5806a7a9b4509b88ae0e2d33109d6",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "C",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

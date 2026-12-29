@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "op/precision"
+  ],
+  "claims": [
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-replay--1.json",
+    "sces/records/claim/scalar-additive--1.json",
+    "sces/records/claim/scalar-multiplicative--1.json",
+    "sces/records/claim/scalar-power--1.json"
+  ],
+  "id": "ef1ea40309234f59bd859a38250ff55d",
+  "kind": "operation",
+  "label": "limits / precision",
+  "lead": "7aa42a671e2f409082239cd870feae1e",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/precision",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

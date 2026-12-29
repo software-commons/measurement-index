@@ -1,0 +1,25 @@
+{
+  "aliases": [
+    "18"
+  ],
+  "claims": [
+    "sces/records/claim/composite-dominance--1.json",
+    "sces/records/claim/composite-orientation--1.json",
+    "sces/records/claim/stevens-ordinal--1.json",
+    "sces/records/claim/testing-validity--1.json"
+  ],
+  "id": "c2742cf8fee24bad9c822082416a5af6",
+  "kind": "theory",
+  "label": "Separate measurement direction, desirability, target bands and nonmonotonic interpretation.",
+  "lead": "3dcdbf7ddf8342f79aaedbfecce31e4f",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "18",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

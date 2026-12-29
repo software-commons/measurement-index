@@ -1,0 +1,32 @@
+{
+  "aliases": [
+    "20"
+  ],
+  "claims": [
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-omission--1.json",
+    "sces/records/claim/process-rebind--1.json",
+    "sces/records/claim/process-reference--1.json",
+    "sces/records/claim/process-replay--1.json",
+    "sces/records/claim/process-withdrawal--1.json",
+    "sces/records/claim/prov-association--1.json",
+    "sces/records/claim/prov-generation--1.json",
+    "sces/records/claim/prov-influence--1.json",
+    "sces/records/claim/prov-revision--1.json",
+    "sces/records/claim/prov-usage--1.json"
+  ],
+  "id": "0763712b888c4cc8be8b59630af06d23",
+  "kind": "theory",
+  "label": "Determine authority by claim type, scope, evidence independence, limitations and applicability.",
+  "lead": "7c2f3068525a4df88e37c1ac824f3b89",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "20",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

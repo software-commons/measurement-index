@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "allocation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "basis": {
+          "oneOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finding": {
+          "oneOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "const": "theory"
+        },
+        "selector": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "const": "pre-seal"
+        },
+        "task": {
+          "additionalProperties": false,
+          "properties": {
+            "challenge": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "question": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "route": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "scope": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "question",
+            "scope",
+            "challenge",
+            "route"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "selector",
+        "state",
+        "allocation",
+        "task",
+        "finding",
+        "basis"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "allocation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "branches": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "required": [
+              "supported",
+              "counterexample",
+              "missing",
+              "malformed",
+              "unsupported",
+              "unauthorized",
+              "conflict"
+            ],
+            "maxProperties": 7,
+          "type": "object"
+        },
+        "kind": {
+          "const": "operation"
+        },
+        "selector": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "const": "pre-seal"
+        },
+        "task": {
+          "additionalProperties": false,
+          "properties": {
+            "challenge": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "question": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "route": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "scope": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "question",
+            "scope",
+            "challenge",
+            "route"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "selector",
+        "state",
+        "allocation",
+        "task",
+        "branches"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "allocation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "definition": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "reference"
+        },
+        "selector": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "state": {
+          "const": "pre-seal"
+        }
+      },
+      "required": [
+        "kind",
+        "selector",
+        "state",
+        "allocation",
+        "definition",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "allocation": {
+          "pattern": "^[0-9a-f]{32}$",
+          "type": "string"
+        },
+        "artifacts": {
+          "additionalProperties": {
+            "type": "object"
+          },
+          "minProperties": 1,
+          "type": "object"
+        },
+        "bindings": {
+          "additionalProperties": {
+            "type": "object"
+          },
+          "minProperties": 1,
+          "type": "object"
+        },
+        "cutoff": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "evidence": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minProperties": 1,
+          "type": "object"
+        },
+        "guides": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minProperties": 1,
+          "type": "object"
+        },
+        "kind": {
+          "const": "specification"
+        },
+        "methods": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minProperties": 1,
+          "type": "object"
+        },
+        "schemas": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minProperties": 1,
+          "type": "object"
+        },
+        "selector": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "const": "pre-seal"
+        },
+        "verification": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minProperties": 1,
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "selector",
+        "state",
+        "allocation",
+        "schemas",
+        "guides",
+        "methods",
+        "evidence",
+        "bindings",
+        "artifacts",
+        "verification",
+        "cutoff"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "MI-1 offline record body"
+}

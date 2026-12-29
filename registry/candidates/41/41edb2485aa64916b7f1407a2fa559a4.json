@@ -1,0 +1,15 @@
+{
+  "disposition": "allocated",
+  "entity": "1b61bc8b991649f0b70f017bb0b2d128",
+  "id": "41edb2485aa64916b7f1407a2fa559a4",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "23",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "reason": "In declared MI-1 scope. Identity only.",
+  "record": "candidates",
+  "revision": 1
+}

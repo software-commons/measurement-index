@@ -1,0 +1,28 @@
+{
+  "aliases": [
+    "E"
+  ],
+  "claims": [
+    "sces/records/claim/resource-assignment--1.json",
+    "sces/records/claim/resource-basis--1.json",
+    "sces/records/claim/resource-boundary--1.json",
+    "sces/records/claim/resource-cpu--1.json",
+    "sces/records/claim/resource-extrapolate--1.json",
+    "sces/records/claim/resource-prorate--1.json",
+    "sces/records/claim/resource-revise--1.json"
+  ],
+  "id": "9238258fb6f249e0ad7766c43d504b37",
+  "kind": "theory",
+  "label": "Resource accounting",
+  "lead": "bf447570471e403380cfcde02ed115c3",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "E",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "22"
+  ],
+  "claims": [
+    "sces/records/claim/limits-fixed--2.json",
+    "sces/records/claim/limits-interval--2.json",
+    "sces/records/claim/limits-stopping--2.json",
+    "sces/records/claim/resource-overhead--1.json",
+    "sces/records/claim/resource-resolution--1.json",
+    "sces/records/claim/resource-suspend--1.json",
+    "sces/records/claim/resource-warmup--1.json",
+    "sces/records/claim/timing-events--1.json",
+    "sces/records/claim/timing-origin--1.json",
+    "sces/records/claim/timing-resolution--1.json"
+  ],
+  "id": "1cf693ff273945cdbb8770532c4241e7",
+  "kind": "theory",
+  "label": "Investigate observation resolution, quantization, detection limits, censoring and time alignment.",
+  "lead": "06cc419c81864521a0957dd32754aa9d",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "22",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

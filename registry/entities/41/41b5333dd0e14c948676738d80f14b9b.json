@@ -1,0 +1,38 @@
+{
+  "aliases": [
+    "07"
+  ],
+  "claims": [
+    "sces/records/claim/hf-inverse--1.json",
+    "sces/records/claim/hf-jump--1.json",
+    "sces/records/claim/hf-linear--1.json",
+    "sces/records/claim/hf-median--1.json",
+    "sces/records/claim/hf-three--1.json",
+    "sces/records/claim/rank-pooling--2.json",
+    "sces/records/claim/rank-recoding--2.json",
+    "sces/records/claim/rank-tail--2.json",
+    "sces/records/claim/rank-ties--2.json",
+    "sces/records/claim/scale-method-choice--1.json",
+    "sces/records/claim/summary-deviation--1.json",
+    "sces/records/claim/summary-mean--1.json",
+    "sces/records/claim/summary-outliers--1.json",
+    "sces/records/claim/summary-quartiles--1.json",
+    "sces/records/claim/summary-range--1.json",
+    "sces/records/claim/summary-skew--1.json",
+    "sces/records/claim/summary-tail--1.json"
+  ],
+  "id": "41b5333dd0e14c948676738d80f14b9b",
+  "kind": "theory",
+  "label": "Study distributions, location, dispersion, tails, ties, estimators, skew and outliers.",
+  "lead": "10047bccee2d4bc0b33bc0b75f8c39e2",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "07",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

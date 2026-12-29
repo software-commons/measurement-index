@@ -1,0 +1,159 @@
+from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from commons_engine import Engine, digest, encode, parse
+from measurement.product import Input, inspect
+from research import foundation, identities
+
+ARCHIVE = "45f986294e01b33db1fa7cfb76a4e341aa0ae08cfb940d811ab429dd8ad15f9c"
+DOCUMENT = "ff886310b7ca1dba48d89ba1dc0756085555a2774f260adbb150ded19d70db3a"
+
+
+def check_package(test, manifest):
+    """Reuse the complete candidate replay assembled in the joint test."""
+    inventory = identities.inventory()
+    entries = identities.verify(manifest, inventory)
+    test.assertEqual(identities.allocate(manifest, identities.BASE), {})
+    test.assertEqual((len(inventory), len(entries)), (232, 116))
+    for change in ("duplicate", "lineage", "claim", "missing", "wrong-lead"):
+        altered = deepcopy(inventory)
+        record = altered[entries["ref/duration"]["id"]]
+        if change == "duplicate":
+            record["origin"] = entries["ref/proportion"]["origin"]
+        elif change == "lineage":
+            record["predecessors"] = [record["id"]]
+        elif change == "claim":
+            record["claims"] = []
+        elif change == "missing":
+            del altered[record["lead"]]
+        else:
+            record["lead"] = entries["ref/proportion"]["lead"]
+        with test.subTest(change=change), test.assertRaises(ValueError):
+            identities.verify(manifest, altered)
+
+    with test.assertRaisesRegex(ValueError, "unexpected foundation basis"):
+        foundation.package(dict(manifest, selection="published"))
+    raw, receipt = foundation.package(manifest)
+    test.assertEqual((digest(raw), receipt["knowledge"]), (ARCHIVE, DOCUMENT))
+    test.assertFalse(receipt["published"])
+    with TemporaryDirectory() as directory:
+        path = Path(directory) / "review.zip"
+        path.write_bytes(raw)
+        engine, files = Engine.open_product(path, sha256=DOCUMENT)
+        from zipfile import ZipFile
+        with ZipFile(path) as archive:
+            doc = parse(archive.read("knowledge.json"))
+        check_answers(test, engine, doc)
+        profile = parse(files[foundation.FILE])
+        test.assertEqual(len(files), 117)
+        test.assertEqual(engine.describe()["records"], len(entries))
+        test.assertEqual(engine.describe()["source"], foundation.SOURCE)
+        test.assertEqual(engine.describe()["edition"], foundation.EDITION)
+        by_id = {row["id"]: name for name, row in entries.items()}
+        test.assertEqual(profile["records"].keys(), by_id.keys())
+        tasks = identities.build()
+        reference_pins = {}
+        for claim in manifest["claims"].values():
+            for use in claim["uses"]:
+                if "reference" in use:
+                    reference_pins.setdefault(use["reference"], []).append(use["definition"])
+        test.assertEqual(sum(map(len, reference_pins.values())), 37)
+        for slot, item in entries.items():
+            key = item["id"]
+            report = engine.run("lookup", id=key)
+            test.assertEqual(report["status"], "unqualified")
+            value = report["value"]
+            test.assertEqual(value["id"], key)
+            test.assertEqual(value["label"], item["label"])
+            entry = profile["records"][key]
+            data = files["measurement/records/" + key + ".json"]
+            body = parse(data)
+            test.assertEqual(value["facts"]["body_sha256"]["value"], digest(data))
+            test.assertEqual(entry["revision"], 2)
+            test.assertEqual(entry["rule"]["revision"], 2)
+            test.assertEqual(entry["schema"]["revision"], 2)
+            test.assertEqual(body["allocation"], item["lead"])
+            test.assertEqual(body["selector"], slot)
+            test.assertEqual(body["state"], "pre-seal")
+            test.assertEqual(set(body), set(entry["evidence"]))
+            expected = [] if slot == identities.SPEC else [identities.SPEC, *tasks[slot]["premises"]]
+            test.assertEqual([by_id[link["id"]] for link in value["links"]], expected)
+            if item["kind"] == "reference":
+                original = (identities.BASE / item["origin"]["path"]).read_bytes()
+                test.assertEqual(body["definition"].encode(), original)
+                test.assertEqual(body["sha256"], digest(original))
+                test.assertEqual(set(reference_pins[slot]), {digest(encode(parse(original)))})
+            elif item["kind"] == "operation":
+                branches = body["branches"]
+                test.assertEqual(set(branches), set(foundation.BRANCHES) | {"conflict"})
+                if tasks[slot]["owner"] == "description":
+                    test.assertIn("conditional-description", branches["supported"])
+                    test.assertIn("unsupported-computation", branches["unsupported"])
+            elif slot == "21":
+                test.assertIsNone(body["finding"])
+                test.assertIsNone(body["basis"])
+            elif slot == identities.SPEC:
+                test.assertEqual(body["bindings"], manifest["claims"])
+                test.assertEqual(len(body["schemas"]), 47)
+                test.assertEqual(len(body["guides"]), 50)
+                test.assertEqual(len(body["methods"]), 8)
+                test.assertEqual(len(body["verification"]), 444)
+                test.assertEqual(len(body["evidence"]), 742)
+                for name, text in body["evidence"].items():
+                    test.assertEqual(digest(text.encode()), manifest["records"][name])
+                test.assertTrue(set(body["evidence"]).isdisjoint(manifest["excluded"]))
+
+        source = Input(path, DOCUMENT, identities.OWNER, tuple(foundation.SPACES))
+        key = entries["ref/duration"]["id"]
+        cold = inspect([source], key, "inspect")
+        test.assertEqual(cold["capability"], "unsupported-interpretation")
+        docs = foundation.documents()
+        provided = [digest(encode(foundation.feature(p, docs))) for p in
+                    (foundation.FEATURE, foundation.RULE, foundation.SCHEMA)]
+        known = inspect([source], key, "inspect", semantics=provided)
+        test.assertEqual(known["capability"], "features-present")
+        test.assertEqual(known["admission"], "inspection-only")
+        test.assertEqual(len(known["dependencies"]), 18)
+        test.assertEqual(inspect([source], key, "subtract", semantics=provided)["capability"],
+                         "unsupported-interpretation")
+
+
+def check_answers(test, engine, doc):
+    raw = (identities.ROOT / "second-cases.json").read_bytes()
+    test.assertEqual(digest(raw), "f36035c920fb19c405182ca8f3ce31ff9cf30d786a4acd956f4ea0da0730f9c4")
+    cases = parse(raw)
+    test.assertEqual(len(cases), 28)
+    test.assertEqual({(c["operation"], c["case"]) for c in cases},
+                     {(op, name) for op in doc["rules"]["operations"]
+                      for name in ("positive", "negative", "boundary", "conflict")})
+    for case in cases:
+        op = case["operation"]
+        actual = engine.run(op, **case["inputs"])
+        test.assertEqual(encode({k: actual[k] for k in ("status", "value")}), encode(case["expect"]))
+        if case["case"] != "positive":
+            continue
+        # Counterfactual copy only. The original projection must remain byte-identical.
+        changed = deepcopy(doc)
+        rule = changed["rules"]["operations"][op]
+        authority = "authority-" + rule["kind"]
+        test.assertIn(authority, rule["evidence"])
+        for state, expected in (("conflicting", "conflicting"), ("withdrawn", "unresolved")):
+            changed["evidence"][authority]["status"] = state
+            result = Engine(changed).run(op, **case["inputs"])
+            test.assertIsNone(result["value"])
+            test.assertEqual(result["status"], expected)
+            test.assertEqual(result["trace"][0]["evidence"][authority]["status"], state)
+    test.assertEqual(digest(encode(doc)), DOCUMENT)
+
+
+class AllocationTests(unittest.TestCase):
+    def test_wrong_shard(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            folder = root / "registry/entities/ff"
+            folder.mkdir(parents=True)
+            (folder / ("a"*32 + ".json")).write_bytes(identities.pretty(dict(id="a"*32)))
+            with self.assertRaisesRegex(ValueError, "misplaced identity"):
+                identities.inventory(root)

@@ -1,0 +1,25 @@
+{
+  "aliases": [
+    "ref/ordered-judgment"
+  ],
+  "claims": [
+    "sces/records/claim/testing-linking--1.json",
+    "sces/records/claim/testing-scorers--1.json",
+    "sces/records/claim/testing-validity--1.json",
+    "sces/records/claim/vim-ordinal-quantity--1.json"
+  ],
+  "id": "7c08b9deff0746aea6f7e487a9dddc73",
+  "kind": "reference",
+  "label": "Anchored ordinal judgment",
+  "lead": "f69139ea88f9418dbec90db00e7a2935",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "registry/candidates/reference/ordered-judgment.json",
+    "selector": "ref/ordered-judgment",
+    "sha256": "57527e26d708ff49bcffc8408932f88079e9af130b54550428050c610952df5e"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

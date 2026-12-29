@@ -1,0 +1,43 @@
+{
+  "aliases": [
+    "09"
+  ],
+  "claims": [
+    "sces/records/claim/composite-variation--1.json",
+    "sces/records/claim/gum-adequacy--1.json",
+    "sces/records/claim/gum-entries--1.json",
+    "sces/records/claim/gum-implicit--1.json",
+    "sces/records/claim/gum-matrix--1.json",
+    "sces/records/claim/gum-propagation--2.json",
+    "sces/records/claim/gum-stability--1.json",
+    "sces/records/claim/metrological-correlation--1.json",
+    "sces/records/claim/metrological-pairs--1.json",
+    "sces/records/claim/summary-deviation--1.json",
+    "sces/records/claim/summary-tail--1.json",
+    "sces/records/claim/timing-resolution--1.json",
+    "sces/records/claim/uncertainty-accuracy--1.json",
+    "sces/records/claim/uncertainty-bias--1.json",
+    "sces/records/claim/uncertainty-budget--1.json",
+    "sces/records/claim/uncertainty-coverage--1.json",
+    "sces/records/claim/uncertainty-dispersion--1.json",
+    "sces/records/claim/uncertainty-expanded--1.json",
+    "sces/records/claim/uncertainty-precision--1.json",
+    "sces/records/claim/uncertainty-standard--1.json",
+    "sces/records/claim/uncertainty-systematic--1.json",
+    "sces/records/claim/uncertainty-trueness--1.json"
+  ],
+  "id": "3266e56ac089488c9612d598f71e3cdd",
+  "kind": "theory",
+  "label": "Separate accuracy, trueness, precision and uncertainty. Compare propagation, coverage and nonlinear limits.",
+  "lead": "d7d7fce3f1004e04b150fca90ecc1e19",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "09",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

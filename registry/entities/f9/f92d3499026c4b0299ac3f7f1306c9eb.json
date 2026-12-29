@@ -1,0 +1,31 @@
+{
+  "aliases": [
+    "op/coverage"
+  ],
+  "claims": [
+    "sces/records/claim/authority-capability--1.json",
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-canonical--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-refresh--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-withdrawal--1.json"
+  ],
+  "id": "f92d3499026c4b0299ac3f7f1306c9eb",
+  "kind": "operation",
+  "label": "explanation / coverage",
+  "lead": "847df7f9f1954ec784acb1702703b9fb",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/coverage",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

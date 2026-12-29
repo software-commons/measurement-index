@@ -1,0 +1,30 @@
+{
+  "aliases": [
+    "op/ordinal-map"
+  ],
+  "claims": [
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-replay--1.json",
+    "sces/records/claim/stevens-ordinal--1.json",
+    "sces/records/claim/vim-ordinal-quantity--1.json"
+  ],
+  "id": "34230efb8c0748cb8c1b13a36c91c215",
+  "kind": "operation",
+  "label": "mapping / ordinal-map",
+  "lead": "508d6c2f10b14efd8fed726571faf170",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/ordinal-map",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

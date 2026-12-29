@@ -1,0 +1,49 @@
+{
+  "aliases": [
+    "08"
+  ],
+  "claims": [
+    "sces/records/claim/design-assignment--1.json",
+    "sces/records/claim/design-dependence--1.json",
+    "sces/records/claim/inference-assignment--1.json",
+    "sces/records/claim/inference-dominance--1.json",
+    "sces/records/claim/inference-factor--1.json",
+    "sces/records/claim/inference-identification--1.json",
+    "sces/records/claim/inference-mar--1.json",
+    "sces/records/claim/inference-overlap--1.json",
+    "sces/records/claim/inference-posterior--1.json",
+    "sces/records/claim/inference-ties--1.json",
+    "sces/records/claim/limits-alternatives--1.json",
+    "sces/records/claim/limits-detectability--2.json",
+    "sces/records/claim/limits-robustness--1.json",
+    "sces/records/claim/sampling-adjust--1.json",
+    "sces/records/claim/sampling-base--1.json",
+    "sces/records/claim/sampling-eligibility--1.json",
+    "sces/records/claim/sampling-frame--1.json",
+    "sces/records/claim/sampling-stages--1.json",
+    "sces/records/claim/sensitivity-coexistence--1.json",
+    "sces/records/claim/sensitivity-containment--1.json",
+    "sces/records/claim/sensitivity-joint--1.json",
+    "sces/records/claim/sensitivity-undetermined--1.json",
+    "sces/records/claim/sensitivity-units--1.json",
+    "sces/records/claim/survey-coverage--1.json",
+    "sces/records/claim/survey-effect--1.json",
+    "sces/records/claim/survey-family--1.json",
+    "sces/records/claim/survey-variation--1.json",
+    "sces/records/claim/survey-weights--1.json"
+  ],
+  "id": "836123d5e8e7443a84afccb0285f61f5",
+  "kind": "theory",
+  "label": "Separate sampling design, inference, target population, estimand, precision and assumptions.",
+  "lead": "2487124db9544e968c02fe0a74d261a3",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "08",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

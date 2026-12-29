@@ -1,0 +1,41 @@
+{
+  "aliases": [
+    "04"
+  ],
+  "claims": [
+    "sces/records/claim/level-decimal--1.json",
+    "sces/records/claim/level-field--1.json",
+    "sces/records/claim/level-power--1.json",
+    "sces/records/claim/level-reference--2.json",
+    "sces/records/claim/level-square--1.json",
+    "sces/records/claim/resource-basis--1.json",
+    "sces/records/claim/si-celsius-difference--1.json",
+    "sces/records/claim/si-celsius-level--1.json",
+    "sces/records/claim/si-dimensional-product--1.json",
+    "sces/records/claim/si-prefix-power--1.json",
+    "sces/records/claim/si-torque-energy--1.json",
+    "sces/records/claim/summary-deviation--1.json",
+    "sces/records/claim/target-count--1.json",
+    "sces/records/claim/target-dimension--1.json",
+    "sces/records/claim/target-kind--1.json",
+    "sces/records/claim/target-one--1.json",
+    "sces/records/claim/target-quantity--1.json",
+    "sces/records/claim/target-unit--1.json",
+    "sces/records/claim/timing-origin--1.json",
+    "sces/records/claim/translation-difference--1.json"
+  ],
+  "id": "3657a9c05af541459e45cafc1224d71f",
+  "kind": "theory",
+  "label": "Derive dimensions, unit systems, quantity kinds, offsets, references and conversion laws.",
+  "lead": "ef322b0c201a4bbc8b22b120fe46549d",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/charter.md",
+    "selector": "04",
+    "sha256": "2cd1479b9e0264519c480d56bee323661b9c28db0bb844364c10049f128ed662"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

@@ -1,0 +1,26 @@
+{
+  "aliases": [
+    "ref/sample-mean"
+  ],
+  "claims": [
+    "sces/records/claim/finite-center--1.json",
+    "sces/records/claim/sampling-frame--1.json",
+    "sces/records/claim/scale-meaningfulness--1.json",
+    "sces/records/claim/summary-mean--1.json",
+    "sces/records/claim/translation-midpoint--1.json"
+  ],
+  "id": "333e0523538e47bfa8c98b017664aa15",
+  "kind": "reference",
+  "label": "Finite sample arithmetic mean",
+  "lead": "9a1b8ec86e23461199a73d6813e3fdaf",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "registry/candidates/reference/sample-mean.json",
+    "selector": "ref/sample-mean",
+    "sha256": "6b177d0d4cab0e2cce3a1e55b22f580d978a3be31b590bfbb062ab6d0b2c93a6"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}

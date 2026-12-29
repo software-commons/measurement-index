@@ -1,0 +1,34 @@
+{
+  "aliases": [
+    "op/propagate"
+  ],
+  "claims": [
+    "sces/records/claim/authority-extension--1.json",
+    "sces/records/claim/authority-historical--1.json",
+    "sces/records/claim/coordinates-matrix--1.json",
+    "sces/records/claim/coordinates-propagation--1.json",
+    "sces/records/claim/guard-approval--1.json",
+    "sces/records/claim/guard-exclusion--1.json",
+    "sces/records/claim/guard-replay--1.json",
+    "sces/records/claim/guard-trace--1.json",
+    "sces/records/claim/gum-matrix--1.json",
+    "sces/records/claim/gum-propagation--2.json",
+    "sces/records/claim/metrological-correlation--1.json",
+    "sces/records/claim/process-approval--1.json",
+    "sces/records/claim/process-replay--1.json"
+  ],
+  "id": "4a9f0f2fb0264571b05d500239acca4f",
+  "kind": "operation",
+  "label": "uncertainty / propagate",
+  "lead": "86431d6d2faa475aba68251538261e69",
+  "origin": {
+    "commit": "4de080b37f0ea1d438e5f0ae23046eae933e80f4",
+    "path": "research/operations.psv",
+    "selector": "op/propagate",
+    "sha256": "1fd356c93f5daded90bda171608e849908d84c5b218a15174543f0fe9fbfb57d"
+  },
+  "owner": "software-commons/measurement-index",
+  "predecessors": [],
+  "record": "entities",
+  "revision": 1
+}
