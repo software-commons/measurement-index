@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "scale-ordinal-entry",
+  "revision": 2,
+  "claim": {
+    "kind": "claim",
+    "id": "scale-ordinal",
+    "revision": 2
+  },
+  "basis": {
+    "kind": "source",
+    "id": "mahadev-1998",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "§1 p. S122 first paragraph, ordinal definition. §2 pp. S124–S125, convention immediately before Example 1 and subsequent remark on the two transformation families.",
+    "modality": "descriptive"
+  }
+}

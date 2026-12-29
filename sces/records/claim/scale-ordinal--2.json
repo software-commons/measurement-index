@@ -1,0 +1,36 @@
+{
+  "kind": "claim",
+  "id": "scale-ordinal",
+  "revision": 2,
+  "subject": "ordinal",
+  "predicate": "measurement-scale",
+  "statement": "Mahadev, Pekeč and Roberts allow strictly increasing recodings under their general ordinal definition. In the convention immediately before Example 1 they require, when positivity is imposed, that these recodings send positive real inputs to positive real outputs.",
+  "value": "strict-increase-with-positive-domain-restriction",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "opre-46-s120",
+    "language": "en",
+    "target": "ordinal",
+    "application": "positive-scheduling-weights",
+    "passages": "general-and-pre-example-1"
+  },
+  "conditions": [
+    "Attribute the formulation to the cited authors and article only.",
+    "Distinguish the scale convention in §1 from the domain of the scheduling analysis in §2."
+  ],
+  "limitations": [
+    "Preserving the observed order alone does not establish that a recoding maps the positive domain into itself.",
+    "This reports the stated conventions. It does not establish a general extension theorem or equate a finite weight set with the positive real line."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2028-12-28T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed source or reuse status",
+      "Reinterpretation, revised scope or contrary reading of the cited passage"
+    ]
+  }
+}
