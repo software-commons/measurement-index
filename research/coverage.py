@@ -7,8 +7,28 @@ from .ledger import ROOT, build, rows
 from .packet import identifier, path
 
 
+def search_mentions(root, inventory):
+    """Locate literal queries. A mention cannot certify a search or its closure."""
+    logs = []
+    for path in sorted((root / "discovery").glob("*.md")):
+        data = path.read_bytes()
+        logs.append((path.relative_to(root).as_posix(), sha256(data).hexdigest(),
+                     data.decode("utf-8").splitlines()))
+    for key, row in inventory.items():
+        if not key.startswith("search/"):
+            continue
+        prefix = "" if row["owner"] == "OpenAlex" else f"site:{row['owner']} "
+        literal = "`" + prefix + row["decision"] + "`"
+        row["query_mentions"] = [
+            dict(path=path, sha256=digest, line=n)
+            for path, digest, lines in logs
+            for n, line in enumerate(lines, start=1) if literal in line
+        ]
+
+
 def coverage(root=ROOT):
     inventory = build(root)
+    search_mentions(root, inventory)
     base = root.parent
     registry = base / "sces/records"
     latest = {}

@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "sensitivity-undetermined-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "sensitivity-undetermined",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "lakens-2017",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Printed page 356, four scenarios in the discussion of Figure 1, scenario D",
+    "modality": "descriptive"
+  }
+}

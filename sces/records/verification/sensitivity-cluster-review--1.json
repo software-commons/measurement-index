@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_5a313ab465d640b9952cdb93696a8975",
+      "dependency": {
+        "id": "sensitivity-cluster-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2716697/",
+      "retrieved_at": "2026-12-29T02:29:38Z",
+      "source": {
+        "id": "ahn-2009",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-cluster-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "PMC identifies NIHMS120678, Ahn et al., the journal DOI and the 2010 availability date. The Summary leads directly into section 1. The Summary identifies power as the simulation outcome and names both cluster size variability and within-cluster correlation under a prespecified cluster count."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether comparison of several counts contradicts fixed availability. Searched by DOI for corrections and retractions (call_1824ba1251284248a635670df3c269a6).",
+    "results": "The Summary reports different counts per group across scenarios. Each design fixes its own count. No relevant notice surfaced in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sensitivity-cluster",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "94e63e4782e709b67c2f7bd6c3fe7c7e6eb76ac694cd516da257ccfb9ab72515",
+  "conclusion": "supported",
+  "id": "sensitivity-cluster-review",
+  "kind": "verification",
+  "limitations": [
+    "This describes the binary outcome simulation question only. No empirical power value is asserted.",
+    "Web rendering supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The Summary identifies power as the simulation outcome and names both cluster size variability and within-cluster correlation under a prespecified cluster count.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:31:00Z",
+    "execution": "01a2bfa1-257e-76e0-9db7-153842cb6999",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:28:58Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sensitivity-independent.jsonl",
+      "sha256": "0eccdc383970cb836bd1751b3c2bb67bcfc8c5b703b9c94d5fdebf0af4ade1c0"
+    }
+  }
+}

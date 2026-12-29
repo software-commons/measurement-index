@@ -1,12 +1,37 @@
+from hashlib import sha256
 from pathlib import Path
 from shutil import copytree
 from tempfile import TemporaryDirectory
 import unittest
 
-from research.coverage import coverage, ROOT
+from research.coverage import coverage, ROOT, search_mentions
 
 
 class Coverage(unittest.TestCase):
+    def test_query_mentions_are_exact_locators_only(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            logs = root / "discovery"
+            logs.mkdir()
+            page = logs / "one.md"
+            page.write_text("search term\n`site:example.org search term`\n", encoding="utf-8")
+            other = logs / "two.md"
+            other.write_text("`search term`\n", encoding="utf-8")
+            ledger = {"search/web": dict(owner="example.org", decision="search term", review="open"),
+                      "search/biblio": dict(owner="OpenAlex", decision="search term", review="open")}
+            search_mentions(root, ledger)
+            web, api = ledger.values()
+            mention, = web["query_mentions"]
+            self.assertEqual(mention["line"], 2)
+            self.assertEqual(mention["path"], "discovery/one.md")
+            self.assertEqual(mention["sha256"], sha256(page.read_bytes()).hexdigest())
+            self.assertEqual(api["query_mentions"][0]["path"], "discovery/two.md")
+            self.assertEqual(web["review"], "open")
+            self.assertEqual(api["review"], "open")
+            page.write_text("`site:example.org search term variation`\n", encoding="utf-8")
+            search_mentions(root, ledger)
+            self.assertEqual(web["query_mentions"], [])
+
     def test_handbook_history_keeps_both_editions(self):
         inventory = coverage()
         for key, names in (("M", ("design-pair", "design-block", "design-balance")),

@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "sensitivity-joint-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "sensitivity-joint",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "schuirmann-1987",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Printed page 660, The Two One-Sided Tests Procedure, paragraph after the hypotheses",
+    "modality": "descriptive"
+  }
+}

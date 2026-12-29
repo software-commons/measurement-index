@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "sensitivity-containment-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "sensitivity-containment",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "schuirmann-1987",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Printed pages 660–661, normality assumption and paragraph beginning The two one-sided tests procedure turns out",
+    "modality": "descriptive"
+  }
+}

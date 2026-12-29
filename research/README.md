@@ -21,6 +21,8 @@ The command rejects a selection containing a pending or ineligible claim. A reco
 
 ## Search log
 
+The coverage view locates exact query mentions in these logs by file digest and line number. It does not infer that a search ran, that the review window was exhausted or that the leads have been resolved. Inspect the log and the linked evidence before any closure decision.
+
 - [Vocabulary and target identity](discovery/vocabulary.md)
 - [SI units and dimensions](discovery/unit.md)
 - [Scale and invariance](discovery/scale.md)
@@ -31,3 +33,4 @@ The command rejects a selection containing a pending or ineligible claim. A reco
 - [Experimental design](discovery/design.md)
 - [Missingness, censoring and detection](discovery/limits.md)
 - [Dated handbook editions](discovery/handbook.md)
+- [Detectability and equivalence](discovery/sensitivity.md)

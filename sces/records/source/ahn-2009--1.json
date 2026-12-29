@@ -1,0 +1,27 @@
+{
+  "kind": "source",
+  "id": "ahn-2009",
+  "revision": 1,
+  "title": "Effect of imbalance and intracluster correlation coefficient in cluster randomization trials with binary outcomes when the available number of clusters is fixed in advance",
+  "publisher": "Ahn et al. Contemporary Clinical Trials, Elsevier",
+  "release": "Author manuscript archived in PMC on 2010-07-01. Journal reference 30(4), 317–320, DOI 10.1016/j.cct.2009.03.007",
+  "published": "2010-07-01",
+  "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2716697/",
+  "role": "primary-study",
+  "origin": "ahn-2009",
+  "scope": {
+    "edition": "nihms-120678",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Cite and paraphrase only. No republication of article bytes.",
+  "preservation_limit": "Reopen the cited copy by edition and passage. The web reader supplies no original byte digest. Do not rely on extracted mathematical glyphs.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, retraction or changed access",
+      "Competing interpretation, new use or model change"
+    ]
+  }
+}

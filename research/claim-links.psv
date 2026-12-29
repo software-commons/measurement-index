@@ -55,3 +55,9 @@ limits-fixed|2|19 22 C search/censor|Dated distinction between exact times and r
 limits-stopping|2|19 22 C search/censor|Dated distinction between duration and event-count rules
 limits-interval|2|19 22 C search/censor|Dated interval observation definition
 limits-detectability|2|08 S search/detection|Dated variance example inputs only
+sensitivity-undetermined|1|08 14 S search/equivalence|Undetermined outcome in a worked illustration
+sensitivity-coexistence|1|08 14 S search/equivalence|Separate departure from zero and equivalence
+sensitivity-cluster|1|08 I S search/power|Record cluster structure for power evidence
+sensitivity-units|1|08 I search/power|Distinguish assignment from the inference target
+sensitivity-joint|1|08 14 S search/equivalence|Joint rejection criterion in the source method
+sensitivity-containment|1|08 14 S search/equivalence|Full containment within the stipulated interval

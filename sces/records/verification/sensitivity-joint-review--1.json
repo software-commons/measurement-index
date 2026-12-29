@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1e7f73992a0742cd847569f4b7298b0a",
+      "dependency": {
+        "id": "sensitivity-joint-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://errorstatistics.com/wp-content/uploads/2014/06/schuirmann.pdf",
+      "retrieved_at": "2026-12-29T02:29:50Z",
+      "source": {
+        "id": "schuirmann-1987",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-joint-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The journal scan has the matching byline and issue and continuous argument across pages 660 and 661. PubMed 3450848 confirms DOI and pagination (call_961e41189cdd4c46adaddc37715d10a8). The paragraph following the paired hypotheses on page 660 explicitly requires rejection of each component at the chosen level for equivalence."
+    }
+  ],
+  "challenge": {
+    "method": "Considered rejection of only the lower null and compared the separate power approach. Searched by DOI for corrections and retractions (call_1824ba1251284248a635670df3c269a6).",
+    "results": "The upper constraint remains unestablished. The no-difference test on page 661 belongs to the other method. No relevant notice surfaced in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sensitivity-joint",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2d7cbdb6908a16bc6cf3ba45d44c703f76a182cff65d8829f954c40e39204fcc",
+  "conclusion": "supported",
+  "id": "sensitivity-joint-review",
+  "kind": "verification",
+  "limitations": [
+    "Restricted to the described crossover comparison. No achieved error rate is claimed.",
+    "Web rendering supplied no original byte digest.",
+    "Springer landing page unavailable. Used the registered scan and checked prose because formula OCR is unreliable."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The paragraph following the paired hypotheses on page 660 explicitly requires rejection of each component at the chosen level for equivalence.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:31:00Z",
+    "execution": "01a2bfa1-257e-76e0-9db7-153842cb6999",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:28:58Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sensitivity-independent.jsonl",
+      "sha256": "0eccdc383970cb836bd1751b3c2bb67bcfc8c5b703b9c94d5fdebf0af4ade1c0"
+    }
+  }
+}

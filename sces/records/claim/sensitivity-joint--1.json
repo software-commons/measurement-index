@@ -1,0 +1,32 @@
+{
+  "kind": "claim",
+  "id": "sensitivity-joint",
+  "revision": 1,
+  "subject": "measurement-discrimination",
+  "predicate": "method",
+  "statement": "Schuirmann's two one-sided tests procedure requires both one-sided null hypotheses to be rejected at the chosen nominal level to conclude equivalence.",
+  "value": "joint-rejection",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "jpb-15-657",
+    "language": "en",
+    "target": "joint"
+  },
+  "conditions": [
+    "Report of the statistical procedure in this paper's normal crossover setting."
+  ],
+  "limitations": [
+    "No qualification of a new design, data analysis, margin choice, parameter estimate or universal decision rule."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, retraction or changed access",
+      "Competing interpretation, new use or model change"
+    ]
+  }
+}

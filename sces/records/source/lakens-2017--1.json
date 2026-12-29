@@ -1,0 +1,27 @@
+{
+  "kind": "source",
+  "id": "lakens-2017",
+  "revision": 1,
+  "title": "Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses",
+  "publisher": "Daniel Lakens. Social Psychological and Personality Science, SAGE",
+  "release": "8(4), 355–362. Publisher PDF, DOI 10.1177/1948550617697177",
+  "published": "2017",
+  "locator": "https://pure.tue.nl/ws/portalfiles/portal/80918653/lakeequi2017.pdf",
+  "role": "primary-study",
+  "origin": "lakens-2017",
+  "scope": {
+    "edition": "spps-8-355",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Cite and paraphrase only. No republication of article bytes.",
+  "preservation_limit": "Reopen the cited copy by edition and passage. The web reader supplies no original byte digest. Do not rely on extracted mathematical glyphs.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, retraction or changed access",
+      "Competing interpretation, new use or model change"
+    ]
+  }
+}

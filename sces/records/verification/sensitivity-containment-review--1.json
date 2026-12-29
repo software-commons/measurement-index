@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1e7f73992a0742cd847569f4b7298b0a",
+      "dependency": {
+        "id": "sensitivity-containment-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://errorstatistics.com/wp-content/uploads/2014/06/schuirmann.pdf",
+      "retrieved_at": "2026-12-29T02:29:50Z",
+      "source": {
+        "id": "schuirmann-1987",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-containment-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The journal scan has the matching byline and issue and continuous argument across pages 660 and 661. PubMed 3450848 confirms DOI and pagination (call_961e41189cdd4c46adaddc37715d10a8). Page 660 specifies normal theory and page 661 explicitly identifies complete interval inclusion at confidence level one minus twice alpha."
+    }
+  ],
+  "challenge": {
+    "method": "Tested partial overlap and the competing one minus alpha level by reversing the two one-sided tests. Searched by DOI for corrections and retractions (call_1824ba1251284248a635670df3c269a6).",
+    "results": "Each limit uses a tail of size alpha, leaving central mass 1 - 2 alpha. Overlap alone can leave one limit outside. The paper explicitly rejects the alternative confidence level here. No relevant notice surfaced in that search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sensitivity-containment",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "e3cb9901480424d735809681d0a206a2f36d399ebb41afea3deab05893c07f12",
+  "conclusion": "supported",
+  "id": "sensitivity-containment-review",
+  "kind": "verification",
+  "limitations": [
+    "No numerical implementation or rounding convention for equality at a margin is inferred.",
+    "Web rendering supplied no original byte digest.",
+    "Springer landing page unavailable. Used the registered scan and checked prose because formula OCR is unreliable."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Page 660 specifies normal theory and page 661 explicitly identifies complete interval inclusion at confidence level one minus twice alpha.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:31:00Z",
+    "execution": "01a2bfa1-257e-76e0-9db7-153842cb6999",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:28:58Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/sensitivity-independent.jsonl",
+      "sha256": "0eccdc383970cb836bd1751b3c2bb67bcfc8c5b703b9c94d5fdebf0af4ade1c0"
+    }
+  }
+}

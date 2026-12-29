@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "sensitivity-undetermined",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "sensitivity-undetermined",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection confirms this attribution. The fourth scenario explicitly permits both questions to remain unresolved. A nonsignificant result therefore does not identify the equivalence outcome in this example.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:31:15Z",
+  "research": {
+    "kind": "verification",
+    "id": "sensitivity-undetermined-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "sensitivity-undetermined-review",
+    "revision": 1
+  }
+}
