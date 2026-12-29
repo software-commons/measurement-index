@@ -235,7 +235,10 @@ def check(snapshot, expected, eligible, editions):
     return sorted(claims)
 
 
+VECTOR_RECHECK = ("research/decisions/16-review.md", "tests/test_basis_change.py")
+
 UNCERTAINTY = (
+    *VECTOR_RECHECK,
     "research/decisions/09.md", "research/decisions/09-review.md",
     "research/decisions/09-addendum.md", "research/discovery/propagation.md",
     *(f"research/discovery/{name}.md" for name in (
@@ -304,6 +307,7 @@ EXPERIMENTAL_UNITS = (
 )
 
 COMPARABILITY = (
+    *VECTOR_RECHECK,
     "research/decisions/14.md", "research/decisions/14-review.md",
     *(f"research/discovery/{name}.md" for name in (
         "comparability", "vocabulary-comparison", "vocabulary", "uncertainty", "representation",
@@ -359,26 +363,71 @@ MATCHED = (
     "schemas/domain/matched.schema.json", "docs/matched.md",
 )
 
+CONSTRUCTION = (
+    "research/discovery/composite.md", "research/discovery/composition.md",
+    "research/discovery/propagation.md", "research/discovery/abstract-scope.md",
+    "measurement/linear.py", "measurement/exact.py", "measurement/method.py",
+    "measurement/expression.py", "measurement/units.py",
+)
+
+POOLING = (
+    *CONSTRUCTION,
+    "research/decisions/06.md", "research/decisions/06-review.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "allocation-pass", "resource", "distribution", "translation", "summary-pass",
+        "summaries", "quantile-challenges", "inference-scope", "survey")),
+    "docs/pooling.md", "docs/sample.md", "docs/quantity-methods.md",
+    "measurement/pooling.py", "measurement/sample.py", "research/composite_example.py",
+    "tests/test_pooling.py", "tests/test_sample.py", "tests/test_composite.py",
+    "schemas/domain/pooling.schema.json", "schemas/domain/sample.schema.json",
+)
+
+COMPOSITE = (
+    *CONSTRUCTION,
+    "research/decisions/15.md", "research/decisions/15-review.md",
+    "docs/composite.md", "docs/linear.md", "docs/quantity-methods.md",
+    "measurement/composite.py", "measurement/proxy.py", "research/composite_example.py",
+    "research/linear_sensitivity_example.py", "research/limits_example.py",
+    "tests/test_composite.py", "tests/test_method.py", "tests/test_expression.py",
+    "tests/test_linear_sensitivity.py", "tests/test_linear.py",
+    "schemas/domain/composite.schema.json", "schemas/domain/linear.schema.json",
+    "schemas/domain/quantity-method.schema.json", "schemas/domain/expression.schema.json",
+)
+
+VECTOR = (
+    *CONSTRUCTION, *VECTOR_RECHECK,
+    "research/decisions/16.md", "research/discovery/uncertainty.md",
+    "research/discovery/model.md", "research/discovery/orientation.md",
+    "docs/linear.md", "docs/covariance.md", "docs/pareto.md",
+    "measurement/covariance.py", "measurement/pareto.py", "measurement/intervals.py",
+    "tests/test_linear.py", "tests/test_covariance.py", "tests/test_pareto.py",
+    "schemas/domain/linear.schema.json", "schemas/domain/linear-covariance.schema.json",
+    "schemas/domain/pareto.schema.json",
+)
+
 DECISIONS = {
+    "16": (VECTOR, "1615724b3c69366fdd67827e5efe37223376bbcb65174e8eb6c74decd81e1451"),
+    "06": (POOLING, "02800dcd87713f4edf5a9276f428e1d9078c64ca6d5f21a6e7725a17a5dfe66c"),
+    "15": (COMPOSITE, "7b39ca60f3d7511d67aff140b97d0a775628fd479ce9e1af52949abb68257adb"),
     "01": (REALIZATION, REALIZATION_PIN),
     "02": (TARGET, "82dee99737253948e0abff99ced78d4d58cd11293dee6ffb31cf5d44e6afebfa"),
     "03": (SCALE, "ab505d16ce8b40f7bdc7bd9e4f85449118985bd1c491089e8bc06d2a2b394eba"),
     "04": (UNITS, "f9efed75257ea8b9345fd4d10239a1a01e93ae95662110cd4c38e7a2b549a7f1"),
     "07": (DESCRIPTIVE, "cede194f6579bf0d21c93cda6bdf85801bde985c2379ad576b320250f9081a63"),
     "08": (INFERENCE, "423b308491ca6c6e0caddd9f44260e20d8d34c12bb465494ab948e4f6a6eda7f"),
-    "09": (UNCERTAINTY, "eee8fa6eace16d558d1e02c963630b6db61365bf9f3c2feff1da48054ca4fbf3"),
+    "09": (UNCERTAINTY, "c8faed0370670e44183e1dfb184ad707a4213c42dc9c3d4c030e05c191d2a509"),
     "10": (CALIBRATION, "84d58b6ee6341bad6210dc1d6aac36df9922430fcfee39d2087f6349f7f066fb"),
     "11": (VALIDITY, "c21872b4f9dc8d9111984f8209da80bdfe1f4256623f6f9582a667bff7b0a714"),
     "12": (RELIABILITY, "b8e247ca7806b8c12945ac7a5417872ff0dcb7d468998a9deaff7ff54b9e81cc"),
     "13": (EXPERIMENT, "78222244cffec1692c0e2c0b8b04c7719fb2920947773e58dbd2f98b769c7f0f"),
-    "14": (COMPARABILITY, "7d645ee853752d7483a8415c6d89449e3c68ec50554926aed8aa1dec4d81e0b9"),
+    "14": (COMPARABILITY, "f30d35eade649d9676cf9b0ca53947b23fa6aa863b5ef8aeb345435c97f3a631"),
     "I": (EXPERIMENTAL_UNITS, "7996cb732dceca8d4e9039e19ef18ad4d2655862812eaa731bbc1a99b6b7ffa3"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
     "20": (AUTHORITY, "70b02d67ad803815cb102c3a2de22d3e7505ec333bd57949abff6f5cf653424d"),
-    "B": (HISTORICAL, "d021021283ff2d5a764b251f864910b66b6b2aa60f7a7f8b223dec6bee179110"),
+    "B": (HISTORICAL, "02cdf6d8374722784eac7bcc75bf3d94679babd233ef6e0bd5b1257485be2997"),
     "23": (TRANSFER, "5709e46580c58b5eea7aa7caf465ae01079e39fe706d106e89b3e302538e81e0"),
     "25": (GUARD, "f0221df028a41f9edf4fda34a85f51f46637371c4e724bf1f2e192d8cb90cfed"),
-    "M": (MATCHED, "2bfcc0a36b469adf047e855db48a9b7fba02a5e674ec9541700cea0f11d11fd4"),
+    "M": (MATCHED, "9037808d23d90a27d69d1681058188d87ff674612903a67dab1a4f50a1394585"),
     "V": (INDICATOR, "d388fc5e6605d1b6ed51d9f412d70d1b8f8d8f3dfa2664483d11cb9a41a69d2f"),
 }
 

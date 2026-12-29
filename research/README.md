@@ -192,6 +192,16 @@ checks signed interpretations, uncertain supports and a transformed band
 without assigning preferences. These inputs inform 03, 05 and 18. Their
 investigation decisions remain separate.
 
+**15 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** See
+the [composite decision](decisions/15.md), [citation checks](discovery/composition.md),
+[linear sensitivity example](../docs/composite.md) and
+[independent review](decisions/15-review.md).
+
+**16 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[vector decision](decisions/16.md) and [independent review](decisions/16-review.md)
+cover basis changes, shared uncertainty and partial order. The review
+also considers the covariance pin check for 09, 14, B and M.
+
 **18 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [orientation decision](decisions/18.md), [citation record](discovery/orientation.md)
 and [independent assessment](decisions/18-review.md) cover signs relative
@@ -248,6 +258,11 @@ of 23 with unchanged premises. Its addendum satisfies that condition.
 The [decision](decisions/V.md) also relies on 01 and 11. Reconcile parents
 first. Each derived decision pins all its parent decisions. An absent,
 unverified or revised basis blocks reuse.
+
+**06 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[pooling decision](decisions/06.md) and [independent review](decisions/06-review.md)
+cover [partition replay](../docs/pooling.md), baseline choice and
+[assignment boundaries](discovery/allocation-pass.md).
 
 **07 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** See
 [descriptive distributions](decisions/07.md), [citation follow-up](discovery/distribution.md)

@@ -54,6 +54,7 @@ class DecisionBasis(unittest.TestCase):
         self.assertEqual(current["02"]["eligible_links"], 21)
         self.assertEqual(current["03"]["eligible_links"], 26)
         self.assertEqual(current["04"]["eligible_links"], 20)
+        self.assertEqual(current["06"]["eligible_links"], 9)
         self.assertEqual(current["07"]["eligible_links"], 17)
         self.assertEqual(current["08"]["eligible_links"], 28)
         self.assertEqual(current["09"]["eligible_links"], 22)
@@ -62,6 +63,8 @@ class DecisionBasis(unittest.TestCase):
         self.assertEqual(current["12"]["eligible_links"], 8)
         self.assertEqual(current["13"]["eligible_links"], 15)
         self.assertEqual(current["14"]["eligible_links"], 18)
+        self.assertEqual(current["15"]["eligible_links"], 3)
+        self.assertEqual(current["16"]["eligible_links"], 10)
         self.assertEqual(current["I"]["eligible_links"], 7)
         self.assertEqual(capture("I", DECISIONS["I"][0])["parents"],
                          {k: DECISIONS[k][1] for k in ("08", "12", "13")})
