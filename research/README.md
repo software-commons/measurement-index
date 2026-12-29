@@ -1,5 +1,10 @@
 # Measurement research
 
+Start with the [combined operation review](operation-reconciliation.md)
+to trace every proposal back to its exact control and evidence records.
+It includes a separate check of disputed inputs and the limits of each
+reader's response.
+
 Start a claim's independent execution only after its research run
 finishes. Parallel reviews may address other completed research.
 Call `research.pair_preflight.require_separate_runs(research, review)` before

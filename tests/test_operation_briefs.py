@@ -48,6 +48,16 @@ class Briefs(unittest.TestCase):
         self.assertEqual(len(result["conflicts"]["developer"]), 8)
         self.assertEqual(result["conflicts"]["absent"],
                          ["op/" + s for s in ("component", "covariance", "dot", "matmul", "propagate", "zip")])
+        from research import conflict_replay
+        supplement = conflict_replay.report()["cases"]
+        self.assertEqual({"op/" + op for op in supplement},
+                         result["operations"].keys() - set(result["conflicts"]["direct"]))
+        for op, case in supplement.items():
+            if case["boundary"] == "typed-sample-gap":
+                self.assertEqual(case["original"], result["conflicts"]["developer"]["op/" + op])
+            if case["boundary"] == "reason-only":
+                baseline = reports["coordinate"]["receipts"]["op/" + op + "/baseline"]
+                self.assertEqual(case["baseline"], baseline["request"])
         self.assertEqual(result["operations"]["op/rule"]["opening_constraints"],
                          ["predicate-conjunction-input"])
         self.assertEqual(result["claims"]["gum-propagation"]["revision"], 2)
