@@ -465,3 +465,6 @@ The [offline foundation review](foundation-review.md) preserves both
 pre-seal builds and their independent answer sets.
 The [projection review](projection-review.md) joins the operation controls
 to the second ZIP and records the independent trace comparison.
+The [common operation decisions](common-assessment.md) distinguish
+the candidate rules from the synthetic controls and retain adverse
+predictions, independent replay and disagreements.

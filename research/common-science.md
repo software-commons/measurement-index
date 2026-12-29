@@ -1,0 +1,30 @@
+# Common controls pre-seal review
+
+Reviewed 2026-12-29 UTC. Input proposal-baseline/common.json SHA-256 db56fa4f5bff1fbc64a7d12c96b33a65a7f70bcc9a0309664e0de1e0dec47059. Inspection by local PowerShell Get-Content and Python JSON reads. Checked Measurement Index fa89ad821a6815a3717092b59996d658e1debfa3 instructions, adoption and workflow pins against SCES ab26f278422772f2d9e5d4dd016407d14372a710 and commons-policy efaa64cf272f219f03ea78433f0db3d05182d8a3. Reopened docs/standards/INTERPRETATION_1.md at the latter checkout, SHA-256 05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b matching registered source revision 2. Read the pinned evidence and action standards, review protocols and repository governance. Sole authority for these profile semantics is the contract. Repeated claims do not corroborate each other.
+
+## Predictions recorded before reading answers or proposal rationale
+
+From request documents, claims and contract lines 9, 11, 15, 19–25, 29, 33, 35, 37. Across seven kinds refuse unfamiliar capabilities before execution. Reject extraneous fields. No exact exception wording implied. No approval anywhere. Ordinary provisional controls can at most show synthetic responses. Conflicting, insufficient and withdrawn inputs permit no affirmative factual decision. The contract does not specify a unique error string or require wholesale refusal of descriptive access for those inputs. Do not equate such evidence with missing fields, absent authorization credentials or missing targets.
+
+- Compare a,c gives true,true for shared and revision in order. For a,d expect true vs false unequal then 2 vs null unknown with a gap.
+- Dependencies d visits b before c and emits a,b,c once excluding d. Added a→d creates a cycle through b and c and requires rejection.
+- Filter minimum 2 includes a,c at equality and excludes b. Minimum 3 excludes a,b,c. Both leave d unresolved.
+- Get a wins over c's alias and preserves the full Basis record. Duration collides between b,c and cannot select one.
+- Rule a at 2 gives true from inclusive order and shared true. On d a missing revision combined with false gives false while preserving the gap.
+- Search TIME finds b,c ordered by ID after folding. A literal star matches nothing.
+- Traverse b resolves local needs target a with fixture evidence. For d only the remote link counts and external a remains unresolved regardless of local a.
+
+## Findings after comparison
+
+48 accept, one narrow, zero reject. These decisions cover the proposed links for synthetic controls only. All 49 observed outcomes fit the predictions. I checked the retained order array separately for both comparison results after initially questioning the alphabetized object. Both arrays preserve shared before revision. The empty search result is a bounded observation. No scientific comparisons or conclusions follow.
+
+The supported rule has a correct observed result and incomplete normative support for true. At line 29 the contract invokes three-valued conjunction. With 2 ≤ 2 and shared true, both operands are true. The exact predicate-conjunction revision 1 only specifies false dominance and propagation of unknown in the absence of false. Neither clause applies. Keep this link as a constraint on the expression and identify true as an observation. For full normative coverage, bind an independently reviewed all-true clause or explicit bounded derivation before relying on it. The counterexample directly exercises false dominance. Guard-decisive and predicate-conjunction overlap there.
+
+For every document check.all has two operands within 1–256, satisfying predicate-conjunction-input wherever check is a rule. The unfamiliar-kind mutation cannot establish successful opening. No width boundary is exercised. The first operand is structurally identical to select's lte(minimum, revision) in every request. Both use integer minimum and integer revision with explicit null allowed. Predicate-integer-order names filter as a review surface and applies to this same common expression under its conditions. It establishes integer order. The threshold and inclusive operator are supplied by these documents. These controls do not demonstrate general type checking.
+
+## Shared checks applied to each row
+
+- Recomputed all 49 canonical control receipts and each document, operation, arguments, schema and rules digest. All agree. Compared 126 original registry files to embedded objects and SHA-256 values. Status, unknown and value agree with retained answers. Checked observed explanations, traces, evidence states and identities for all 33 result envelopes including null approval and exact version fields. Guard-trace and guard-approval apply there. The 16 errors have no such result. Diagnostic text, rejection phase beyond the capability prerequisite, and unresolved status for decisive false remain observed conventions.
+- Guard-canonical applies to document and record identity. Guard-replay is a host duty throughout. The seven withdrawal cases also list authority-receipt, authority-historical and guard-refresh only as conditional duties. No approved receipt, historical evaluation or current authorization was exercised. A control receipt digest cannot establish any of those facts.
+- Guard-exclusion supports withholding affirmative decisions in all 21 evidence cases. The contract schema uses conflicting for disputed material. The trace preserves insufficient and withdrawn separately despite their shared unresolved response. Suppression of the entire value is compatible but is not uniquely mandated. Exact input set and unsupported-kind controls support refusals within their stated limits.
+- No Engine or builder code used for predictions. Reviewed saved outcomes only. This is a pre-seal review, without independent runtime execution, authenticated receipt verification, publication decision, rights clearance or new registry events. Repeat affected review for changed bytes, claims, conditions, policy or binding. Retain the prior review provenance caveat in research/common-dossiers.md concerning the overlapping first predicate review and prior verdict exposure.

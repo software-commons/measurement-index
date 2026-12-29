@@ -11,7 +11,7 @@ ARCHIVE = "45f986294e01b33db1fa7cfb76a4e341aa0ae08cfb940d811ab429dd8ad15f9c"
 DOCUMENT = "ff886310b7ca1dba48d89ba1dc0756085555a2774f260adbb150ded19d70db3a"
 
 
-def check_package(test, manifest, register):
+def check_package(test, manifest, register, common):
     """Reuse the complete candidate replay assembled in the joint test."""
     inventory = identities.inventory()
     entries = identities.verify(manifest, inventory)
@@ -63,6 +63,7 @@ def check_package(test, manifest, register):
         with ZipFile(path) as archive:
             doc = parse(archive.read("knowledge.json"))
         check_answers(test, engine, doc)
+        check_common_review(test, common, report, doc)
         case = next(row for row in report["runs"] if row["case"]["operation"] == "find")
         oracle = case["independent_trace"]
         for field, value in (("explanation", "misleading"), ("unknown", ["false gap"]), ("evidence", [])):
@@ -147,6 +148,28 @@ def check_package(test, manifest, register):
         test.assertEqual(len(known["dependencies"]), 18)
         test.assertEqual(inspect([source], key, "subtract", semantics=provided)["capability"],
                          "unsupported-interpretation")
+
+
+def check_common_review(test, common, report, doc):
+    from research import common_assessment as basis, common_challenges
+    challenges = common_challenges.review(doc)
+    decisions = basis.assess(common, report, challenges, doc)
+    test.assertEqual(digest(encode(decisions)),
+                     "efe8705efd5137493902467d1da69079994b84cfa55f6869c37d5355245b757d")
+    test.assertIsNone(decisions["approval"])
+    entries = decisions["decisions"]
+    test.assertEqual(len(entries), 49)
+    test.assertEqual(entries["op/rule/supported"]["control"]["decision"], "narrow")
+    test.assertEqual(entries["op/rule/supported"]["roles"]["controlling"],
+                     ["authority-rule", "predicate-integer-order"])
+    test.assertEqual(entries["op/traverse/counterexample"]["coupled_rejection"]["operation"],
+                     "op/dependencies")
+    changed = deepcopy(doc)
+    changed["rules"]["operations"]["check"]["expression"] = {"const": True}
+    with test.assertRaisesRegex(ValueError, "different predicate"):
+        basis.thresholds(common, changed)
+    with test.assertRaisesRegex(ValueError, "changed review basis"):
+        basis.assess(common, report, dict(challenges, approval=True), doc)
 
 
 def check_answers(test, engine, doc):

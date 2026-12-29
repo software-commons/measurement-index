@@ -39,7 +39,7 @@ class Briefs(unittest.TestCase):
         eligibility = simulated_eligibility()
         reports = join.packets(run, eligibility)
         result = join.reconcile(run, reports)
-        self.check_candidate_inputs(result, eligibility)
+        self.check_candidate_inputs(result, eligibility, reports["common"])
         self.assertEqual((len(result["operations"]), len(result["claims"]), result["tested"]),
                          (70, 95, 573))
         self.assertEqual(result["origins"], {"independent-answer": 543, "developer": 30})
@@ -93,7 +93,7 @@ class Briefs(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "incorrect operation assignment"):
                 join.reconcile(run, dict(reports, scalar=bad))
 
-    def check_candidate_inputs(self, register, simulated):
+    def check_candidate_inputs(self, register, simulated, common):
         from collections import Counter
         from research import candidate_inputs as ci
         from research.decision_basis import _resolve, _snapshot
@@ -107,7 +107,7 @@ class Briefs(unittest.TestCase):
         refs = ci.reference_replay.replay()
         result = ci.assemble(ledger, register, refs, eligibility)
         from tests.test_foundation import check_package
-        check_package(self, result, register)
+        check_package(self, result, register, common)
         self.assertEqual(ci.fingerprint(result),
                          "1bbe1bd43ace400e41e416259bef41c74aaaff497d821ba42520412a539595ad")
         self.assertEqual(result["counts"], dict(claim=222, disposition=222, dependency=256,
