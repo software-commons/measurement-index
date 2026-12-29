@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_a35be9ce3fc74162adeb9829337e4526",
+      "dependency": {
+        "id": "predicate-integer-order-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-29T11:41:07Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "predicate-integer-order-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The adopted governing English Git blob matches source revision 2 and its digest. No contrary revision appeared in the local history. Line 29 assigns these comparisons to integer order. Lines 24 and 25 allow expressions for both rules and filters. The filter scope names the review surface. The line does not spell out an equality example or grant permission to compare physical quantities."
+    }
+  ],
+  "claim": {
+    "id": "predicate-integer-order",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "1926d1a15ac26ca4bda63e0f4bca1c62577576d2122b575d2278adc1f067b5a3",
+  "conclusion": "supported",
+  "id": "predicate-integer-order-research",
+  "kind": "verification",
+  "limitations": [
+    "Scoped to the adopted version and original Git content. The local history check cannot establish current upstream status. No reader or release decision."
+  ],
+  "phase": "research",
+  "reasoning": "Line 29 assigns these comparisons to integer order. Lines 24 and 25 allow expressions for both rules and filters. The filter scope names the review surface. The line does not spell out an equality example or grant permission to compare physical quantities.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T11:42:00Z",
+    "execution": "01a2c195-71df-7eb1-9a27-8c7f25a3eab2",
+    "harness": "Codex desktop, functions.exec with Python subprocess git show and hashlib",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T11:40:53Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/predicate-research.jsonl",
+      "sha256": "ea87a1ce838177aa28a98b365ebded5332cd46b0065e2616a34375482adb90d4"
+    }
+  }
+}

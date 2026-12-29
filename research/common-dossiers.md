@@ -25,7 +25,15 @@ checks including replay retention. A listed host obligation is not a
 claim that this call tested it. Other leads have no assigned consequence.
 Each label resolves in claims to a specific claim record, source record,
 edge with passage, conditions, limitations, reuse terms and review triggers.
-Open those paths under raw.evidence. Compare original records to their
+For predicate claims open supplement_evidence and supplement_artifacts.
+These additional constraints preserve the original replay. Check the
+operand count at opening under op/rule.opening_constraints. Compare
+the integer ordering and conjunction constraints with the supported and
+counterexample expressions. For retrieval check original observations.
+The [reader tests](../tests/test_predicate_controls.py) exercise ties,
+portable endpoints, type rejection, three-valued conjunctions and width.
+These developer expectations cannot establish normative requirements.
+For earlier claims open raw.evidence. Compare original records to their
 hashes and consult the linked research, review and disposition records.
 The authority describes the common interface. Only the observed replay
 provides evidence about this reader on these particular inputs.
@@ -54,3 +62,17 @@ execution, rights clearance and protected decisions remain open. Recheck
 eligibility and all source changes at selection and publication. Retain
 the old report and renew affected decisions on change. See the
 [operation brief](operation-briefs.md) for the other development controls.
+
+## Review provenance
+
+The first predicate review started 15 seconds before the recorded
+research completion. Exclude that run from eligibility. The replacement
+reviewer saw the earlier short verdict in the agent inventory, then
+inspected the original source independently without reading the earlier
+rationale or research assessments. This was an independent source check
+with disclosed prior exposure. Do not count it as a blind prediction.
+The correction search covered local policy history only.
+
+The integer-order claim identifies filter as the review surface.
+The rule uses the same common expression grammar and identical threshold
+subexpression. Recheck that equality before reusing the proposal.

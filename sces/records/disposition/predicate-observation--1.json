@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "predicate-observation",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "predicate-observation",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both inspections support original observations on retrieval. Preserve field gaps separately.",
+  "finding": "none",
+  "recorded": "2026-12-29T11:48:44Z",
+  "research": {
+    "kind": "verification",
+    "id": "predicate-observation-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "predicate-observation-review",
+    "revision": 1
+  }
+}
