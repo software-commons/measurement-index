@@ -37,7 +37,12 @@ Every external decision binds that digest, an escaped role path and
 the exact immutable reference. Reassess changes. A null premise,
 missing source or absent decision withholds support. Document justified
 inapplicability by reference. A use outside a declared interval excludes
-the chain. Unsupported interpretation takes precedence over exclusion,
+the chain only if the result, application, material inventory, common
+time basis, timed value, source instrument, conditions and validity
+are supported. The inventory must warrant the exact paths and uses.
+The validity record must establish the interval for that step. Report
+all numeric mismatches separately from decisive ones with their premises.
+Unsupported interpretation takes precedence over exclusion,
 then insufficient evidence (including conflict), then conditional
 applicability. Inspect individual dispositions and paths even on refusal.
 Invalid pins, ambiguous names, unused records, empty declared intervals

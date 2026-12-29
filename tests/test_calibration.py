@@ -19,7 +19,7 @@ class Calibration(unittest.TestCase):
     def test_every_premise(self):
         keys = self.run_check({})["bindings"]
         host = self.approve()
-        self.assertEqual(len(host), 43)
+        self.assertEqual(len(host), 46)
         self.assertEqual(self.run_check(host)["use"], "conditionally-applicable")
         for path, key in keys.items():
             for status, expected in [("unresolved", "insufficient-evidence"),
@@ -79,6 +79,22 @@ class Calibration(unittest.TestCase):
         self.doc["links"]["shared"]["end"] = q(3)
         self.assertEqual(self.run_check(self.approve())["outside_interval"],
                          ["/inputs/a", "/links/right/parents/standard"])
+
+    def test_unverified_time_basis(self):
+        self.doc["links"]["right"]["parents"]["standard"]["time"] = q(10)
+        path = "/links/right/parents/standard"
+        result = self.run_check(self.approve())
+        self.assertEqual(result["decisive_intervals"], [path])
+        for premise in result["interval_premises"][path]:
+            host = self.approve()
+            host[result["bindings"][premise]] = "conflicting"
+            self.assertEqual(self.run_check(host)["use"], "insufficient-evidence")
+        self.doc["time_basis"] = None
+        result = self.run_check(self.approve())
+        self.assertEqual(result["outside_interval"], [path])
+        self.assertEqual(result["decisive_intervals"], [])
+        self.assertEqual(result["traceability"], "insufficient-evidence")
+        self.assertEqual(result["use"], "insufficient-evidence")
 
     def test_bad_graph_or_pins(self):
         self.doc["references"]["shared"] = ref("x")

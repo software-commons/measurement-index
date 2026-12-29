@@ -90,6 +90,7 @@
           "contribution",
           "resolution",
           "drift",
+            "validity",
           "correction",
           "residual"
         ],
@@ -133,6 +134,9 @@
           "drift": {
             "$ref": "#/$defs/premise"
           },
+            "validity": {
+              "$ref": "#/$defs/premise"
+            },
           "correction": {
             "$ref": "#/$defs/premise"
           },

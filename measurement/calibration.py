@@ -9,7 +9,7 @@ from .proxy import binding, DECISIONS
 
 PROFILE = "measurement/calibration/1"
 SCOPE = ("result", "application", "time_basis", "inventory", "dependence")
-LINK = ("instrument", "conditions", "standard_relation", "result_relation",
+LINK = ("instrument", "conditions", "validity", "standard_relation", "result_relation",
         "contribution", "resolution", "drift", "correction", "residual")
 USE = ("uncertainty_budget", "fitness", "control_plan", "observed_controls",
        "confounding")
@@ -35,7 +35,7 @@ def assess(raw, expected_digest, *, decisions):
     fields(doc, ("profile", "inputs", "links", "references", *SCOPE, *USE), "")
     require(type(decisions) is dict, "", "expected host decisions")
     refs = {"/" + k: doc[k] for k in SCOPE + USE}
-    gaps, expired = [], []
+    gaps, expired = [], {}
     inputs, links, roots = doc["inputs"], doc["links"], doc["references"]
     for key in ("inputs", "links", "references"):
         table = doc[key]
@@ -81,7 +81,10 @@ def assess(raw, expected_digest, *, decisions):
         if source in links:
             start, end = intervals[source]
             if not start <= time < end:
-                expired.append(path)
+                base = pointer("/links", source)
+                expired[path] = ["/result", "/application", "/inventory", "/time_basis",
+                                 path + "/value", base + "/instrument", base + "/conditions",
+                                 base + "/validity"]
         elif source not in roots:
             gaps.append(path)
 
@@ -114,8 +117,11 @@ def assess(raw, expected_digest, *, decisions):
     trace = [state for path, state in states.items() if path not in use_paths]
     if gaps:
         trace.append("unresolved")
-    if expired:
+    decisive = [path for path, premises in expired.items()
+                if all(states[key] == "supported" for key in premises)]
+    if decisive:
         trace.append("excluded")
     return dict(request=pin, authority="conditional", bindings=keys,
-                dispositions=states, missing=gaps, outside_interval=expired,
+                dispositions=states, missing=gaps, outside_interval=list(expired),
+                interval_premises=expired, decisive_intervals=decisive,
                 traceability=_status(trace), use=_status(trace + [states[k] for k in use_paths]))
