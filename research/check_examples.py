@@ -31,6 +31,7 @@ from research.linear_sensitivity_example import example as composite_example
 from research.reanalysis_example import example as reanalysis_example
 from research.limits_example import example as bounded_example, missing
 from research.grid_example import example as grid_example
+from research.flow_example import example as flow_example
 from research.discrimination_example import example as discrimination_example
 from research.pareto_example import example as pareto_example
 from research.conformity_example import example as conformity_example
@@ -132,6 +133,9 @@ def check(root):
     validate("observation-limits", bounded_example())
     validate("observation-limits", missing())
     validate("elapsed-grid", grid_example())
+    flow, population = flow_example()
+    validate("population-flow", flow)
+    validate("population", population)
     validate("discrimination", discrimination_example())
     validate("pareto", pareto_example())
     validate("conformity", conformity_example())
