@@ -7,6 +7,38 @@ a stale graph control and consecutive changes of the trusted base.
 The [integrated comparison](integrated-shadow.md) follows both paths
 through the offline archives, inspection reports and consumer replay.
 
+## Investigation read inventory
+
+Run the [independent read-set check](../research/read-audit.md) in a
+clean checkout. Use a disposable CPython process for the audit hook.
+The first command needs only this revision and the standard library.
+The second also needs the external cold observation described in the
+[integrated comparison](integrated-shadow.md) beside this checkout.
+Keep outputs outside the observed tree.
+
+```sh
+python -B -S -m research.read_closure > ../read-closure.json
+python -B -S research/read-audit.py
+```
+
+The revised observer delegates dictionary access to the original maps.
+The operator replayed the independent checker after this correction.
+Every subject retained the earlier file and query inventory, including
+repeated accesses to the same empty conflict list. The pinned subject
+digest in the tests excludes the checkout manifest, which changes when
+documentation or tests change. Each observation still checks the complete
+manifest before and after tracing and reconstructs the shared input digest.
+
+The regression suite checks an attempted open that fails, unexpected
+reads and omitted lookups. It also adds and removes a conflict and an
+indirect disposition in a temporary synthetic graph and verifies rejection
+after removing the sole dependency. Separate membership tests require
+invalidation in both directions for all 37 subjects. These controls
+exercise the collector and invalidation graph independently. They cannot
+replace end-to-end rejection tests on governed records.
+
+## Registry comparison
+
 This development experiment covers the preselection registry. It has no authority to approve a candidate, change a disposition, replace a required check or write a publication. Keep running the [complete validation procedure](governance.md). Use an isolated project environment with the pinned SCES dependencies and a quiescent worktree. From the repository root supply the full trusted base commit, for example in PowerShell
 
 ```powershell
