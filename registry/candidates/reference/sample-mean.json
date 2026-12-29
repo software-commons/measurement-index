@@ -1,0 +1,50 @@
+{
+  "comparison": "Match estimand, sampling conditions, membership and weighting rules. Under a common positive affine conversion the mean transforms as a level.",
+  "direction": "Larger means a higher arithmetic center in the declared orientation.",
+  "evidence": [
+    {
+      "claim": {
+        "id": "translation-midpoint",
+        "revision": 1,
+        "sha256": "9e9f884b1f426de26fcd5b84c5683f3f72fed48d10e1975831dc7b323a4f92f0"
+      },
+      "use": "Commutation for a normalized equal-weight pair"
+    },
+    {
+      "claim": {
+        "id": "scale-meaningfulness",
+        "revision": 1,
+        "sha256": "b29b88d59df99f3ed33722a256718f7512e8665f223aca32592df9ac797af757"
+      },
+      "use": "Truth of a conclusion under admissible transformations"
+    },
+    {
+      "claim": {
+        "id": "sampling-frame",
+        "revision": 1,
+        "sha256": "ceef9dc4e77e624f6a313e45fe53c4b471a56eb3ccb9f200c9cdba9a921c1d9a"
+      },
+      "use": "Distinguish target from source materials"
+    }
+  ],
+  "id": "sample-mean",
+  "label": "Finite sample arithmetic mean",
+  "limitations": "An unweighted mean of unequal-sized group means need not equal the pooled mean. No population inference follows.",
+  "method": "Sum all n aligned numerical coordinates exactly and divide by n. Equal values on distinct IDs retain multiplicity.",
+  "missing": "Undefined for an empty sample. Any missing required value withholds the exact sample result.",
+  "namespace": "reference",
+  "operations": [
+    "mean"
+  ],
+  "output": "rational in the aligned unit",
+  "owner": "software-commons/measurement-index",
+  "parameters": {
+    "basis": "Common quantity kind, unit, interval or ratio scale, and coordinate convention.",
+    "sample": "Exactly one aligned rational value per eligible observation ID."
+  },
+  "profile": "measurement/definition/1",
+  "requires": "Require a closed frame, identified observation grain and justification of equal weighting. Reject mixed units or duplicate observation IDs.",
+  "revision": 1,
+  "scale": "inherited interval or ratio",
+  "scope": "Equally weighted numerical center of an enumerated sample."
+}

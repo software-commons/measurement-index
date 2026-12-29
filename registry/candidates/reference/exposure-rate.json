@@ -1,0 +1,60 @@
+{
+  "comparison": "Match event definition, subject grain, risk rules, observation period basis and ascertainment. Convert compatible time units before pooling disjoint contributions.",
+  "direction": "Larger means more qualifying occurrences per unit of exposure.",
+  "evidence": [
+    {
+      "claim": {
+        "id": "resource-boundary",
+        "revision": 1,
+        "sha256": "dfeb82012f3ec260f330766c6cba30ef311acb5a7b02c8fd7a6dae4f67c3ff17"
+      },
+      "use": "Reconcile omissions and duplicates"
+    },
+    {
+      "claim": {
+        "id": "resource-suspend",
+        "revision": 1,
+        "sha256": "0f95297fe2a774b34fd3610d76f1f79c46839d31cb2739f5a2f56469c3ce8ecb"
+      },
+      "use": "Explicit suspension treatment"
+    },
+    {
+      "claim": {
+        "id": "sampling-frame",
+        "revision": 1,
+        "sha256": "ceef9dc4e77e624f6a313e45fe53c4b471a56eb3ccb9f200c9cdba9a921c1d9a"
+      },
+      "use": "Distinguish target from source materials"
+    },
+    {
+      "claim": {
+        "id": "si-dimensional-product",
+        "revision": 1,
+        "sha256": "2bad77edaa4d07dc757f170247505a7ab5c0391701cfe3b9ff7cfaa8ad93b24d"
+      },
+      "use": "Motivation for exponent vectors under SI conventions"
+    }
+  ],
+  "id": "exposure-rate",
+  "label": "Event rate per exposure",
+  "limitations": "A rate can exceed one in its chosen units. It is neither a share nor evidence for a constant hazard.",
+  "method": "Count the distinct events on support. Divide by verified exposure summed over subjects. Preserve numerator and exposure.",
+  "missing": "No exact rate for incomplete event capture or uncertain support. Zero exposure gives an undefined rate for a consistent empty frame.",
+  "namespace": "reference",
+  "operations": [
+    "count",
+    "divide"
+  ],
+  "output": "nonnegative events per subject-time",
+  "owner": "software-commons/measurement-index",
+  "parameters": {
+    "events": "Unique qualifying events with subject IDs and occurrence instants.",
+    "exposure": "Total time at risk after union within each subject, in a declared subject-time unit.",
+    "support": "Half-open [start,end) at-risk intervals by subject inside the observation window."
+  },
+  "profile": "measurement/definition/1",
+  "requires": "Require consistent units and window, aligned clocks, complete support and event enrollment. Reject occurrences outside their subject support or exposure inconsistent with the intervals.",
+  "revision": 1,
+  "scale": "ratio",
+  "scope": "Number of qualifying events per measured amount of exposure at risk."
+}

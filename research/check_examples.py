@@ -70,6 +70,8 @@ def check(root):
         resolver = RefResolver(uri, resources[uri], store=resources,
                                handlers={scheme: offline for scheme in ("https", "http", "file")})
         Draft202012Validator(resources[uri], resolver=resolver).validate(example)
+    for path in sorted((root / "registry/candidates/reference").glob("*.json")):
+        validate("definition", parse(path.read_bytes()))
     validate("matched", matched_example())
     validate("observation-limits", bounded_example())
     validate("observation-limits", missing())

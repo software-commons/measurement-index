@@ -1,0 +1,59 @@
+{
+  "comparison": "Match construct, population, instrument, administration and panel rules. Across forms require independently justified linking and order preservation.",
+  "direction": "Later means higher in the declared order only.",
+  "evidence": [
+    {
+      "claim": {
+        "id": "vim-ordinal-quantity",
+        "revision": 1,
+        "sha256": "bd837d7a2b1cdc6c6dc9b19fd1c3340cf3e3fb002e30da196554d0d83ccfd7e9"
+      },
+      "use": "Test order separately from physical differences"
+    },
+    {
+      "claim": {
+        "id": "testing-validity",
+        "revision": 1,
+        "sha256": "4f6d1f5737b859a1c3657361b92ee5f3809894861226a64708847ccd23ea470c"
+      },
+      "use": "Evidence for a stated interpretation and use"
+    },
+    {
+      "claim": {
+        "id": "testing-scorers",
+        "revision": 1,
+        "sha256": "226d50f905c6f853c8c92ef73c27a908fe9e4387737c474924d0adf196eed1c5"
+      },
+      "use": "Training and drift controls"
+    },
+    {
+      "claim": {
+        "id": "testing-linking",
+        "revision": 1,
+        "sha256": "d810125651960005465bbc33b7ad311dabaf6deffa92985ffa0a91cf81963cd9"
+      },
+      "use": "Alternate form evidence"
+    }
+  ],
+  "id": "ordered-judgment",
+  "label": "Anchored ordinal judgment",
+  "limitations": "Code distances, numerical averages, preference and reliability cannot be inferred. Unanimity is a method choice.",
+  "method": "Map each known code to its declared position. Return the common code only on complete unanimity. Preserve every individual response.",
+  "missing": "Retain disagreement as conflict even with missing responses. Without disagreement an incomplete panel gives insufficient evidence.",
+  "namespace": "reference",
+  "operations": [
+    "ordinal-map"
+  ],
+  "output": "single anchored category",
+  "owner": "software-commons/measurement-index",
+  "parameters": {
+    "panel": "Complete expected rater roster, training and administration protocol.",
+    "ratings": "One category or typed unavailable state per expected rater for the same item.",
+    "rubric": "Pinned increasing code list, anchors, construct, use and language."
+  },
+  "profile": "measurement/definition/1",
+  "requires": "Require validated use, a nonempty declared panel with distinct rater IDs and unique rubric codes, one response slot per rater, known anchors and the same administration. Reject unknown codes.",
+  "revision": 1,
+  "scale": "ordinal",
+  "scope": "Category for one assessed item under an ordered rubric and a fixed panel."
+}

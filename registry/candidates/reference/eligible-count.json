@@ -1,0 +1,51 @@
+{
+  "comparison": "Match grain, predicate, identity rule, exposure frame and observation completeness. Combine counts only after proving disjoint support.",
+  "direction": "Larger means more eligible opportunities.",
+  "evidence": [
+    {
+      "claim": {
+        "id": "sampling-frame",
+        "revision": 1,
+        "sha256": "ceef9dc4e77e624f6a313e45fe53c4b471a56eb3ccb9f200c9cdba9a921c1d9a"
+      },
+      "use": "Distinguish target from source materials"
+    },
+    {
+      "claim": {
+        "id": "sampling-eligibility",
+        "revision": 1,
+        "sha256": "b1ac7f8c3755c7a329e05c30905ac2856a965be70ff184596b04679b398e2b26"
+      },
+      "use": "Distinguish unknown eligibility from exclusion"
+    },
+    {
+      "claim": {
+        "id": "resource-boundary",
+        "revision": 1,
+        "sha256": "dfeb82012f3ec260f330766c6cba30ef311acb5a7b02c8fd7a6dae4f67c3ff17"
+      },
+      "use": "Reconcile omissions and duplicates"
+    }
+  ],
+  "id": "eligible-count",
+  "label": "Eligible event count",
+  "limitations": "Cardinality does not establish independent replication or a rate.",
+  "method": "Intersect the frame with the eligible IDs and count distinct members. The empty set has size zero.",
+  "missing": "Open frame or pending membership gives insufficient evidence. Preserve supported bounds separately.",
+  "namespace": "reference",
+  "operations": [
+    "intersection",
+    "count"
+  ],
+  "output": "integer number of opportunities",
+  "owner": "software-commons/measurement-index",
+  "parameters": {
+    "eligible": "Resolved membership under a pinned predicate on that frame.",
+    "frame": "Finite set of unique opportunity IDs at the stated grain."
+  },
+  "profile": "measurement/definition/1",
+  "requires": "Require complete enumeration, an identity reconciliation rule and no out-of-frame eligible ID. Repeated records for one event contribute once.",
+  "revision": 1,
+  "scale": "absolute",
+  "scope": "Number of distinct eligible opportunities within one closed frame."
+}
