@@ -42,6 +42,13 @@ jobs:
           python -I -m pip install --no-index --no-build-isolation --no-deps ./.engine
           python -I -B .action-policy/tools/qualification/knowledge.py .action-policy/knowledge/v1/example .action-policy/knowledge/v1/example/cases.json --fixture
       - run: python -B -m unittest discover -s tests -v
+      - name: Require rejection and cold recovery after active selection changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d "$RUNNER_TEMP/measurement-transitions.XXXXXXXX")
+          python -B -m research.selection_checks.transitions .evidence-policy "$out/logs"
+          python -I -B research/selection_checks/transition_oracle.py "$out/logs"
       - name: Rebuild both pre-seal projections and verify scoped uses twice
         shell: bash
         run: |
