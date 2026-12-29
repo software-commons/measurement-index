@@ -367,6 +367,29 @@ def check_bodies(test, manifest, resolution, combined, references):
         test.assertEqual(report["summary"]["pending"], ["21"])
         test.assertIsNone(report["approval"])
         test.assertIsNone(report["selection"])
+        from measurement import dependency_operations as route
+        from research import dependency_example as example
+        args = example.request(path, Path(directory))
+        test.assertEqual(args["expected"], "18db2a5f86ca000cc62657f8ad1be0fd0dd0bdbbdedd2cee4ed7298424296109")
+        legacy = inspect(args["inputs"], args["key"], args["operation"],
+                         semantics=args["semantics"], computations=args["computations"])
+        test.assertEqual(legacy["capability"], "unsupported-interpretation")
+        attempt = route.admit(**args)
+        test.assertEqual(attempt["outcome"], "unauthorized")
+        test.assertEqual(attempt["scope_sha256"],
+                         "6bc0ed314189eb8749726bf89876908cd8adfbc3e6f9b3e1bc7020c14870a54c")
+        view = attempt["inspection"]
+        test.assertEqual(view["capability"], "features-present")
+        test.assertEqual(len(view["dependencies"]), 19)
+        root = view["dependencies"][-1]
+        test.assertEqual(root["owner"], example.OWNER)
+        test.assertEqual(set(root["calls"]), {example.ACTION})
+        for node in view["dependencies"][:-1]:
+            test.assertEqual(set(node["calls"]), {"inspect"})
+            test.assertNotIn(example.ACTION, node["record"]["entry"]["operations"])
+        duration = next(r for r in view["dependencies"] if r["id"] == example.DURATION)
+        test.assertEqual(root["record"]["body"]["quantity"], duration["record"]["body"]["sha256"])
+        test.assertEqual(digest(path.read_bytes()), scoped_review.ARCHIVE)
         path.write_bytes(raw + b" ")
         with test.assertRaisesRegex(ValueError, "different reviewed archive"):
             scoped_review.inspect_archive(path)

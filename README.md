@@ -35,6 +35,10 @@ Measurement owns shared principles, the specification and its finite reference c
 
 ## Offline development contract
 
+Use [different operations on a root and its prerequisites](docs/dependency-operations.md)
+when a downstream method needs shared definitions under an independently
+owned operation. The upstream publisher need not declare the new method.
+
 The [package guide](docs/product.md) describes how an independent owner can pin the foundation, attach a measurement and inspect the evidence and capabilities needed to interpret it. The example uses provisional synthetic data. Release qualification remains open.
 
 ## Dependencies
