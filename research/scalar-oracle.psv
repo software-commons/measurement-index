@@ -1,0 +1,79 @@
+id|operation|arguments|result|steps|visits|explanation
+add-mixed|add|-5/6 7/10|-2/15|1|0,1|The sum over sixty is minus fifty plus forty-two, yielding minus eight sixtieths.
+add-opposites|add|-11/13 11/13|0|1|0,1|Opposite numerators over thirteen cancel exactly.
+add-gap|add|0 ?Q|?1|1|0,1|Adding zero preserves the missing second quantity.
+add-first|add|!Q ?Q|!0|1|0,1|Both addends are absent and the first conflict takes precedence.
+subtract-negative|subtract|-2/3 -5/6|1/6|1|0,1|Minus four sixths plus five sixths leaves one sixth.
+subtract-order|subtract|1/4 3/4|-1/2|1|0,1|One quarter less three quarters is minus two quarters.
+subtract-gap|subtract|?Q 0|?0|1|0,1|Removing zero leaves the unknown minuend.
+subtract-conflict|subtract|0 !Q|!1|1|0,1|Negating a disputed subtrahend leaves its conflict unresolved.
+abs-negative|abs|-13/17|13/17|1|0|The distance from zero is thirteen seventeenths.
+abs-zero|abs|0|0|1|0|Zero is its own distance from zero.
+abs-positive|abs|2/9|2/9|1|0|A positive numerator retains its sign.
+abs-gap|abs|?Q|?0|1|0|An unknown rational has no determined magnitude.
+abs-conflict|abs|!Q|!0|1|0|Taking magnitude propagates the original conflict.
+multiply-reduce|multiply|-14/15 -25/21|10/9|1|0,1|Two negatives yield positive 350 over 315, reduced by thirty-five.
+multiply-sign|multiply|3/8 -4/9|-1/6|1|0,1|Minus twelve over seventy-two reduces to minus one sixth.
+multiply-gap|multiply|?Q 0|?0|1|0,1|A zero factor cannot settle the status of an unknown factor.
+multiply-conflict|multiply|0 !Q|!1|1|0,1|The second factor must be available even when the first is zero.
+divide-negative|divide|2/3 -8/9|-3/4|1|0,1|Moving the denominator sign gives minus eighteen over twenty-four.
+divide-zero-top|divide|0 -7/8|0|1|0,1|Zero divided by a nonzero negative quantity is zero.
+divide-zero-bottom|divide|-9/4 0|division-by-zero|1|0,1|No multiple of zero equals minus nine quarters.
+divide-both-zero|divide|0 0|division-by-zero|1|0,1|Every candidate times zero gives zero so there is no unique quotient.
+divide-gap|divide|0 ?Q|?1|1|0,1|A zero numerator gives no assurance that the divisor is nonzero.
+divide-conflict|divide|!Q 1|!0|1|0,1|Dividing by one preserves the disputed numerator.
+power-odd|power|-2/3 5|-32/243|5|0,1|Five is four plus one, requiring two squares and two products after dispatch. Odd parity retains the minus sign.
+power-inverse|power|-3/2 -6|64/729|6|0,1|The reciprocal is minus two thirds. Six is four plus two, so two squares and two products follow inversion.
+power-minus-one|power|-4/7 -1|-7/4|3|0,1|One inversion and one accumulator product follow dispatch with no square.
+power-empty|power|-5/7 0|1|1|0,1|For a nonzero base the empty product is one with no inner work.
+power-zero-positive|power|0 4|0|4|0,1|Two squares and one product transfer zero to the accumulator.
+power-zero-zero|power|0 0|zero-to-nonpositive-power|1|0,1|The explicit zero-base exclusion applies before the empty product.
+power-zero-negative|power|0 -2|zero-to-nonpositive-power|1|0,1|Zero lacks a reciprocal and the domain check precedes inversion.
+power-upper|power|-1 4096|1|14|0,1|The highest allowed exponent is two to the twelfth. Twelve squares and one product give positive one.
+power-lower|power|-1 -4096|1|15|0,1|Inversion preserves minus one. Twelve squares and one product give one after the two initial charges.
+power-gap|power|?Q 0|?0|1|0,1|The unknown base could be zero so the empty product cannot settle the result.
+power-conflict|power|!Q -4096|!0|1|0,1|The exponent is within bounds but the disputed base prevents inversion.
+eq-tie|eq|-3/7 -3/7|T|1|0,1|Both cross products equal minus twenty-one.
+eq-close|eq|9007199254740992 9007199254740993|F|1|0,1|The integers differ by exactly one even beyond consecutive binary64 precision.
+eq-boolean|eq|F F|T|1|0,1|Both operands have the same false value.
+eq-opposite|eq|T F|F|1|0,1|True and false are distinct Boolean values.
+eq-gap|eq|?Q !Q|?0|1|0,1|The unknown first rational supplies the diagnostic before the second conflict.
+eq-conflict|eq|F !B|!1|1|0,1|A false left side cannot decide equality with a disputed Boolean.
+lt-tie|lt|-1/9 -1/9|F|1|0,1|Equal cross products of minus nine exclude strict increase.
+lt-negative|lt|-3/5 -4/7|T|1|0,1|Minus twenty-one is less than minus twenty.
+lt-gap|lt|0 ?Q|?1|1|0,1|The sign of the right side is unknown.
+lt-conflict|lt|!Q -1|!0|1|0,1|The disputed left side cannot be ranked below minus one.
+le-tie|le|0 0|T|1|0,1|The inclusive relation admits equal zeros.
+le-reverse|le|5/8 3/5|F|1|0,1|Twenty-five exceeds twenty-four after cross multiplication.
+le-gap|le|?Q 1|?0|1|0,1|There is no known upper bound of one for the left side.
+le-conflict|le|-1 !Q|!1|1|0,1|The disputed right side may fall below minus one.
+gt-tie|gt|4/11 4/11|F|1|0,1|Neither equal cross product of forty-four exceeds the other.
+gt-negative|gt|-4/7 -3/5|T|1|0,1|Minus twenty exceeds minus twenty-one.
+gt-gap|gt|?Q 0|?0|1|0,1|Positivity of the first rational is unknown.
+gt-conflict|gt|1 !Q|!1|1|0,1|The disputed right side cannot be ordered against one.
+ge-tie|ge|-7/8 -7/8|T|1|0,1|Equal cross products of minus fifty-six satisfy the inclusive comparison.
+ge-sign|ge|-1/99 0|F|1|0,1|Minus one over a positive denominator is strictly negative.
+ge-gap|ge|0 ?Q|?1|1|0,1|The right side might be positive so zero cannot settle the comparison.
+ge-conflict|ge|!Q ?Q|!0|1|0,1|Both sides are absent and the left conflict is primary.
+and-true|and|T T|T|1|0,1|Both required conditions hold.
+and-false|and|T F|F|1|0,1|The second condition fails.
+and-mask-left|and|F !B|F|1|0,1|The first false settles conjunction while the second conflict is still visited.
+and-mask-right|and|?B F|F|1|0,1|The second false rules out joint truth despite the earlier unknown.
+and-gap|and|T ?B|?1|1|0,1|True leaves the second condition decisive and unknown.
+and-conflict|and|!B ?B|!0|1|0,1|Neither operand is false and the first conflict precedes the unknown.
+or-false|or|F F|F|1|0,1|Neither condition holds.
+or-true|or|F T|T|1|0,1|The second condition suffices for truth.
+or-mask-left|or|T ?B|T|1|0,1|The first true settles disjunction while the second unknown is still visited.
+or-mask-right|or|!B T|T|1|0,1|The second true settles disjunction despite the earlier conflict.
+or-gap|or|?B !B|?0|1|0,1|Neither operand is true and the first unknown precedes the conflict.
+or-conflict|or|F !B|!1|1|0,1|False leaves the second condition decisive and disputed.
+not-true|not|T|F|1|0|Negating truth gives false.
+not-false|not|F|T|1|0|Negating false gives true.
+not-gap|not|?B|?0|1|0|An unknown truth value has an unknown complement.
+not-conflict|not|!B|!0|1|0|Reversing a disputed truth value retains the dispute.
+if-true|if|T -5/8 !Q|-5/8|1|0,1|The true guard selects minus five eighths and skips the disputed alternative.
+if-false|if|F ?B F|F|1|0,2|The false guard skips the unknown Boolean and selects false.
+if-gap|if|?B 3 3|?0|1|0|Even equal branch values remain unvisited when the guard is unknown.
+if-conflict|if|!B ?B T|!0|1|0|A disputed guard blocks both Boolean branches.
+if-selected-gap|if|T ?Q 1|?1|1|0,1|The selected rational is unknown and one is never read.
+if-selected-conflict|if|F ?B !B|!2|1|0,2|Only the final Boolean branch contributes its conflict.

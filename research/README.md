@@ -4,6 +4,8 @@ Start with [MI-1](charter.md), the [scope boundary](boundary.md) and [independen
 
 Run `python -B -m research.coverage` after the official registry validation to attach [claim links](claim-links.psv) to the ledger. Each link records a proposed use, the current claim byte digest and the recorded evidence and verification states. Retain adverse findings and older revisions. The report does not decide eligibility, validate source authority, or close an investigation. An unsupported reading remains visible as a lead for correction.
 
+The [scalar operation review](scalar-review.md) includes bounded derivations, counterexamples and independently calculated development controls.
+
 ## Evidence workflow
 
 1. Record searches and actual access separately. Distinguish editions and common origin. Preserve authorized bytes or record the precise inspection route and preservation limit.
