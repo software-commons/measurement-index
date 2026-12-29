@@ -1,0 +1,37 @@
+id|change|admission|reason
+inspect|Request inspection alone without grants|inspect-only|Report identity and capability without use authority
+ready|Use baseline at T|active|Both independent trust checks pass for this scope
+optional|Host lacks a declared optional metadata feature|active|Preserve metadata without evaluating it
+meaning|Host lacks a dependency rule pin|unsupported-interpretation|Every required meaning must be available
+undeclared|Dependency omits the named operation|unsupported-interpretation|A root declaration cannot cover its dependencies
+compute|Host knows the semantics but lacks the computation|unsupported-computation|Understanding cannot supply execution capability
+wrong-list|Supply the required computation only as a meaning|unsupported-computation|Capability inventories have distinct roles
+script|Product demands loading publisher code|reject|No package may choose executable code
+pin|Imported knowledge digest differs from the host pin|reject|Structural identity fails
+receipt|Omit the foundation receipt|withhold|The selected package alone is insufficient
+association|Omit the receipt for an association-only package|withhold|Distribution trust covers every package
+self|Use only package-provided receipt digests|withhold|No independent release trust
+stale|Host cannot establish current receipt freshness|withhold|An unexpired cached receipt alone is insufficient
+gap|Required lookup returns no record|withhold|Retain the original lookup result
+conflict|Required premise remains disputed|withhold|A grant cannot resolve a scientific conflict
+absent|Omit the scientific decision|withhold|Expose the inspectable scope without admitting use
+untrusted|Use only a publisher checksum for the decision|withhold|The decision needs independent authentication
+malformed|Trusted decision has an invalid UTC field|reject|Invalid decision data
+denied|Trusted decision explicitly denies use|withhold|Retain the negative decision
+withdrawn|Host retires a grant before its nominal expiry|withhold|Withdrawal defeats the old grant
+uncertain|Host cannot establish decision freshness|withhold|No current scientific authority
+other-op|Request another fully supported operation|withhold|The original grant covers only the named operation
+other-use|Change the intended use|withhold|The review covers a different context
+other-id|Select another supported record with identical body|withhold|Identity is part of the reviewed scope
+other-reader|Replace the installed reader with a supported revision|withhold|The installed reader pin changed
+other-input|Reformat equivalent argument bytes|withhold|The exact reviewed bytes changed
+other-receipt|Substitute a valid renewed receipt|withhold|The scientific decision still binds the previous receipt
+early|Evaluate one second before the decision begins|withhold|The grant has not started
+start|Evaluate at the decision start|active|The start is inclusive
+end|Evaluate at the decision end|withhold|The end is exclusive
+late|A receipt expires before result return|withhold|Discard any provisional result
+past|Replay archived inputs at H after current withdrawal|historical|All preserved grants were valid at H
+mixed|Replay at H with one current-mode receipt|withhold|Every package must use historical mode
+skew|Replay at H with one receipt evaluated at H plus one second|withhold|All replay instants must agree
+past-end|Replay at the archived decision end|withhold|Historical validity also excludes the end
+reuse|Offer a successful replay as current authority|withhold|Replay cannot restore active trust
