@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (409, 379, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (425, 395, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 138)
+        self.assertEqual(len(r["ungraded"]), 126)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 57)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 59)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -35,7 +35,7 @@ class Briefs(unittest.TestCase):
     def test_local_schema_dependencies_are_bound(self):
         import json
         from pathlib import PurePosixPath
-        from research import history_controls, membership_controls, order_controls
+        from research import history_controls, mapping_controls, membership_controls, order_controls
         from research.ledger import ROOT
 
         def links(node):
@@ -49,7 +49,8 @@ class Briefs(unittest.TestCase):
                     yield from links(value)
 
         for group in (self.receipt["sources"], membership_controls.FILES,
-                      *history_controls.FILES.values(), *order_controls.FILES.values()):
+                      *history_controls.FILES.values(), *order_controls.FILES.values(),
+                      *mapping_controls.FILES.values()):
             for source in group:
                 if source.endswith(".schema.json"):
                     for ref in links(json.loads((ROOT.parent / source).read_bytes())):
@@ -57,15 +58,65 @@ class Briefs(unittest.TestCase):
                             self.assertIn(str(PurePosixPath(source).parent / ref), group, source)
 
     def test_shared_inspection_cannot_be_erased_across_all_stages(self):
-        from research import history_controls, membership_controls, order_controls
+        from research import history_controls, mapping_controls, membership_controls, order_controls
         for name, module in (("history", history_controls), ("membership", membership_controls),
-                             ("order", order_controls)):
+                             ("order", order_controls), ("mapping", mapping_controls)):
             for f in module.OPS:
                 key = f + "7"
                 row = deepcopy(self.receipt[name]["controls"][name + "-" + key])
                 for stage in ("start", "end", "after", "crossed"):
                     row["actual"][stage]["inspection"] = {}
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
+    def test_mapping_profiles(self):
+        from research import mapping_controls as mc
+        from research.series import BRANCHES
+        controls = self.receipt["mapping"]["controls"]
+        self.assertEqual(len(controls), 16)
+        for f, operation in mc.OPS.items():
+            brief = self.receipt["briefs"]["op/" + operation]
+            self.assertEqual(brief["independent_answers"], 8)
+            for i, branch in enumerate(BRANCHES, 1):
+                key = f + str(i)
+                label = "mapping-" + key
+                cases = brief["conflicts"] if i == 8 else brief["branches"][branch]["controls"]
+                control, = [c for c in cases if c["id"] == label]
+                row = controls[label]
+                actual = deepcopy(row["actual"])
+                if i == 7:
+                    self.assertEqual(row["request"], mc.request(f + "1"))
+                    actual["crossed"]["value"] = 1
+                elif key in ("O4", "O8"):
+                    self.assertEqual(control["boundary"], "mapped-judgment")
+                    actual["left"]["category"] = "9"
+                elif key == "L4":
+                    self.assertEqual(control["boundary"], "host-only")
+                    actual["value"] = "low"
+                elif "error" in actual:
+                    actual["detail"] = "unrelated"
+                elif f == "O":
+                    actual["admissible"] = int(actual["admissible"])
+                else:
+                    actual["value"] = "high" if i == 1 else "low"
+                self.assertFalse(mc.matches(key, row["request"], actual), key)
+        with patch.object(mc, "ORACLE", "0"*64):
+            with self.assertRaisesRegex(ValueError, "changed mapping"):
+                mc.report()
+
+    def test_mapping_evidence_boundaries(self):
+        from research import mapping_controls as mc
+        with patch.object(mc.scales, "lookup") as reader:
+            self.assertEqual(mc.execute("L4", mc.request("L4"))["stage"], "host")
+            reader.assert_not_called()
+        for key in ("O4", "O8"):
+            case = mc.request(key)
+            case["body"]["left"]["ratings"]["two"] = "9"
+            restored = mc.execute(key, case)
+            self.assertEqual(restored["relation"], "lower")
+            case["body"]["link"]["uncertainty"] = mc.pin("different")
+            withheld = mc.execute(key, case)
+            self.assertEqual(withheld["reason"], "unverified link")
+            self.assertNotIn("relation", withheld)
 
     def test_order_profiles(self):
         from research import order_controls as oc
