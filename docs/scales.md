@@ -63,3 +63,7 @@ After validation `lookup` returns the mapped label for a known source key. No de
 ## Scope of implementation
 
 No data selects executable functions. Logarithmic levels, arbitrary recoding functions, instrument equating, measurement invariance between populations and distributional conclusions require additional evidence and capabilities. The [development tests](../tests/test_scales.py) cover finite permutations, strict orders, bounds and the positive-domain witness. Independent scientific qualification of these operations remains separate.
+
+The [symbolic level comparison](levels.md) handles a restricted logarithmic
+case with positive rational inputs and an explicit reference policy.
+It uses the order of ratios and does not evaluate logarithms numerically.

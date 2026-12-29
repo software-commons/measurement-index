@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "level-square-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "level-square",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-levels",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "8.7, parenthesis following the level definitions",
+    "modality": "descriptive"
+  }
+}

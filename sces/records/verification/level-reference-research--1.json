@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_a07e7e078601408abfa3d23d08cb7dc8",
+      "dependency": {
+        "id": "level-reference-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+      "retrieved_at": "2026-12-29T06:05:57Z",
+      "source": {
+        "id": "nist-levels",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "level-reference-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST chapter 8, publisher update date and adjacent definitions checked. No correction displacing this passage found in the bounded search. This is a scoped account of the guide, without adopting a current IEC rule. The reporting note limits omission to the same repeated reference with advance notice. No default reference follows from a unit symbol."
+    }
+  ],
+  "claim": {
+    "id": "level-reference",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "d1471a6dfdc93dff9c87440688699a055c799a75d1e9c22f7349b89edbaf014d",
+  "conclusion": "supported",
+  "id": "level-reference-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The reporting note limits omission to the same repeated reference with advance notice. No default reference follows from a unit symbol.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:06:30Z",
+    "execution": "01a2c067-226a-7600-9148-b801bd7179a0",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:05:21Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/level-research.jsonl",
+      "sha256": "a3d6a064f35d0d24bad956623b2014307302a0f08d233fb61889fbeae530cf9e"
+    }
+  }
+}

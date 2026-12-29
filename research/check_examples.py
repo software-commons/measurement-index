@@ -7,6 +7,7 @@ from commons_engine import digest, encode, parse
 from jsonschema import Draft202012Validator, RefResolver
 
 from measurement.expression import evaluate
+from measurement.levels import compare as compare_levels, PROFILE as LEVELS
 from measurement.linear import calculate, PROFILE as LINEAR
 from measurement.covariance import propagate, PROFILE as COVARIANCE
 from measurement.sample import summarize, PROFILE as SAMPLE
@@ -73,6 +74,17 @@ def check(root):
         resolver = RefResolver(uri, resources[uri], store=resources,
                                handlers={scheme: offline for scheme in ("https", "http", "file")})
         Draft202012Validator(resources[uri], resolver=resolver).validate(example)
+    levels = dict(profile=LEVELS, kind="power", unit="dB", basis=reference,
+                  policy="rebase-right-to-left",
+                  inputs=dict(left=q(2), leftReference=q(1), right=q(3), rightReference=q(10)))
+    for expected in ("valid-comparison", "insufficient-evidence"):
+        validate("log-level", levels)
+        raw = encode(levels)
+        report = compare_levels(raw, digest(raw), understood={("power", digest(encode(reference)))})
+        if report["outcome"] != expected or report.get("order") != (
+                -1 if expected == "valid-comparison" else None):
+            raise ValueError("incorrect symbolic level comparison")
+        levels["inputs"]["rightReference"] = dict(status="unknown", reason="lost")
     for path in sorted((root / "registry/candidates/reference").glob("*.json")):
         validate("definition", parse(path.read_bytes()))
     for example in (service(), devices()):

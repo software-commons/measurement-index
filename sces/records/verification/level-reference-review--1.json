@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_f9da714569c0432b8546fd16c15180d7",
+      "dependency": {
+        "id": "level-reference-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+      "retrieved_at": "2026-12-29T06:07:14Z",
+      "source": {
+        "id": "nist-levels",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "fail",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "fail",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "level-reference-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "insufficient",
+      "reasoning": "Reopened English NIST SP 811 chapter 8 on nist.gov. Footer update matches August 18, 2025 (call_0ed32a9c68a448298c9a83f02e824669). Checked section 8.7 against its surrounding definitions and notes. The reporting paragraph and Note 2 require an initial clear reference and explicit notice that later repetitions will be omitted. Planning alone leaves the notice condition unstated."
+    }
+  ],
+  "challenge": {
+    "method": "Tested an author who states the reference initially and privately plans silent omission in the same context. Also checked Note 1 on tables. Searched NIST for section corrections and checked SP 811 update warning (call_37167e3abd874ae48d94b0bd1ab3d1b4).",
+    "results": "This case fits the candidate wording yet fails Note 2. Condensed table notation still supplies a reference. Include notice of planned omission in a corrected revision. No superseding web passage surfaced.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "level-reference",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "d1471a6dfdc93dff9c87440688699a055c799a75d1e9c22f7349b89edbaf014d",
+  "conclusion": "rejected",
+  "id": "level-reference-review",
+  "kind": "verification",
+  "limitations": [
+    "The omission exception applies only within the same context with an unchanged reference and announced omission.",
+    "Web text only, without original byte digest. NIST flags pending 2019 SI changes in SP 811. The page update does not establish a new SI or IEC edition."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The reporting paragraph and Note 2 require an initial clear reference and explicit notice that later repetitions will be omitted. Planning alone leaves the notice condition unstated.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:08:32Z",
+    "execution": "01a2c068-6eb8-79b3-8aca-28429288e8d7",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:06:39Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/level-independent.jsonl",
+      "sha256": "7e13970a0eb8f75f685821c6f5578f98d73e0f17fbb0a917b80f7eb8941eb202"
+    }
+  }
+}

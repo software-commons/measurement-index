@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_f9da714569c0432b8546fd16c15180d7",
+      "dependency": {
+        "id": "level-field-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+      "retrieved_at": "2026-12-29T06:07:14Z",
+      "source": {
+        "id": "nist-levels",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "level-field-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Reopened English NIST SP 811 chapter 8 on nist.gov. Footer update matches August 18, 2025 (call_0ed32a9c68a448298c9a83f02e824669). Checked section 8.7 against its surrounding definitions and notes. The field definition specifies amplitudes of one kind and a reference denominator. The neper equation takes the natural log of this ratio."
+    }
+  ],
+  "challenge": {
+    "method": "Compared the unit example with a reversed quotient and with the power expression. Searched NIST for section corrections and checked SP 811 update warning (call_37167e3abd874ae48d94b0bd1ab3d1b4).",
+    "results": "An amplitude ratio of e gives one neper. Reversal gives minus one and the power coefficient would yield only half a neper. No superseding web passage surfaced.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "level-field",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "770564103e1636f27d2fae71f0c32eeb5f6ed8767d72ff131c5dcd892c160182",
+  "conclusion": "supported",
+  "id": "level-field-review",
+  "kind": "verification",
+  "limitations": [
+    "Requires a defined positive ratio of comparable amplitudes.",
+    "Web text only, without original byte digest. NIST flags pending 2019 SI changes in SP 811. The page update does not establish a new SI or IEC edition."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The field definition specifies amplitudes of one kind and a reference denominator. The neper equation takes the natural log of this ratio.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:08:32Z",
+    "execution": "01a2c068-6eb8-79b3-8aca-28429288e8d7",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:06:39Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/level-independent.jsonl",
+      "sha256": "7e13970a0eb8f75f685821c6f5578f98d73e0f17fbb0a917b80f7eb8941eb202"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "level-square",
+  "revision": 1,
+  "subject": "logarithmic-level",
+  "predicate": "method",
+  "statement": "The NIST guide notes equality of power and field levels when the power ratio equals the square of the amplitude ratio.",
+  "value": "square-condition",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "nist-levels",
+    "language": "en",
+    "authority": "nist",
+    "target": "square"
+  },
+  "conditions": [
+    "Description limited to SP 811 web chapter 8, updated August 18, 2025."
+  ],
+  "limitations": [
+    "Scope restricted to the stated field and power conventions. No empirical warrant, instrument calibration or claim about the current IEC edition."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

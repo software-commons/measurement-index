@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "level-square",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "level-square",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection supports the stated single-level convention. The condition concerns ratios with their references. It does not assert any arbitrary pair of measured quantities satisfies the relation.",
+  "finding": "none",
+  "recorded": "2026-12-29T06:09:17Z",
+  "research": {
+    "kind": "verification",
+    "id": "level-square-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "level-square-review",
+    "revision": 1
+  }
+}

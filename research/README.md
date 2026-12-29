@@ -154,3 +154,6 @@ only reviewed rows, and reports the remaining open count. A failed check
 withholds the report. Reassess changes to a shared basis before relying
 on any dependent decision. Search and challenge rows require separate
 dispositions even where individual investigations use their findings.
+
+[Logarithmic level discovery](discovery/levels.md) records the single-level
+definitions, a conflicting adjacent expression and the reporting limitation.

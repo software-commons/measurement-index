@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "measurement/log-level/1"
+    },
+    "basis": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "kind": {
+      "enum": [
+        "field",
+        "power"
+      ]
+    },
+    "unit": {
+      "enum": [
+        "dB",
+        "Np"
+      ]
+    },
+    "policy": {
+      "enum": [
+        "same-reference",
+        "rebase-right-to-left"
+      ]
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "leftReference",
+        "right",
+        "rightReference"
+      ],
+      "properties": {
+        "left": {
+          "$ref": "#/$defs/input"
+        },
+        "leftReference": {
+          "$ref": "#/$defs/input"
+        },
+        "right": {
+          "$ref": "#/$defs/input"
+        },
+        "rightReference": {
+          "$ref": "#/$defs/input"
+        }
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "basis",
+    "kind",
+    "unit",
+    "policy",
+    "inputs"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "input": {
+      "oneOf": [
+        {
+          "$ref": "rational.schema.json"
+        },
+        {
+          "type": "object",
+          "required": ["status", "reason"],
+          "properties": {
+            "status": {
+              "enum": ["unknown", "unobserved", "inapplicable", "undefined", "excluded",
+                       "failed", "ambiguous", "conflicting", "censored", "unavailable"]
+            },
+            "reason": {"type": "string", "pattern": "\\S"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
