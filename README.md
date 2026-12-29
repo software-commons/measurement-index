@@ -4,6 +4,10 @@ Measurement Index is intended to make numerical and qualitative comparisons inte
 
 ## Development status
 
+The [distribution inventory](docs/distribution.md) records upstream
+notices and source restrictions. Licensing for Measurement Index's
+own material remains undecided.
+
 [Rebuild the offline inspection candidate](research/scoped-package.md)
 and follow its [reading rule](docs/reviewed-foundation.md). The product
 preserves reviewed evidence restrictions and has no release authority.
