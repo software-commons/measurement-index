@@ -216,14 +216,19 @@ def warm_witnesses(seed, report, name):
     expected = {k: v for k, v in report["result"]["inputs"].items() if baseline.get(k) == v}
     require(expected and expected == report["shadow"]["witnesses"], "incomplete warm schema prefix")
     hits = report["shadow"].get("investigations", {}).get("reused", {})
-    counts = dict(warm=37, scope=28, denominator=1, assignment=37, query=37)
+    counts = dict(warm=37, scope=28, denominator=1, assignment=37, query=37, related=4)
     counts["missing-edge"] = 34
     require(len(hits) == counts.get(name, 0), "unexpected snapshot count")
+    observed = report["result"].get("snapshots", {})
+    rebuilt = report["shadow"].get("investigations", {}).get("rebuilt", [])
+    require(hits.keys() <= observed.keys() and
+            rebuilt == [k for k in DECISIONS if k in observed and k not in hits],
+            "incomplete warm rebuild prefix")
 
 
 def audit_blind(details, seed, obligations, history):
     clean, trial = details["full"], details["shadow"]
-    require(not clean["ok"] and clean["error"][1].startswith("changed investigation inputs:")
+    require(not clean["ok"] and clean["error"] == ["ValueError", "changed investigation inputs"]
             and trial["ok"] and "error" not in trial, "wrong blind fault")
     require(clean["time"] == trial["time"], "different fault clocks")
     check_inventory(dict(id="related"), dict(result=clean, inputs=details["inputs"],

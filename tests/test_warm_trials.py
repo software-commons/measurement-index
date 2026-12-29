@@ -33,9 +33,12 @@ class WarmTrials(unittest.TestCase):
                 audit.warm_witnesses(seed, changed, "rename")
         with self.assertRaisesRegex(ValueError, "snapshot count"):
             audit.warm_witnesses(seed, report, "scope")
+        report["result"]["snapshots"] = {"01": {}}
+        with self.assertRaisesRegex(ValueError, "rebuild prefix"):
+            audit.warm_witnesses(seed, report, "inverse")
 
     def test_blind_fault_requires_real_disagreement(self):
-        failure = dict(ok=False, error=["ValueError", "changed investigation inputs: 02"], time="t")
+        failure = dict(ok=False, error=["ValueError", "changed investigation inputs"], time="t")
         for clean, trial, reason in ((failure, failure, "wrong blind"),
                                      (dict(ok=True), dict(ok=True), "wrong blind"),
                                      (failure, dict(ok=True, time="u"), "different fault clocks")):

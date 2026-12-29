@@ -1,0 +1,968 @@
+{
+  "candidate": "a0dd12f1f84a37175e9d2fad08fdffb5575c4c72",
+  "cases": {
+    "add-compound": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "duplicate-claim: z-alias"
+      ],
+      "full_ns": 1727707900,
+      "outcome": "duplicate-claim",
+      "schemas": 1222,
+      "semantic": "5e60bf23200f469c8ff70d3fb6746f01180e40630ed0b5665968f1ad9a570c2a",
+      "snapshots": 0,
+      "trial_ns": 1198255000
+    },
+    "assignment": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19",
+        "investigation/22",
+        "investigation/C",
+        "investigation/D",
+        "investigation/S",
+        "investigation/L",
+        "investigation/05",
+        "investigation/A",
+        "investigation/R"
+      ],
+      "error": [
+        "ValueError",
+        "changed review basis for gap"
+      ],
+      "full_ns": 7016262500,
+      "outcome": "changed review basis for gap",
+      "schemas": 1222,
+      "semantic": "ff1948b97aa4617669a73a45b42dc80295c303faf811a111f67ef8fba0a929ca",
+      "snapshots": 37,
+      "trial_ns": 2985980200
+    },
+    "assignment-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19",
+        "investigation/22",
+        "investigation/C",
+        "investigation/D",
+        "investigation/S",
+        "investigation/L",
+        "investigation/05",
+        "investigation/A",
+        "investigation/R"
+      ],
+      "error": [
+        "ValueError",
+        "changed review basis for gap"
+      ],
+      "full_ns": 7233372600,
+      "outcome": "changed review basis for gap",
+      "schemas": 1222,
+      "semantic": "5b591c48fe6f73b2335d4782da3659c93394d9a13a31529983d0949777351cb2",
+      "snapshots": 37,
+      "trial_ns": 3115919100
+    },
+    "blind": {
+      "clean": "9bb7f6017378b5bdc03cca1b0fb3e909f5f420f5495c40668244e98c83784569",
+      "outcome": "divergence",
+      "trial": "58d2c23079c4e29ffc6d15ddf62f301ace29fd160b52a77488d06780203ae1af"
+    },
+    "corrupt-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19",
+        "investigation/22",
+        "investigation/C",
+        "investigation/D",
+        "investigation/S",
+        "investigation/L",
+        "investigation/05",
+        "investigation/A",
+        "investigation/R"
+      ],
+      "error": null,
+      "full_ns": 6907337100,
+      "outcome": "pass",
+      "schemas": 1222,
+      "semantic": "48c1db86eed024ead2a0b05c7b691dbce6a3080cd0deb65aa8922a39237abe04",
+      "snapshots": 0,
+      "trial_ns": 4392335100
+    },
+    "cycle": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "provenance-cycle: ('claim', 'finite-center', 1)"
+      ],
+      "full_ns": 1856669200,
+      "outcome": "provenance-cycle",
+      "schemas": 1221,
+      "semantic": "382a3795baf2f04d29414a0051f1ee630e9b013a5ea555aaca18191b629ae6a7",
+      "snapshots": 0,
+      "trial_ns": 1170889500
+    },
+    "cycle-compound": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "provenance-cycle: ('claim', 'finite-center', 1)"
+      ],
+      "full_ns": 1734496500,
+      "outcome": "provenance-cycle",
+      "schemas": 1221,
+      "semantic": "989147b05458562cf508f4f26faab071de22d4852819f8723bffa81adf250211",
+      "snapshots": 0,
+      "trial_ns": 1163758400
+    },
+    "dangling": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "unresolved-reference: ('claim', 'unresolved-external', 1)"
+      ],
+      "full_ns": 1674387800,
+      "outcome": "unresolved-reference",
+      "schemas": 1221,
+      "semantic": "c07982ac78667181f2957d7b4112528ee80cdb11be52156f814884f081ae152a",
+      "snapshots": 0,
+      "trial_ns": 1120929800
+    },
+    "dangling-compound": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "unresolved-reference: ('claim', 'unresolved-external', 1)"
+      ],
+      "full_ns": 1721526800,
+      "outcome": "unresolved-reference",
+      "schemas": 1221,
+      "semantic": "cecbf324d9c30f276a6f73cdd6fff1ed8c50afafe0ded535b367678a49c55947",
+      "snapshots": 0,
+      "trial_ns": 1191205300
+    },
+    "delete": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible"
+      ],
+      "error": [
+        "Invalid",
+        "unqualified-claim: ('claim', 'operational-procedure', 1)"
+      ],
+      "full_ns": 5321544100,
+      "outcome": "unqualified-claim",
+      "schemas": 1221,
+      "semantic": "be13eeddb9596373324636b5dd849d41691938b379b4416683dcf5c05ba00e7a",
+      "snapshots": 0,
+      "trial_ns": 2830900900
+    },
+    "delete-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible"
+      ],
+      "error": [
+        "Invalid",
+        "unqualified-claim: ('claim', 'operational-procedure', 1)"
+      ],
+      "full_ns": 5418627100,
+      "outcome": "unqualified-claim",
+      "schemas": 1221,
+      "semantic": "87b1e8e4c04e255e55c7b25e486d58df773c8f0bb935364d7b9fa90d5a80f216",
+      "snapshots": 0,
+      "trial_ns": 2865184600
+    },
+    "denominator": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06"
+      ],
+      "error": [
+        "ValueError",
+        "changed investigation inputs"
+      ],
+      "full_ns": 5592317200,
+      "outcome": "changed investigation inputs",
+      "schemas": 1222,
+      "semantic": "b74fa2c98aa0b18aa38f65032cc8d579e9a981964fad47cab84587508e8ad7c1",
+      "snapshots": 1,
+      "trial_ns": 2960154000
+    },
+    "denominator-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06"
+      ],
+      "error": [
+        "ValueError",
+        "changed investigation inputs"
+      ],
+      "full_ns": 5619050600,
+      "outcome": "changed investigation inputs",
+      "schemas": 1222,
+      "semantic": "41c6a6cd6974d462b71ecc5b0e69f0280d13b78a1fff8ac3ab00bba248ab1c99",
+      "snapshots": 1,
+      "trial_ns": 3067236200
+    },
+    "edge": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible"
+      ],
+      "error": [
+        "Invalid",
+        "review-coverage: finite-center"
+      ],
+      "full_ns": 5259146500,
+      "outcome": "review-coverage",
+      "schemas": 1222,
+      "semantic": "27ef8be2f5e641c2bc2212faf1db2b55bd9c19bfe885f6d1437126de60f64fca",
+      "snapshots": 0,
+      "trial_ns": 2794650900
+    },
+    "edge-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible"
+      ],
+      "error": [
+        "Invalid",
+        "review-coverage: finite-center"
+      ],
+      "full_ns": 5508825300,
+      "outcome": "review-coverage",
+      "schemas": 1222,
+      "semantic": "11fa411f1de5aea6c42868f2bac2df5ae8a73248508e6e27516de6c2117965e9",
+      "snapshots": 0,
+      "trial_ns": 2905618400
+    },
+    "expired-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible"
+      ],
+      "error": [
+        "Invalid",
+        "stale-claim: authority-capability"
+      ],
+      "full_ns": 5448533200,
+      "outcome": "stale-claim",
+      "schemas": 1222,
+      "semantic": "820293d5159093f6c5e00157bf12d8d0dfc11705f070200a0872aa40c0f681a9",
+      "snapshots": 0,
+      "trial_ns": 2853152100
+    },
+    "history": {
+      "checks": [
+        "registry",
+        "history-and-publication"
+      ],
+      "error": [
+        "Invalid",
+        "history-rewrite: sces/records/source/jcgm-200-2012--1.json"
+      ],
+      "full_ns": 2903426400,
+      "outcome": "history-rewrite",
+      "schemas": 1221,
+      "semantic": "6d0e65132f1ef654953c3f8eb2c447cb4e26508f533ce5c051f20ca07902b4a4",
+      "snapshots": 0,
+      "trial_ns": 1385405400
+    },
+    "history-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication"
+      ],
+      "error": [
+        "Invalid",
+        "history-rewrite: sces/records/source/jcgm-200-2012--1.json"
+      ],
+      "full_ns": 2918086400,
+      "outcome": "history-rewrite",
+      "schemas": 1221,
+      "semantic": "97af9efb8ce512514514feedb7f023c78a04c04c0a536a1e143c9d820386e99e",
+      "snapshots": 0,
+      "trial_ns": 1449043600
+    },
+    "interrupt-compound": {
+      "outcome": "interrupt"
+    },
+    "inverse": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01"
+      ],
+      "error": [
+        "ValueError",
+        "changed investigation inputs"
+      ],
+      "full_ns": 5811828900,
+      "outcome": "changed investigation inputs",
+      "schemas": 1222,
+      "semantic": "58b4d8038c01d69195c4a7ab6ed2a7c3a0577a3892220acdfb10e81d03276bb8",
+      "snapshots": 0,
+      "trial_ns": 3096876100
+    },
+    "inverse-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01"
+      ],
+      "error": [
+        "ValueError",
+        "changed investigation inputs"
+      ],
+      "full_ns": 5781726400,
+      "outcome": "changed investigation inputs",
+      "schemas": 1222,
+      "semantic": "2d88ee05e4e58d266a0714082cd5f217f800c39f507821f477c66ef7d06aedc9",
+      "snapshots": 0,
+      "trial_ns": 3141847200
+    },
+    "malformed": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "schema: sces/records/claim/finite-center--1.json : required failed"
+      ],
+      "full_ns": 551358100,
+      "outcome": "schema",
+      "schemas": 30,
+      "semantic": "595be835c22315ec4e683ecc0a025288afa42821b35bdbc5ad5575550536a123",
+      "snapshots": 0,
+      "trial_ns": 479436400
+    },
+    "malformed-compound": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "schema: sces/records/claim/finite-center--1.json : required failed"
+      ],
+      "full_ns": 505362900,
+      "outcome": "schema",
+      "schemas": 30,
+      "semantic": "89f9b470895934a02b70e7ad30cf086e29ba9d39a9b1a9ab1ca1db1c17011ef3",
+      "snapshots": 0,
+      "trial_ns": 543978200
+    },
+    "missing-edge-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19",
+        "investigation/22",
+        "investigation/C",
+        "investigation/D",
+        "investigation/S",
+        "investigation/L",
+        "investigation/05",
+        "investigation/A",
+        "investigation/R"
+      ],
+      "error": null,
+      "full_ns": 6793483200,
+      "outcome": "pass",
+      "schemas": 1222,
+      "semantic": "cd917853a56db4484577050a77cda8e5610319a76e9d160535d21f3019368c66",
+      "snapshots": 34,
+      "trial_ns": 3188756600
+    },
+    "policy-compound": {
+      "outcome": "policy"
+    },
+    "query": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19",
+        "investigation/22",
+        "investigation/C",
+        "investigation/D",
+        "investigation/S",
+        "investigation/L",
+        "investigation/05",
+        "investigation/A",
+        "investigation/R"
+      ],
+      "error": [
+        "ValueError",
+        "missing or ambiguous query log"
+      ],
+      "full_ns": 7170440100,
+      "outcome": "missing or ambiguous query log",
+      "schemas": 1222,
+      "semantic": "a1b818a0d6eaa0919f5a044783385eb1bde850c158480b4509282eb8cd36b79a",
+      "snapshots": 37,
+      "trial_ns": 3159187400
+    },
+    "query-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19",
+        "investigation/22",
+        "investigation/C",
+        "investigation/D",
+        "investigation/S",
+        "investigation/L",
+        "investigation/05",
+        "investigation/A",
+        "investigation/R"
+      ],
+      "error": [
+        "ValueError",
+        "missing or ambiguous query log"
+      ],
+      "full_ns": 7024124300,
+      "outcome": "missing or ambiguous query log",
+      "schemas": 1222,
+      "semantic": "614fa900e85fa9cde266a98866393451180b8156c7e061c081e1b0f70e2fd9a0",
+      "snapshots": 37,
+      "trial_ns": 3055327800
+    },
+    "reader-compound": {
+      "outcome": "reader"
+    },
+    "record": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "review-revision: vim-measurand-research"
+      ],
+      "full_ns": 1786876500,
+      "outcome": "review-revision",
+      "schemas": 1221,
+      "semantic": "198b3644d034bf82d27da20ad3392db11408309dea0b1e94bf957bb4408f3db0",
+      "snapshots": 0,
+      "trial_ns": 1258595200
+    },
+    "record-compound": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "review-revision: vim-measurand-research"
+      ],
+      "full_ns": 1887230900,
+      "outcome": "review-revision",
+      "schemas": 1221,
+      "semantic": "a09d4fbd3114ed49a321620af9d0347b474b9a71ddd52cc14d5b14b21ac6c420",
+      "snapshots": 0,
+      "trial_ns": 1281698500
+    },
+    "related-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06"
+      ],
+      "error": [
+        "ValueError",
+        "changed investigation inputs"
+      ],
+      "full_ns": 6012552600,
+      "outcome": "changed investigation inputs",
+      "schemas": 1222,
+      "semantic": "a945d95116687f8e3208c7cdd35b3851cff117011bde822634765eb524e0477f",
+      "snapshots": 1,
+      "trial_ns": 3192568100
+    },
+    "removed-compound": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19",
+        "investigation/22",
+        "investigation/C",
+        "investigation/D",
+        "investigation/S",
+        "investigation/L",
+        "investigation/05",
+        "investigation/A",
+        "investigation/R"
+      ],
+      "error": null,
+      "full_ns": 6759086600,
+      "outcome": "pass",
+      "schemas": 1222,
+      "semantic": "d4d18a8fa1205baea6aef0888d4b16296b13a6794030a792d83445bbca08d7e2",
+      "snapshots": 0,
+      "trial_ns": 4368421100
+    },
+    "rename": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "record-path: sces/records/claim/relocated--1.json"
+      ],
+      "full_ns": 590119300,
+      "outcome": "record-path",
+      "schemas": 126,
+      "semantic": "28dd5a82a5b113135432dd51ff33048acd12d4df168dd97da5415d99645d180a",
+      "snapshots": 0,
+      "trial_ns": 512152200
+    },
+    "rename-compound": {
+      "checks": [
+        "registry"
+      ],
+      "error": [
+        "Invalid",
+        "record-path: sces/records/claim/relocated--1.json"
+      ],
+      "full_ns": 683414700,
+      "outcome": "record-path",
+      "schemas": 126,
+      "semantic": "6a4d5d32ff5054755feaa79200c493ca1b2ba12eade7f172df71b19c5d447e43",
+      "snapshots": 0,
+      "trial_ns": 550714500
+    },
+    "scope": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19"
+      ],
+      "error": [
+        "ValueError",
+        "changed investigation inputs"
+      ],
+      "full_ns": 6496838200,
+      "outcome": "changed investigation inputs",
+      "schemas": 1222,
+      "semantic": "44276714ddd11b0d5b48c9e151ea77ebbe29a06a7f75900be49d113c18e871d5",
+      "snapshots": 28,
+      "trial_ns": 3107719200
+    },
+    "seed": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19",
+        "investigation/22",
+        "investigation/C",
+        "investigation/D",
+        "investigation/S",
+        "investigation/L",
+        "investigation/05",
+        "investigation/A",
+        "investigation/R"
+      ],
+      "error": null,
+      "full_ns": 7097657900,
+      "outcome": "pass",
+      "schemas": 0,
+      "semantic": "b8e316b13f5a10cb0e81975693a472213e746235ce3134420c00cbf9be2ed768",
+      "snapshots": 0,
+      "trial_ns": 5526781300
+    },
+    "selection-compound": {
+      "outcome": "selection"
+    },
+    "warm": {
+      "checks": [
+        "registry",
+        "history-and-publication",
+        "eligible",
+        "edition-screen",
+        "coverage",
+        "decision-basis",
+        "investigation/16",
+        "investigation/06",
+        "investigation/15",
+        "investigation/01",
+        "investigation/02",
+        "investigation/03",
+        "investigation/04",
+        "investigation/07",
+        "investigation/08",
+        "investigation/09",
+        "investigation/10",
+        "investigation/11",
+        "investigation/12",
+        "investigation/13",
+        "investigation/14",
+        "investigation/I",
+        "investigation/18",
+        "investigation/20",
+        "investigation/B",
+        "investigation/23",
+        "investigation/25",
+        "investigation/M",
+        "investigation/V",
+        "investigation/H",
+        "investigation/24",
+        "investigation/P",
+        "investigation/E",
+        "investigation/17",
+        "investigation/19",
+        "investigation/22",
+        "investigation/C",
+        "investigation/D",
+        "investigation/S",
+        "investigation/L",
+        "investigation/05",
+        "investigation/A",
+        "investigation/R"
+      ],
+      "error": null,
+      "full_ns": 6939841700,
+      "outcome": "pass",
+      "schemas": 1222,
+      "semantic": "8acc8591024b1cdaa8163966e71fc654d1695042284a71b8f7664840a854833f",
+      "snapshots": 37,
+      "trial_ns": 3124659700
+    }
+  },
+  "log": "482edc899a634df009ecb5cbf9733cf87c67ecf20df4b0cf5aa871a7f42705c4",
+  "manifest": "6ef5d7c444d7f277b153107683f3deee48b0d6d2e325c28614fc602b4e857e85",
+  "status": "preselection experiment only"
+}
