@@ -10,6 +10,22 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read trace.controls against the [prospective cases](trace-oracle.psv)
+and [scope notes](trace-oracle.md). Compare the [requests](trace-requests.psv)
+and [outputs](trace-results.psv) with the [independent review](trace-review.md).
+Their digests use the common canonical encoding. E4 also checks field
+order before serialization because canonical object keys are sorted.
+E2 and E4 have no approval and carry the more specific unresolved status.
+E2 retains a decisive false with a missing revision. E4 retains null
+equality for that revision. One shared evidence key cannot demonstrate
+the contribution of each individual read.
+
+The host checks for withdrawal, stale rules and edition conflict in E7,
+E8, C7 and C8 are isolated preconditions. They exercise no reader call.
+C4 through C6 stop at construction. No test grants current authority.
+The separate withdrawn rule evidence regression checks suppression of
+the result even with known input fields.
+
 Read diff.controls against the [prospective predictions](diff-oracle.psv)
 and [construction notes](diff-oracle.md). The two sides have separate
 directories and independent owner mandates. Preserve each ordered list

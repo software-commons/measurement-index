@@ -8,6 +8,8 @@ from .common_example import example
 from .series import reviewed_replay
 
 OPS = dict(E="explain", C="coverage")
+REQUESTS = "fc2af3f939563a9b5ccf794da12dd433703f69c55bcfaf1a91a7699dceabc4bf"
+RESULTS = "97630480a763d9d1bf2967796d999740d353ff542df73fbd668249d8d137edd9"
 ORACLE = "2fc54b2b413a88d20d729e50b80459eed28eb6e4f6e991aa3b99fa731ef751ab"
 
 
@@ -90,3 +92,15 @@ def execute(k, case):
         return dict(phase=phase, error="unsupported", reason=str(err))
     except DataError as err:
         return dict(phase=phase, error="invalid", reason=str(err))
+
+
+def ordered(k, case, actual):
+    if k != "E4":
+        return True
+    rule = case["documents"][0]["rules"]["operations"][case["operation"]]
+    return list(actual["result"]["value"]) == rule["fields"]
+
+
+def report():
+    return reviewed_replay("trace", ORACLE, OPS, request, execute, REQUESTS, RESULTS,
+                           fingerprint, additional=ordered)
