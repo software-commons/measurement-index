@@ -257,6 +257,20 @@ with an explicit uncertainty ceiling.
 led to a correction preserving unknown controls when a mate is missing.
 The [independent recheck](decisions/M-addendum.md) also covers 13 and I.
 
+**R closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[reanalysis decision](decisions/R.md) and [independent review](decisions/R-review.md)
+distinguish formula revisions from changed evidence in a
+[paired replay](../docs/reanalysis.md). The host still has to establish
+the chronology and scientific premises for any actual use.
+
+**P closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[frontier decision](decisions/P.md) and [independent review](decisions/P-review.md)
+keep ties and trade-offs visible under an unresolved constraint.
+
+**E closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[expenditure decision](decisions/E.md) and [independent review](decisions/E-review.md)
+reconstruct both denominators in the [transaction test](../tests/test_transaction.py).
+
 **H closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [hierarchy decision](decisions/H.md) and [independent review](decisions/H-review.md)
 distinguish containment, computation, allocation and actual contributions.
