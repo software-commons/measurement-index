@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "testing-ranking",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "testing-ranking",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "A systematic one-level offset preserves rank order while changing all judgments. The glossary distinction supports the scoped claim.",
+  "finding": "none",
+  "recorded": "2026-12-29T01:37:06Z",
+  "research": {
+    "kind": "verification",
+    "id": "testing-ranking-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "testing-ranking-review",
+    "revision": 1
+  }
+}

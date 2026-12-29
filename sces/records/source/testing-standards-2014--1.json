@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "testing-standards-2014",
+  "revision": 1,
+  "title": "Standards for Educational and Psychological Testing",
+  "publisher": "American Educational Research Association for the AERA, APA and NCME joint committee",
+  "release": "2014 edition",
+  "published": "2014",
+  "locator": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+  "role": "governing",
+  "origin": "testing-standards-2014",
+  "scope": {
+    "authority": "aera-apa-ncme",
+    "edition": "testing-2014",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Copyright 2014 AERA, APA and NCME. Link and paraphrase only.",
+  "preservation_limit": "No written permission for redistribution. Reopen publisher PDF by edition and cited sections. Original byte digest unavailable from web text view.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, replacement edition or changed access rights",
+      "Revision of cited use, interpretation or scope"
+    ]
+  }
+}
