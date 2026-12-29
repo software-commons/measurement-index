@@ -28,7 +28,9 @@ The [offline access review](access-review.md) records the input substitution
 finding and independent retest of the corrected replay.
 
 The [operation briefs](operation-briefs.md) reconcile development controls
-with the open ledger and list the unsampled branches.
+with the open ledger. The [sample dossiers](sample-dossiers.md) connect
+eight operations to an independent trace reconstruction and proposed
+scientific evidence. See the [scope review](sample-dossier-review.md).
 See the [independent quantity replay and mutation retest](quantity-controls-review.md).
 The [membership review](membership-review.md) independently enumerates pending
 memberships and records the retest of typed counts and withheld responses.
