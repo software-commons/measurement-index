@@ -11,7 +11,7 @@ ARCHIVE = "45f986294e01b33db1fa7cfb76a4e341aa0ae08cfb940d811ab429dd8ad15f9c"
 DOCUMENT = "ff886310b7ca1dba48d89ba1dc0756085555a2774f260adbb150ded19d70db3a"
 
 
-def check_package(test, manifest, register, common):
+def check_package(test, manifest, register, reports):
     """Reuse the complete candidate replay assembled in the joint test."""
     inventory = identities.inventory()
     entries = identities.verify(manifest, inventory)
@@ -63,7 +63,8 @@ def check_package(test, manifest, register, common):
         with ZipFile(path) as archive:
             doc = parse(archive.read("knowledge.json"))
         check_answers(test, engine, doc)
-        check_common_review(test, common, report, doc)
+        check_common_review(test, reports["common"], report, doc)
+        check_sample_review(test, reports["sample"], register, report)
         case = next(row for row in report["runs"] if row["case"]["operation"] == "find")
         oracle = case["independent_trace"]
         for field, value in (("explanation", "misleading"), ("unknown", ["false gap"]), ("evidence", [])):
@@ -148,6 +149,26 @@ def check_package(test, manifest, register, common):
         test.assertEqual(len(known["dependencies"]), 18)
         test.assertEqual(inspect([source], key, "subtract", semantics=provided)["capability"],
                          "unsupported-interpretation")
+
+
+def check_sample_review(test, sample, register, report):
+    from research import sample_assessment as basis
+    result = basis.assess("sample", sample, register, report)
+    test.assertEqual(digest(encode(result)),
+                     "1cd05029357a4b9146b9112df3c2287eda7bcd1e10f04e3f20e92fef55e885c0")
+    test.assertEqual(result["counts"], {"accept": 72, "narrow": 8})
+    test.assertEqual(len(result["operations"]), 8)
+    test.assertIsNone(result["selection"])
+    test.assertIsNone(result["approval"])
+    for key in ("m03", "w03"):
+        test.assertEqual(result["decisions"][key]["roles"]["host"], [])
+        test.assertEqual(result["decisions"][key]["restrictions"]["guard-exclusion"], "preserve-gap-only")
+    for key in ("l05", "h05"):
+        test.assertEqual(result["decisions"][key]["roles"]["mathematical_context"], ["aggregate-extrema"])
+    with test.assertRaisesRegex(ValueError, "unresolved scientific"):
+        basis.restrict({}, "narrow", {})
+    with test.assertRaisesRegex(ValueError, "ambiguous role"):
+        basis.restrict({"a": ["x"], "b": ["x"]}, "narrow", {"x": "out-of-scope"})
 
 
 def check_common_review(test, common, report, doc):

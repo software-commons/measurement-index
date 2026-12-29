@@ -468,3 +468,5 @@ to the second ZIP and records the independent trace comparison.
 The [common operation decisions](common-assessment.md) distinguish
 the candidate rules from the synthetic controls and retain adverse
 predictions, independent replay and disagreements.
+The [sample decisions](sample-assessment.md) record the scientific
+limits of all 80 controls and link the separate five-family replay.
