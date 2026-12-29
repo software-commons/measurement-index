@@ -43,7 +43,7 @@ def _scope(view, use, reader, raw):
     targets = [dict(owner=row["owner"], id=row["id"],
                     document=row["record"]["lookup"]["identity"]["sha256"])
                for row in (units, formula)]
-    scope = dict(profile=PROFILE, operation="derive", use=use, reader=reader, packages=packages,
+    scope = dict(profile=PROFILE, operation="derive", use=use, reader=reader.copy(), packages=packages,
                  method=digest(method), system=digest(system), inputs=digest(raw),
                  bindings=bindings, targets=targets)
     return scope, method, system
@@ -67,12 +67,12 @@ def _check(view, inputs, replay):
     return issues
 
 
-def _decision(raw, trusted, scope_pin, at):
+def _decision(raw, trusted, scope_pin, at, *, profile=PROFILE):
     if raw is None or trusted is None or digest(raw) != trusted:
         return "no-trusted-decision"
     doc = parse(raw)
     fields(doc, ("profile", "scope", "decision", "review", "from", "until"), "/decision")
-    require(doc["profile"] == PROFILE and doc["decision"] in ("approved", "withdrawn", "denied"),
+    require(doc["profile"] == profile and doc["decision"] in ("approved", "withdrawn", "denied"),
             "/decision", "invalid review decision")
     check_ref(doc["review"], "/decision/review")
     start, end = _time(doc["from"]), _time(doc["until"])
@@ -117,8 +117,8 @@ def reviewed_derive(inputs, key, raw, *, use, reader, semantics, computations,
     report.update(scope=scope, scope_sha256=digest(encode(scope)))
 
     def blocked():
-        issues = _check(view, inputs, replay)
         at = replay or datetime.now(timezone.utc)
+        issues = _check(view, inputs, replay)
         report["evaluated_at"] = at.isoformat()
         reason = _decision(decision, trusted, report["scope_sha256"], at)
         if reason:

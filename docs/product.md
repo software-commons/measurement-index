@@ -1,5 +1,7 @@
 # Offline Measurement products (development)
 
+For an independently installed operation see [offline admission](operation-admission.md).
+
 For the two-record units and formula case see [reviewed quantity use](quantity-access.md).
 An unavailable common lookup raises WithheldLookup with the original engine
 result. The reviewed adapter retains it and withholds calculation.
