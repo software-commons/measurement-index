@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from commons_engine import Approval, digest, encode, parse
-from measurement.admission import admit, finish
+from measurement.admission import PROFILE, admit, finish
 from measurement.product import inspect
 from .admission_example import grant, stamp
 from .ledger import ROOT
@@ -81,6 +81,15 @@ def verified(spec, request, changed, result):
         return False
     receipt = result["receipt"]
     decision = result["decision"]
+    expected = dict(profile=PROFILE, scope=start["scope_sha256"], decision="approved",
+                    review=pin("scientific-review"), until=stamp("11:00:00"))
+    expected["from"] = stamp("10:00:00")
+    if encode(decision) != encode(expected):
+        return False
+    with TemporaryDirectory() as folder:
+        _, original = package(Path(folder), spec)
+    if encode(receipt) != encode(original):
+        return False
     view = start["inspection"]
     if not (fingerprint(view) == result["inspection_sha256"]
             and view.get("admission") == "inspection-only" and view.get("operation") == spec["operation"]

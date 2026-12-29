@@ -10,6 +10,23 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read mapping.controls with the [independent mapping cases](mapping-oracle.psv)
+and [declared forms](mapping-oracle.md). Before replay check the exact
+[independently reconstructed requests](mapping-requests.psv) by ID.
+The first and seventh inputs coincide in each group. Only the second
+input can serve as the named substitution. Validate the complete map before
+returning any label. L4 checks missing bytes at the host alone. L8 keeps
+the queried entry intact but collapses two source categories. O3 preserves
+a bijection while reversing the declared order. O4 and O8 use the mapped
+judgment reader. Its finite map passes, then a gap or disagreement in the
+panel prevents a comparison. These cases exercise missing and conflicting
+observations in context. They do not impute a category or establish a
+missing-value response inside recoding. The host independently supplies
+support for the original pair of forms, purpose, operation and link.
+L7 changes the exact key and O7 replaces the pinned map. Both changes
+require a new historical scope. Separate regression checks for repeated
+decoded JSON keys and changes to the link are outside the case counts.
+
 Read order.controls with the [independent cases](order-oracle.psv) and
 [derivations](order-oracle.md). R3 returns a valid false result. R8 and G8
 test mixed truth with supported bounds. Separate host conflict regressions

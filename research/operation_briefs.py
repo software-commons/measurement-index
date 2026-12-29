@@ -6,6 +6,7 @@ import sys
 from . import common_controls as common
 from . import history_controls as history
 from . import linear_controls as linear
+from . import mapping_controls as mapping
 from . import membership_controls as membership
 from . import order_controls as order
 from . import quantity_controls as quantity
@@ -103,7 +104,7 @@ def report():
         brief["branches"][row["branch"]]["controls"].append(
             dict(id=key, origin="independent-answer", matched=row["matched"]))
     series = dict(quantity=quantity.report(), membership=membership.report(),
-                  history=history.report(), order=order.report())
+                  history=history.report(), order=order.report(), mapping=mapping.report())
     for family, run in series.items():
         for key, row in run["controls"].items():
             answer = row["answer"]
@@ -112,8 +113,10 @@ def report():
             branch = answer["branch"]
             target = brief["conflicts"] if branch == "conflict" else brief["branches"][branch]["controls"]
             control = dict(id=key, origin="independent-answer", matched=row["matched"])
-            if key == "history-S4":
+            if key in ("history-S4", "mapping-L4"):
                 control["boundary"] = "host-only"
+            if key in ("mapping-O4", "mapping-O8"):
+                control["boundary"] = "mapped-judgment"
             target.append(control)
     missing, failed, independent, tested = [], [], 0, 0
     for op, brief in briefs.items():
@@ -150,7 +153,7 @@ def report():
                   "schemas/domain/linear-covariance.schema.json"])
     for family in series:
         files.extend("research/" + family + suffix for suffix in ("_controls.py", "-oracle.psv", "-oracle.md"))
-    files.extend(["research/product_example.py", "research/pareto_example.py",
+    files.extend(["research/product_example.py", "research/pareto_example.py", "research/mapping-requests.psv",
                   "research/composite_example.py", "measurement/product.py",
                   "measurement/quantity_access.py", "docs/quantity-access.md",
                   "docs/quantity-methods.md", "docs/units.md", "schemas/domain/quantity-method.schema.json",
@@ -158,7 +161,7 @@ def report():
                   "schemas/domain/rational.schema.json"])
     files.extend(membership.FILES + ["research/scope_probe.py", "measurement/admission.py",
                   "research/admission_example.py", "docs/operation-admission.md"])
-    for sources in (*history.FILES.values(), *order.FILES.values()):
+    for sources in (*history.FILES.values(), *order.FILES.values(), *mapping.FILES.values()):
         files.extend(sources)
     pins = {p: sha256((ROOT.parent / p).read_bytes()).hexdigest() for p in dict.fromkeys(files)}
     pins.update(scalar_run["sources"])
