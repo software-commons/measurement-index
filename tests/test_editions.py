@@ -7,11 +7,11 @@ from research.check_eligibility import EDITION_LIMIT, date_state, edition_report
 
 class Editions(unittest.TestCase):
     def test_discovery_is_not_decision_support(self):
-        from research.check_eligibility import DISCOVERY_ONLY
+        from research.check_eligibility import DISCOVERY_ONLY, DISCOVERY_SOURCES
         from research.coverage import coverage
 
         links = coverage()
-        self.assertEqual(len(DISCOVERY_ONLY), 4)
+        self.assertEqual(len(DISCOVERY_ONLY), 8)
         for key in DISCOVERY_ONLY:
             assigned = [name for name, row in links.items()
                         if any((item["kind"], item["id"], item["revision"]) == key
@@ -28,6 +28,12 @@ class Editions(unittest.TestCase):
             for item in (key, a):
                 with self.assertRaisesRegex(ValueError, "discovery-only"):
                     require_editions(report, [item])
+        for source in DISCOVERY_SOURCES:
+            claim = ("claim", "new-reading", 1)
+            registry = SimpleNamespace(records={claim: {}, source: {"published": "2017"}},
+                                       graph={claim: {source}})
+            with self.assertRaisesRegex(ValueError, "discovery-only"):
+                require_editions(edition_report(registry, [claim]), [claim])
 
     def test_precision_and_boundary(self):
         charter = (Path(__file__).resolve().parents[1] / "research/charter.md").read_text(encoding="utf-8")

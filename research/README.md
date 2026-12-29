@@ -236,7 +236,7 @@ reference release or time-series model.
 [inference decision](decisions/08.md) follows the [discovery review](discovery/inference-scope.md)
 and [survey pass](discovery/survey.md). The [independent challenge](decisions/08-review.md)
 identified a superseded HTML premise. The [addendum](decisions/08-addendum.md)
-confirms selection of the dated PDF revision. Twenty-nine active links inform
+confirms selection of the dated PDF revision. Twenty-eight active links inform
 the [plan check](../docs/inference.md). The reader cannot authorize a
 statistical procedure or compute a result.
 

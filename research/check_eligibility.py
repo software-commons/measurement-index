@@ -11,7 +11,10 @@ import sys
 EDITION_LIMIT = "2026-12-28T23:36:41Z"
 # Exact inspected revisions. Later evidence requires its own decision.
 DISCOVERY_ONLY = frozenset(("claim", key, 1) for key in (
-    "metrology-single", "operational-calibration", "inference-perturb", "composite-importance"))
+    "metrology-single", "operational-calibration", "inference-perturb", "composite-importance",
+    "process-need", "process-validity", "process-tailoring", "sensitivity-cluster"))
+DISCOVERY_SOURCES = frozenset(("source", key, 1) for key in (
+    "iso-process-2017", "iso-5725-1-2023", "becker-2017", "tal-2017"))
 VALIDATOR = "d9cc54c045722a9449f9dcdecfa0c1a73f15e7cf14a27e8b79b56cce6157822f"
 BUNDLE = "14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce"
 
@@ -77,7 +80,7 @@ def edition_report(registry, keys):
                 stamp = record["published"]
                 sources.append(dict(source=node, published=stamp, status=date_state(stamp)))
             pending.extend(registry.graph.get(node, ()))
-        rows.append(dict(claim=claim, discovery_only=sorted(seen & DISCOVERY_ONLY),
+        rows.append(dict(claim=claim, discovery_only=sorted(seen & (DISCOVERY_ONLY | DISCOVERY_SOURCES)),
                          sources=sorted(sources, key=lambda x: x["source"]),
                          pending=not sources or any(x["status"] != "within" for x in sources)))
     return rows

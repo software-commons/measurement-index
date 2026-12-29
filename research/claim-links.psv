@@ -57,7 +57,7 @@ limits-interval|2|19 22 C search/censor|Dated interval observation definition
 limits-detectability|2|08 S search/detection|Dated variance example inputs only
 sensitivity-undetermined|1|08 14 S search/equivalence|Undetermined outcome in a worked illustration
 sensitivity-coexistence|1|08 14 S search/equivalence|Separate departure from zero and equivalence
-sensitivity-cluster|1|08 I S search/power|Record cluster structure for power evidence
+sensitivity-cluster|1|search/power|Discovery only. Article summary alone cannot support a decision
 sensitivity-units|1|08 I search/power|Distinguish assignment from the inference target
 sensitivity-joint|1|08 14 S search/equivalence|Joint rejection criterion in the source method
 sensitivity-containment|1|08 14 S search/equivalence|Full containment within the stipulated interval
@@ -105,9 +105,9 @@ inference-perturb|1|search/prior|Discovery only. Abstract cannot support a decis
 inference-dominance|1|08 24 search/prior|Avoid interpreting weak sensitivity in isolation
 inference-overlap|1|08 13 M search/causal|Require treatment support or disclose extrapolation
 inference-assignment|1|08 13 M search/causal|State joint assignment assumption separately
-process-need|1|01 search/process|Bind measure selection to an information need
-process-validity|1|01 20 search/process|Separate intended use and assessment of validity
-process-tailoring|1|21 search/process|Document adaptations and preserve conditions
+process-need|1|search/process|Discovery only. ISO catalogue summary
+process-validity|1|search/process|Discovery only. ISO catalogue summary
+process-tailoring|1|search/process|Discovery only. ISO catalogue summary
 process-extension|1|21 search/governance|Bind supported extension capabilities separately
 process-rebind|1|20 21 R search/governance|New assessment for changed interpretation
 process-omission|1|20 search/governance|Trace exclusions and omitted outputs

@@ -1,7 +1,7 @@
 # I · Experimental units
 
 Use the reviewed premises in [08](08.md), [12](12.md) and [13](13.md).
-All eight direct links use revision 1. See [inference discovery](../discovery/inference-scope.md)
+All seven direct links use revision 1. See [inference discovery](../discovery/inference-scope.md)
 and the [design pass](../discovery/experimental.md). Restrict
 the [reader](../../measurement/experimental_units.py) to the
 [exact matched protocol](../../docs/matched.md). Its output reconstructs
@@ -49,8 +49,9 @@ takes two draws. For unequal repeats 3 and 1 the variance is
 inverse-size law. This fractional precision equivalent is neither
 a count of machines nor a degrees-of-freedom rule. Use survey-effect
 and survey-variation only with the specified same-size sampling
-reference. Sensitivity-cluster and sensitivity-units motivate checking
-size imbalance, correlation and the level of inference. No universal
+reference. The unequal-repeat calculation motivates checking size
+imbalance and dependence. Use sensitivity-units for the level of
+inference under group assignment. No universal
 design effect follows. The reader leaves effective sample size null.
 
 Stop at reconstructing the bounded design, challenging substitutions
