@@ -67,4 +67,8 @@ jobs:
           done
           python -I -B -S research/reader_replay.py "$out/1.reader.zip" "$out/1.zip" "$out/1.rows.json" > "$out/controls.json"
           echo "23b4cb921a93d9668688c7ef763c1aeffd5496d527c8ae8e348c06c4461630bb  $out/controls.json" | sha256sum -c -
+          python -B -m research.design_checks "$out/1.zip" "$out/1.rows.json" > "$out/design.json"
+          echo "aa6cd2c52eac35cecd24940b49ae6e1c300052abd48e2e038e528cfb45a27139  $out/design.json" | sha256sum -c -
+          python -I -B research/design-oracle.py "$out/1.zip" > "$out/design-review"
+          grep -Fx '32 e2ce351541b1ddb9271d656ec645bb515f14ef94dab53fae11b622297bea9e60' "$out/design-review"
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
