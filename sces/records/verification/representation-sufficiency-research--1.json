@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_877c64c3faad4c5498b017287bb90cd4",
+      "dependency": {
+        "id": "representation-sufficiency-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://sites.socsci.uci.edu/~lnarens/1994/Luce%26Narens_Book%20Chapter_1994.pdf",
+      "retrieved_at": "2026-12-29T05:16:55Z",
+      "sha256": "5c1308429de99b184079e0f9f1b29ec6d714a3c2f3dd5fd1a31ae376a2c3f144",
+      "source": {
+        "id": "ln-problems",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "representation-sufficiency-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Inspected the author-hosted scan at p. 229, section 3.3, read against p. 222 item 5. The printed publication details identify the edition. Same authorship across both texts prevents independent corroboration. Page 222 presents the identification as part of the theory under examination. Page 229 explicitly challenges sufficiency and distinguishes formal definability from empirical grounding. This is an attributed argument only."
+    }
+  ],
+  "claim": {
+    "id": "representation-sufficiency",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "5ca6ff3685c64e2b6a284633a2269c12022c6dd5ce878cbc3a383f7bfa2b2fe2",
+  "conclusion": "supported",
+  "id": "representation-sufficiency-research",
+  "kind": "verification",
+  "limitations": [
+    "Attribution only. No independent proof of a representation theorem, instrument validation, unique scale assignment or consensus across theories."
+  ],
+  "phase": "research",
+  "reasoning": "Page 222 presents the identification as part of the theory under examination. Page 229 explicitly challenges sufficiency and distinguishes formal definability from empirical grounding. This is an attributed argument only.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:18:01Z",
+    "execution": "01a2c039-ec9d-74c1-b317-2eac2a156691",
+    "harness": "Codex desktop PowerShell, pdftoppm, visual column inspection and web follow-up",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:15:58Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/representation-research.jsonl",
+      "sha256": "7fae47f6d535c3ac1d80e1c718c3232f7d91f3a9c7df0ca903ac553812127a77"
+    }
+  }
+}

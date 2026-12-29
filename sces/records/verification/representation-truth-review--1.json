@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_056aff1a2cad4351acb51a6fb8c197b7",
+      "dependency": {
+        "id": "representation-truth-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://sites.socsci.uci.edu/~lnarens/1994/Luce%26Narens_Book%20Chapter_1994.pdf",
+      "retrieved_at": "2026-12-29T05:19:07Z",
+      "sha256": "5c1308429de99b184079e0f9f1b29ec6d714a3c2f3dd5fd1a31ae376a2c3f144",
+      "source": {
+        "id": "ln-problems",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "representation-truth-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I fetched the scan from Narens's UCI directory, verified its SHA-256 and matched the English title, byline and Kluwer volume and year on p. 219. Page 222, item 5, first two paragraphs, holds the truth value fixed across the specified representations and allows either truth value."
+    }
+  ],
+  "challenge": {
+    "method": "Test whether an invariably false statement is excluded and check the later criticism on p. 229.",
+    "results": "Item 5 explicitly permits false meaningful statements. The later objection concerns empirical interpretation, leaving the truth distinction intact.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "representation-truth",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9e4f47ff30eee7454865a63e7ab7ed1eb739efee190d0746468e1e3ee693e579",
+  "conclusion": "supported",
+  "id": "representation-truth-review",
+  "kind": "verification",
+  "limitations": [
+    "Invariance is relative to the indicated set of representations and cannot establish factual truth.",
+    "Title searches for erratum, corrigendum and correction surfaced no applicable notice. This search cannot exclude an unindexed correction."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The attribution correctly describes the exposition of the theory.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:20:33Z",
+    "execution": "01a2c03c-04cb-7a22-bddc-a57b7372fd0e",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:18:08Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/representation-independent.jsonl",
+      "sha256": "b1040311a8ab3ddafd987d3c2b95f43b6cebe97d1e885e2299260330c8dea33f"
+    }
+  }
+}

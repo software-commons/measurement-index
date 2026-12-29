@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_877c64c3faad4c5498b017287bb90cd4",
+      "dependency": {
+        "id": "representation-truth-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://sites.socsci.uci.edu/~lnarens/1994/Luce%26Narens_Book%20Chapter_1994.pdf",
+      "retrieved_at": "2026-12-29T05:16:55Z",
+      "sha256": "5c1308429de99b184079e0f9f1b29ec6d714a3c2f3dd5fd1a31ae376a2c3f144",
+      "source": {
+        "id": "ln-problems",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "representation-truth-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Inspected the author-hosted scan at p. 222, item 5, first two paragraphs. The printed publication details identify the edition. Same authorship across both texts prevents independent corroboration. A false statement can remain false under every admissible change. The passage concerns meaningfulness in this theory and gives no empirical verification."
+    }
+  ],
+  "claim": {
+    "id": "representation-truth",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9e4f47ff30eee7454865a63e7ab7ed1eb739efee190d0746468e1e3ee693e579",
+  "conclusion": "supported",
+  "id": "representation-truth-research",
+  "kind": "verification",
+  "limitations": [
+    "Attribution only. No independent proof of a representation theorem, instrument validation, unique scale assignment or consensus across theories."
+  ],
+  "phase": "research",
+  "reasoning": "A false statement can remain false under every admissible change. The passage concerns meaningfulness in this theory and gives no empirical verification.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:18:01Z",
+    "execution": "01a2c039-ec9d-74c1-b317-2eac2a156691",
+    "harness": "Codex desktop PowerShell, pdftoppm, visual column inspection and web follow-up",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:15:58Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/representation-research.jsonl",
+      "sha256": "7fae47f6d535c3ac1d80e1c718c3232f7d91f3a9c7df0ca903ac553812127a77"
+    }
+  }
+}

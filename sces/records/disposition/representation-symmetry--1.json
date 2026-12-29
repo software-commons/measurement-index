@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "representation-symmetry",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "representation-symmetry",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection confirms the scoped attribution. The first condition seeks a map between ordered tuples. The second compares maps agreeing at distinct points. The definition assumes a totally ordered relational structure.",
+  "finding": "none",
+  "recorded": "2026-12-29T05:20:59Z",
+  "research": {
+    "kind": "verification",
+    "id": "representation-symmetry-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "representation-symmetry-review",
+    "revision": 1
+  }
+}

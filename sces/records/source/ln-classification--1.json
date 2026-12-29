@@ -1,0 +1,28 @@
+{
+  "access": "public",
+  "captured_sha256": "c545d073d04e19c61ecb7d9fa053ae15bb0cf6304a1b7cf544712d2f3a7d7da4",
+  "id": "ln-classification",
+  "kind": "source",
+  "locator": "https://sites.socsci.uci.edu/~lnarens/1984/Luce%26Narens_Measurement_1984.pdf",
+  "origin": "luce-narens",
+  "preservation_limit": "Reopen the author-hosted scan and verify its digest. Inspect printed page numbers and column order.",
+  "published": "1984",
+  "publisher": "Luce and Narens, Measurement",
+  "release": "Volume 2 number 1, January to March 1984",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed source bytes, erratum, contrary interpretation or withdrawal",
+      "Use beyond the cited theory or extension to an empirical instrument"
+    ]
+  },
+  "revision": 1,
+  "role": "primary-study",
+  "scope": {
+    "edition": "ln-classification-1984",
+    "language": "en"
+  },
+  "title": "Classification of real measurement representations by scale type",
+  "upstream": []
+}

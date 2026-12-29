@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_9d9a74d6f49543e9b83cd59c891e7439",
+      "dependency": {
+        "id": "representation-symmetry-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://sites.socsci.uci.edu/~lnarens/1984/Luce%26Narens_Measurement_1984.pdf",
+      "retrieved_at": "2026-12-29T05:18:57Z",
+      "sha256": "c545d073d04e19c61ecb7d9fa053ae15bb0cf6304a1b7cf544712d2f3a7d7da4",
+      "source": {
+        "id": "ln-classification",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "representation-symmetry-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "I fetched the scan from Narens's UCI directory, verified its SHA-256 and matched the English title, byline and Measurement issue footer on p. 39. Definition 2.1 on p. 40, lower left, requires one automorphism matching every corresponding point of two strictly descending tuples. The next clause compares two automorphisms on distinct points."
+    }
+  ],
+  "challenge": {
+    "method": "Test whether determination implies arbitrary tuple transport. Compare the separate extrema and the discrete affine case below Theorem 3.2.",
+    "results": "Type (1,2) has determination at two points but lacks arbitrary two-point transport. The definition maximizes homogeneity and minimizes the number needed for uniqueness.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "representation-symmetry",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "28efd5f97d2bdb955b2c564d7080d8104fe5dd8ced57f666e266afb77162e464",
+  "conclusion": "supported",
+  "id": "representation-symmetry-review",
+  "kind": "verification",
+  "limitations": [
+    "The definition assumes a totally ordered relational structure and consistently ordered tuples.",
+    "Title searches for erratum, corrigendum and correction surfaced no applicable notice. This search cannot exclude an unindexed correction."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The two clauses have different quantifiers and the claim captures this distinction.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T05:20:33Z",
+    "execution": "01a2c03c-04cb-7a22-bddc-a57b7372fd0e",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T05:18:08Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/representation-independent.jsonl",
+      "sha256": "b1040311a8ab3ddafd987d3c2b95f43b6cebe97d1e885e2299260330c8dea33f"
+    }
+  }
+}

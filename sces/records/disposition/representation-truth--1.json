@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "representation-truth",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "representation-truth",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection confirms the scoped attribution. A false statement can remain false under every admissible change. The passage concerns meaningfulness in this theory and gives no empirical verification.",
+  "finding": "none",
+  "recorded": "2026-12-29T05:20:59Z",
+  "research": {
+    "kind": "verification",
+    "id": "representation-truth-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "representation-truth-review",
+    "revision": 1
+  }
+}
