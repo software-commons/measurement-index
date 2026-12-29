@@ -5,6 +5,30 @@ with the open ledger and list the unsampled branches.
 
 Start with [MI-1](charter.md), the [scope boundary](boundary.md) and [independent discovery](reconciliation.md). The ledger defines the initial obligations. A vocabulary definition can inform multiple decisions. It cannot independently qualify one of them.
 
+The [independent scope decision](scope-disposition.md) fixes the initial
+investigation at 584 obligations and 944 links. The reviewer reconstructed
+membership and adjacency separately at the stated commit. The eight
+reviewed repository inputs and the disposition itself are pinned in
+[the scope check](../tests/test_question.py). The ninth digest identifies
+the external planning input. Keep that input with the project records.
+Preserve this baseline when amending scope. Record the change, its effect
+on the denominator and dependent work, and an independent decision on the
+new bytes before updating the check.
+
+After registry validation, run `python -B -m research.question 01` on a
+fixed checkout to prepare the principal's review of one subject. Substitute
+any investigation identifier. The output separates prerequisite subjects,
+assigned searches and independent challenges from direct downstream uses.
+It includes all mapped revisions for the questions and associated searches,
+including failed claims, with hashes of dependency records and inspection
+artifacts. A shared search may surface leads for other subjects. Check each
+for relevance. Compare the dossier with the full discovery logs, cited
+methods, test artifacts and current eligibility report before adjudicating.
+The hashes identify inputs, without proving review or discovery completeness.
+The downstream list covers direct ledger edges only. Use the full graph
+for change impact. Withhold this dossier from blind reviewers until they
+have recorded their own assessments.
+
 Run `python -B -m research.coverage` after the official registry validation to attach [claim links](claim-links.psv) to the ledger. Each link records a proposed use, the current claim byte digest and the recorded evidence and verification states. Retain adverse findings and older revisions. The report does not decide eligibility, validate source authority, or close an investigation. An unsupported reading remains visible as a lead for correction.
 
 The [scalar operation review](scalar-review.md) includes bounded derivations, counterexamples and independently calculated development controls.
