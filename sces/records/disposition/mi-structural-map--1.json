@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "mi-structural-map",
+  "kind": "disposition",
+  "reason": "Both inspections agree on the exact descriptive inventory. Nine original allocation lists differ from the scoped use maps and reconcile to the reviewed specification. This finding covers only values recorded at the specified keys. It grants no policy, scientific or operational authority.",
+  "recorded": "2026-12-29T23:08:30Z",
+  "research": {
+    "id": "mi-structural-map-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "mi-structural-map-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

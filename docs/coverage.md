@@ -6,6 +6,33 @@ It describes the inspection inputs. The edition cutoff is
 2026-12-28T23:36:41Z. Later access and review events retain their actual
 times. There is no predecessor, active selection or release authorization.
 
+The [implementation supplement](../registry/coverage/implementation.json)
+joins that inspection snapshot to the subsequent [structural review](../research/release/structure-task.md).
+The combined development registry has 246 claim revisions, 261 disposition
+events and 51 source revisions. The additional claim describes exact
+keys in the fourth structural manifest. Its independent reconstruction
+found nine differences between initial allocation lists and later scoped
+bindings. All nine reconcile to the reviewed specification. An identity
+allocation cannot override a later evidence decision.
+
+## Replaying the two populations
+
+Run `python -B -m research.release.registry_epochs POLICY NEW_DIRECTORY`
+from the current checkout with the pinned SCES checkout and a fresh
+external destination. This validates the complete registry and checks
+eligibility of the additional claim before creating a disposable view
+for the earlier inspection commands. The current tree retains the new
+evidence and both original acquisition traces. Use the disposable tree
+only for historical reconstruction. Its 1,441 registry inputs are byte
+bound to the original discovery snapshot. No unlisted additions, changed
+inputs or missing files are accepted in either population.
+
+Normal unittest discovery includes the eleven original inspection modules
+via test_registry_epochs. They run in a child process from their original
+paths with the original evidence inventory. CI also compares the rebuilt
+structural manifest with the current SCES source artifact. Publication
+and live decisions must use the complete current registry.
+
 ## Population
 
 The [charter](../research/charter.md) defines the included measurement

@@ -1,0 +1,26 @@
+{
+  "claim_revisions": 246,
+  "discovery": "985acbb16f2a78351218ae1d9638c12d14b22b4e10b4359b8130b7a0e6f0d9ec",
+  "discovery_files": 1441,
+  "discovery_registry": "5df3e6097bad7b67b0085ff5eab59036a657c7d7ed8a5f23ef85fa756e0c43ec",
+  "disposition_events": 261,
+  "files": 1451,
+  "implementation_claim": "sces/records/claim/mi-structural-map--1.json",
+  "implementation_cutoff": "2026-12-29T22:58:43Z",
+  "implementation_files": {
+    "sces/artifacts/inspections/mi-structural-map-research.jsonl": "6b64148d8c524e7ba49dc84e80c8c85d8d114814be41bb36aa4fbdd5c0ee3240",
+    "sces/artifacts/inspections/mi-structural-map-review.jsonl": "b112c64032fdd74c9024da597dec493d86d90f2e62eb363ef6d85820a36934e0",
+    "sces/artifacts/structural/mi-projection-four.json": "1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9",
+    "sces/artifacts/structural/mi-structural-map-replay.json": "4a2cef8752aedfc0d36a626e35b12bd671bfa8cc8b9b19371a5b08ee478670f9",
+    "sces/records/claim/mi-structural-map--1.json": "e62679b185d22071eb679bfe110581e96a0133adf77c705a88af6d98630b6da3",
+    "sces/records/dependency/mi-structural-map-inventory--1.json": "bda8f84556290da2fc7c326279787147c620e3856afd148162d8bf92472c8066",
+    "sces/records/disposition/mi-structural-map--1.json": "666bb83ba705da36fdbcc643d965076d32bdeec0b22e70460974ffd89de8d7a3",
+    "sces/records/source/mi-projection-four--1.json": "53a8f3d0c307d6c39b68be8a24fef2f8447c70182c339f68d8636cca79e85b97",
+    "sces/records/verification/mi-structural-map-research--1.json": "77ab2b537777f7a9f1693f91e45cbcf648be3b0fe3a085ebffd5b8b3a328fd63",
+    "sces/records/verification/mi-structural-map-review--1.json": "9f903528713d55e67125968547a9225046909603f585afff180662af70eb9a82"
+  },
+  "registry": "a30f2741eef89782abf0d53474259e3ed9806e228403953ffdaa2e3683d3ec63",
+  "scope": "development registry, descriptive implementation supplement",
+  "selection": null,
+  "source_revisions": 51
+}

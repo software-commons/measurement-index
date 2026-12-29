@@ -1,0 +1,33 @@
+{
+  "access": "public",
+  "artifact": {
+    "path": "sces/artifacts/structural/mi-projection-four.json",
+    "sha256": "1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9"
+  },
+  "captured_sha256": "1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9",
+  "id": "mi-projection-four",
+  "kind": "source",
+  "locator": "urn:sha256:1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9",
+  "origin": "measurement-index",
+  "published": "Unpublished development artifact",
+  "publisher": "Software Commons",
+  "release": "Fourth projection at 8bd483d45fe58bd89d847dac1fd64039a762a69c",
+  "reuse": "First-party project records. Preserve exact bytes for review. No separate reuse license asserted.",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Change to scope, implementation, projection, input, schema, mapping, authority or access",
+      "Contradictory reconstruction, correction or different use"
+    ]
+  },
+  "revision": 1,
+  "role": "implementation",
+  "scope": {
+    "authority": "software-commons.measurement-index",
+    "commit": "8bd483d45fe58bd89d847dac1fd64039a762a69c",
+    "edition": "mi-1-projection-four",
+    "target": "1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9"
+  },
+  "title": "Measurement Index fourth structural manifest",
+  "upstream": []
+}

@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_bd23056ce2d140398370ddd2629eae34",
+      "dependency": {
+        "id": "mi-structural-map-inventory",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "urn:sha256:1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9",
+      "retrieved_at": "2026-12-29T23:02:08Z",
+      "sha256": "1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9",
+      "source": {
+        "id": "mi-projection-four",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "mi-structural-map-inventory",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The retained implementation output comes from the merged index commit. Its full canonical bytes match the record reconstruction, which checked names and reciprocal allocations, scoped use lists and ordered edges against the ledger and pinned bodies. The source describes its own values only. Changed links, method and claim bindings, scope, threshold, alias and revision all failed semantic comparison."
+    }
+  ],
+  "claim": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "e62679b185d22071eb679bfe110581e96a0133adf77c705a88af6d98630b6da3",
+  "conclusion": "supported",
+  "id": "mi-structural-map-research",
+  "kind": "verification",
+  "limitations": [
+    "Describes the local data representation only. No external identity, scientific support, causal or mathematical necessity, compatibility, execution outcome, qualification, approval or rights follow from inclusion."
+  ],
+  "phase": "research",
+  "reasoning": "Direct inspection covered all 351502 bytes, including 38 theory, 70 operation, seven reference and one specification record. The seven query descriptions reuse the predecessor definitions. The 218 scoped claim keys describe bindings, not the original allocation inventory. No discrepancy found within this scope.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T23:03:22Z",
+    "execution": "01a29195-8d4a-7792-a0b8-1b3fb6c5132e",
+    "harness": "Codex desktop, functions.exec with Python structural reconstruction",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T22:58:03Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/mi-structural-map-research.jsonl",
+      "sha256": "6b64148d8c524e7ba49dc84e80c8c85d8d114814be41bb36aa4fbdd5c0ee3240"
+    }
+  }
+}

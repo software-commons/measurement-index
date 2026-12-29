@@ -1,0 +1,35 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Read only the byte-pinned implementation inventory from this commit, using local record IDs and exact keys. Binding maps omit structural policy. Common query descriptions omit evidence lists."
+  ],
+  "corroboration_required": false,
+  "id": "mi-structural-map",
+  "kind": "claim",
+  "limitations": [
+    "Describes the local data representation only. No external identity, scientific support, causal or mathematical necessity, compatibility, execution outcome, qualification, approval or rights follow from inclusion."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "identity-boundary",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Change to scope, implementation, projection, input, schema, mapping, authority or access",
+      "Contradictory reconstruction, correction or different use"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "software-commons.measurement-index",
+    "commit": "8bd483d45fe58bd89d847dac1fd64039a762a69c",
+    "edition": "mi-1-projection-four",
+    "target": "1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9"
+  },
+  "statement": "The fixed fourth structural manifest records 116 local identities, their labels, aliases, revision-four facts, body digests, ordered local dependencies (510 links), claim and field bindings, seven common query descriptions and seven shared reference targets with 40 participating records. Exact values are those at the corresponding record IDs and keys of the identified manifest.",
+  "subject": "mi-projection-four",
+  "value": "1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9"
+}
