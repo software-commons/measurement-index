@@ -14,10 +14,12 @@ no usable report. Zero means the sampled controls matched at this stage.
    premise IDs, intended result, adverse scenario and directly linked leads.
    Use [the charter](charter.md) for premise scope. Every ledger branch
    retains its own open requirement. Check the [common](common-review.md)
-   or [scalar](scalar-review.md) profile for input types, assumptions,
+   or [scalar](scalar-review.md) profile or the [finite sample review](sample-review.md)
+   for input types, assumptions,
    exclusions, numerical limits and user choices where available.
 2. Look up each case by ID in `common.controls` or by the id field in
-   `scalar.controls`. Inspect inputs, expected and observed outputs,
+   `scalar.controls`. For sample profiles use the ID in `sample.controls`.
+   Inspect inputs, expected and observed outputs,
    diagnostics, explanations and comparisons. The candidate claim keys on
    common cases lead to the evidence map, including conditions, limitations,
    rights, citations and revalidation triggers. Inspect artifacts in the

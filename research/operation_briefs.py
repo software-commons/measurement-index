@@ -4,6 +4,7 @@ from hashlib import sha256
 import sys
 
 from . import common_controls as common
+from . import sample_controls as sample
 from . import scalar_controls as scalar
 from .coverage import coverage
 from .ledger import ROOT, BRANCHES
@@ -71,6 +72,13 @@ def report():
             brief["conflicts"].append(control)
         else:
             brief["branches"][branch]["controls"].append(control)
+    sample_run = sample.report()
+    for key, row in sample_run["controls"].items():
+        brief = briefs["op/" + row["request"]["op"]]
+        brief["profile"] = "research/sample-review.md"
+        branch = sample.BRANCH[row["expected"]["status"]]
+        brief["branches"][branch]["controls"].append(
+            dict(id=key, origin="independent-answer", matched=row["matched"]))
     missing, failed, independent, tested = [], [], 0, 0
     for op, brief in briefs.items():
         for branch, entry in brief["branches"].items():
@@ -86,14 +94,16 @@ def report():
         tested += len(controls)
         independent += brief["independent_answers"]
         failed.extend(brief["failed"])
-    if (tested != common_run["tested"] + scalar_run["tested"] or
-            len(failed) != common_run["failed"] + scalar_run["failed"]):
+    runs = [common_run, scalar_run, sample_run]
+    if tested != sum(r["tested"] for r in runs) or len(failed) != sum(r["failed"] for r in runs):
         raise ValueError("unreconciled case counts")
     files = ["research/" + name for name in (
         "operation_briefs.py", "operations.psv", "ledger.py", "coverage.py", "claim-links.psv",
         "charter.md", "common_controls.py", "common_cases.py", "common_example.py",
-        "common-answers.json", "common-review.md", "scalar-review.md", "packet.py", "review_basis.py"
-    )] + ["AGENTS.md", "docs/governance.md"]
+        "common-answers.json", "common-review.md", "scalar-review.md", "packet.py", "review_basis.py",
+        "sample_controls.py", "sample-oracle.psv", "sample-review.md"
+    )] + ["AGENTS.md", "docs/governance.md", "docs/sample.md", "schemas/domain/sample.schema.json",
+          "measurement/sample.py", "measurement/method.py", "measurement/units.py"]
     pins = {p: sha256((ROOT.parent / p).read_bytes()).hexdigest() for p in files}
     pins.update(scalar_run["sources"])
     return dict(scope="development-only", required_policy=POLICY, sources=pins,
@@ -101,7 +111,7 @@ def report():
                 ungraded=sorted(missing), failed=sorted(failed), tested=tested,
                 independent_answers=independent, developer_answers=tested-independent,
                 disputed=None, corrected=None, briefs=briefs, inventory=inventory(),
-                common=common_run, scalar=scalar_run)
+                common=common_run, scalar=scalar_run, sample=sample_run)
 
 
 if __name__ == "__main__":
