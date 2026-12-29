@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_ed5eee4bc04347608535adaaaa17ddb8",
+      "dependency": {
+        "id": "scalar-power-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:24:32Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scalar-power-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover and page header match JCGM 200:2012 third edition. English 2.6 on printed page 18 includes result calculations in a procedure. Note 1 describes ordinary documentation practice. Neither prescribes nor contradicts the local power calculation. This binding supplies descriptive context only."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scalar-power-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Checked operational-procedure revision 1 and its supported independent disposition against the original definition. One or more principles, a method, a model and applicable calculations agree with that text. The pinned premise retains the same edition, language, authority and target. The power restriction comes from scalar-1. Positive exponents repeat the scalar factor once per copy. A nonzero base to the zeroth power gives unity. Inverting a nonzero repeated product inverts its scale as well."
+    }
+  ],
+  "challenge": {
+    "method": "Compare repeated multiplication and inversion with direct powers for exponents -5 through 5. Change an exponent and test order on negatives.",
+    "results": "98 values agreed and 12 zero-base cases were excluded. The changed exponent produced 216 versus 36. Squaring reversed the order of -3 and -1.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "scalar-power",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "43c724d1d7f1bd95d4e8f3647388c8c352968778e0f27b0a7da0f59903fb51db",
+  "conclusion": "supported",
+  "id": "scalar-power-review",
+  "kind": "verification",
+  "limitations": [
+    "The model excludes zero to power zero by choice. Exponents stay fixed.",
+    "The premise and context share a single authority. PDF text was inspected through the web reader without original bytes or digest. No empirical applicability follows."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Positive exponents repeat the scalar factor once per copy. A nonzero base to the zeroth power gives unity. Inverting a nonzero repeated product inverts its scale as well.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/scalar-1.md",
+      "sha256": "891533b6bbba2788c705cfdcbf3c5d080e5018154a8043c42350cdd462e7ff07"
+    },
+    "reason": "98 values agreed and 12 zero-base cases were excluded. The changed exponent produced 216 versus 36. Squaring reversed the order of -3 and -1.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:26:23Z",
+    "execution": "01a2c1f8-fa2b-7611-919b-6b4bdad226c7",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:24:09Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scalar-independent.jsonl",
+      "sha256": "5f15cdfa9e7d2de1c0f82f4a648516098cabb5d75b8217a3a067ce93a4db3f70"
+    }
+  }
+}

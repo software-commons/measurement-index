@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "scalar-power",
+  "kind": "disposition",
+  "reason": "The fixed integer exponent gives the induced scale factor on its stated domain. Zero to zero remains a local exclusion.",
+  "recorded": "2026-12-29T13:26:47Z",
+  "research": {
+    "id": "scalar-power-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "scalar-power-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "scalar-power",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

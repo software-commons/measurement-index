@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "scalar-multiplicative",
+  "kind": "disposition",
+  "reason": "The product and quotient identities require factor-only changes and a nonzero divisor for a quotient. A translation need not cancel.",
+  "recorded": "2026-12-29T13:26:47Z",
+  "research": {
+    "id": "scalar-multiplicative-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "scalar-multiplicative-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "scalar-multiplicative",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

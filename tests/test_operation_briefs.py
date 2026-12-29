@@ -11,6 +11,71 @@ class Briefs(unittest.TestCase):
     def setUpClass(cls):
         cls.receipt = report()
 
+    def test_scalar_dossiers(self):
+        from research import scalar_dossiers as sd
+        # Simulated registry only. Publication checks require actual pinned eligibility.
+        ids = set(sd.BY_OP.values()) | set(("operational-procedure guard-approval guard-refresh "
+              "authority-historical authority-receipt authority-extension guard-exclusion authority-gaps").split())
+        keys = {("claim", name, 1) for name in ids}
+        editions = [dict(claim=k, pending=False) for k in sorted(keys)]
+        r = sd.assemble(self.receipt, (keys, editions))
+        self.assertEqual((len(r["dossiers"]), r["branches"], r["tested"], r["selected_branches"]),
+                         (15, 90, 136, 0))
+        self.assertEqual(set(r["evidence"]["index"]), ids - {"operational-procedure"})
+        seen, static = [], []
+        for op, item in r["dossiers"].items():
+            self.assertIsNone(item["protected_decision"])
+            self.assertIsNone(item["selection"])
+            self.assertEqual(set(item["branches"]), set(sd.BRANCHES) | {"conflict"})
+            for branch, entry in item["branches"].items():
+                self.assertTrue(entry["cases"])
+                for key, case in entry["cases"].items():
+                    seen.append(key)
+                    self.assertEqual(sd.scalar.fingerprint(r["receipts"][key]), case["receipt"])
+                    role = case["proposed"]
+                    if case["independent_replay"]:
+                        static.append(key)
+                        self.assertEqual(case["origin"], "developer")
+                        self.assertEqual(case["independent_replay"]["agreement"], "class-only")
+                    if branch in ("unauthorized", "unsupported", "malformed"):
+                        self.assertFalse(role["mathematical_context"])
+                    if branch == "supported" and op != "if":
+                        self.assertEqual(role["mathematical_context"], [sd.BY_OP[op]])
+                    if branch == "conflict":
+                        self.assertIn("guard-exclusion", role["host"])
+                    if key in ("and-mask-left", "or-mask-right"):
+                        self.assertEqual(role["host"], ["authority-gaps"])
+        self.assertCountEqual(seen, list(r["receipts"]))
+        self.assertEqual(len(static), 30)
+        with self.assertRaisesRegex(ValueError, "ineligible scalar"):
+            sd.assemble(self.receipt, (keys - {("claim", "operational-procedure", 1)}, editions))
+
+    def test_scalar_binding_corruption(self):
+        from research import scalar_dossiers as sd
+        changed = deepcopy(self.receipt["briefs"])
+        changed["op/add"]["branches"]["supported"]["controls"][0]["id"] = "abs-zero"
+        with self.assertRaisesRegex(ValueError, "wrong scalar branch"):
+            sd.assemble(dict(self.receipt, briefs=changed), ([], []))
+        scalar = deepcopy(self.receipt["scalar"])
+        scalar["controls"][0]["actual"]["steps"] = 0
+        with self.assertRaisesRegex(ValueError, "changed scalar receipt"):
+            sd.assemble(dict(self.receipt, scalar=scalar), ([], []))
+
+    def test_conditional_trace_on_equal_branches(self):
+        import json
+        from research.scalar_selection import evaluate, witness
+
+        def changed(doc, request):
+            result = evaluate(doc, request)
+            pair = json.loads(request)
+            if pair["x"] == pair["y"]:
+                result["visited"][-1] = "/definitions/left"
+            return result
+
+        self.assertEqual(len(witness()["cases"]), 6)
+        with self.assertRaisesRegex(ValueError, "conditional witness mismatch"):
+            witness(changed)
+
     def test_sample_dossiers(self):
         from research import sample_dossiers as sd
         # Simulated eligibility here only. The command obtains real SCES assessments.

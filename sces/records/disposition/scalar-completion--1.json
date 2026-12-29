@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "scalar-completion",
+  "kind": "disposition",
+  "reason": "Local completions establish exactly the stated decisive cases. No joint feasibility or diagnostic suppression follows.",
+  "recorded": "2026-12-29T13:26:47Z",
+  "research": {
+    "id": "scalar-completion-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "scalar-completion-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "scalar-completion",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

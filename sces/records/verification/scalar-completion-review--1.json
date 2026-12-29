@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_ed5eee4bc04347608535adaaaa17ddb8",
+      "dependency": {
+        "id": "scalar-completion-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:24:32Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scalar-completion-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover and page header match JCGM 200:2012 third edition. English 2.6 on printed page 18 includes result calculations in a procedure. Note 1 describes ordinary documentation practice. Neither prescribes nor contradicts the local completion calculation. This binding supplies descriptive context only."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scalar-completion-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Checked operational-procedure revision 1 and its supported independent disposition against the original definition. One or more principles, a method, a model and applicable calculations agree with that text. The pinned premise retains the same edition, language, authority and target. The completion restriction comes from scalar-1. An absorbing input makes every completion identical in output. Otherwise known inputs are neutral and a free slot can switch the output with all other slots neutral. Complement permutes the two possible completions."
+    }
+  ],
+  "challenge": {
+    "method": "Expand the full three-state unary and binary tables and compare independent slots with a constrained complementary pair.",
+    "results": "21 truth-table entries agreed. Conjunction of actual complements only produced false while two unrestricted slots produced both values.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "scalar-completion",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "cfc069ecbc3d58cec80cc753357c7cb4ec32eee39db3c6133b1304e2177dc668",
+  "conclusion": "supported",
+  "id": "scalar-completion-review",
+  "kind": "verification",
+  "limitations": [
+    "Cartesian choices may overstate possibilities. They carry no probability or diagnostic waiver.",
+    "The premise and context share a single authority. PDF text was inspected through the web reader without original bytes or digest. No empirical applicability follows."
+  ],
+  "phase": "independent-review",
+  "reasoning": "An absorbing input makes every completion identical in output. Otherwise known inputs are neutral and a free slot can switch the output with all other slots neutral. Complement permutes the two possible completions.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/scalar-1.md",
+      "sha256": "891533b6bbba2788c705cfdcbf3c5d080e5018154a8043c42350cdd462e7ff07"
+    },
+    "reason": "21 truth-table entries agreed. Conjunction of actual complements only produced false while two unrestricted slots produced both values.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:26:23Z",
+    "execution": "01a2c1f8-fa2b-7611-919b-6b4bdad226c7",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:24:09Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scalar-independent.jsonl",
+      "sha256": "5f15cdfa9e7d2de1c0f82f4a648516098cabb5d75b8217a3a067ce93a4db3f70"
+    }
+  }
+}

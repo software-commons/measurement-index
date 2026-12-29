@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "scalar-additive",
+  "kind": "disposition",
+  "reason": "Compatible increments and aligned levels transform as stated. Unequal offsets and magnitudes about arbitrary origins fall outside the proof.",
+  "recorded": "2026-12-29T13:26:47Z",
+  "research": {
+    "id": "scalar-additive-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "scalar-additive-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "scalar-additive",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

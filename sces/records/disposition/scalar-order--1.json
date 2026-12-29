@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "scalar-order",
+  "kind": "disposition",
+  "reason": "A shared strict increase preserves the rational comparison trichotomy. Boolean equality requires only a common injection. Rounding can collapse distinct inputs.",
+  "recorded": "2026-12-29T13:26:47Z",
+  "research": {
+    "id": "scalar-order-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "scalar-order-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "scalar-order",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}
