@@ -10,6 +10,23 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Use membership.controls with the [finite frame answers](membership-oracle.psv)
+and [independent derivation](membership-oracle.md). Partition uses the
+materialized predicate. Each binary operation consumes those partitions.
+Missing cases check bounds and withhold the proportion. Conflict cases
+reject inconsistent input before combination. The unfamiliar profile
+tests unsupported interpretation at entry to the whole request.
+
+For each first case the synthetic host binds that operation, the input
+profile, declaration, rule, output, reader files and original request.
+It checks historical admission, calculates with the local reader and
+rechecks before release. A frame change under the same grant must fail
+both fresh admission and a final recheck against the original start.
+Host features and approvals are fixtures. The replay fixes the historical
+host state and does not demonstrate live authority or production refresh.
+Exact traces and diagnostic details supplement the independent answers
+as developer assertions. No result here qualifies an operation edition.
+
 Use quantity.controls with the [independent answers](quantity-oracle.psv)
 and [scope notes](quantity-oracle.md). Each of five operations has two
 positive controls, five other required branches and a separate conflict.
