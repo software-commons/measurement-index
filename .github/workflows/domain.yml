@@ -42,17 +42,19 @@ jobs:
           python -I -m pip install --no-index --no-build-isolation --no-deps ./.engine
           python -I -B .action-policy/tools/qualification/knowledge.py .action-policy/knowledge/v1/example .action-policy/knowledge/v1/example/cases.json --fixture
       - run: python -B -m unittest discover -s tests -v
-      - name: Rebuild and verify the pre-seal projection twice
+      - name: Rebuild both pre-seal projections and verify scoped uses twice
         shell: bash
         run: |
           set -euo pipefail
           test ! -e sces/publication.json && test ! -L sces/publication.json || exit 1
           out=$(mktemp -d "$RUNNER_TEMP/measurement.XXXXXXXX")
           for pass in 1 2; do
-            python -B -m research.foundation .evidence-policy "$out/$pass.zip" > "$out/$pass.build"
-            python -I -B .action-policy/tools/qualification/knowledge.py "$out/$pass.zip" research/second-cases.json --fixture > "$out/$pass.check"
+            python -B -m research.scoped_package .evidence-policy "$out/$pass.zip" "$out/$pass.previous.zip" > "$out/$pass.build"
+            python -I -B .action-policy/tools/qualification/knowledge.py "$out/$pass.previous.zip" research/second-cases.json --fixture > "$out/$pass.previous.check"
+            python -I -B .action-policy/tools/qualification/knowledge.py "$out/$pass.zip" research/third-cases.json --fixture > "$out/$pass.check"
+            python -B -m research.scoped_review "$out/$pass.zip" > "$out/$pass.review"
           done
-          for suffix in zip build check; do
+          for suffix in zip previous.zip build check previous.check review; do
             cmp "$out/1.$suffix" "$out/2.$suffix"
           done
-          cat "$out/1.build" "$out/1.check"
+          cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
