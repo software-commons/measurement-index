@@ -1,0 +1,39 @@
+id|edits|mode|expected|hits
+seed|none|seed|pass|0
+warm|none|regular|pass|37
+delete|withdraw|regular|unqualified-claim|-
+rename|move|regular|record-path|-
+edge|incoming|regular|review-coverage|-
+cycle|cycle|regular|provenance-cycle|-
+dangling|cross|regular|unresolved-reference|-
+record|claim|regular|review-revision|-
+history|history|regular|history-rewrite|-
+malformed|schema|regular|schema|-
+scope|scope|regular|changed investigation inputs|28
+denominator|denominator|regular|changed investigation inputs|-
+assignment|review|regular|changed review basis for gap|-
+inverse|link|regular|changed investigation inputs|-
+query|query|regular|missing or ambiguous query log|-
+delete-compound|withdraw unrelated|regular|unqualified-claim|-
+rename-compound|unrelated move|regular|record-path|-
+add-compound|alias unrelated|regular|duplicate-claim|-
+edge-compound|unrelated incoming|regular|review-coverage|-
+cycle-compound|cycle unrelated|regular|provenance-cycle|-
+dangling-compound|unrelated cross|regular|unresolved-reference|-
+record-compound|claim unrelated|regular|review-revision|-
+history-compound|unrelated history|regular|history-rewrite|-
+malformed-compound|schema unrelated|regular|schema|-
+expired-compound|unrelated|expired|stale-claim|-
+query-compound|query unrelated|regular|missing or ambiguous query log|-
+assignment-compound|unrelated review|regular|changed review basis for gap|-
+inverse-compound|link unrelated|regular|changed investigation inputs|-
+denominator-compound|denominator target|regular|changed investigation inputs|-
+related-compound|target denominator|regular|changed investigation inputs|-
+corrupt-compound|unrelated|cache|pass|0
+removed-compound|unrelated|missing|pass|0
+missing-edge-compound|unrelated|edge|pass|34
+interrupt-compound|unrelated|interrupt|interrupt|-
+reader-compound|unrelated|reader|reader|-
+policy-compound|unrelated|policy|policy|-
+selection-compound|selection unrelated|selection|selection|-
+blind|target|blind|divergence|-
