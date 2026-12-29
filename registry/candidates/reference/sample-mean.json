@@ -4,6 +4,14 @@
   "evidence": [
     {
       "claim": {
+        "id": "summary-mean",
+        "revision": 1,
+        "sha256": "03ae903726faa813fe5c15f65df4dd2365a21a98c5feab8919c82c9a0d9a170d"
+      },
+      "use": "Handbook description of the sum divided by the number of individual data points. This does not select the frame or justify equal weighting."
+    },
+    {
+      "claim": {
         "id": "translation-midpoint",
         "revision": 1,
         "sha256": "9e9f884b1f426de26fcd5b84c5683f3f72fed48d10e1975831dc7b323a4f92f0"
@@ -44,7 +52,7 @@
   },
   "profile": "measurement/definition/1",
   "requires": "Require a closed frame, identified observation grain and justification of equal weighting. Reject mixed units or duplicate observation IDs.",
-  "revision": 1,
+  "revision": 2,
   "scale": "inherited interval or ratio",
   "scope": "Equally weighted numerical center of an enumerated sample."
 }
