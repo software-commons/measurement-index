@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_8a7b6b1bcd5a40c5a2303281c225a7f4",
+      "dependency": {
+        "id": "limits-alternatives-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nationalacademies.org/read/12955/chapter/7",
+      "retrieved_at": "2026-12-29T02:05:25Z",
+      "source": {
+        "id": "nrc-sensitivity",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-alternatives-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "National Academies reader, chapter heading and DOI match the 2010 citation. Cited text is legible. No applicable correction surfaced in the screened publisher results. Similar observed fit does not guarantee stable conclusions. The passage treats stability as something to examine and also permits modifications of a primary analysis."
+    }
+  ],
+  "claim": {
+    "id": "limits-alternatives",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "289a1866bf825eeee6335eab3a1f292961407c76e5c5becc42f006256da66292",
+  "conclusion": "supported",
+  "id": "limits-alternatives-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Similar observed fit does not guarantee stable conclusions. The passage treats stability as something to examine and also permits modifications of a primary analysis.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:06:41Z",
+    "execution": "01a2bf8a-f1a4-7af3-ae87-40172b89d975",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:05:14Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/limits-research.jsonl",
+      "sha256": "f45fc4fd2dda2b7506072611ba8797930acd3085761eca40e50de436799b9923"
+    }
+  }
+}

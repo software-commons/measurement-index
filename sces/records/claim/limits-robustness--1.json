@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "limits-robustness",
+  "revision": 1,
+  "subject": "observation-limits",
+  "predicate": "method",
+  "statement": "The National Research Council describes sensitivity analysis for missing data in terms of how robust inferences are to changes in the assumptions.",
+  "value": "assumption-robustness",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "national-research-council",
+    "edition": "nap-12955-2010",
+    "language": "en",
+    "target": "robustness"
+  },
+  "conditions": [
+    "Chapter 5 discussion of missing trial outcomes only."
+  ],
+  "limitations": [
+    "No automatic transfer of assumptions, estimation procedure or particular inference to another setting."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Revised applicability or conflicting reading of the passage"
+    ]
+  }
+}

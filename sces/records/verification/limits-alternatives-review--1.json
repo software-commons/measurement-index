@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_655f16204cbf414cb4a8dc6800c591fe",
+      "dependency": {
+        "id": "limits-alternatives-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nationalacademies.org/read/12955/chapter/7",
+      "retrieved_at": "2026-12-29T02:07:36Z",
+      "source": {
+        "id": "nrc-sensitivity",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-alternatives-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The publisher chapter title and citation match NRC, 2010 and DOI 10.17226/12955. The opening and page 84 discussion are present in sequence. Page 84 describes comparison of plausible MNAR models with similar observed fit and assesses stability across analyses."
+    }
+  ],
+  "challenge": {
+    "method": "Considered two models with identical observed fit and divergent implications for unobserved outcomes. Searched publisher sites for errata by handbook section or book title and chapter (call_31e1ce51e5f14666a4669ec763b92144).",
+    "results": "The preceding paragraph expressly allows divergence. The comparison can reveal instability, and the chapter also allows modifying a primary analysis. No applicable correction surfaced in this search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "limits-alternatives",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "289a1866bf825eeee6335eab3a1f292961407c76e5c5becc42f006256da66292",
+  "conclusion": "supported",
+  "id": "limits-alternatives-review",
+  "kind": "verification",
+  "limitations": [
+    "This procedure cannot identify the true missingness mechanism from fit alone.",
+    "The web rendering supplied no original file digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Page 84 describes comparison of plausible MNAR models with similar observed fit and assesses stability across analyses.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:08:23Z",
+    "execution": "01a2bf8c-e4bb-7572-8fbb-dbbf0e5b0909",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:06:51Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/limits-independent.jsonl",
+      "sha256": "ee686846ddaacf63d4e6dfe0620f775eab147f973b14bb6ba6c898b6f2d1b9f0"
+    }
+  }
+}

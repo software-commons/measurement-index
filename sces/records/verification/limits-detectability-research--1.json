@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_14d2f123d0604071bb9925eeebddf398",
+      "dependency": {
+        "id": "limits-detectability-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://itl.nist.gov/div898/handbook/prc/section2/prc232.htm",
+      "retrieved_at": "2026-12-29T02:05:33Z",
+      "source": {
+        "id": "nist-variance-detection",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-detectability-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Official NIST handbook title and section match. Cited text is legible. No applicable correction surfaced in the screened publisher results. The text names the discrepancy and both risks. The displayed null labels are in tension with the unchanged-variance wording. This claim neither resolves the hypotheses nor endorses the calculation, and it cannot establish equivalence."
+    }
+  ],
+  "claim": {
+    "id": "limits-detectability",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ab12caf2c6c751d633ac995f13f5be1ea5c9a0c1700d39c8b5314b5b4a561691",
+  "conclusion": "supported",
+  "id": "limits-detectability-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The text names the discrepancy and both risks. The displayed null labels are in tension with the unchanged-variance wording. This claim neither resolves the hypotheses nor endorses the calculation, and it cannot establish equivalence.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:06:41Z",
+    "execution": "01a2bf8a-f1a4-7af3-ae87-40172b89d975",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:05:14Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/limits-research.jsonl",
+      "sha256": "f45fc4fd2dda2b7506072611ba8797930acd3085761eca40e50de436799b9923"
+    }
+  }
+}

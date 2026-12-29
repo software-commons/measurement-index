@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_655f16204cbf414cb4a8dc6800c591fe",
+      "dependency": {
+        "id": "limits-robustness-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nationalacademies.org/read/12955/chapter/7",
+      "retrieved_at": "2026-12-29T02:07:36Z",
+      "source": {
+        "id": "nrc-sensitivity",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-robustness-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The publisher chapter title and citation match NRC, 2010 and DOI 10.17226/12955. The opening and page 84 discussion are present in sequence. The opening on page 83 frames sensitivity analysis as assessing the response of inferences to changes in assumptions for incomplete data."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether the broader diagnostic definition on page 84 or the lack of a single agreed method defeats this characterization. Searched publisher sites for errata by handbook section or book title and chapter (call_31e1ce51e5f14666a4669ec763b92144).",
+    "results": "The chapter allows several procedures while explicitly naming robustness as its aim. The claim does not require a unique procedure. No applicable correction surfaced in this search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "limits-robustness",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "24dab7323303af2a8eff4c2124dfbae0239472394c6f4e31342865ed9b8f7621",
+  "conclusion": "supported",
+  "id": "limits-robustness-review",
+  "kind": "verification",
+  "limitations": [
+    "Applies to this chapter on missing trial data. No inference is asserted to be robust.",
+    "The web rendering supplied no original file digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The opening on page 83 frames sensitivity analysis as assessing the response of inferences to changes in assumptions for incomplete data.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:08:23Z",
+    "execution": "01a2bf8c-e4bb-7572-8fbb-dbbf0e5b0909",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:06:51Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/limits-independent.jsonl",
+      "sha256": "ee686846ddaacf63d4e6dfe0620f775eab147f973b14bb6ba6c898b6f2d1b9f0"
+    }
+  }
+}

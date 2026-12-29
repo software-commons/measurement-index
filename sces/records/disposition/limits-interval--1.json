@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "limits-interval",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "limits-interval",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection supports the restricted reading. The passage establishes containment only. Choosing a midpoint or supplying a particular endpoint convention would require an extra assumption.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:08:38Z",
+  "research": {
+    "kind": "verification",
+    "id": "limits-interval-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "limits-interval-review",
+    "revision": 1
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_d36e533edc0d4b2b9aa6267a2d4d4414",
+      "dependency": {
+        "id": "limits-stopping-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm",
+      "retrieved_at": "2026-12-29T02:05:29Z",
+      "source": {
+        "id": "nist-censoring",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-stopping-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Official NIST handbook title and section match. Cited text is legible. No applicable correction surfaced in the screened publisher results. A prespecified failure count leaves the stopping time unknown before testing. Neither rule on its own establishes that a different observation process is independent."
+    }
+  ],
+  "claim": {
+    "id": "limits-stopping",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "d97ec4221bddc47204ce27da92a975407bdcce3855fbad97abfd76cee26efab1",
+  "conclusion": "supported",
+  "id": "limits-stopping-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "A prespecified failure count leaves the stopping time unknown before testing. Neither rule on its own establishes that a different observation process is independent.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:06:41Z",
+    "execution": "01a2bf8a-f1a4-7af3-ae87-40172b89d975",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:05:14Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/limits-research.jsonl",
+      "sha256": "f45fc4fd2dda2b7506072611ba8797930acd3085761eca40e50de436799b9923"
+    }
+  }
+}

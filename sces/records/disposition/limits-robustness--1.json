@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "limits-robustness",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "limits-robustness",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection supports the restricted reading. Instrument resolution concerns the instrument. This chapter instead asks about changes in inference under changed assumptions. It does not prescribe a unique model.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:08:38Z",
+  "research": {
+    "kind": "verification",
+    "id": "limits-robustness-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "limits-robustness-review",
+    "revision": 1
+  }
+}

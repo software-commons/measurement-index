@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "limits-alternatives-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "limits-alternatives",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nrc-sensitivity",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Chapter 5, paragraph beginning A simple procedure, immediately before page 85",
+    "modality": "descriptive"
+  }
+}

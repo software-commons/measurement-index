@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Observation limits and reference comparisons (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "value",
+        "included"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "rational.schema.json"
+        },
+        "included": {
+          "type": "boolean"
+        }
+      }
+    },
+    "support": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "exact"
+            },
+            "value": {
+              "$ref": "rational.schema.json"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "upper"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "upper"
+            },
+            "upper": {
+              "$ref": "#/$defs/endpoint"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "lower"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "lower"
+            },
+            "lower": {
+              "$ref": "#/$defs/endpoint"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "lower",
+            "upper"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "interval"
+            },
+            "lower": {
+              "$ref": "#/$defs/endpoint"
+            },
+            "upper": {
+              "$ref": "#/$defs/endpoint"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "scope",
+    "axes",
+    "reason",
+    "operation",
+    "reference"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/observation-limits/1"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "observation",
+        "event",
+        "origin",
+        "clock",
+        "unit",
+        "quantity",
+        "population",
+        "protocol",
+        "mechanism",
+        "assumptions",
+        "treatment",
+        "eligibility_rule",
+        "timeline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observation": {
+          "$ref": "#/$defs/pin"
+        },
+        "event": {
+          "$ref": "#/$defs/pin"
+        },
+        "origin": {
+          "$ref": "#/$defs/pin"
+        },
+        "clock": {
+          "$ref": "#/$defs/pin"
+        },
+        "unit": {
+          "$ref": "#/$defs/pin"
+        },
+        "quantity": {
+          "$ref": "#/$defs/pin"
+        },
+        "population": {
+          "$ref": "#/$defs/pin"
+        },
+        "protocol": {
+          "$ref": "#/$defs/pin"
+        },
+        "mechanism": {
+          "$ref": "#/$defs/pin"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/pin"
+        },
+        "treatment": {
+          "$ref": "#/$defs/pin"
+        },
+        "eligibility_rule": {
+          "$ref": "#/$defs/pin"
+        },
+        "timeline": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "axes": {
+      "type": "object",
+      "required": [
+        "occurrence",
+        "outcome",
+        "acceptance",
+        "validity",
+        "eligibility",
+        "coverage",
+        "availability",
+        "limit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "occurrence": {
+          "enum": [
+            "not-attempted",
+            "blocked",
+            "started",
+            "aborted",
+            "interrupted",
+            "completed"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "pending",
+            "failed",
+            "succeeded",
+            "unknown",
+            "inapplicable"
+          ]
+        },
+        "acceptance": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "pending",
+            "inapplicable",
+            "unknown"
+          ]
+        },
+        "validity": {
+          "enum": [
+            "valid",
+            "invalid",
+            "unresolved"
+          ]
+        },
+        "eligibility": {
+          "enum": [
+            "eligible",
+            "excluded",
+            "inapplicable",
+            "unresolved"
+          ]
+        },
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "truncated",
+            "unknown"
+          ]
+        },
+        "availability": {
+          "enum": [
+            "observed",
+            "bounded",
+            "unknown",
+            "unavailable",
+            "unobserved",
+            "ambiguous",
+            "conflicting",
+            "inapplicable",
+            "undefined",
+            "absent",
+            "untested",
+            "disproven"
+          ]
+        },
+        "limit": {
+          "enum": [
+            "exact",
+            "partial",
+            "left-censored",
+            "right-censored",
+            "interval-censored",
+            "missing"
+          ]
+        }
+      }
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "operation": {
+      "enum": [
+        "eq",
+        "lt",
+        "le",
+        "gt",
+        "ge",
+        "in-range"
+      ]
+    },
+    "reference": {
+      "$ref": "#/$defs/support"
+    },
+    "support": {
+      "$ref": "#/$defs/support"
+    },
+    "receipt": {
+      "$ref": "#/$defs/pin"
+    }
+  },
+  "if": {
+    "properties": {
+      "axes": {
+        "properties": {
+          "limit": {
+            "const": "missing"
+          }
+        }
+      }
+    }
+  },
+  "then": {
+    "not": {
+      "anyOf": [
+        {
+          "required": [
+            "receipt"
+          ]
+        },
+        {
+          "required": [
+            "support"
+          ]
+        }
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "receipt",
+      "support"
+    ]
+  }
+}

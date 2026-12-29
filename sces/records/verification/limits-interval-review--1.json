@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_7a29c3519aa1466098b5cfa396e664bc",
+      "dependency": {
+        "id": "limits-interval-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr131.htm",
+      "retrieved_at": "2026-12-29T02:07:27Z",
+      "source": {
+        "id": "nist-censoring",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-interval-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST section 8.1.3.1 and its Censoring heading match the registered handbook page and cited text. The readout paragraph records a window containing the event when its precise time is unavailable."
+    }
+  ],
+  "challenge": {
+    "method": "Compared a failure between two inspections with a unit still operating at the last inspection. Searched publisher sites for errata by handbook section or book title and chapter (call_31e1ce51e5f14666a4669ec763b92144).",
+    "results": "The multicensored list distinguishes an observed failure window from survival time alone. Only the former establishes a failure inside the window. No applicable correction surfaced in this search.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "limits-interval",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "e3aa8b097c53bdc341b5b4ff67abc39991436139eb64e388217651fff1d921dc",
+  "conclusion": "supported",
+  "id": "limits-interval-review",
+  "kind": "verification",
+  "limitations": [
+    "The passage gives no rule for imputing an exact event time.",
+    "The web rendering supplied no original file digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The readout paragraph records a window containing the event when its precise time is unavailable.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:08:23Z",
+    "execution": "01a2bf8c-e4bb-7572-8fbb-dbbf0e5b0909",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:06:51Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/limits-independent.jsonl",
+      "sha256": "ee686846ddaacf63d4e6dfe0620f775eab147f973b14bb6ba6c898b6f2d1b9f0"
+    }
+  }
+}
