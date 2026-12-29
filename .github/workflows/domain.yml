@@ -78,6 +78,10 @@ jobs:
             echo "f572cf0726f4133c9cff17710a738142bbdf1ed6ea0b638f2a25b7209bdf2339  $out/$mode.stress" | sha256sum -c -
           done
           cmp "$out/source.stress" "$out/kit.stress"
+          python -I -B -S research/owner_rehearsal.py "$out/1.extended.zip" "$out/1.zip" > "$out/owner.json"
+          echo "ee9a5193c7d236ab52a97764a3da60728a6be21e1e4d4e2392549d248773526c  $out/owner.json" | sha256sum -c -
+          python -I -B -S research/owner_probes.py "$out/1.extended.zip" "$out/1.zip" > "$out/owner-probes.json"
+          echo "2a40271d47c368067925e930b077e7db6424ec5a5f2c4eef0944b92b1fd35f71  $out/owner-probes.json" | sha256sum -c -
           python -I -B -S research/reader_replay.py "$out/1.reader.zip" "$out/1.zip" "$out/1.rows.json" > "$out/controls.json"
           echo "23b4cb921a93d9668688c7ef763c1aeffd5496d527c8ae8e348c06c4461630bb  $out/controls.json" | sha256sum -c -
           python -B -m research.design_checks "$out/1.zip" "$out/1.rows.json" > "$out/design.json"

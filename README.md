@@ -14,6 +14,8 @@ The [extended reader](research/extended-kit.md) also runs synthetic
 calculations and design checks for all seven references offline.
 The [independent reader comparison](research/reader-agreement.md)
 checks their values, supporting details and four verdicts per reference.
+The [downstream publisher guide](docs/downstream-publisher.md) shows how
+a separate owner imports a shared definition and checks an operation plan.
 
 Inspect the [seven draft reference measurements](docs/definitions.md) and their [worked examples](research/reference-cases.md). Their scientific qualification remains open.
 Use the [strict design adapter](docs/reference-design.md) to check
