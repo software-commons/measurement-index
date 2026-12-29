@@ -50,8 +50,8 @@ def graph(records, ledger, context):
     # dispositions and conflicts. Track the complete SCES namespace, including
     # path membership, even for claims that were absent in the prior edition.
     shared = {k: v for k, v in records.items() if (
-        k.startswith(("sces/", ".github/")) or "/" not in k or
-        (k.startswith("research/") and k.endswith(".py")))}
+        k.casefold().startswith(("sces/", ".github/")) or "/" not in k or
+        (k.casefold().startswith("research/") and k.casefold().endswith(".py")))}
     shared.update({k: records.get(k) for k in ("docs/governance.md", "research/claim-links.psv")})
     common = pin(dict(files=shared, context=context, layout=1))
     nodes = {}

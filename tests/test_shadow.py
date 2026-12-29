@@ -175,6 +175,12 @@ class Differential(unittest.TestCase):
             self.compare()
         self.assertIsNone(self.session.previous)
 
+    def test_mixed_case_selection(self):
+        (self.root / "sces/Publication.json").write_bytes(b"{}")
+        with self.assertRaisesRegex(ValueError, "active selection"):
+            self.compare()
+        self.assertIsNone(self.session.previous)
+
     def test_omitted_hit_and_changed_selection(self):
         self.compare()
         actual = shadow.evaluate

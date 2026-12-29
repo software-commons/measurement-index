@@ -13,7 +13,7 @@ from time import perf_counter_ns
 from .check_eligibility import BUNDLE, VALIDATOR, edition_report, eligible, load_policy
 from .coverage import coverage
 from .history_batch import history
-from .shadow_graph import Investigations, inventory
+from .shadow_graph import DECISIONS, Investigations, inventory
 
 REPOSITORY = "software-commons/measurement-index"
 
@@ -173,7 +173,8 @@ class Session:
             raise Divergence("restart with the current reader before comparing")
         manifest = inventory(root)
         context["root"] = str(root)
-        if "sces/publication.json" in manifest:
+        if ((root / "sces/publication.json").exists()
+                or any(k.casefold().rstrip("/") == "sces/publication.json" for k in manifest)):
             raise ValueError("active selection outside shadow scope, run full validation")
         records = snapshot(root)
         current = graph(context, records)
@@ -217,8 +218,9 @@ def main():
         print(json.dumps(dict(phase=phase, **report), sort_keys=True))
         if not report["result"]["ok"]:
             raise SystemExit(1)
-        if phase == "warm" and (not report["exercised"] or
-                                not report["shadow"]["investigations"]["reused"]):
+        decisions = report["shadow"]["investigations"]
+        if phase == "warm" and (not report["exercised"] or decisions["rebuilt"] or
+                                decisions["reused"].keys() != DECISIONS.keys()):
             raise SystemExit("positive control did not exercise all optimizations")
 
 
