@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_5eec2c3b7c52486eb30cf7566a39ad1f",
+      "dependency": {
+        "id": "transfer-design-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6463271/",
+      "retrieved_at": "2026-12-29T06:46:35Z",
+      "source": {
+        "id": "buchholz-invariance",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "transfer-design-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Read Buchholz and Hartig in the PMC full text, DOI 10.1177/0146621617748323. The abstract and design distinguish the two manipulations. The correction search revealed no conflicting amendment. Separate manipulations in the prose match the columns in the table. These are simulated parameters, not estimates of differences in any observed group."
+    }
+  ],
+  "claim": {
+    "id": "transfer-design",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a8db733f0701fd134d70e468bf78f11fdd43b6ba82b22a4eb25f2c30ae0defc0",
+  "conclusion": "supported",
+  "id": "transfer-design-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Separate manipulations in the prose match the columns in the table. These are simulated parameters, not estimates of differences in any observed group.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:47:18Z",
+    "execution": "01a2c08c-0176-7172-9b5a-695af075b232",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:45:59Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/transfer-research.jsonl",
+      "sha256": "16f28372c93e86152267acab26d955c2bad78941c50a30da1fba19a6f2d531e0"
+    }
+  }
+}

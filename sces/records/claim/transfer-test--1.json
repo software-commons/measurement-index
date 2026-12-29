@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "transfer-test",
+  "revision": 1,
+  "subject": "score-interpretation",
+  "predicate": "method",
+  "statement": "In the Standards example, differential test functioning involves different expected test scores across groups at the same standing on the assessed characteristic.",
+  "value": "conditional-test",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "testing-2014",
+    "language": "en",
+    "authority": "aera-apa-ncme",
+    "target": "test"
+  },
+  "conditions": [
+    "Description limited to the English 2014 Testing Standards in educational and psychological testing."
+  ],
+  "limitations": [
+    "No diagnosis of bias, instrument qualification, causal attribution or choice of statistical method."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

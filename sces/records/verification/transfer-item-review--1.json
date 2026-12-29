@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_58ba91e374124eddb5fbc70823c7ecc2",
+      "dependency": {
+        "id": "transfer-item-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+      "retrieved_at": "2026-12-29T06:48:40Z",
+      "source": {
+        "id": "testing-standards-2014",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "transfer-item-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The joint committee title and AERA imprint identify the English 2014 edition. Chapter 3, printed page 51 and the glossary agree on the conditional comparison. The item example compares probabilities of a correct response by group with ability held equal."
+    }
+  ],
+  "challenge": {
+    "method": "Checked unmatched group means and the glossary alternative involving response option selection. Checked source identity in call_bba43e723895450bb7e71e017b36f2f6.",
+    "results": "An unmatched difference lacks the conditioning variable. Option selection broadens the glossary entry without displacing this particular example.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "transfer-item",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "ba07f910caa686980c33e514fb967c7fc124d04bb567dbd89be7448eb2e8d3a2",
+  "conclusion": "supported",
+  "id": "transfer-item-review",
+  "kind": "verification",
+  "limitations": [
+    "Applies to the illustrated item comparison only. No bias diagnosis follows.",
+    "Web text inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The item example compares probabilities of a correct response by group with ability held equal.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:49:50Z",
+    "execution": "01a2c08d-e57a-7960-8471-12881814ea55",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:47:34Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/transfer-independent.jsonl",
+      "sha256": "e9ae5fbfba07c6ed6c71c3bd131b8f16722902871d6756321a66865c8163e9e1"
+    }
+  }
+}

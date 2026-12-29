@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "transfer-test",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "transfer-test",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both readings distinguish the expected test score at equal standing from an individual item probability.",
+  "finding": "none",
+  "recorded": "2026-12-29T06:50:29Z",
+  "research": {
+    "kind": "verification",
+    "id": "transfer-test-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "transfer-test-review",
+    "revision": 1
+  }
+}

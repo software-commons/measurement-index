@@ -7,6 +7,8 @@ from commons_engine import digest, encode, parse
 from jsonschema import Draft202012Validator, RefResolver
 
 from measurement.expression import evaluate
+from measurement.transfer import assess as assess_transfer
+from research.transfer_example import example as transfer_example
 from measurement.levels import compare as compare_levels, PROFILE as LEVELS
 from measurement.orientation import describe as describe_orientation
 from research.orientation_example import example as orientation_example
@@ -76,6 +78,11 @@ def check(root):
         resolver = RefResolver(uri, resources[uri], store=resources,
                                handlers={scheme: offline for scheme in ("https", "http", "file")})
         Draft202012Validator(resources[uri], resolver=resolver).validate(example)
+    transfer = transfer_example()
+    validate("transfer", transfer)
+    raw = encode(transfer)
+    if assess_transfer(raw, digest(raw), decisions={})["outcome"] != "insufficient-evidence":
+        raise ValueError("transfer without external evidence")
     orientation = orientation_example()
     validate("orientation", orientation)
     raw = encode(orientation)
