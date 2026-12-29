@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "level-decimal",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "level-decimal",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent inspection supports the stated single-level convention. The two factors apply to distinct ratio types. The displayed formulas specify both and the preceding paragraph defines the logarithm base.",
+  "finding": "none",
+  "recorded": "2026-12-29T06:09:17Z",
+  "research": {
+    "kind": "verification",
+    "id": "level-decimal-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "level-decimal-review",
+    "revision": 1
+  }
+}

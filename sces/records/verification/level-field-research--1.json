@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_a07e7e078601408abfa3d23d08cb7dc8",
+      "dependency": {
+        "id": "level-field-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+      "retrieved_at": "2026-12-29T06:05:57Z",
+      "source": {
+        "id": "nist-levels",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "level-field-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST chapter 8, publisher update date and adjacent definitions checked. No correction displacing this passage found in the bounded search. This is a scoped account of the guide, without adopting a current IEC rule. The denominator is the reference amplitude. The electric field example uses this convention."
+    }
+  ],
+  "claim": {
+    "id": "level-field",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "770564103e1636f27d2fae71f0c32eeb5f6ed8767d72ff131c5dcd892c160182",
+  "conclusion": "supported",
+  "id": "level-field-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The denominator is the reference amplitude. The electric field example uses this convention.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:06:30Z",
+    "execution": "01a2c067-226a-7600-9148-b801bd7179a0",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:05:21Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/level-research.jsonl",
+      "sha256": "a3d6a064f35d0d24bad956623b2014307302a0f08d233fb61889fbeae530cf9e"
+    }
+  }
+}

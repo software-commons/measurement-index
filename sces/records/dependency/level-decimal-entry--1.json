@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "level-decimal-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "level-decimal",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-levels",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "8.7, bel and decibel equations after the one bel definition",
+    "modality": "descriptive"
+  }
+}

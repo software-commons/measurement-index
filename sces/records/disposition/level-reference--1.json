@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "level-reference",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "level-reference",
+    "revision": 1
+  },
+  "evidence": "insufficient",
+  "verification": "independently-reviewed",
+  "reason": "Withhold this revision. Independent inspection found that planning an omission is insufficient without explicit notice to the reader. Require a separately reviewed correction before any use.",
+  "finding": "ambiguous",
+  "recorded": "2026-12-29T06:09:17Z",
+  "research": {
+    "kind": "verification",
+    "id": "level-reference-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "level-reference-review",
+    "revision": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "level-power-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "level-power",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-levels",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "8.7, power definition and displayed neper equations",
+    "modality": "descriptive"
+  }
+}

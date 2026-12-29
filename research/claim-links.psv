@@ -184,3 +184,8 @@ target-dimension|1|02 04 gap/1 search/vocabulary|In one system of quantities VIM
 target-unit|1|02 04 gap/1 search/vocabulary|VIM allows a common unit name and symbol across distinct quantity kinds, as in its example of heat capacity and entropy.
 target-one|1|02 04 gap/1 search/vocabulary|In VIM a quantity of dimension one has zero exponents for the base quantities and carries information beyond the numerical value.
 target-count|1|02 04 gap/1 gap/8 search/vocabulary|VIM includes numbers of entities among quantities of dimension one, alongside some ratios of like kinds.
+level-field|1|03 04 05 op/transcendental|The NIST guide expresses field level in nepers as the natural logarithm of the ratio of same-kind amplitudes, using a reference amplitude.
+level-power|1|03 04 05 op/transcendental|The NIST guide expresses power level in nepers as one half the natural logarithm of the power divided by its reference power.
+level-decimal|1|03 04 05 op/transcendental|The NIST guide gives decibel values as 20 times the base-ten logarithm of the amplitude ratio for field level and 10 times that of the power ratio for power level.
+level-square|1|03 04 05 op/transcendental|The NIST guide notes equality of power and field levels when the power ratio equals the square of the amplitude ratio.
+level-reference|1|03 04 05 op/transcendental|The NIST guide calls for stating the reference when reporting these levels and permits planned omission of a repeated reference clearly given at the outset.
