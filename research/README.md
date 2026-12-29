@@ -1,5 +1,34 @@
 # Measurement research
 
+## Reproduce the independent operation-plan check
+
+Build the [scoped package](scoped-package.md). From the repository root
+use a byte-preserving shell and the pinned Python environment.
+
+```sh
+python -B -m research.plan_replay ../third.zip > ../plan-replay.json
+```
+
+The [harness](plan_replay.py) regenerates the synthetic owner's ZIP and
+operation requirements in temporary storage. The [second reader](dependency-oracle.py)
+uses only the standard library in a separate isolated Python process.
+The [reviewer's notes](dependency-oracle.md) describe the original local
+run. The repository copy normalizes the final line ending to LF.
+Its output must still match the original SHA-256
+`672d15305ad8f13a3c68255683d03285d4d5ff3434698d47d458fb0ab4f269b0`.
+
+The paired report SHA-256 is
+`e78ef2ba23fa871eeeecd1c07a0f78f6634d6a367acf2b6d0b81768a8ebd252c`.
+Compare all seven cases, including missing feature identities and
+undeclared operations. Test the two edits under both the original digest
+and hypothetical replacement pins. The omission leaves an incomplete
+closure. The additional call lacks a declaration. In the unchanged case
+the host recognizes the supplied features and withholds admission.
+This fixed-input check establishes agreement on these semantics only.
+It supplies no blind holdout result or approval for either owner.
+
+## Investigations
+
 The [branch evidence decisions](branch-decisions.md) join all five
 assessments. The [series assessment](series-science.md) covers 224
 controls. Its SHA-256 is
