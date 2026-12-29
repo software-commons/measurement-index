@@ -104,9 +104,10 @@ def matches(k, case, actual):
         if item["op"] == "predicate":
             sets[item["id"]] = dict(included=item["included"], pending=item["pending"])
     sets[rate["numerator"]] = target
-    return actual == dict(population=fingerprint(case), frame="F", closure=case["closure"], rows=3,
-                          observed_opportunities=2, distinct_labels=dict.fromkeys(ROLES, 4),
-                          independence="unresolved", sets=sets, proportions=dict(rate=rate))
+    expected = dict(population=fingerprint(case), frame="F", closure=case["closure"], rows=3,
+                    observed_opportunities=2, distinct_labels=dict.fromkeys(ROLES, 4),
+                    independence="unresolved", sets=sets, proportions=dict(rate=rate))
+    return encode(actual) == encode(expected)
 
 
 def report():

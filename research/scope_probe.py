@@ -68,14 +68,21 @@ def probe(spec, request, changed, evaluate):
 
 
 def verified(spec, request, changed, result):
+    if result.keys() != {"start", "end", "after", "crossed", "replacement", "receipt",
+                         "decision", "calculation"}:
+        return False
     start, after = result["start"], result["after"]
-    if (request == changed or result["replacement"] != changed or start != result["end"]
-            or after != result["crossed"] or "calculation" not in result):
+    if (encode(request) == encode(changed) or encode(result["replacement"]) != encode(changed)
+            or encode(start) != encode(result["end"]) or encode(after) != encode(result["crossed"])
+            or encode(start["inspection"]) != encode(after["inspection"])):
         return False
     receipt = result["receipt"]
     decision = result["decision"]
     packages = [dict(owner=OWNER, document=receipt["document"], receipt=fingerprint(receipt))]
     for attempt, data in ((start, request), (after, changed)):
+        if attempt.keys() != {"admission", "mode", "replay_at", "inputs", "decision", "inspection",
+                              "scope", "scope_sha256", "evaluated_at", "issues", "outcome"}:
+            return False
         scope = attempt["scope"]
         target, = scope["targets"]
         if not (attempt["inputs"] == scope["inputs"] == fingerprint(data)
@@ -88,7 +95,7 @@ def verified(spec, request, changed, result):
             return False
     return (decision["scope"] == start["scope_sha256"] and start["outcome"] == "admitted"
             and start["admission"] == "historical" and start["issues"] == []
-            and after["scope"] == dict(start["scope"], inputs=fingerprint(changed))
+            and encode(after["scope"]) == encode(dict(start["scope"], inputs=fingerprint(changed)))
             and after["outcome"] == "unauthorized" and after["admission"] == "withheld"
             and after["issues"] == [dict(reason="different-scope")]
             and "calculation" not in after and "value" not in after)

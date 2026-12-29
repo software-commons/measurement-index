@@ -61,6 +61,19 @@ class Briefs(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "changed membership"):
                 mc.report()
 
+    def test_membership_typed_counts_and_withheld_envelope(self):
+        from research import membership_controls as mc
+        controls = self.receipt["membership"]["controls"]
+        row = deepcopy(controls["membership-I1"])
+        row["actual"]["proportions"]["rate"]["included_counts"][0] = True
+        self.assertFalse(mc.matches("I1", row["request"], row["actual"]))
+        row = deepcopy(controls["membership-I7"])
+        candidate = row["actual"]
+        self.assertFalse(mc.matches("I7", row["request"], dict(candidate, value=42)))
+        for stage in ("crossed", "after"):
+            candidate[stage]["result"] = 42
+        self.assertFalse(mc.matches("I7", row["request"], candidate))
+
     def test_quantity_profiles(self):
         from research import quantity_controls as qc
         controls = self.receipt["quantity"]["controls"]
