@@ -41,7 +41,13 @@ expansion, so charging a parent and descendant or recombining overlapping
 views fails. Separate views can share members. Disjoint union conserves
 the sum by induction on the ordered groups. An empty group has empty support.
 
-The target names the requested boundary. Parts must lie within it. Set
+Decision and event references share an identity space. An ID and revision
+must have one digest across the request, including uncharged events.
+The target names the requested boundary. Parts must lie within it.
+Compare target_slices and part_slices to inspect the structural containment
+and contribution sets even when the arithmetic is withheld. An uncharged
+alternative grouping is a view of the same atoms. It supplies no new cost.
+See [nested reconstruction](../tests/test_hierarchy.py). Set
 difference gives uncovered slices even when their values would cancel.
 Missing source amounts retain reasons for each positive slice. The known
 subtotal includes charged, known amounts only, broken down by origin in

@@ -4,7 +4,7 @@ from commons_engine import UnsupportedOperation, digest, encode, parse
 
 from .exact import Arithmetic, parse_rational, render
 from .expression import fields, name, pointer, require
-from .method import check_ref
+from .method import check_ref, consistent_pins
 from .units import ZERO, ONE, UnitSystem
 
 PROFILE = "measurement/event-allocation/1"
@@ -33,6 +33,7 @@ def _basis(doc, system):
     unit = system.units[doc["unit"]]
     require(unit.kind == doc["quantity"] and unit.origin == "absolute",
             path, "expected amount in declared kind")
+    return [doc[k] for k in refs]
 
 
 def _allocate(events, math):
@@ -122,8 +123,9 @@ def reconcile(raw, expected_digest, system_bytes):
     system = UnitSystem(system_bytes, arithmetic=math)
     require(system.pin == doc["system"], "/system", "unit digest mismatch")
     basis, events = doc["basis"], doc["events"]
-    _basis(basis, system)
+    pins = _basis(basis, system)
     supports, amounts, owners = _allocate(events, math)
+    consistent_pins([*pins, *(event["source"] for event in events.values())])
     groups = doc["groups"]
     require(type(groups) is list, "/groups", "expected array")
     _size(len(groups), "/groups")
@@ -145,7 +147,9 @@ def reconcile(raw, expected_digest, system_bytes):
     charged = _combine(doc["parts"], supports, "/parts")
     require(charged <= whole, "/parts", "outside target")
     report = dict(request=pin, target=target, unit=basis["unit"], closed=basis["closed"],
-                  evidence_status="unverified", charged=sorted(charged))
+                  evidence_status="unverified", charged=sorted(charged),
+                  target_slices=sorted(whole),
+                  part_slices={k: sorted(supports[k]) for k in sorted(doc["parts"])})
     if basis["permission"] in ("unknown", "prohibited"):
         status = "insufficient" if basis["permission"] == "unknown" else "incompatible"
         return dict(report, status=status, reason="additivity-" + basis["permission"])
