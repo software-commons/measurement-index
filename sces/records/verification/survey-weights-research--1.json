@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_273ef63512034e348ad0cfb2206e420a",
+      "dependency": {
+        "id": "survey-weights-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://wwwn.cdc.gov/nchs/data/nhanes/analyticguidelines/99-10-analytic-guidelines.pdf",
+      "retrieved_at": "2026-12-29T07:01:36Z",
+      "source": {
+        "id": "nchs-161",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "survey-weights-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Inspected the NCHS title page dated September 2013 and the weight and design passages of Series 2 No. 161. Publisher discovery showed no contrary correction to these passages. The comparison explicitly concerns measures unique to a subsample. Pooling different subsamples is outside this prescription."
+    }
+  ],
+  "claim": {
+    "id": "survey-weights",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "bd3c088ed46885bf558859738f13218e43b7dfba9aecf1bf030d7c216355b197",
+  "conclusion": "supported",
+  "id": "survey-weights-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The comparison explicitly concerns measures unique to a subsample. Pooling different subsamples is outside this prescription.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:02:14Z",
+    "execution": "01a2c097-c055-7ab0-ab3d-c786f0db42c9",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:00:47Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/survey-research.jsonl",
+      "sha256": "a5c7209f7e18292c9f647bb6bf09702f696a56b1c6169e85a20413165afbf206"
+    }
+  }
+}

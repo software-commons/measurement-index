@@ -218,3 +218,17 @@ of 23 with unchanged premises. Its addendum satisfies that condition.
 The [decision](decisions/V.md) also relies on 01 and 11. Reconcile parents
 first. Each derived decision pins all its parent decisions. An absent,
 unverified or revised basis blocks reuse.
+
+**07 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** See
+[descriptive distributions](decisions/07.md), [citation follow-up](discovery/distribution.md)
+and the [independent challenges](decisions/07-review.md). The 17 active
+links and four superseded revisions do not qualify a population inference,
+reference release or time-series model.
+
+**08 closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[inference decision](decisions/08.md) follows the [discovery review](discovery/inference-scope.md)
+and [survey pass](discovery/survey.md). The [independent challenge](decisions/08-review.md)
+identified a superseded HTML premise. The [addendum](decisions/08-addendum.md)
+confirms selection of the dated PDF revision. Thirty active links inform
+the [plan check](../docs/inference.md). The reader cannot authorize a
+statistical procedure or compute a result.

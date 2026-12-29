@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "nchs-161",
+  "revision": 1,
+  "title": "National Health and Nutrition Examination Survey: Analytic Guidelines, 1999–2010",
+  "publisher": "National Center for Health Statistics",
+  "release": "NHANES 1999–2010, Vital and Health Statistics Series 2 No. 161, September 2013",
+  "published": "2013-09",
+  "locator": "https://wwwn.cdc.gov/nchs/data/nhanes/analyticguidelines/99-10-analytic-guidelines.pdf",
+  "role": "official-documentation",
+  "origin": "nchs-161",
+  "scope": {
+    "edition": "nchs-161",
+    "language": "en",
+    "authority": "nchs"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

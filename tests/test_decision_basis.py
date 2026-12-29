@@ -46,6 +46,8 @@ class DecisionBasis(unittest.TestCase):
         initial = build()
         self.assertEqual(current["03"]["eligible_links"], 26)
         self.assertEqual(current["04"]["eligible_links"], 20)
+        self.assertEqual(current["07"]["eligible_links"], 17)
+        self.assertEqual(current["08"]["eligible_links"], 30)
         self.assertEqual(current["11"]["eligible_links"], 4)
         self.assertEqual(current["18"]["eligible_links"], 4)
         self.assertEqual(current["23"]["eligible_links"], 9)

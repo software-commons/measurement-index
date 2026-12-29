@@ -1,0 +1,494 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inference plan applicability (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    },
+    "missing": {
+      "type": "object",
+      "required": [
+        "missing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "missing": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "analysis",
+    "required",
+    "used",
+    "claims"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/inference/1"
+    },
+    "analysis": {
+      "$ref": "#/$defs/pin"
+    },
+    "required": {
+      "type": "object",
+      "required": [
+        "population",
+        "frame",
+        "selection",
+        "eligibility",
+        "strata",
+        "clusters",
+        "sampling-unit",
+        "assignment-unit",
+        "observation-unit",
+        "inference-unit",
+        "weights",
+        "dependence",
+        "estimator",
+        "estimand",
+        "variance",
+        "family",
+        "multiplicity",
+        "selection-time",
+        "interval",
+        "assumptions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "population": {
+          "$ref": "#/$defs/pin"
+        },
+        "frame": {
+          "$ref": "#/$defs/pin"
+        },
+        "selection": {
+          "$ref": "#/$defs/pin"
+        },
+        "eligibility": {
+          "$ref": "#/$defs/pin"
+        },
+        "strata": {
+          "$ref": "#/$defs/pin"
+        },
+        "clusters": {
+          "$ref": "#/$defs/pin"
+        },
+        "sampling-unit": {
+          "$ref": "#/$defs/pin"
+        },
+        "assignment-unit": {
+          "$ref": "#/$defs/pin"
+        },
+        "observation-unit": {
+          "$ref": "#/$defs/pin"
+        },
+        "inference-unit": {
+          "$ref": "#/$defs/pin"
+        },
+        "weights": {
+          "$ref": "#/$defs/pin"
+        },
+        "dependence": {
+          "$ref": "#/$defs/pin"
+        },
+        "estimator": {
+          "$ref": "#/$defs/pin"
+        },
+        "estimand": {
+          "$ref": "#/$defs/pin"
+        },
+        "variance": {
+          "$ref": "#/$defs/pin"
+        },
+        "family": {
+          "$ref": "#/$defs/pin"
+        },
+        "multiplicity": {
+          "$ref": "#/$defs/pin"
+        },
+        "selection-time": {
+          "$ref": "#/$defs/pin"
+        },
+        "interval": {
+          "$ref": "#/$defs/pin"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "used": {
+      "type": "object",
+      "required": [
+        "population",
+        "frame",
+        "selection",
+        "eligibility",
+        "strata",
+        "clusters",
+        "sampling-unit",
+        "assignment-unit",
+        "observation-unit",
+        "inference-unit",
+        "weights",
+        "dependence",
+        "estimator",
+        "estimand",
+        "variance",
+        "family",
+        "multiplicity",
+        "selection-time",
+        "interval",
+        "assumptions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "population": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "frame": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "selection": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "eligibility": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "strata": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "clusters": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "sampling-unit": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "assignment-unit": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "observation-unit": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "inference-unit": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "weights": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "dependence": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "estimator": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "estimand": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "variance": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "family": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "multiplicity": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "selection-time": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "interval": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "assumptions": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "required": [
+        "frame-coverage",
+        "inclusion-probabilities",
+        "missingness",
+        "independence",
+        "weight-adjustment",
+        "identification",
+        "precision",
+        "method-validity",
+        "selection-adjustment",
+        "robustness"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "frame-coverage": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "inclusion-probabilities": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "missingness": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "independence": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "weight-adjustment": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "identification": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "precision": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "method-validity": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "selection-adjustment": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        },
+        "robustness": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "$ref": "#/$defs/missing"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

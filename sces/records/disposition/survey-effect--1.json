@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "survey-effect",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "survey-effect",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both readings require identical statistic and size in the variance comparison.",
+  "finding": "none",
+  "recorded": "2026-12-29T07:05:25Z",
+  "research": {
+    "kind": "verification",
+    "id": "survey-effect-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "survey-effect-review",
+    "revision": 1
+  }
+}

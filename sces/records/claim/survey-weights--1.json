@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "survey-weights",
+  "revision": 1,
+  "subject": "survey-design",
+  "predicate": "method",
+  "statement": "For measures collected only in one of the described subsamples, the guide calls for that subsample's weights rather than the full examination weight.",
+  "value": "subsample",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "nchs-161",
+    "language": "en",
+    "authority": "nchs",
+    "target": "weights"
+  },
+  "conditions": [
+    "Description limited to NHANES 1999–2010, Vital and Health Statistics Series 2 No. 161, September 2013."
+  ],
+  "limitations": [
+    "Historical survey guidance only. No general weight selection rule, variance estimate or validation for another design."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

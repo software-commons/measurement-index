@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "survey-variation-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "survey-variation",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nchs-161",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 17, Design effect, discussion of minimum sample size",
+    "modality": "descriptive"
+  }
+}
