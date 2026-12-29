@@ -76,7 +76,7 @@ metrology-branch|1|10 search/trace|Multiple material input paths
 metrology-guard|1|25 search/conformity|Upper limit and sign of guard width
 metrology-chain|1|10 search/trace|Traceability evidence at all steps
 metrology-fitness|1|10 25 search/trace|Separate use-specific uncertainty needs
-metrology-single|1|12 search/precision|Limit transfer to ordinal and vector results
+metrology-single|1|search/precision|Discovery only. Abstract cannot support a decision or publication
 sampling-frame|1|08 23 D search/sample|Distinguish target from source materials
 sampling-base|1|08 search/sample|Check inverse selection probability
 sampling-stages|1|08 I search/sample|Conditional probability at the second stage

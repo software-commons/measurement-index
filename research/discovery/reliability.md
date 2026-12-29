@@ -66,8 +66,9 @@ agents, solar software and graph networks. No application controls
 the committee's own terminology. No usable text from the ACM page
 attempt. Different terms in metrology are addressed explicitly by
 the [metrology review](metrology.md) and [calibration pass](calibration.md).
-The ISO scope attribution uses only the abstract. Do not infer how
-an ISO precision study is to be conducted.
+The ISO scope search returned an abstract. Keep metrology-single
+as discovery metadata only. It supplies no support for question 12.
+Do not infer how an ISO precision study is to be conducted.
 
 ## Rater challenge
 
