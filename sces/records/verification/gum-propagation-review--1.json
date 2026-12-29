@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_22149d179db345afb7f02d71dcbc34df",
+      "dependency": {
+        "id": "gum-propagation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:49:39Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "fail",
+        "authenticity": "pass",
+        "contradiction": "fail",
+        "integrity": "pass",
+        "interpretation": "fail",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-propagation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "insufficient",
+      "reasoning": "The official BIPM PDF identifies JCGM 102, October 2011. English text, running edition and section numbering agree. Section 6.1.3 covers both 6.2 and 6.3. Equation (3) in 6.2 applies to explicit multivariate functions. Section 6.3.1.3 evaluates implicit derivatives at both estimates and excludes singular output sensitivity in (8)."
+    }
+  ],
+  "challenge": {
+    "method": "Computed the quadratic form for row (2,-1) and input matrix [[4,-3],[-3,9]]. Compared the implicit equation 2Y-X=0 with input variance 9 and tested Y squared minus X at the origin.",
+    "results": "The explicit row gives 37, matching 16+12+9. In the implicit linear case the input derivative alone gives 9 while (8) gives 9/4. The quadratic example has singular output derivative at zero.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "gum-propagation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "e6cf78bee3d2b3ea650c866733dd560f698519815d88f8eeabb00faf2dbee86f",
+  "conclusion": "rejected",
+  "id": "gum-propagation-review",
+  "kind": "verification",
+  "limitations": [
+    "Restrict to explicit real multivariate Y=f(X) with first derivatives at x and retain the nonlinear accuracy caveat.",
+    "Inspection used the publisher PDF through the web reader without a file digest. A BIPM search for errata, corrigenda and revisions surfaced no applicable correction."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The claim omits explicitness. The formal congruence in (9) uses a transformed matrix in (10), and 6.3.1.5 discourages that direct numerical route. The general real-model wording exceeds the cited support.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:50:18Z",
+    "execution": "01a2bf44-f172-7e41-8aea-62b72c712e10",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:48:16Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-independent.jsonl",
+      "sha256": "eea3fdff186a885ea365328b11d9b96a66338d38a01cca00b6fa811f6ab8a798"
+    }
+  }
+}

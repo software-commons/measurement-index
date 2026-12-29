@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1fd2f5cffd43419ca30d514d2cfa7aaf",
+      "dependency": {
+        "id": "gum-adequacy-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:47:04Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-adequacy-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Publisher BIPM serves the identified English JCGM 102 PDF with matching pagination. The inspected passages are legible despite matrix layout loss in extraction. The introduction identifies two distinct reasons to question the framework. The caution concerns adequacy, not a statement that every non-Gaussian case gives incorrect second moments. For a centered input taking values plus and minus one, squaring changes its mean from the plug-in value zero to one, illustrating why a local slope alone can miss the effect."
+    }
+  ],
+  "claim": {
+    "id": "gum-adequacy",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "cf0e5fde72013a92a5ab6d1f4a1d5dbf8e19a0a533985fd43a8a542df6ecb4a4",
+  "conclusion": "supported",
+  "id": "gum-adequacy-research",
+  "kind": "verification",
+  "limitations": [
+    "This caution does not invalidate linear covariance identities or certify an alternative algorithm.",
+    "Descriptive only. No original PDF bytes supplied by web reader."
+  ],
+  "phase": "research",
+  "reasoning": "The introduction identifies two distinct reasons to question the framework. The caution concerns adequacy, not a statement that every non-Gaussian case gives incorrect second moments. For a centered input taking values plus and minus one, squaring changes its mean from the plug-in value zero to one, illustrating why a local slope alone can miss the effect.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:48:43Z",
+    "execution": "01a2bf43-57c2-7f83-8226-01cd882fed06",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:46:41Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-research.jsonl",
+      "sha256": "ace32cfc96a12fec05fa4d1b7f1da00254db18d8942ed5a8e40cf8e818b9fc7e"
+    }
+  }
+}

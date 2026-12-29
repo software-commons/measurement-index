@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_e0530713e7f74da2bf9664d5ee47ff1c",
+      "dependency": {
+        "id": "gum-matrix-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:53:53Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-matrix-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF identifies JCGM WG 1 and October 2011. English pagination and section numbering agree across the cited pages. Section 3.20 on page 5 states symmetry and positive semidefiniteness for real vector estimates. On page 6 notes 4 and 5 distinguish numerical defects and operations that need stronger conditions."
+    }
+  ],
+  "challenge": {
+    "method": "Tested a two-component all-ones matrix and replaced its off-diagonals by 1.01. Checked the contrast (1,-1) and the repair discussion. Searched BIPM for JCGM 102:2011 errata and corrections.",
+    "results": "The original quadratic form is (a+b)^2, zero for the nonzero contrast. The altered determinant is -0.0201 and contrast variance -0.02. Note 4 gives an example of eigenvalue adjustment. The search revealed no applicable correction.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "gum-matrix",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "704c910afb23961c7b35e70cdbb622bc73c6e1ad3f91ea878de737becf0ba18b",
+  "conclusion": "supported",
+  "id": "gum-matrix-formal",
+  "kind": "verification",
+  "limitations": [
+    "The limitation applies to the definition alone. Note 4 does describe a repair procedure.",
+    "The publisher PDF was inspected through the web text view without a byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The singular first matrix meets the definition. Numerical violations and optional repairs do not alter the defining property.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:54:26Z",
+    "execution": "01a2bf48-6203-7111-b21e-c2ec96813646",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:52:02Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-formal.jsonl",
+      "sha256": "c3ce5a3effc6a76040d66e370a8e3458b373a5363240a0816e823dd1ff1cdf90"
+    }
+  }
+}

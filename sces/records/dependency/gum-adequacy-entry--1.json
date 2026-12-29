@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "gum-adequacy-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "gum-adequacy",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-102-2011",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Introduction, PDF page 8, paragraph on appropriate use of the Monte Carlo method",
+    "modality": "descriptive"
+  }
+}

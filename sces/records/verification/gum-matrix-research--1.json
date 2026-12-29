@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1fd2f5cffd43419ca30d514d2cfa7aaf",
+      "dependency": {
+        "id": "gum-matrix-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:47:04Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-matrix-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Publisher BIPM serves the identified English JCGM 102 PDF with matching pagination. The inspected passages are legible despite matrix layout loss in extraction. Section 3.20 requires nonnegative quadratic forms, not strict positivity. The all-ones two by two matrix has form (a+b) squared and a null direction (1,-1). Note 4 flags numerical issues and does not authorize a negative variance."
+    }
+  ],
+  "claim": {
+    "id": "gum-matrix",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "704c910afb23961c7b35e70cdbb622bc73c6e1ad3f91ea878de737becf0ba18b",
+  "conclusion": "supported",
+  "id": "gum-matrix-research",
+  "kind": "verification",
+  "limitations": [
+    "The definition does not imply positive definiteness or prescribe how to repair rounding errors.",
+    "Descriptive only. No original PDF bytes supplied by web reader."
+  ],
+  "phase": "research",
+  "reasoning": "Section 3.20 requires nonnegative quadratic forms, not strict positivity. The all-ones two by two matrix has form (a+b) squared and a null direction (1,-1). Note 4 flags numerical issues and does not authorize a negative variance.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:48:43Z",
+    "execution": "01a2bf43-57c2-7f83-8226-01cd882fed06",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:46:41Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-research.jsonl",
+      "sha256": "ace32cfc96a12fec05fa4d1b7f1da00254db18d8942ed5a8e40cf8e818b9fc7e"
+    }
+  }
+}

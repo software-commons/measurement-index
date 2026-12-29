@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "gum-propagation",
+  "revision": 1,
+  "subject": "measurement-covariance",
+  "predicate": "uncertainty",
+  "statement": "For real measurement models the JCGM 102 GUM framework forms the output covariance matrix as C U C transpose, with U the input covariance matrix and C the sensitivity matrix evaluated at the input estimate.",
+  "value": "sensitivity-congruence",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "102-2011",
+    "language": "en",
+    "target": "propagation"
+  },
+  "conditions": [
+    "Report the cited English JCGM 102:2011 passage within its stated framework."
+  ],
+  "limitations": [
+    "No assertion of exact nonlinear propagation, coverage probability or adequacy for a particular model."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, withdrawal, change of access or competing edition",
+      "Change in measurement model, interpretation or scope"
+    ]
+  }
+}

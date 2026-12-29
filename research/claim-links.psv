@@ -15,3 +15,7 @@ scale-meaningfulness|1|03 05 14 search/invariance|Truth of a conclusion under ad
 scale-method-choice|1|03 05 07 search/scale|Limit on automatic statistical method selection
 scale-interval|2|03 05 search/invariance|Distinguish a general affine map from a change that keeps the specified weights positive
 scale-ordinal|2|03 05 gap/1 search/invariance|Distinguish an order embedding from positivity on the stated domain
+gum-matrix|1|09 16 search/model|Constraint on covariance for a real vector estimate
+gum-entries|1|09 16 search/model|Distinguish diagonal and paired entries
+gum-propagation|1|09 16 24 search/model|Sensitivity matrix for explicit measurement models
+gum-adequacy|1|09 24 search/model|Limits on linearization and distributional claims

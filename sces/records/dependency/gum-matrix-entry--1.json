@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "gum-matrix-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "gum-matrix",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-102-2011",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "pp. 5–6, §3.20 definition and note 4",
+    "modality": "descriptive"
+  }
+}
