@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Endpoint change (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    },
+    "continuity": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "continuous",
+                "break"
+              ]
+            },
+            "evidence": {
+              "$ref": "#/$defs/pin"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "unresolved"
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "status",
+            "evidence",
+            "bridge",
+            "uncertainty"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": "bridged"
+            },
+            "evidence": {
+              "$ref": "#/$defs/pin"
+            },
+            "bridge": {
+              "$ref": "#/$defs/pin"
+            },
+            "uncertainty": {
+              "$ref": "#/$defs/pin"
+            }
+          }
+        }
+      ]
+    },
+    "reading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "observation",
+            "projection",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/pin"
+            },
+            "projection": {
+              "$ref": "#/$defs/pin"
+            },
+            "value": {
+              "$ref": "rational.schema.json"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "observation",
+            "projection",
+            "status",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observation": {
+              "$ref": "#/$defs/pin"
+            },
+            "projection": {
+              "$ref": "#/$defs/pin"
+            },
+            "status": {
+              "enum": [
+                "unknown",
+                "unobserved",
+                "inapplicable",
+                "undefined",
+                "excluded",
+                "failed",
+                "ambiguous",
+                "conflicting",
+                "censored",
+                "unavailable"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "assessment",
+        "use",
+        "system",
+        "unit",
+        "scale",
+        "baseline",
+        "end",
+        "continuity",
+        "op"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/endpoint-change/1"
+        },
+        "assessment": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "use": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "scale": {
+          "enum": [
+            "interval",
+            "ratio"
+          ]
+        },
+        "baseline": {
+          "$ref": "#/$defs/reading"
+        },
+        "end": {
+          "$ref": "#/$defs/reading"
+        },
+        "continuity": {
+          "$ref": "#/$defs/continuity"
+        },
+        "op": {
+          "const": "delta"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "assessment",
+        "use",
+        "system",
+        "unit",
+        "scale",
+        "baseline",
+        "end",
+        "continuity",
+        "op"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/endpoint-change/1"
+        },
+        "assessment": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "use": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "scale": {
+          "const": "ratio"
+        },
+        "baseline": {
+          "$ref": "#/$defs/reading"
+        },
+        "end": {
+          "$ref": "#/$defs/reading"
+        },
+        "continuity": {
+          "$ref": "#/$defs/continuity"
+        },
+        "op": {
+          "const": "relative-change"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "profile",
+        "assessment",
+        "use",
+        "system",
+        "unit",
+        "scale",
+        "baseline",
+        "end",
+        "continuity",
+        "op",
+        "exposure"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "profile": {
+          "const": "measurement/endpoint-change/1"
+        },
+        "assessment": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "use": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "system": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "scale": {
+          "enum": [
+            "interval",
+            "ratio"
+          ]
+        },
+        "baseline": {
+          "$ref": "#/$defs/reading"
+        },
+        "end": {
+          "$ref": "#/$defs/reading"
+        },
+        "continuity": {
+          "$ref": "#/$defs/continuity"
+        },
+        "op": {
+          "const": "rate-of-change"
+        },
+        "exposure": {
+          "type": "object",
+          "required": [
+            "amount",
+            "unit",
+            "evidence"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "$ref": "rational.schema.json"
+            },
+            "unit": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "evidence": {
+              "$ref": "#/$defs/pin"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
