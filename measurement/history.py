@@ -83,6 +83,7 @@ def trace(raw, expected_digest):
                 bind(row["reconciliation"], "reconciliation", path)
             for prior in sorted(edges):
                 require(prior in by_id, path, "unknown or forward predecessor")
+                check_ref(edges[prior], pointer(path, prior))
                 require(edges[prior] == by_id[prior]["revision"], path, "substituted ancestor")
                 require(math.apply("compare", times[prior], start) <= 0,
                         path, "transition precedes inherited state")

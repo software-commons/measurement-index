@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Historical comparison rule (development)",
+  "type": "object",
+  "required": [
+    "operation",
+    "use",
+    "id",
+    "revision",
+    "dimensions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "operation": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "use": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "dimensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "required": [
+        "subject",
+        "method",
+        "implementation",
+        "instrument",
+        "calibration",
+        "protocol",
+        "clock",
+        "enrollment",
+        "input-task",
+        "workload",
+        "population",
+        "environment",
+        "judgments",
+        "exclusions",
+        "bounds",
+        "missingness",
+        "allocation",
+        "analysis"
+      ],
+      "maxProperties": 4096,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "meaning",
+          "required",
+          "requires"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "meaning": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true,
+            "maxItems": 4096
+          }
+        }
+      }
+    }
+  }
+}
