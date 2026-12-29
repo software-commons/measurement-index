@@ -10,6 +10,20 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Use linear.controls with the [coordinate expectations](linear-oracle.psv)
+and [covariance expectations](covariance-oracle.psv). Each operation has
+two numerical answers, a missing case, a malformed case, a counterexample
+and an unsupported case. A complete but dimensionally transposed request
+or a symmetric matrix giving an impossible variance challenges a proposed
+calculation. A deleted axis or asymmetric input instead challenges the
+required structure. The 65-axis case checks the documented reader limit
+even though the schema also limits size. The covariance cases use an
+identity map to inspect an already supplied covariance. No sample
+covariance estimator is tested. See the independent
+[linear](linear-oracle-review.md) and [covariance](covariance-oracle-review.md)
+scope notes. Request encoding, trace paths, metadata and unit assertions
+are developer checks. No authorization branch is exercised here.
+
 For the six specialist descriptions, use the [answer sheet](specialist-oracle.psv)
 and [independent reading](specialist-oracle-review.md). The reading preceded
 the explicit status table in the [contract](../docs/specialist.md).

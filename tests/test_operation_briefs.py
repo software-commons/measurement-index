@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (253, 223, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (289, 259, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 258)
+        self.assertEqual(len(r["ungraded"]), 228)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 36)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 42)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -31,6 +31,25 @@ class Briefs(unittest.TestCase):
         self.assertEqual(r["briefs"]["op/add"]["branches"]["malformed"]["controls"][0]["origin"],
                          "developer")
         self.assertEqual(r["briefs"]["op/get"]["independent_answers"], 7)
+
+    def test_linear_profiles(self):
+        r = self.receipt
+        self.assertEqual(r["linear"]["tested"], 36)
+        for op in ("component", "zip", "dot", "matmul", "covariance", "propagate"):
+            brief = r["briefs"]["op/" + op]
+            self.assertEqual(brief["independent_answers"], 6)
+            for key, branch in brief["branches"].items():
+                self.assertEqual(len(branch["controls"]),
+                                 {"supported": 2, "unauthorized": 0}.get(key, 1))
+                for c in branch["controls"]:
+                    row = r["linear"]["controls"][c["id"]]
+                    self.assertEqual(row["answer"]["operation"], op)
+                    self.assertEqual(row["branch"], key)
+                    self.assertTrue(row["matched"])
+        with patch("research.operation_briefs.linear.COV_ORACLE", "0"*64):
+            with self.assertRaisesRegex(ValueError, "changed answer sheet"):
+                from research.linear_controls import report as linear_report
+                linear_report()
 
     def test_specialist_is_description_only(self):
         r = self.receipt
