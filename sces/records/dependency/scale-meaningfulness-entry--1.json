@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "scale-meaningfulness-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "scale-meaningfulness",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "mahadev-1998",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "p. S122, §1, paragraph immediately following the scale definitions",
+    "modality": "descriptive"
+  }
+}

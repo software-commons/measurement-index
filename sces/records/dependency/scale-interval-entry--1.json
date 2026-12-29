@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "scale-interval-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "scale-interval",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "mahadev-1998",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "p. S122, §1, first paragraph, interval scale definition after the temperature example",
+    "modality": "descriptive"
+  }
+}

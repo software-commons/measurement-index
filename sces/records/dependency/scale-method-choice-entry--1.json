@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "scale-method-choice-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "scale-method-choice",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "velleman-1993",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "p. 68, opening discussion following the historical debate and preceding the Tukey quotation",
+    "modality": "descriptive"
+  }
+}

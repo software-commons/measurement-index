@@ -1,0 +1,32 @@
+{
+  "kind": "claim",
+  "id": "scale-method-choice",
+  "revision": 1,
+  "subject": "method-choice",
+  "predicate": "measurement-scale",
+  "statement": "Velleman and Wilkinson argue against ruling out statistical methods solely on the basis of scale type.",
+  "value": "scale-label-insufficient",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "amstat-47-65",
+    "language": "en",
+    "target": "method-choice"
+  },
+  "conditions": [
+    "Attribute the formulation to the cited authors and article only."
+  ],
+  "limitations": [
+    "This reports the authors' methodological position. It gives no automatic permission to interpret a statistic or use any instrument."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2028-12-28T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed source or reuse status",
+      "Reinterpretation, revised scope or contrary reading of the cited passage"
+    ]
+  }
+}

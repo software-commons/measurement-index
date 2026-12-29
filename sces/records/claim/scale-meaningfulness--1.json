@@ -1,0 +1,32 @@
+{
+  "kind": "claim",
+  "id": "scale-meaningfulness",
+  "revision": 1,
+  "subject": "meaningfulness",
+  "predicate": "measurement-scale",
+  "statement": "The authors test meaningfulness of a statement by whether its truth value survives admissible transformations of all scales involved.",
+  "value": "truth-invariance",
+  "category": "reported",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "opre-46-s120",
+    "language": "en",
+    "target": "meaningfulness"
+  },
+  "conditions": [
+    "Attribute the formulation to the cited authors and article only."
+  ],
+  "limitations": [
+    "The criterion concerns truth of a statement in that analysis. It does not require every intermediate number to be invariant."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2028-12-28T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed source or reuse status",
+      "Reinterpretation, revised scope or contrary reading of the cited passage"
+    ]
+  }
+}

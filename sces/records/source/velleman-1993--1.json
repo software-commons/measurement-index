@@ -1,0 +1,27 @@
+{
+  "kind": "source",
+  "id": "velleman-1993",
+  "revision": 1,
+  "title": "Nominal, Ordinal, Interval, and Ratio Typologies Are Misleading",
+  "publisher": "Paul F. Velleman and Leland Wilkinson. The American Statistician, American Statistical Association.",
+  "release": "47(1), 65–72, DOI 10.1080/00031305.1993.10475938",
+  "published": "1993",
+  "locator": "https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%208/Velleman%20and%20Wilkinson%201993.pdf",
+  "role": "primary-study",
+  "origin": "velleman-1993",
+  "scope": {
+    "edition": "amstat-47-65",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "The journal article remains under its publisher's terms. Link and paraphrase only.",
+  "preservation_limit": "No permission to redistribute the full article established. Reopen the journal scan at the cited printed page on the university host. Web text inspection exposes no original byte digest.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2028-12-28T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed source or reuse status",
+      "Reinterpretation, revised scope or contrary reading of the cited passage"
+    ]
+  }
+}

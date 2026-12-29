@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "scale-meaningfulness",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "scale-meaningfulness",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "The independent example shows how changing the numbers can preserve an order statement but defeat a doubling statement. The authors' criterion concerns the statement.",
+  "finding": "none",
+  "recorded": "2026-12-29T00:31:38Z",
+  "research": {
+    "kind": "verification",
+    "id": "scale-meaningfulness-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "scale-meaningfulness-review",
+    "revision": 1
+  }
+}

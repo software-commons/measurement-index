@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_b9c241eaed4841cf98f866400b68c1dd",
+      "dependency": {
+        "id": "scale-method-choice-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%208/Velleman%20and%20Wilkinson%201993.pdf",
+      "retrieved_at": "2026-12-29T00:27:00Z",
+      "source": {
+        "id": "velleman-1993",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scale-method-choice-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The UC Merced copy bears the journal, author and issue details consistent with the publisher listing. Page 68 contains the authors' own position. The authors narrow their argument to selecting methods by scale labels and decline to settle the whole debate. Their argument does not refute the separate mathematical question of invariance under stated transformations."
+    }
+  ],
+  "claim": {
+    "id": "scale-method-choice",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "bf30315d6f6f29229c39065942f2974bd5fc18ba7c2399f679fd51c7650b443a",
+  "conclusion": "supported",
+  "id": "scale-method-choice-research",
+  "kind": "verification",
+  "limitations": [
+    "This reports the authors' methodological position. It gives no automatic permission to interpret a statistic or use any instrument.",
+    "University-hosted scan inspected through web text. No source bytes or independent corroboration asserted."
+  ],
+  "phase": "research",
+  "reasoning": "The authors narrow their argument to selecting methods by scale labels and decline to settle the whole debate. Their argument does not refute the separate mathematical question of invariance under stated transformations.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:27:56Z",
+    "execution": "01a2bf2b-4d51-7ff2-a9cc-5f9b75a2f590",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:24:35Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scale-research-1.jsonl",
+      "sha256": "05d57106c6bc8330759d464113b89eebae454a3772a40544b059cb6159636112"
+    }
+  }
+}
