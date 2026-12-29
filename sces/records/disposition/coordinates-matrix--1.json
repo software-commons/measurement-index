@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "coordinates-matrix",
+  "kind": "disposition",
+  "reason": "Completing the square and the coupled zero pivot check cover the singular case. Pairwise acceptance is insufficient for the full form.",
+  "recorded": "2026-12-29T13:54:18Z",
+  "research": {
+    "id": "coordinates-matrix-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "coordinates-matrix-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "coordinates-matrix",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

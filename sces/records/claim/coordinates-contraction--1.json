@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the contraction model and its stated scope in coordinates-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Every product (s_j/s_i) C_ji s_i x_i has common factor s_j. Each (s_j/s_i) C_ji (s_i/s_k) B_ik has common factor s_j/s_k. Factoring out and reindexing finite sums proves both results. Expanding the double sum also shows that composition acts as successive maps. If x=2 is recoded to 200 but its coefficient 3 is held fixed with unchanged output units, the result becomes 600 instead of 6.",
+  "id": "coordinates-contraction",
+  "kind": "claim",
+  "limitations": [
+    "No empirical adequacy, applicability, independence or numerical capacity follows."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/coordinates-1.md",
+    "sha256": "60bfea6977b376df2ff361c542e33486fe100c62bad4fdf235399b2b409d6907"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "contraction",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "A named row contraction transforms as the output coordinate and composition transforms as the output to input coefficient. Consistent renaming of shared axes preserves each sum.",
+  "subject": "finite-procedure",
+  "value": "contraction"
+}

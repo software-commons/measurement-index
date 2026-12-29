@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the pairing model and its stated scope in coordinates-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Extraction at the renamed key returns the same coordinate multiplied by its scale factor. At key i the new sum or difference is s_i x_i plus or minus s_i y_i, equal to s_i times the old result. A common bijection merely renames the pairs. If vectors a=1,b=3 and b=2,a=4 are added by presentation order, the first sum is 3 instead of 5.",
+  "id": "coordinates-pairing",
+  "kind": "claim",
+  "limitations": [
+    "No empirical adequacy, applicability, independence or numerical capacity follows."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/coordinates-1.md",
+    "sha256": "60bfea6977b376df2ff361c542e33486fe100c62bad4fdf235399b2b409d6907"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "pairing",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Named extraction and matched addition or subtraction commute with consistent relabeling and recoding of differences.",
+  "subject": "finite-procedure",
+  "value": "pairing"
+}

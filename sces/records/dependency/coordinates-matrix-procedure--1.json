@@ -1,0 +1,16 @@
+{
+  "basis": {
+    "id": "operational-procedure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim": {
+    "id": "coordinates-matrix",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "coordinates-matrix-procedure",
+  "kind": "dependency",
+  "relation": "premise",
+  "revision": 1
+}

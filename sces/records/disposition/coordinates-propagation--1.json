@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "coordinates-propagation",
+  "kind": "disposition",
+  "reason": "Finite second moments support expansion of centered products. Repeated inputs require their cross terms. No empirical adequacy follows.",
+  "recorded": "2026-12-29T13:54:18Z",
+  "research": {
+    "id": "coordinates-propagation-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "coordinates-propagation-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "coordinates-propagation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

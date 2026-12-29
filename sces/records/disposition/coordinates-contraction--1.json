@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "coordinates-contraction",
+  "kind": "disposition",
+  "reason": "The shared scale cancels in each term. This depends on coefficient recoding and exact alignment of named inputs.",
+  "recorded": "2026-12-29T13:54:18Z",
+  "research": {
+    "id": "coordinates-contraction-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "coordinates-contraction-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "coordinates-contraction",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

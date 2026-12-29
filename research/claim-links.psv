@@ -240,3 +240,7 @@ series-membership|1|op/union op/intersection op/difference op/partition|Finite l
 series-containment|1|op/in-range op/guard|Possibility intervals with endpoint inclusion.
 series-dominance|1|op/pareto|Universal dominance on freely combinable alternatives.
 series-normalization|1|op/validate-method|Fixed anchors and weights with a common positive affine change per axis.
+coordinates-pairing|1|op/component op/zip|Extraction and pairing of aligned named differences.
+coordinates-contraction|1|op/dot op/matmul|Explicit coefficient units and common named axes.
+coordinates-matrix|1|op/covariance op/propagate|Nonnegative quadratic form on complete symmetric real matrices.
+coordinates-propagation|1|op/propagate|Exact linear propagation with full dependence and finite second moments.

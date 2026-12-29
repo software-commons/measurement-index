@@ -11,6 +11,63 @@ class Briefs(unittest.TestCase):
     def setUpClass(cls):
         cls.receipt = report()
 
+    def test_coordinate_dossiers(self):
+        from research import coordinate_dossiers as cd
+        # Synthetic eligibility in unit tests only.
+        ids = set("""authority-capability authority-extension authority-historical coordinates-contraction
+            coordinates-matrix coordinates-pairing coordinates-propagation guard-approval guard-exclusion
+            guard-replay guard-trace gum-matrix gum-propagation inference-dominance inference-mar
+            inference-overlap metrological-correlation process-approval process-extension process-replay
+            sampling-replay sensitivity-units operational-procedure""".split())
+        keys = {("claim", name, 2 if name == "gum-propagation" else 1) for name in ids}
+        editions = [dict(claim=k, pending=False) for k in sorted(keys)]
+        r = cd.assemble(self.receipt, (keys, editions))
+        self.assertEqual((len(r["dossiers"]), r["branches"], r["tested"], r["selected_branches"]),
+                         (12, 72, 84, 0))
+        self.assertEqual(set(r["evidence"]["index"]), ids - {"operational-procedure"})
+        seen = []
+        for op, item in r["dossiers"].items():
+            self.assertIsNone(item["protected_decision"])
+            self.assertIsNone(item["selection"])
+            inert = item["family"] == "specialist"
+            self.assertEqual(set(item["branches"]), set(cd.BRANCHES) | ({"conflict"} if inert else set()))
+            for branch, entry in item["branches"].items():
+                self.assertEqual(len(entry["cases"]), 2 if branch == "supported" and not inert else 1)
+                for key, case in entry["cases"].items():
+                    seen.append(key)
+                    row = r["receipts"][key]
+                    self.assertEqual(cd.fingerprint(row), case["receipt"])
+                    model = case["proposed"]["model"]
+                    if inert or branch in ("missing", "malformed", "unauthorized", "unsupported"):
+                        self.assertFalse(model)
+                    if branch == "unauthorized":
+                        self.assertEqual(len(row["actual"]["visits"]), 1)
+                        self.assertEqual(row["actual"]["replay"]["after"]["admission"], "withheld")
+                    elif inert:
+                        self.assertEqual(case["boundary"], "inspection-only")
+                        if branch != "malformed":
+                            self.assertEqual(row["actual"]["computation"], "unsupported-computation")
+                    elif branch == "supported":
+                        self.assertIn("coordinates-" + cd.MODELS[op], model)
+        self.assertCountEqual(seen, list(r["receipts"]))
+        cells = r["receipts"]["op/propagate/singular"]["actual"]["covariance"]
+        self.assertEqual([cells[i][j]["value"]["numerator"] for i in "uv" for j in "uv"],
+                         ["49", "-7", "-7", "1"])
+        with self.assertRaisesRegex(ValueError, "ineligible coordinate"):
+            cd.assemble(self.receipt, (keys - {("claim", "gum-propagation", 2)}, editions))
+
+    def test_coordinate_binding_corruption(self):
+        from research import coordinate_dossiers as cd
+        for family in cd.PINS:
+            changed = deepcopy(self.receipt[family])
+            next(iter(changed["controls"].values()))["actual"] = None
+            with self.subTest(family=family), self.assertRaisesRegex(ValueError, "changed replay"):
+                cd.assemble({**self.receipt, family: changed}, ([], []))
+        changed = deepcopy(self.receipt["briefs"])
+        changed["op/fit"]["conflicts"][0]["id"] = "op/fit/baseline"
+        with self.assertRaisesRegex(ValueError, "wrong control binding"):
+            cd.assemble(dict(self.receipt, briefs=changed), ([], []))
+
     def test_series_dossiers(self):
         from research import series_dossiers as sd
         # Synthetic eligibility only. The command checks actual SCES decisions.

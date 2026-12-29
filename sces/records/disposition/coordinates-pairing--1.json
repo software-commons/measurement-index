@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "coordinates-pairing",
+  "kind": "disposition",
+  "reason": "A common rename and consistent coordinate scales preserve both signs and extraction. Positional pairing can select the wrong value.",
+  "recorded": "2026-12-29T13:54:18Z",
+  "research": {
+    "id": "coordinates-pairing-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "coordinates-pairing-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "coordinates-pairing",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

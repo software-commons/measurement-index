@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the matrix model and its stated scope in coordinates-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Write the form as p t^2 + 2t b^T z + z^T B z. A negative p fails at z=0. For zero p a nonzero b fails at z=b for sufficiently negative t, otherwise discard the empty row and column. For positive p complete p(t+b^T z/p)^2 and test B-b b^T/p. The square can vanish for each z, so the reduction is equivalent in both directions. Induct to dimension zero. The three dimensional matrix with diagonal 1 and every off-diagonal -3/4 passes each pair but gives -3/2 on the all-ones vector.",
+  "id": "coordinates-matrix",
+  "kind": "claim",
+  "limitations": [
+    "No empirical adequacy, applicability, independence or numerical capacity follows."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/coordinates-1.md",
+    "sha256": "60bfea6977b376df2ff361c542e33486fe100c62bad4fdf235399b2b409d6907"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "matrix",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "The successive pivot test on a complete symmetric array accepts exactly the positive semidefinite arrays. Checking all pairs alone can miss a negative direction.",
+  "subject": "finite-procedure",
+  "value": "matrix"
+}
