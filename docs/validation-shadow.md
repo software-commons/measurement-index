@@ -1,5 +1,8 @@
 # Local differential validation
 
+The [combined inventory](validation-matrix.md) reconciles 134 steps
+and distinguishes complete comparisons from intentional faults and stops.
+
 See the [isolated comparison trials](shadow-trials.md) for the frozen
 preselection cases, replay commands and limits of the retained evidence.
 The [warm and history experiments](shadow-paths.md) add seeded rejections,

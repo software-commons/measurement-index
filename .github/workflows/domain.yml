@@ -49,6 +49,7 @@ jobs:
           out=$(mktemp -d "$RUNNER_TEMP/measurement-transitions.XXXXXXXX")
           python -B -m research.selection_checks.transitions .evidence-policy "$out/logs"
           python -I -B research/selection_checks/transition_oracle.py "$out/logs"
+          python -B -m research.selection_checks.predecessor .evidence-policy "$out/active-base"
       - name: Rebuild both pre-seal projections and verify scoped uses twice
         shell: bash
         run: |
