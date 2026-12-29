@@ -17,6 +17,8 @@ the project. Run from the project root.
 python -B -m research.selection_lab ../selected ../sces ../use-resolution.json
 # Set PIN to the full qualification digest printed on successful SCES exit.
 python -B -m research.selection_projection ../selected ../use-resolution.json "$PIN" ../third.zip ../local.zip
+# Set ZIP_PIN to the independently checked archive digest, distinct from the document digest.
+python -B -m research.active_traces ../selected ../commons-policy ../third.zip ../local.zip "$PIN" "$ZIP_PIN" > ../selected-traces.json
 python -B -m research.selection_withdrawal ../selected ../withdrawn ../sces ../commons-policy ../use-resolution.json ../third.zip ../local.zip "$PIN"
 ```
 
@@ -36,6 +38,24 @@ the particular claim revision. It confers no rights to broaden its use.
 All domain attachments retain the reviewed restrictions. The policy entry
 remains separate. Neither the earlier archive nor the current project
 gains an active selection.
+
+The [trace check](active_traces.py) calls the pinned interpretation
+checker with the active pointer and report, without fixture mode. It
+allows the reviewed third projection with selected claim status, bound
+source and edition, and the optional exact rehearsal limitation.
+Require the original document digest after reversing only those edits.
+Check the embedded texts against the registry and the decoded claims
+against the selected artifact. Any other change requires new review.
+
+Replay the independent [case](third-cases.json) and
+[trace](trace-expected.json) expectations under the selected identity.
+Require each complete response to match the earlier one after replacing
+the identity and fetching the same evidence keys at their selected
+status. Keep the full search population audit separate from the
+evidence shown for matching records. Check selection, advisory,
+embedded sources and package again before returning the report.
+Use immutable inputs in controlled custody throughout. Endpoint checks
+alone cannot detect a temporary change followed by restoration.
 
 The last command makes a new detached checkout, records the active
 predecessor in its local history, adds an advisory covering all selected
@@ -62,6 +82,7 @@ five passing gates in the double build. There were 245 registered claims,
 | Qualification | `578c4c8aac01ffea96389d0979bab239ead976609ee0f6f3bd5c09c5370ba0df` |
 | Knowledge document | `725faabe5909f11063e27b682569316a14a476f2bd12a9f73bd68a83fc8d1bfe` |
 | Rebuilt ZIP | `348c9bfebee735af7484ffadbde22a403321c29f0e71adb852321c21c2bccb4b` |
+| Selected trace report | `e3c72357fdcee6f4aa56f0850f908d6f714afafe7dd317fd539a140272608888` |
 | Advisory at 2026-12-29T18:01:08Z | `940ce45b1f16c45c0c96bdca21a2c07115cd835f7d30109afd8cf122bfbbf1f7` |
 
 The pinned organization checker ran without fixture mode on Commons Engine
@@ -87,6 +108,13 @@ SCES validated the withdrawn registry against local detached predecessor
 The predecessor commit is local and varies with commit time. Selection,
 report and claim bytes survived unchanged. The historical interpretation
 check again passed all 28 cases at 2026-12-29T18:05:10Z.
+
+The [independent trace review](active-trace-review.md) subsequently
+verified the preserved detached state. Its 28 responses remained
+unqualified with 3,283 trace evidence occurrences. Four searches
+covered all 116 records each. The checker matched all 728 embedded
+texts and 218 claim bodies. These checks concern this historical
+selection only. A fresh selection changes the report digest.
 
 A real release still requires two clean builds, protected checks against
 the active candidate, independent qualification and an exact trusted
