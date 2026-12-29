@@ -12,10 +12,10 @@ from .series import replay
 ORACLE = "6e923ec1abe921af5af024dc4c8800e25af8a0ecdf34e0a492a2e9e4752a4028"
 OPS = dict(R="in-range", G="guard", P="pareto")
 COMMON = ["measurement/intervals.py", "measurement/expression.py", "measurement/method.py",
-          "measurement/units.py", "measurement/exact.py", "docs/observation-limits.md"]
+          "measurement/units.py", "measurement/exact.py", "docs/observation-limits.md",
+          "schemas/domain/observation-limits.schema.json", "schemas/domain/rational.schema.json"]
 VECTORS = COMMON + ["measurement/pareto.py", "docs/pareto.md", "schemas/domain/pareto.schema.json"]
-FILES = dict(R=COMMON + ["measurement/limits.py", "schemas/domain/observation-limits.schema.json"],
-             G=VECTORS, P=VECTORS)
+FILES = dict(R=COMMON + ["measurement/limits.py"], G=VECTORS, P=VECTORS)
 
 
 def band(a, b, left=True, right=True):

@@ -32,6 +32,41 @@ class Briefs(unittest.TestCase):
                          "developer")
         self.assertEqual(r["briefs"]["op/get"]["independent_answers"], 7)
 
+    def test_local_schema_dependencies_are_bound(self):
+        import json
+        from pathlib import PurePosixPath
+        from research import history_controls, membership_controls, order_controls
+        from research.ledger import ROOT
+
+        def links(node):
+            if isinstance(node, dict):
+                if "$ref" in node:
+                    yield node["$ref"].split("#", 1)[0]
+                for value in node.values():
+                    yield from links(value)
+            if isinstance(node, list):
+                for value in node:
+                    yield from links(value)
+
+        for group in (self.receipt["sources"], membership_controls.FILES,
+                      *history_controls.FILES.values(), *order_controls.FILES.values()):
+            for source in group:
+                if source.endswith(".schema.json"):
+                    for ref in links(json.loads((ROOT.parent / source).read_bytes())):
+                        if ref:
+                            self.assertIn(str(PurePosixPath(source).parent / ref), group, source)
+
+    def test_shared_inspection_cannot_be_erased_across_all_stages(self):
+        from research import history_controls, membership_controls, order_controls
+        for name, module in (("history", history_controls), ("membership", membership_controls),
+                             ("order", order_controls)):
+            for f in module.OPS:
+                key = f + "7"
+                row = deepcopy(self.receipt[name]["controls"][name + "-" + key])
+                for stage in ("start", "end", "after", "crossed"):
+                    row["actual"][stage]["inspection"] = {}
+                self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
     def test_order_profiles(self):
         from research import order_controls as oc
         from research.series import BRANCHES

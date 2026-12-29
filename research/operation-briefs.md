@@ -26,6 +26,14 @@ historical operation. Substituting an endpoint flag or preference under
 the old grant must prevent admission and release. The controls make no
 claims about real evidence, preferences, eligibility or current approval.
 
+For membership, history and order the synthetic host also takes a separate
+inspection digest before admission. Compare the four inspection traces
+against this digest and the declared body and entry. This detects altered
+reports under a trusted host. It does not authenticate the host. History
+and order bind the rational schema used by nested references. These source
+and receipt changes require fresh synthetic grants and new report bytes.
+Earlier reports remain reproducible at their original commits.
+
 Read history.controls against the [independent history expectations](history-oracle.psv)
 and [scope notes](history-oracle.md). S2 keeps work on a parallel branch
 that finished before the baseline and entered through the join. S4 checks

@@ -153,7 +153,9 @@ def report():
     files.extend(["research/product_example.py", "research/pareto_example.py",
                   "research/composite_example.py", "measurement/product.py",
                   "measurement/quantity_access.py", "docs/quantity-access.md",
-                  "docs/quantity-methods.md", "docs/units.md"])
+                  "docs/quantity-methods.md", "docs/units.md", "schemas/domain/quantity-method.schema.json",
+                  "schemas/domain/expression.schema.json", "schemas/domain/unit-system.schema.json",
+                  "schemas/domain/rational.schema.json"])
     files.extend(membership.FILES + ["research/scope_probe.py", "measurement/admission.py",
                   "research/admission_example.py", "docs/operation-admission.md"])
     for sources in (*history.FILES.values(), *order.FILES.values()):
