@@ -1,0 +1,34 @@
+{
+  "kind": "claim",
+  "id": "gum-propagation",
+  "revision": 2,
+  "subject": "measurement-covariance",
+  "predicate": "uncertainty",
+  "statement": "For explicit real multivariate models Y = f(X), JCGM 102 equation (3) forms the output covariance as C U C transpose, where U is input covariance and C contains first partial derivatives of f evaluated at the input estimate x.",
+  "value": "sensitivity-congruence",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "102-2011",
+    "language": "en",
+    "target": "propagation",
+    "model": "explicit-real-multivariate"
+  },
+  "conditions": [
+    "Interpret the indicated propagation equations within the English JCGM 102:2011 framework."
+  ],
+  "limitations": [
+    "Assume the indicated partial derivatives exist at x. This description neither solves implicit models nor establishes nonlinear accuracy."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, withdrawal, change of access or competing edition",
+      "Change in measurement model, interpretation or scope"
+    ]
+  }
+}

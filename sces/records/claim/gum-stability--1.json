@@ -1,0 +1,34 @@
+{
+  "kind": "claim",
+  "id": "gum-stability",
+  "revision": 1,
+  "subject": "measurement-covariance",
+  "predicate": "uncertainty",
+  "statement": "For the regular implicit real multivariate case, JCGM 102 gives a formal sensitivity expression but discourages directly evaluating equation (10) followed by (9) on numerical stability grounds.",
+  "value": "formal-versus-numerical",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "jcgm",
+    "edition": "102-2011",
+    "language": "en",
+    "target": "stability",
+    "model": "implicit-real-multivariate"
+  },
+  "conditions": [
+    "Interpret the indicated propagation equations within the English JCGM 102:2011 framework."
+  ],
+  "limitations": [
+    "Assume invertible output sensitivity. This reports the guide's advice, without quantifying error or prescribing a solver."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, withdrawal, change of access or competing edition",
+      "Change in measurement model, interpretation or scope"
+    ]
+  }
+}

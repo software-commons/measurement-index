@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "gum-implicit-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "gum-implicit",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-102-2011",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "pp. 14 and 17, §§6.1.3 and 6.3.1.1–3, equations (7) and (8), note 1.",
+    "modality": "descriptive"
+  }
+}

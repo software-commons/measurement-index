@@ -1,0 +1,35 @@
+{
+  "kind": "disposition",
+  "id": "gum-propagation",
+  "revision": 2,
+  "replaces": {
+    "kind": "disposition",
+    "id": "gum-propagation",
+    "revision": 1
+  },
+  "target": {
+    "kind": "claim",
+    "id": "gum-propagation",
+    "revision": 1
+  },
+  "successor": {
+    "kind": "claim",
+    "id": "gum-propagation",
+    "revision": 2
+  },
+  "evidence": "superseded",
+  "verification": "independently-reviewed",
+  "reason": "The original real-model scope omitted the explicit form. Revision 2 binds equation (3) to that form and separates the implicit equations. Preserve the rejection of revision 1.",
+  "finding": "ambiguous",
+  "recorded": "2026-12-29T01:01:26Z",
+  "research": {
+    "kind": "verification",
+    "id": "gum-propagation-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "gum-propagation-formal",
+    "revision": 1
+  }
+}

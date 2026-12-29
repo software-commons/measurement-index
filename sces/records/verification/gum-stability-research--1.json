@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_de6595e77cf44b30bd377df4f1020edd",
+      "dependency": {
+        "id": "gum-stability-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_102_2011_E.pdf",
+      "retrieved_at": "2026-12-29T00:57:34Z",
+      "source": {
+        "id": "jcgm-102-2011",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "gum-stability-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM-hosted English JCGM 102:2011 PDF identifies the edition. Numbered sections and equations match the printed pages despite text extraction of superscripts on separate lines. The text immediately distinguishes the formal relationship from the implementation advice. For scalar derivatives 3 and -1 the squared factor is 1/9, consistent with (8). This agreement in exact arithmetic does not establish a stable floating point procedure."
+    }
+  ],
+  "claim": {
+    "id": "gum-stability",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "bc51609beb362950fd1fe4d08e48b7c8d628824cff8baaa2abf4a428f5d0db5a",
+  "conclusion": "supported",
+  "id": "gum-stability-research",
+  "kind": "verification",
+  "limitations": [
+    "Assume invertible output sensitivity. This reports the guide's advice, without quantifying error or prescribing a solver.",
+    "Web inspection without publisher PDF byte digest."
+  ],
+  "phase": "research",
+  "reasoning": "The text immediately distinguishes the formal relationship from the implementation advice. For scalar derivatives 3 and -1 the squared factor is 1/9, consistent with (8). This agreement in exact arithmetic does not establish a stable floating point procedure.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T00:58:28Z",
+    "execution": "01a2bf4d-06f9-7082-91d5-daf482b09eb8",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T00:57:20Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/gum-models-research.jsonl",
+      "sha256": "78e0dff05608b1050f5a657b478ac6247fe3da6684f4bbcdea08f3275014ac77"
+    }
+  }
+}
