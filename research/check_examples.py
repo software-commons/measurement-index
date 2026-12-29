@@ -9,6 +9,7 @@ from jsonschema import Draft202012Validator, RefResolver
 from measurement.expression import evaluate
 from measurement.linear import calculate, PROFILE as LINEAR
 from measurement.covariance import propagate, PROFILE as COVARIANCE
+from measurement.sample import summarize, PROFILE as SAMPLE
 from measurement.method import PROFILE, derive
 from measurement.units import PROFILE as UNITS
 
@@ -84,6 +85,19 @@ def check(root):
     raw = encode(model)
     if propagate(raw, digest(raw), encode(system))["covariance"] != matrix:
         raise ValueError("incorrect identity propagation")
+    core = dict(profile=SAMPLE, eligible=["a"], closed=True, frame=reference, method=reference)
+    sample = dict(core, system=digest(encode(system)), values={"a": one}, scale="ratio",
+                  unit="s", grain="individual")
+    for op, options in [
+        ("count", {}), ("sum", {"additivity": reference}), ("mean", {}), ("median", {}),
+        ("min", {}), ("max", {}), ("quantile", dict(probability=one, estimator="jump-average")),
+        ("weighted-mean", dict(weights={"a": one}, weighting=reference, weight_kind="relative")),
+    ]:
+        request = dict(core if op == "count" else sample, op=op, **options)
+        validate("sample", request)
+        raw = encode(request)
+        if summarize(raw, digest(raw), encode(system))["value"] != one:
+            raise ValueError(f"incorrect sample example {op}")
     values["n"] = {"type": "duration", "unit": "s", "value": values["n"]}
     result = derive(encode(method), digest(encode(method)), encode(system), encode(values))
     if result["value"] != {"numerator": "3", "denominator": "2"} or result["unit"] != "s":
@@ -92,4 +106,4 @@ def check(root):
 
 if __name__ == "__main__":
     check(Path(__file__).resolve().parents[1])
-    print("Checked domain schemas, scalar and quantity examples and malformed rational controls.")
+    print("Checked schemas, scalar, quantity, linear, covariance and sample examples and rational controls.")

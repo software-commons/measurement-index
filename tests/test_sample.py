@@ -1,0 +1,121 @@
+from fractions import Fraction
+from itertools import combinations_with_replacement
+from statistics import median
+import unittest
+
+from commons_engine import DataError, UnsupportedOperation, digest, encode
+from measurement.exact import parse_rational, render
+from measurement.sample import PROFILE, summarize
+from measurement.units import PROFILE as UNITS
+
+
+def q(x):
+    return render(Fraction(x))
+
+
+REF = dict(id="synthetic", revision=1, sha256="a"*64)
+SYSTEM = encode(dict(profile=UNITS, edges=[], units={"s": dict(
+    kind="time", basis="clock", origin="absolute", dimension={"t": q(1)})}))
+
+
+def doc(op, data=(), **kwargs):
+    ids = [str(i) for i in range(len(data))]
+    x = dict(profile=PROFILE, op=op, closed=True, frame=REF, method=REF, eligible=ids)
+    if op != "count":
+        x.update(values=dict(zip(ids, map(q, data))), scale="ratio", grain="individual",
+                 system=digest(SYSTEM), unit="s")
+    if op == "sum":
+        x.update(additivity=REF)
+    if op == "weighted-mean":
+        x.update(weight_kind="relative", weighting=REF)
+    return dict(x, **kwargs)
+
+
+def run(x):
+    raw = encode(x)
+    return summarize(raw, digest(raw), SYSTEM)
+
+
+def value(x):
+    return parse_rational(run(x)["value"])
+
+
+def quant(data, p, method="inverse-empirical", **kwargs):
+    return doc("quantile", data, probability=q(p), estimator=method, **kwargs)
+
+
+class Sample(unittest.TestCase):
+    def test_empty_and_closed(self):
+        for op in ("sum", "count"):
+            self.assertEqual(value(doc(op)), 0)
+        for op in ("min", "max", "mean", "median"):
+            self.assertEqual(run(doc(op))["status"], "undefined")
+        for op, result in zip(("count", "min", "max", "sum", "mean"), (3, 2, 8, 12, 4)):
+            x = doc(op, [2, 8, 2])
+            self.assertEqual(value(x), result)
+            self.assertEqual(run(dict(x, closed=False))["status"], "insufficient")
+            with self.assertRaises(DataError):
+                run(dict(x, eligible=["0", "0", "2"]))
+
+    def test_membership(self):
+        x = doc("mean", [1, 2, 3])
+        del x["values"]["1"]
+        x["values"]["2"] = dict(status="censored", reason="deadline")
+        r = run(x)
+        self.assertEqual(r["status"], "insufficient")
+        self.assertNotIn("value", r)
+        self.assertEqual(r["gaps"]["/values/2"]["status"], "censored")
+        self.assertEqual(r["gaps"]["/values/1"]["status"], "unobserved")
+        x["values"]["not-listed"] = q(1)
+        with self.assertRaises(DataError):
+            run(x)
+
+    def test_weighting(self):
+        x = doc("weighted-mean", [6, 1], weights={"0": q(1), "1": q(4)},
+                grain="group-mean", weight_kind="group-size")
+        self.assertEqual(value(x), 2)
+        self.assertEqual(value(doc("mean", [6, 1])), Fraction(7, 2))
+        self.assertNotIn("value", run(dict(x, weights={"1": q(4)})))
+        for w in (0, -1, "1/2"):
+            with self.assertRaises(DataError):
+                run(dict(x, weights={"0": q(w), "1": q(4)}))
+        self.assertEqual(run(doc("weighted-mean", [1], weights={"0": q(0)}))["status"],
+                         "undefined")
+        with self.assertRaises(DataError):
+            run(doc("mean", [6, 1], grain="group-mean"))
+        with self.assertRaises(UnsupportedOperation):
+            run(quant([2, 3], "1/2", grain="subgroup-p95"))
+
+    def test_rank_conventions(self):
+        data = [10, 1, 28, 4]
+        for method, expected in [("inverse-empirical", 1), ("jump-average", "5/2"),
+                                 ("linear-end-knots", "13/4")]:
+            self.assertEqual(value(quant(data, "1/4", method)), Fraction(expected))
+            for p, answer in [(0, 1), (1, 28)]:
+                self.assertEqual(value(quant(data, p, method)), answer)
+                self.assertEqual(value(quant([5], p, method)), 5)
+            self.assertEqual(value(quant([5], "1/2", method)), 5)
+        self.assertEqual(value(doc("median", data)), 7)
+        self.assertEqual(value(quant(data, "1/2")), 4)
+        self.assertEqual(run(quant([1, 2, 2], "1/2"))["contributors"], ["1", "1"])
+
+    def test_ordinal_and_unsupported(self):
+        self.assertEqual(value(quant([2, 4], "1/2", scale="ordinal-code")), 2)
+        with self.assertRaises(DataError):
+            run(quant([2, 4], "1/2", "linear-end-knots", scale="ordinal-code"))
+        with self.assertRaises(DataError):
+            run(doc("sum", [2, 4], scale="interval"))
+        for p in (-1, 2):
+            with self.assertRaises(DataError):
+                run(quant([2], p))
+        with self.assertRaises(UnsupportedOperation):
+            run(quant([2], "1/2", "automatic"))
+
+    def test_inverse_by_counting(self):
+        for n in range(1, 6):
+            for data in combinations_with_replacement(range(3), n):
+                self.assertEqual(value(doc("median", data)), Fraction(median(data)))
+                for i in range(1, 2*n + 1):
+                    p = Fraction(i, 2*n)
+                    expected = min(x for x in data if sum(y <= x for y in data) >= n*p)
+                    self.assertEqual(value(quant(data, p)), expected)
