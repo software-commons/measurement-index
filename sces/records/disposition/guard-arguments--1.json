@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "guard-arguments",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "guard-arguments",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenges support the scoped requirement at line 15 of the adopted contract. The exact union excludes a stray field even when an expression does not read it. Line 9 confirms rejection of unknown fields.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:20:00Z",
+  "research": {
+    "kind": "verification",
+    "id": "guard-arguments-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "guard-arguments-review",
+    "revision": 1
+  }
+}

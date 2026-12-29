@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "guard-trace",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "guard-trace",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenges support the scoped requirement at line 15 of the adopted contract. An operation name does not fix its rule edition. A receipt is retained when present and the scope may be reached through the document identity.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:20:00Z",
+  "research": {
+    "kind": "verification",
+    "id": "guard-trace-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "guard-trace-review",
+    "revision": 1
+  }
+}

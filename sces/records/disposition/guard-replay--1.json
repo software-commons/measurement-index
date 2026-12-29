@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "guard-replay",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "guard-replay",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenges support the scoped requirement at line 35 of the adopted contract. A request digest alone can check a candidate reconstruction but cannot supply the input bytes. This complements the digest requirement on line 15.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:20:00Z",
+  "research": {
+    "kind": "verification",
+    "id": "guard-replay-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "guard-replay-review",
+    "revision": 1
+  }
+}

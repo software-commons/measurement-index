@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_c72144ac829b4c53bf93d9dcb1c1709f",
+      "dependency": {
+        "id": "guard-exclusion-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-29T04:19:03Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "guard-exclusion-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The Software Commons origin and adopted SCIRS 2.0 incorporation identify the governing English contract. Its UTF-8 Git blob matches source revision 2. Line 33 applies at the local explain review surface. The six listed states each bar affirmative reliance. An explanation may retain the underlying evidence."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a dispute reported by a source and an otherwise decisive result with an inapplicable supporting fact.",
+    "results": "Reporting a dispute does not settle it. Independent decisive evidence cannot make an inapplicable fact count as affirmative support. The same exclusion expressly covers unknown, withdrawn, refuted and insufficient facts.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "guard-exclusion",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2762f844aa54a2065fcc352a9fc96b86290a7afc370a57e4c27b4644a26211a2",
+  "conclusion": "supported",
+  "id": "guard-exclusion-review",
+  "kind": "verification",
+  "limitations": [
+    "Limited to the adopted 1.0 contract. Local names identify review surfaces. No engine behavior or approval verified. Correction search covered local Git refs only."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The six listed states each bar affirmative reliance. An explanation may retain the underlying evidence.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:19:45Z",
+    "execution": "01a2c005-4cd0-7520-aea4-18606e0f9c80",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:18:22Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/guard-independent.jsonl",
+      "sha256": "f61520feee7366a21c18001937ece6c0fff931f758bf7b54355b059abceacda0"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "guard-approval",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "guard-approval",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenges support the scoped requirement at line 33 of the adopted contract. Successful reproduction cannot supply approval. Neither exclusion of these conditions nor a local checksum is sufficient for current certification.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:20:00Z",
+  "research": {
+    "kind": "verification",
+    "id": "guard-approval-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "guard-approval-review",
+    "revision": 1
+  }
+}

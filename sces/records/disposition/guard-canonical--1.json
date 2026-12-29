@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "guard-canonical",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "guard-canonical",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenges support the scoped requirement at line 7 of the adopted contract. Equivalent JSON indentation is immaterial for document identity. Attachment hashes instead use original bytes under the same paragraph.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:20:00Z",
+  "research": {
+    "kind": "verification",
+    "id": "guard-canonical-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "guard-canonical-review",
+    "revision": 1
+  }
+}

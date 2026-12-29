@@ -1,0 +1,423 @@
+{
+  "op/compare/conflict": {
+    "status": "conflicting",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is conflicting."
+  },
+  "op/compare/counterexample": {
+    "status": "unresolved",
+    "value": {
+      "shared": {
+        "left": true,
+        "right": false,
+        "equal": false
+      },
+      "revision": {
+        "left": 2,
+        "right": null,
+        "equal": null
+      }
+    },
+    "unknown": [
+      {
+        "id": "d",
+        "field": "revision"
+      }
+    ],
+    "reason": "Shared differs and the absent revision on d prevents a revision equality decision."
+  },
+  "op/compare/malformed": {
+    "status": "invalid",
+    "value": null,
+    "unknown": [],
+    "reason": "The input extraneous falls outside the exact input set."
+  },
+  "op/compare/missing": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is insufficient."
+  },
+  "op/compare/supported": {
+    "status": "unqualified",
+    "value": {
+      "shared": {
+        "left": true,
+        "right": true,
+        "equal": true
+      },
+      "revision": {
+        "left": 2,
+        "right": 2,
+        "equal": true
+      }
+    },
+    "unknown": [],
+    "reason": "Both records report shared true and revision 2."
+  },
+  "op/compare/unauthorized": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence was withdrawn."
+  },
+  "op/compare/unsupported": {
+    "status": "unsupported",
+    "value": null,
+    "unknown": [],
+    "reason": "The required kind unfamiliar prevents evaluation."
+  },
+  "op/dependencies/conflict": {
+    "status": "conflicting",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is conflicting."
+  },
+  "op/dependencies/counterexample": {
+    "status": "invalid",
+    "value": null,
+    "unknown": [],
+    "reason": "The path a to d to b to a revisits an active ancestor."
+  },
+  "op/dependencies/malformed": {
+    "status": "invalid",
+    "value": null,
+    "unknown": [],
+    "reason": "The input extraneous falls outside the exact input set."
+  },
+  "op/dependencies/missing": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is insufficient."
+  },
+  "op/dependencies/supported": {
+    "status": "unqualified",
+    "value": [
+      "a",
+      "b",
+      "c"
+    ],
+    "unknown": [],
+    "reason": "Visit b before c. Emit their common prerequisite a once before b and omit root d."
+  },
+  "op/dependencies/unauthorized": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence was withdrawn."
+  },
+  "op/dependencies/unsupported": {
+    "status": "unsupported",
+    "value": null,
+    "unknown": [],
+    "reason": "The required kind unfamiliar prevents evaluation."
+  },
+  "op/filter/conflict": {
+    "status": "conflicting",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is conflicting."
+  },
+  "op/filter/counterexample": {
+    "status": "unresolved",
+    "value": {
+      "matched": [],
+      "excluded": [
+        "a",
+        "b",
+        "c"
+      ],
+      "unresolved": [
+        "d"
+      ]
+    },
+    "unknown": [
+      {
+        "id": "d",
+        "field": "revision"
+      }
+    ],
+    "reason": "All known revisions are below 3. Record d cannot be classified."
+  },
+  "op/filter/malformed": {
+    "status": "invalid",
+    "value": null,
+    "unknown": [],
+    "reason": "The input extraneous falls outside the exact input set."
+  },
+  "op/filter/missing": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is insufficient."
+  },
+  "op/filter/supported": {
+    "status": "unresolved",
+    "value": {
+      "matched": [
+        "a",
+        "c"
+      ],
+      "excluded": [
+        "b"
+      ],
+      "unresolved": [
+        "d"
+      ]
+    },
+    "unknown": [
+      {
+        "id": "d",
+        "field": "revision"
+      }
+    ],
+    "reason": "Only a and c meet minimum 2. Record b has revision 1 and d lacks a revision."
+  },
+  "op/filter/unauthorized": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence was withdrawn."
+  },
+  "op/filter/unsupported": {
+    "status": "unsupported",
+    "value": null,
+    "unknown": [],
+    "reason": "The required kind unfamiliar prevents evaluation."
+  },
+  "op/get/conflict": {
+    "status": "conflicting",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is conflicting."
+  },
+  "op/get/counterexample": {
+    "status": "invalid",
+    "value": null,
+    "unknown": [],
+    "reason": "Both b and c carry duration as an alias with no exact identifier match."
+  },
+  "op/get/malformed": {
+    "status": "invalid",
+    "value": null,
+    "unknown": [],
+    "reason": "The input extraneous falls outside the exact input set."
+  },
+  "op/get/missing": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is insufficient."
+  },
+  "op/get/supported": {
+    "status": "unqualified",
+    "value": {
+      "aliases": [
+        "source"
+      ],
+      "evidence": [
+        "fixture"
+      ],
+      "facts": {
+        "revision": {
+          "evidence": [
+            "fixture"
+          ],
+          "value": 2
+        },
+        "shared": {
+          "evidence": [
+            "fixture"
+          ],
+          "value": true
+        }
+      },
+      "id": "a",
+      "label": "Basis",
+      "links": []
+    },
+    "unknown": [],
+    "reason": "Exact identifier a takes precedence over the alias on c."
+  },
+  "op/get/unauthorized": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence was withdrawn."
+  },
+  "op/get/unsupported": {
+    "status": "unsupported",
+    "value": null,
+    "unknown": [],
+    "reason": "The required kind unfamiliar prevents evaluation."
+  },
+  "op/rule/conflict": {
+    "status": "conflicting",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is conflicting."
+  },
+  "op/rule/counterexample": {
+    "status": "unresolved",
+    "value": false,
+    "unknown": [
+      {
+        "id": "d",
+        "field": "revision"
+      }
+    ],
+    "reason": "Shared false settles the conjunction as false while the missing revision remains material."
+  },
+  "op/rule/malformed": {
+    "status": "invalid",
+    "value": null,
+    "unknown": [],
+    "reason": "The input extraneous falls outside the exact input set."
+  },
+  "op/rule/missing": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is insufficient."
+  },
+  "op/rule/supported": {
+    "status": "unqualified",
+    "value": true,
+    "unknown": [],
+    "reason": "Revision 2 reaches minimum 2 and shared is true."
+  },
+  "op/rule/unauthorized": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence was withdrawn."
+  },
+  "op/rule/unsupported": {
+    "status": "unsupported",
+    "value": null,
+    "unknown": [],
+    "reason": "The required kind unfamiliar prevents evaluation."
+  },
+  "op/search/conflict": {
+    "status": "conflicting",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is conflicting."
+  },
+  "op/search/counterexample": {
+    "status": "unqualified",
+    "value": [],
+    "unknown": [],
+    "reason": "The literal asterisk occurs in no identity text."
+  },
+  "op/search/malformed": {
+    "status": "invalid",
+    "value": null,
+    "unknown": [],
+    "reason": "The input extraneous falls outside the exact input set."
+  },
+  "op/search/missing": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is insufficient."
+  },
+  "op/search/supported": {
+    "status": "unqualified",
+    "value": [
+      "b",
+      "c"
+    ],
+    "unknown": [],
+    "reason": "Both labels fold to time and the identifier breaks the tie."
+  },
+  "op/search/unauthorized": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence was withdrawn."
+  },
+  "op/search/unsupported": {
+    "status": "unsupported",
+    "value": null,
+    "unknown": [],
+    "reason": "The required kind unfamiliar prevents evaluation."
+  },
+  "op/traverse/conflict": {
+    "status": "conflicting",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is conflicting."
+  },
+  "op/traverse/counterexample": {
+    "status": "unresolved",
+    "value": [
+      {
+        "link": {
+          "evidence": [
+            "fixture"
+          ],
+          "external": {
+            "dataset": "external",
+            "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "edition": "1.0.0"
+          },
+          "id": "a",
+          "relation": "remote"
+        },
+        "resolved": false
+      }
+    ],
+    "unknown": [
+      {
+        "id": "d",
+        "field": "remote"
+      }
+    ],
+    "reason": "The pinned external edition is unavailable. Local a cannot substitute for the remote target."
+  },
+  "op/traverse/malformed": {
+    "status": "invalid",
+    "value": null,
+    "unknown": [],
+    "reason": "The input extraneous falls outside the exact input set."
+  },
+  "op/traverse/missing": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence is insufficient."
+  },
+  "op/traverse/supported": {
+    "status": "unqualified",
+    "value": [
+      {
+        "link": {
+          "evidence": [
+            "fixture"
+          ],
+          "id": "a",
+          "relation": "needs"
+        },
+        "resolved": true,
+        "label": "Basis"
+      }
+    ],
+    "unknown": [],
+    "reason": "The sole needs edge from b leads directly to a, labeled Basis."
+  },
+  "op/traverse/unauthorized": {
+    "status": "unresolved",
+    "value": null,
+    "unknown": [],
+    "reason": "The sole operation evidence was withdrawn."
+  },
+  "op/traverse/unsupported": {
+    "status": "unsupported",
+    "value": null,
+    "unknown": [],
+    "reason": "The required kind unfamiliar prevents evaluation."
+  }
+}
