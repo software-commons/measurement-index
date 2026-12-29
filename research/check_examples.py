@@ -3,10 +3,12 @@
 from pathlib import Path
 import re
 
-from commons_engine import encode, parse
+from commons_engine import digest, encode, parse
 from jsonschema import Draft202012Validator, RefResolver
 
 from measurement.expression import evaluate
+from measurement.method import PROFILE, derive
+from measurement.units import PROFILE as UNITS
 
 
 def check(root):
@@ -38,8 +40,28 @@ def check(root):
                                          "literal": {"numerator": bad, "denominator": "1"}})
         if validator.is_valid(example):
             raise ValueError("invalid rational syntax accepted")
+    system = {"profile": UNITS, "units": {"s": {
+        "kind": "duration", "basis": "synthetic", "origin": "absolute",
+        "dimension": {"time": {"numerator": "1", "denominator": "1"}}}}, "edges": []}
+    reference = {"id": "example", "revision": 1, "sha256": "a" * 64}
+    method = {"profile": PROFILE, "system": digest(encode(system)), "program": document,
+              "types": {"duration": {"role": "amount", "unit": "s"}},
+              "parameters": {"eligible": {"type": "boolean"}, "n": {"type": "duration", "source": "s"}},
+              "rules": {"/result": {"output": "duration", "evidence": reference},
+                        "/definitions/half": {"output": "duration", "evidence": reference,
+                                              "factor": {"numerator": "1", "denominator": "1"}}},
+              "output": "duration"}
+    for filename, example in (("unit-system", system), ("quantity-method", method)):
+        uri = (directory / (filename + ".schema.json")).as_uri()
+        resolver = RefResolver(uri, resources[uri], store=resources,
+                               handlers={scheme: offline for scheme in ("https", "http", "file")})
+        Draft202012Validator(resources[uri], resolver=resolver).validate(example)
+    values["n"] = {"type": "duration", "unit": "s", "value": values["n"]}
+    result = derive(encode(method), digest(encode(method)), encode(system), encode(values))
+    if result["value"] != {"numerator": "3", "denominator": "2"} or result["unit"] != "s":
+        raise ValueError("incorrect typed branch result")
 
 
 if __name__ == "__main__":
     check(Path(__file__).resolve().parents[1])
-    print("Checked domain schemas, scalar example and malformed rational controls.")
+    print("Checked domain schemas, scalar and quantity examples and malformed rational controls.")
