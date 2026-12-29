@@ -201,3 +201,8 @@ transfer-test|1|23 search/instrument|Whole-test expected scores
 transfer-bias|1|23 search/instrument|Substantive explanation for bias
 transfer-levels|1|23 search/judgment|Distinguish parameter restrictions
 transfer-design|1|23 search/judgment|Separate location and discrimination challenges
+survey-weights|1|08 D search/sample|Bind the exact restricted analysis frame to weights
+survey-effect|1|08 I search/sample|Identify design variance and matching reference
+survey-variation|1|08 I search/sample|Reject blanket design effects
+survey-family|1|08 R search/statistic|Preserve the planned family before selection
+survey-coverage|1|08 R search/statistic|Distinguish individual from simultaneous coverage

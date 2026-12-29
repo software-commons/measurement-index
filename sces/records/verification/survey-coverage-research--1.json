@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_bd53a1471c314c1781fbae018d7406a3",
+      "dependency": {
+        "id": "survey-coverage-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/prc.pdf",
+      "retrieved_at": "2026-12-29T07:01:16Z",
+      "source": {
+        "id": "nist-prc-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "survey-coverage-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Inspected section 7.4.7.3 of the dated NIST printer edition against the HTML discussion. The prose is clear about timing and joint coverage even though the PDF extraction drops symbols. No contrary correction surfaced. The text identifies the intersection as covering all the respective true values and gives a lower bound, not equality."
+    }
+  ],
+  "claim": {
+    "id": "survey-coverage",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "56faaa346f9f6ab7b42b02eeb1fa53855593cd02a1b3789cf864c015064f3a73",
+  "conclusion": "supported",
+  "id": "survey-coverage-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The text identifies the intersection as covering all the respective true values and gives a lower bound, not equality.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:02:14Z",
+    "execution": "01a2c097-c055-7ab0-ab3d-c786f0db42c9",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:00:47Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/survey-research.jsonl",
+      "sha256": "a5c7209f7e18292c9f647bb6bf09702f696a56b1c6169e85a20413165afbf206"
+    }
+  }
+}

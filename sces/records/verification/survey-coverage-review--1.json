@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_195ff53ca2c446308b4fd5f3169ec890",
+      "dependency": {
+        "id": "survey-coverage-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/prc.pdf",
+      "retrieved_at": "2026-12-29T07:03:57Z",
+      "source": {
+        "id": "nist-prc-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "survey-coverage-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The NIST chapter 7 print file carries the June 27, 2012 timestamp and matches the June 28 update on the printer index. I checked edition details in call_d45e625070194f64a005d579c4711205 and surrounding PDF text in call_442cc28207d449b5a4b0812f3c8a6ff8. Page 135 of section 7.4.7.3 identifies joint inclusion on the left and one minus the sum of individual miss probabilities on the right. The concluding guarantee gives the lower bound direction."
+    }
+  ],
+  "challenge": {
+    "method": "Checked equality and reversed inequality by considering two identical miss events of probability 0.05. Searched the publisher domain for corrections (call_7a235f34d8274cef8c7c46fdeaa10f6a).",
+    "results": "The union also has probability 0.05, so joint coverage is 0.95 and the lower bound is 1 − 0.05 − 0.05 = 0.90. Overlap can make the inequality strict. I saw no applicable correction in the results reviewed.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "survey-coverage",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "56faaa346f9f6ab7b42b02eeb1fa53855593cd02a1b3789cf864c015064f3a73",
+  "conclusion": "supported",
+  "id": "survey-coverage-review",
+  "kind": "verification",
+  "limitations": [
+    "The prose supplies the meaning and direction even though extraction omits the displayed formula. No interval construction is validated.",
+    "The web reader returned PDF text without a source byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Page 135 of section 7.4.7.3 identifies joint inclusion on the left and one minus the sum of individual miss probabilities on the right. The concluding guarantee gives the lower bound direction.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:04:35Z",
+    "execution": "01a2c09b-8ce5-7783-b8b9-4a2227a1b1f4",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:02:29Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/survey-independent.jsonl",
+      "sha256": "aa97f76ccaf3523d4a8c72b75d62e6f254a5e86f22e4d7ff53f423b7ef08a908"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_d96e1113ce68470fb34a211d66db3749",
+      "dependency": {
+        "id": "survey-variation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://wwwn.cdc.gov/nchs/data/nhanes/analyticguidelines/99-10-analytic-guidelines.pdf",
+      "retrieved_at": "2026-12-29T07:03:53Z",
+      "source": {
+        "id": "nchs-161",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "survey-variation-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The CDC file identifies NCHS, Series 2 No. 161, September 2013 and NHANES 1999–2010 on the title pages. I checked edition details in call_d45e625070194f64a005d579c4711205 and surrounding PDF text in call_442cc28207d449b5a4b0812f3c8a6ff8. PDF page 17 ties difficulty specifying one minimum sample size to marked differences among variables within a single two-year cycle."
+    }
+  ],
+  "challenge": {
+    "method": "Checked whether the discussion concerns only change across cycles or implies one common effect because values typically exceed one. Searched the publisher domain for corrections (call_9e051930dd004a9997230205a9ba887f).",
+    "results": "The discussion explicitly holds the cycle fixed and refers to the particular variable. A common tendency above one allows different magnitudes. I saw no applicable correction in the results reviewed.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "survey-variation",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "563f5653b5ba14358575d6c1e042c68df2afca3b77b7deba076966f713b4963c",
+  "conclusion": "supported",
+  "id": "survey-variation-review",
+  "kind": "verification",
+  "limitations": [
+    "This is a qualitative report by the guide. No cycle data or numerical variability estimate was tested.",
+    "The web reader returned PDF text without a source byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "PDF page 17 ties difficulty specifying one minimum sample size to marked differences among variables within a single two-year cycle.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T07:04:35Z",
+    "execution": "01a2c09b-8ce5-7783-b8b9-4a2227a1b1f4",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T07:02:29Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/survey-independent.jsonl",
+      "sha256": "aa97f76ccaf3523d4a8c72b75d62e6f254a5e86f22e4d7ff53f423b7ef08a908"
+    }
+  }
+}

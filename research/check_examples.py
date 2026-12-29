@@ -7,6 +7,8 @@ from commons_engine import digest, encode, parse
 from jsonschema import Draft202012Validator, RefResolver
 
 from measurement.expression import evaluate
+from measurement.inference import assess as assess_inference
+from research.inference_example import example as inference_example
 from measurement.transfer import assess as assess_transfer
 from research.transfer_example import example as transfer_example
 from measurement.levels import compare as compare_levels, PROFILE as LEVELS
@@ -78,6 +80,11 @@ def check(root):
         resolver = RefResolver(uri, resources[uri], store=resources,
                                handlers={scheme: offline for scheme in ("https", "http", "file")})
         Draft202012Validator(resources[uri], resolver=resolver).validate(example)
+    inference = inference_example()
+    validate("inference", inference)
+    raw = encode(inference)
+    if assess_inference(raw, digest(raw), decisions={})["status"] != "insufficient-evidence":
+        raise ValueError("inference without external evidence")
     transfer = transfer_example()
     validate("transfer", transfer)
     raw = encode(transfer)

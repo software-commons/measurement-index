@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "survey-family",
+  "revision": 1,
+  "subject": "simultaneous-inference",
+  "predicate": "method",
+  "statement": "The handbook describes the Bonferroni method for a finite collection of comparisons, contrasts or linear combinations chosen in advance in an analysis of variance.",
+  "value": "planned-family",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "handbook-pdf-20120628",
+    "language": "en",
+    "authority": "nist-sematech",
+    "target": "family"
+  },
+  "conditions": [
+    "Description limited to NIST/SEMATECH printer edition June 2012, chapter 7, section 7.4.7.3."
+  ],
+  "limitations": [
+    "No approval of any particular interval calculation, method of selecting contrasts or transfer to a different model."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

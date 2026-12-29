@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "survey-family-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "survey-family",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-prc-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "PDF page 135, section 7.4.7.3, Applies for a finite number of contrasts",
+    "modality": "descriptive"
+  }
+}
