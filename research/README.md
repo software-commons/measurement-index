@@ -1,5 +1,8 @@
 # Measurement research
 
+The [offline access review](access-review.md) records the input substitution
+finding and independent retest of the corrected replay.
+
 The [operation briefs](operation-briefs.md) reconcile development controls
 with the open ledger and list the unsampled branches.
 See the [independent quantity replay and mutation retest](quantity-controls-review.md).

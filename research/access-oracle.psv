@@ -1,0 +1,25 @@
+id|operation|branch|scenario|expected|why
+D1|discover|supported|B then A with both grants and edition A|only A historical|The exact selector isolates one edition
+D2|discover|supported|B then A with both grants and edition omitted|A and B historical as a set|All eligible choices remain visible
+D3|discover|counterexample|Only B with its grant and edition A requested|no eligible A and no fallback|A different edition cannot fill the request
+D4|discover|missing|A with empty approvals map|no approved engine available|Discovery requires independent approval
+D5|discover|malformed|A with duplicate edition key in knowledge.json|reject package|JSON keys must be unique even for equal values
+D6|discover|unsupported|U with matching synthetic grant|unsupported before selection|Reader cannot interpret the required common kind
+D7|discover|unauthorized|A with grant B indexed under digest A|withhold A|Grant contents must match independently of map key
+D8|discover|conflict|A and X both granted for edition A in either order|reject ambiguity and select neither|One edition cannot identify two documents
+C1|describe|supported|Open A pinned with grant A then describe|A identity and lookup of kind get with string id and record output|The common operation declares a retrieval interface
+C2|describe|supported|Open B pinned without approval then describe|B identity and same lookup interface available for unqualified inspection|Describing a valid package needs no grant
+C3|describe|counterexample|C1 host requests a numerical operation from the catalog|lookup alone advertised and host withholds computation|Identity facts confer no numerical operation
+C4|describe|missing|A with declared profile absent from ZIP|reject on open before describe|All declared files are required
+C5|describe|malformed|A with duplicate root JSON key|reject on open before describe|An ambiguous document cannot supply a catalog
+C6|describe|unsupported|Open U without grant then request description|unsupported on open before describe|Capability negotiation precedes interpretation
+C7|describe|unauthorized|A with receipt B offered under trusted raw receipt pin A|reject at approval construction before open or describe|The receipt bytes differ from the host pin
+C8|describe|conflict|Open X with canonical digest A then describe|reject on open before describe|Matching dataset and edition cannot override the digest
+O1|open_product|supported|A pinned with grant A|A engine for historical replay and exact profile and body bytes|Both declared members verify
+O2|open_product|supported|B pinned without approval|B engine and exact profile and body bytes for unqualified inspection|Integrity can be checked independently of approval
+O3|open_product|counterexample|O2 host asked to use returned bytes as qualified data|open succeeds and host withholds qualified use|A verified attachment cannot grant authority
+O4|open_product|missing|A with declared record member absent|reject on open without returning files|Incomplete inventory
+O5|open_product|malformed|A with one byte changed in body and original manifest|reject on open without returning files|The original attachment digest no longer matches
+O6|open_product|unsupported|F pinned without approval and host lacks the mandatory meaning|open returns verified bytes then domain inspection reports unsupported-interpretation|Common get remains supported while domain semantics are unavailable
+O7|open_product|unauthorized|A pinned with valid grant B supplied explicitly|reject on open without returning files|Receipt authorizes a different edition and digest
+O8|open_product|conflict|X offered under canonical digest A without approval|reject on open without returning files|Internal consistency cannot replace the trusted document pin

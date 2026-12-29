@@ -3,6 +3,7 @@
 from hashlib import sha256
 import sys
 
+from . import access_controls as access
 from . import bounds_controls as bounds
 from . import common_controls as common
 from . import history_controls as history
@@ -105,7 +106,7 @@ def report():
         brief["profile"] = "research/" + row["source"] + "-oracle-review.md"
         brief["branches"][row["branch"]]["controls"].append(
             dict(id=key, origin="independent-answer", matched=row["matched"]))
-    series = dict(quantity=quantity.report(), membership=membership.report())
+    series = dict(quantity=quantity.report(), membership=membership.report(), access=access.report())
     series.update({name: module.report() for name, module in SCOPED.items()})
     for family, run in series.items():
         for key, row in run["controls"].items():
@@ -121,6 +122,8 @@ def report():
                 control["boundary"] = "mapped-judgment"
             if family == "bounds" and "program" in row["request"]:
                 control["boundary"] = "scalar-expression"
+            if family == "access":
+                control["boundary"] = access.boundary(answer["id"])
             target.append(control)
     missing, failed, independent, tested = [], [], 0, 0
     for op, brief in briefs.items():
@@ -164,6 +167,7 @@ def report():
                   "docs/quantity-methods.md", "docs/units.md", "schemas/domain/quantity-method.schema.json",
                   "schemas/domain/expression.schema.json", "schemas/domain/unit-system.schema.json",
                   "schemas/domain/rational.schema.json"])
+    files.extend(["docs/product.md", "schemas/domain/product.schema.json", "research/access-requests.psv"])
     files.extend(membership.FILES + ["research/scope_probe.py", "measurement/admission.py",
                   "research/admission_example.py", "docs/operation-admission.md"])
     for module in SCOPED.values():
