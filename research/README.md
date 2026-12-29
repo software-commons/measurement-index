@@ -1,5 +1,8 @@
 # Measurement research
 
+The [common operation dossiers](common-dossiers.md) trace proposed
+consequences through the evidence registry and retained replay.
+
 The [offline access review](access-review.md) records the input substitution
 finding and independent retest of the corrected replay.
 
