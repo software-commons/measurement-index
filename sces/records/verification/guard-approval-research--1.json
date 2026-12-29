@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_df00a446c53648dc9ef541558101ed89",
+      "dependency": {
+        "id": "guard-approval-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-29T04:17:29Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "guard-approval-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Line 33 of the exact adopted Git blob controls the branch. The source digest matches the governing revision. Successful reproduction cannot supply approval. Neither exclusion of these conditions nor a local checksum is sufficient for current certification."
+    }
+  ],
+  "claim": {
+    "id": "guard-approval",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "60cdba674edd54eb57369acf170765db4841a93b832ed312a21dbe43218506ad",
+  "conclusion": "supported",
+  "id": "guard-approval-research",
+  "kind": "verification",
+  "limitations": [
+    "No claim of implementation conformance or authorization. Local diagnostic names are outside this obligation."
+  ],
+  "phase": "research",
+  "reasoning": "Successful reproduction cannot supply approval. Neither exclusion of these conditions nor a local checksum is sufficient for current certification. The interpretation is confined to the pinned common contract.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:18:07Z",
+    "execution": "01a2c002-6575-7652-be09-1ba322cbddee",
+    "harness": "Codex desktop, functions.exec with git show and Python SHA-256",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:17:23Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/guard-research.jsonl",
+      "sha256": "61f4c879897b93307a467495b5f6e0091805d218be7a520fa1752603452ed0a2"
+    }
+  }
+}

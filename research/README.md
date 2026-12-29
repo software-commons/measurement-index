@@ -6,6 +6,8 @@ Run `python -B -m research.coverage` after the official registry validation to a
 
 The [scalar operation review](scalar-review.md) includes bounded derivations, counterexamples and independently calculated development controls.
 
+The [common operation review](common-review.md) links 49 development controls to independently reconstructed expectations and scoped evidence.
+
 ## Evidence workflow
 
 1. Record searches and actual access separately. Distinguish editions and common origin. Preserve authorized bytes or record the precise inspection route and preservation limit.

@@ -1,0 +1,36 @@
+{
+  "category": "normative",
+  "conditions": [
+    "Under Common interpretation contract 1.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3. Operation in scope names a local review surface for the common obligation."
+  ],
+  "corroboration_required": false,
+  "id": "guard-canonical",
+  "kind": "claim",
+  "limitations": [
+    "No claim of implementation conformance or authorization. Local diagnostic names are outside this obligation."
+  ],
+  "modality": "required",
+  "polarity": "affirmative",
+  "predicate": "operation",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "normative-semantics"
+  ],
+  "scope": {
+    "authority": "software-commons",
+    "edition": "commons-interpretation-1",
+    "language": "en",
+    "operation": "open_product",
+    "target": "canonical"
+  },
+  "statement": "Digest the canonical document or record using SHA-256 over sorted compact JSON with literal non-ASCII and one final LF.",
+  "subject": "common-interpretation",
+  "value": "canonical-obligation"
+}

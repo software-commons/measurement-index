@@ -132,3 +132,11 @@ authority-receipt|1|op/open_product 21|For current certification the host must p
 authority-historical|1|op/open_product 21|A supplied historical evaluation time yields historical status only.
 authority-extension|1|op/discover 21|Report an unsupported operation explicitly and issue no decision.
 authority-projection|1|op/coverage 21|Disclose information lost by the common projection.
+guard-arguments|1|op/describe 21|Require exactly the intrinsic and declared input fields together.
+guard-trace|1|op/explain 21|Retain the input and operation digests, rule, schema, source, engine and dataset versions, applicable receipt, evidence, document-bound scope limits and unresolved fields in results.
+guard-exclusion|1|op/explain 21|Exclude unknown, disputed, withdrawn, refuted, insufficient and inapplicable facts from affirmative decisions.
+guard-approval|1|op/open_product 21|Withhold qualified status when approval is absent or when the basis includes policy or provisional material.
+guard-decisive|1|op/rule 21|Treat a known false conjunct or a known true disjunct as decisive under common three-valued expression logic.
+guard-refresh|1|op/discover 21|Refresh authorization before claiming current status.
+guard-replay|1|op/explain 21|Retain request bytes and every external input alongside the result for replay.
+guard-canonical|1|op/open_product 21|Digest the canonical document or record using SHA-256 over sorted compact JSON with literal non-ASCII and one final LF.

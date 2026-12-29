@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "guard-refresh",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "guard-refresh",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenges support the scoped requirement at line 35 of the adopted contract. An archived receipt may support historical replay but its presence alone cannot establish that it remains current.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:20:00Z",
+  "research": {
+    "kind": "verification",
+    "id": "guard-refresh-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "guard-refresh-review",
+    "revision": 1
+  }
+}
