@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "predicate-conjunction",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "predicate-conjunction",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Both inspections support decisive false and otherwise unresolved conjunctions with unknown operands. Retain gaps.",
+  "finding": "none",
+  "recorded": "2026-12-29T11:48:44Z",
+  "research": {
+    "kind": "verification",
+    "id": "predicate-conjunction-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "predicate-conjunction-review",
+    "revision": 1
+  }
+}

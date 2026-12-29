@@ -1,0 +1,73 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_0dc1cc08d5154e0ea05ebe4372ba463c",
+      "dependency": {
+        "id": "predicate-conjunction-input-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-29T11:47:12Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "predicate-conjunction-input-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Line 29 places all outside the enumerated leaves. Its array must contain one through 256 expressions. The rule profile uses this grammar."
+    }
+  ],
+  "challenge": {
+    "method": "Compared all with leaves and unary not. Tested the reading against counts 0, 1, 256 and 257 and a scalar operand. Checked local Git history across refs for profile changes and corrections, and searched the standards for errata.",
+    "results": "Only 1 and 256 among those counts satisfy the size condition. No scalar or empty conjunction exception appears. No conflicting correction found through the local efaa64cf checkout.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "predicate-conjunction-input",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "c56f76efecd1880a6ee606e6c166ae8a65afaa4ab87f44bddcc37a8ad8a63868",
+  "conclusion": "supported",
+  "id": "predicate-conjunction-input-review",
+  "kind": "verification",
+  "limitations": [
+    "Size alone cannot establish valid nesting, type or expression syntax.",
+    "Local history only. This review addresses the contract, without testing implementations, scientific applicability or current approval.",
+    "Agent inventory displayed an earlier reviewer summary reporting support for all four claims before inspection. I evaluated the original directly without opening the earlier packet or research assessments."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The Software Commons governance repository and pinned profile identify the governing interface. The original Git blob matches the revision 2 digest. Line 29 places all outside the enumerated leaves. Its array must contain one through 256 expressions. The rule profile uses this grammar.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T11:48:18Z",
+    "execution": "01a2c19f-e79a-7583-a949-919b10403cbb",
+    "harness": "Codex desktop",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T11:46:51Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/predicate-fresh.jsonl",
+      "sha256": "46935023f5a840e46ab2f5f0c2d3880745c72dbcc25c493fcf4c593fa9d6f6dc"
+    }
+  }
+}

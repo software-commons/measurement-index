@@ -216,3 +216,7 @@ uncertainty-standard|1|09 search/model|The note also names other representations
 uncertainty-budget|1|09 16 search/model|The note advises what to include. A single number is not an account of how the components were combined.
 uncertainty-expanded|1|09 search/model|The definition does not set a universally correct multiplier.
 uncertainty-coverage|1|09 14 search/model|The notes distinguish the statistical concept and allow asymmetric coverage.
+predicate-observation|1|op/get/supported|Keep original observations for a resolved record.
+predicate-integer-order|1|op/filter/supported op/filter/counterexample op/rule/supported op/rule/counterexample|Integer ordering inside common predicates.
+predicate-conjunction|1|op/rule/supported op/rule/counterexample|False and unresolved operands of all.
+predicate-conjunction-input|1|op/rule|Check operand count when opening the rule.

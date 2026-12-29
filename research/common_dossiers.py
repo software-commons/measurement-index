@@ -90,16 +90,42 @@ def source_index(run):
     return index
 
 
+PREDICATES = {
+    "op/get/supported": ["predicate-observation"],
+    "op/rule": ["predicate-conjunction-input"],
+    **{f"op/{kind}/{branch}": ["predicate-integer-order"] +
+       (["predicate-conjunction"] if kind == "rule" else [])
+       for kind in ("rule", "filter") for branch in ("supported", "counterexample")},
+}
+
+
+def supplement(ledger):
+    basis = ReviewBasis()
+    claims = {}
+    for key, task in ledger.items():
+        links = [x for x in task.get("claim_links", []) if x["id"].startswith("predicate-")]
+        if [(x["id"], x["revision"]) for x in links] != [(n, 1) for n in PREDICATES.get(key, [])]:
+            raise ValueError("changed predicate mapping")
+        for link in links:
+            claims[link["id"]] = dict(kind="claim", id=link["id"], revision=1)
+    if not PREDICATES.keys() <= ledger.keys():
+        raise ValueError("missing predicate obligation")
+    entries = basis.collect(claims.values())
+    return entries, basis.artifacts(entries)
+
+
 def assemble(run, eligibility):
     if fingerprint(run) != REPLAY:
         raise ValueError("changed common replay")
     index = source_index(run)
+    ledger = coverage()
+    extra, artifacts = supplement(ledger)
+    index.update(source_index(dict(evidence=extra)))
     eligible, editions = eligibility
     required = {("claim", name, 1) for name in index}
     if required - set(eligible):
         raise ValueError("ineligible common premise")
     require_editions(editions, required)
-    ledger = coverage()
     ops = {k for k, row in ledger.items() if k.startswith("op/") and k.count("/") == 1}
     if {k[3:] for k in ops if ledger[k]["owner"] == "common"} != KINDS:
         raise ValueError("changed common inventory")
@@ -120,6 +146,7 @@ def assemble(run, eligibility):
         if task["owner"] != "common":
             continue
         kind = op[3:]
+        item["opening_constraints"] = PREDICATES.get(op, []).copy()
         for branch in branches:
             case = op + "/" + branch
             row = run["controls"][case]
@@ -131,6 +158,12 @@ def assemble(run, eligibility):
                     or rule["kind"] != ("unfamiliar" if branch == "unsupported" else kind)):
                 raise ValueError("wrong common result")
             uses = roles(kind, branch)
+            if case in PREDICATES and kind in ("filter", "rule"):
+                threshold = {"lte": [{"input": "minimum"}, {"field": "revision"}]}
+                expression = threshold if kind == "filter" else {"all": [threshold, {"field": "shared"}]}
+                if (rule["expression"] != expression or rule["inputs"] != {"minimum": "integer"}
+                        or doc["schema"]["fields"]["revision"] != "integer"):
+                    raise ValueError("changed predicate context")
             refs = {ref["id"]: ref for ref in row["claims"]}
             if (len(refs) != len(row["claims"]) or
                     any(ReviewBasis.identity(ref) != index[label]["record"] for label, ref in refs.items())):
@@ -138,6 +171,7 @@ def assemble(run, eligibility):
             used = {label for group in uses.values() for label in group}
             if used - refs.keys():
                 raise ValueError("missing consequence premise")
+            uses["controlling"].extend(PREDICATES.get(case, []))
             item["cases"][branch] = dict(
                 control=case, obligation=row["obligation"], receipt=fingerprint(row),
                 document=fingerprint(doc), schema=fingerprint(doc["schema"]),
@@ -151,6 +185,7 @@ def assemble(run, eligibility):
                             scope=description["coverage"], dataset=doc["dataset"],
                             edition=doc["edition"], source=doc["source"])
     return dict(scope="proposal-only", policy=POLICY, sces=BUNDLE, cutoff=EDITION_LIMIT,
+                supplement_evidence=extra, supplement_artifacts=artifacts,
                 sources={name: digest((ROOT / name).read_bytes()) for name in FILES},
                 dossiers=dossiers, claims=index, raw=run, operations=len(ops),
                 mapped_operations=len(KINDS), mapped_branches=len(KINDS)*len(BRANCHES),

@@ -10,6 +10,7 @@ class CommonDossiers(unittest.TestCase):
         cls.run_data = cd.common.report()
         # These stand-ins exercise the join only. The CLI requires the pinned registry.
         cls.keys = {("claim", name, 1) for name in cd.source_index(cls.run_data)}
+        cls.keys.update(("claim", name, 1) for names in cd.PREDICATES.values() for name in names)
         cls.editions = [dict(claim=k, pending=False) for k in sorted(cls.keys)]
         cls.result = cd.assemble(cls.run_data, (cls.keys, cls.editions))
 
@@ -50,8 +51,31 @@ class CommonDossiers(unittest.TestCase):
         self.assertEqual(cases["supported"]["document"], cases["malformed"]["document"])
         self.assertNotEqual(cases["supported"]["arguments"], cases["malformed"]["arguments"])
 
+    def test_supplement_is_scoped(self):
+        dossiers = self.result["dossiers"]
+        self.assertEqual(dossiers["op/rule"]["opening_constraints"], ["predicate-conjunction-input"])
+        for key, item in dossiers.items():
+            for branch, case in item["cases"].items():
+                expected = []
+                if key == "op/get" and branch == "supported":
+                    expected.append("predicate-observation")
+                if key in ("op/rule", "op/filter") and branch in ("supported", "counterexample"):
+                    expected.append("predicate-integer-order")
+                    if key == "op/rule":
+                        expected.append("predicate-conjunction")
+                self.assertEqual([n for n in case["proposed"]["controlling"]
+                                  if n.startswith("predicate-")], expected)
+                for label in expected:
+                    record = self.result["claims"][label]["record"]
+                    self.assertIn(record, self.result["supplement_evidence"])
+                    self.assertNotIn(record, self.run_data["evidence"])
+        ledger = cd.coverage()
+        ledger["op/filter/supported"]["claim_links"].clear()
+        with self.assertRaisesRegex(ValueError, "changed predicate mapping"):
+            cd.supplement(ledger)
+
     def test_rights_and_citations(self):
-        self.assertEqual(len(self.keys), 21)
+        self.assertEqual(len(self.keys), 25)
         for name, claim in self.result["claims"].items():
             self.assertEqual(claim["record"], "sces/records/claim/" + name + "--1.json")
             self.assertTrue(claim["limitations"] and claim["conditions"])
@@ -61,6 +85,8 @@ class CommonDossiers(unittest.TestCase):
                 self.assertIn("line", source["citation"]["locator"])
 
     def test_eligibility_and_edition_must_both_hold(self):
+        with self.assertRaisesRegex(ValueError, "ineligible"):
+            cd.assemble(self.run_data, (self.keys - {("claim", "predicate-observation", 1)}, self.editions))
         with self.assertRaisesRegex(ValueError, "ineligible"):
             cd.assemble(self.run_data, (self.keys - {("claim", "guard-trace", 1)}, self.editions))
         with self.assertRaisesRegex(ValueError, "unresolved"):

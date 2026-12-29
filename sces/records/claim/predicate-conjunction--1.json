@@ -1,0 +1,36 @@
+{
+  "id": "predicate-conjunction",
+  "kind": "claim",
+  "revision": 1,
+  "category": "normative",
+  "conditions": [
+    "Common interpretation contract 1.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3. The operation identifies the local review surface for the stated common requirement."
+  ],
+  "corroboration_required": false,
+  "limitations": [
+    "No claim about scientific applicability, observed implementation behavior or current approval."
+  ],
+  "modality": "required",
+  "polarity": "affirmative",
+  "predicate": "operation",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "risks": [
+    "normative-semantics"
+  ],
+  "scope": {
+    "authority": "software-commons",
+    "edition": "commons-interpretation-1",
+    "language": "en",
+    "operation": "rule",
+    "target": "conjunction"
+  },
+  "statement": "For common all, a known false conjunct determines false. Otherwise an unknown conjunct leaves the conjunction unknown.",
+  "subject": "common-interpretation",
+  "value": "conjunction-obligation"
+}
