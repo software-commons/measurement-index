@@ -458,6 +458,34 @@ REANALYSIS = (
     "tests/test_reanalysis.py", "tests/test_inference.py",
 )
 
+INSTRUMENT = (
+    *RELIABILITY,
+    "research/decisions/17.md", "research/decisions/17-review.md",
+    "research/decisions/11.md", "research/discovery/validity.md", "research/discovery/transfer.md",
+    "schemas/domain/scale-change.schema.json", "tests/test_judgment.py", "tests/test_anchor_transfer.py",
+)
+
+GAPS = (
+    "research/decisions/19.md", "research/decisions/19-review.md", "research/decisions/08.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "limits", "inference", "inference-scope", "sampling", "sampling-citations", "survey", "summary-pass")),
+    "docs/observation-limits.md", "measurement/limits.py", "measurement/intervals.py",
+    "measurement/method.py", "measurement/expression.py", "measurement/exact.py",
+    "schemas/domain/observation-limits.schema.json", "schemas/domain/rational.schema.json",
+    "research/limits_example.py", "tests/test_limits.py", "tests/test_incomplete_frame.py",
+)
+
+RESOLUTION = (
+    *GAPS, "research/decisions/22.md", "research/decisions/22-review.md",
+    "research/discovery/timing.md", "research/discovery/resource.md", "research/discovery/resource-leads.md",
+    "measurement/grid.py", "docs/elapsed-grid.md", "schemas/domain/elapsed-grid.schema.json",
+    "tests/test_grid.py", "research/grid_example.py",
+)
+
+ASCERTAINMENT = (
+    "research/decisions/C.md", "research/decisions/C-review.md", "tests/test_ascertainment.py",
+)
+
 DECISIONS = {
     "16": (VECTOR, "1615724b3c69366fdd67827e5efe37223376bbcb65174e8eb6c74decd81e1451"),
     "06": (POOLING, "02800dcd87713f4edf5a9276f428e1d9078c64ca6d5f21a6e7725a17a5dfe66c"),
@@ -486,6 +514,10 @@ DECISIONS = {
     "24": (CONDITIONING, "572f0fd8958e108355d9f283eb8699de75a5e4006f33dfbb57b16250262a0c2e"),
     "P": (FRONTIER, "d830b54c415145d845037cef5628e73a8b936e7a411f1bb9e80a0307a0201195"),
     "E": (EXPENDITURE, "37d5c4428ba9068a84e632c3e3167e6a9b9b17d7f77517abe6534ebd89f73c35"),
+    "17": (INSTRUMENT, "f2a4e796d22a3564c8d6d4d70d37e88fdcbd71e71b2b8086a2b5c6b90a5497a8"),
+    "19": (GAPS, "0ac9783fb884dfea06e7ffefccff09ccb07d923bc4fcd654042b1cdd2c45d68a"),
+    "22": (RESOLUTION, "59001bd7f4b590b52287fe803336457e477cf5c7112206df04456f50e6714f62"),
+    "C": (ASCERTAINMENT, "beaa8b29ab92e2ea65de2c6240b625a8c137397b379719d48e2747c3aae90c50"),
     "R": (REANALYSIS, "a67fbfbdafd9b6bdd73f39e41ca4dad29c4f6e4d66c33a3c33337edc17b7252e"),
 }
 
