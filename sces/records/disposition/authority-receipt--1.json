@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "authority-receipt",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "authority-receipt",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenge confirms the scoped obligation at contract line 35. An adjacent checksum cannot supply the independent authority. Pinning is necessary but not sufficient for certification.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:12:19Z",
+  "research": {
+    "kind": "verification",
+    "id": "authority-receipt-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "authority-receipt-review",
+    "revision": 1
+  }
+}

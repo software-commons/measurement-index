@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_32bbef02fceb446fbb0eca5f41c12a8a",
+      "dependency": {
+        "id": "authority-dependencies-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-29T04:11:15Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "authority-dependencies-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The English Git blob matches revision 2 at the Software Commons origin and adopted commit. SCIRS 2.0 incorporates this contract (call_2fd3187de4fc4134842bfa5b5c317357). Line 23 specifies local sorted depth-first traversal with prerequisites before dependents and the starting record omitted."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a cycle returning to the root and a breadth-first walk of a branching acyclic graph.",
+    "results": "Hiding the root cannot cure a cycle. Breadth-first order can place a dependent before its prerequisites.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "authority-dependencies",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a519a69ea55de27add9791c57c8fade6956e2149af8f63a0af630b1ac4d6a79a",
+  "conclusion": "supported",
+  "id": "authority-dependencies-review",
+  "kind": "verification",
+  "limitations": [
+    "Only the adopted English 1.0 contract when applicable. No engine execution, scientific applicability or release authorization assessed. Correction search limited to local Git refs (call_17536ffe478e451f8546f635fae46221)."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Line 23 specifies local sorted depth-first traversal with prerequisites before dependents and the starting record omitted.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:12:04Z",
+    "execution": "01a2bffe-0ef6-7910-9650-54a27bc99082",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:10:28Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/authority-independent.jsonl",
+      "sha256": "2c9e1598814fed826b626e91dce028639b8f35eb80d9e60dbb866f428fcf45af"
+    }
+  }
+}

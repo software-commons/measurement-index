@@ -43,3 +43,4 @@ The coverage view locates exact query mentions in these logs by file digest and 
 - [Inference assumptions and limits](discovery/inference.md)
 - [Measurement process and governance](discovery/process.md)
 - [Derived temperature level transformations](discovery/translation.md)
+- [Obligations of the adopted common reader](discovery/authority.md)

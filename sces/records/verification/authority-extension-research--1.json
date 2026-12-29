@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_78f5aa0bc416403e999084f6315f572d",
+      "dependency": {
+        "id": "authority-extension-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-29T04:09:27Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "authority-extension-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The adopted contract at line 37 controls this obligation. The Git blob matches the retained edition digest. A domain can impose stronger conditions. It cannot silently substitute an interpretation of the common profile."
+    }
+  ],
+  "claim": {
+    "id": "authority-extension",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "bda084fc139f3d342578c6645311c07845e2571274233ac2bf5ffa5d555324aa",
+  "conclusion": "supported",
+  "id": "authority-extension-research",
+  "kind": "verification",
+  "limitations": [
+    "No assertion of implementation conformance, domain applicability, execution capability or current authorization."
+  ],
+  "phase": "research",
+  "reasoning": "A domain can impose stronger conditions. It cannot silently substitute an interpretation of the common profile. The controlling text is limited to this common interface.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:10:19Z",
+    "execution": "01a2bffc-b091-7da0-a220-b2a2c24e25dd",
+    "harness": "Codex desktop, functions.exec with git show and Python SHA-256",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:09:19Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/authority-research.jsonl",
+      "sha256": "766096976fd13c7e42de07ca2d4ee76a7c8fd99a54ca1af17e4c47993a6cee71"
+    }
+  }
+}

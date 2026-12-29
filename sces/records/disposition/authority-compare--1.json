@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "authority-compare",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "authority-compare",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenge confirms the scoped obligation at contract line 21. Missing field knowledge cannot establish inequality. This is field comparison only, with no measurement compatibility inference.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:12:19Z",
+  "research": {
+    "kind": "verification",
+    "id": "authority-compare-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "authority-compare-review",
+    "revision": 1
+  }
+}

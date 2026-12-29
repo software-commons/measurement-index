@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "authority-get",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "authority-get",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent challenge confirms the scoped obligation at contract line 19. A colliding alias cannot defeat an exact ID. Multiple fallback candidates do not identify a unique record.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:12:19Z",
+  "research": {
+    "kind": "verification",
+    "id": "authority-get-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "authority-get-review",
+    "revision": 1
+  }
+}
