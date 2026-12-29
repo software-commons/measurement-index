@@ -82,6 +82,13 @@ def evaluate(root, policy, base, now, hits, *, shadow, investigations=None):
     class Observed(policy.Registry):
         in_history = False
 
+        def build(self, selection, selection_bytes):
+            outputs = super().build(selection, selection_bytes)
+            result.setdefault("builds", []).append(dict(
+                selection=fingerprint(selection_bytes), claims=selection["claims"],
+                outputs={name: fingerprint(raw) for name, raw in outputs.items()}))
+            return outputs
+
         def file(self, relative):
             data = super().file(relative)
             if self.in_history:
@@ -184,10 +191,11 @@ class Divergence(RuntimeError):
 class Session:
     """One trusted process. No disk cache and no way to skip the full run."""
 
-    def __init__(self, *, investigations=False):
+    def __init__(self, *, investigations=False, selection_pin=None):
         self.previous = None
         self.disabled = False
         self.investigations = investigations
+        self.selection_pin = selection_pin
         self.decisions = None
 
     def compare(self, root, policy_path, base):
@@ -211,8 +219,14 @@ class Session:
             raise Divergence("restart with the current reader before comparing")
         manifest = inventory(root)
         context["root"] = str(root)
-        if ((root / "sces/publication.json").exists()
-                or any(k.casefold().rstrip("/") == "sces/publication.json" for k in manifest)):
+        selection = "sces/publication.json"
+        present = [k for k in manifest if k.casefold().rstrip("/") == selection]
+        if self.selection_pin is not None:
+            if (not re.fullmatch("[a-f0-9]{64}", self.selection_pin)
+                    or present != [selection] or manifest[selection] != self.selection_pin):
+                raise ValueError("different active selection")
+            context["selection"] = self.selection_pin
+        elif (root / selection).exists() or present:
             raise ValueError("active selection outside shadow scope, run full validation")
         records = snapshot(root)
         current = graph(context, records)
@@ -229,7 +243,12 @@ class Session:
         alternate, trace = evaluate(root, reader, base, now, hits, shadow=True, investigations=trial)
         a, b = official.canonical(full), reader.canonical(alternate)
         expected = {k: fingerprint(v) for k, v in hits.items()}
-        if (a != b or context != dict(environment(base), root=str(root))
+        current_context = dict(environment(base), root=str(root))
+        if self.selection_pin is not None:
+            current_context["selection"] = self.selection_pin
+        if (a != b or context != current_context
+                or (self.selection_pin is not None and full["ok"] and
+                    not selected_build(full, self.selection_pin, manifest))
                 or inventory(root) != manifest or snapshot(root) != records
                 or not attest(full, full_trace, trace, expected, records)):
             self.disabled = True
@@ -246,6 +265,16 @@ class Session:
                     snapshot_graph=deepcopy(clean.nodes) if clean else None,
                     exercised=bool(trace.get("batch")) and bool(trace["witnesses"]),
                     shadow=trace, result=full, alternate=alternate, sha256=fingerprint(a))
+
+
+def selected_build(result, pin, manifest):
+    builds = result.get("builds", [])
+    if len(builds) != 2 or builds[0] != builds[1]:
+        return False
+    build = builds[0]
+    return (build["selection"] == pin and bool(build["claims"]) and len(build["outputs"]) == 2
+            and all(manifest.get(name) == result["files"].get(name) == digest
+                    for name, digest in build["outputs"].items()))
 
 
 def main():
