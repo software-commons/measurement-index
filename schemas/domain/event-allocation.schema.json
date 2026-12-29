@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event allocation (development)",
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "system",
+    "basis",
+    "events",
+    "groups",
+    "target",
+    "parts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/event-allocation/1"
+    },
+    "system": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "basis": {
+      "type": "object",
+      "required": [
+        "unit",
+        "quantity",
+        "resource",
+        "subject",
+        "period",
+        "meter",
+        "scope",
+        "axis",
+        "identity",
+        "additivity",
+        "allocation",
+        "valuation",
+        "coverage",
+        "closed",
+        "permission"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "resource": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "subject": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "period": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "meter": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "axis": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "identity": {
+          "$ref": "#/$defs/evidence"
+        },
+        "additivity": {
+          "$ref": "#/$defs/evidence"
+        },
+        "allocation": {
+          "$ref": "#/$defs/evidence"
+        },
+        "valuation": {
+          "$ref": "#/$defs/evidence"
+        },
+        "coverage": {
+          "$ref": "#/$defs/evidence"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "permission": {
+          "enum": ["additive", "conditions-met", "unknown", "prohibited"]
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "maxProperties": 4096,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "source",
+          "origin",
+          "shares",
+          "residual"
+        ],
+        "properties": {
+          "source": {
+            "$ref": "#/$defs/evidence"
+          },
+          "origin": {
+            "enum": [
+              "measured",
+              "billed",
+              "derived",
+              "modeled",
+              "extrapolated",
+              "counterfactual"
+            ]
+          },
+          "shares": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "maxProperties": 4096,
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "beneficiary",
+                "fraction"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "beneficiary": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "fraction": {
+                  "$ref": "rational.schema.json"
+                }
+              }
+            }
+          },
+          "residual": {
+            "type": "object",
+            "required": [
+              "id",
+              "fraction",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "fraction": {
+                "$ref": "rational.schema.json"
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "amount": {
+            "$ref": "rational.schema.json"
+          },
+          "missing": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "amount"
+            ]
+          },
+          {
+            "required": [
+              "missing"
+            ]
+          }
+        ]
+      }
+    },
+    "groups": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "members"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "members": {
+            "type": "array",
+            "maxItems": 4096,
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "parts": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "uniqueItems": true
+    }
+  }
+}
