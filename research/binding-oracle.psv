@@ -1,0 +1,25 @@
+id|operation|branch|scenario|expected|why
+M1|validate-method|supported|Default method with x=2 and y=8 on 0 to 10|Valid score amount 1/2 in one|The equal shares contribute 1/10 and 4/10
+M2|validate-method|supported|Set x weight to 1/3 and y weight to 2/3|Valid score amount 3/5 in one|The terms are 1/15 and 8/15
+M3|validate-method|counterexample|Replace x numerator subtraction with addition|Reject before evaluation|Two levels cannot add to a difference
+M4|validate-method|missing|Remove the /result operation rule|Reject before evaluation|The final addition needs its own binding
+M5|validate-method|malformed|Copy /result rule to extra key /unused|Reject before evaluation|No such operation consumes the rule
+M6|validate-method|unsupported|Select an unknown method profile|Unsupported capability|Current typing cannot be assumed
+M7|validate-method|unauthorized|Grant M1 then substitute M2|Historical M1 only and deny M2|A valid reweighting changes the bound method
+M8|validate-method|conflict|Change only the second x-diff evidence digest|Reject before evaluation|One identifier and revision cannot bind two records
+A1|applicability|supported|Match steady attempts wall on both sides|Valid context|All required labels agree
+A2|applicability|supported|Change both load labels to burst|Valid context|Equality permits another shared label
+A3|applicability|counterexample|In-scope proxy with direct support and excluded relationship|Preserve supported direct observation and exclude proxy use|A direct observation cannot rescue an excluded link
+A4|applicability|missing|Right load unknown and right method cpu|Insufficient evidence with gap and difference|The method exclusion needs matched load
+A5|applicability|malformed|Omit load from both descriptors|Reject request|Shared omission cannot narrow the required fields
+A6|applicability|unsupported|Unknown load meaning and right denominator successes|Unsupported interpretation with denominator discrepancy|A known exclusion cannot settle an unknown requirement
+A7|applicability|unauthorized|Grant A1 then substitute A2|Historical A1 only and deny A2|Matching burst labels are outside the grant
+A8|applicability|conflict|Right denominator successes against attempts|Invalid comparison|Per success changes the opportunity set
+C1|assess|supported|2 s <= 2 s with matching context|Valid and true at equality|The upper bound is inclusive
+C2|assess|supported|1500 ms <= 2 s with matching context|Valid and true at 3/2 s|Divide milliseconds by 1000 exactly
+C3|assess|counterexample|2001 ms <= 2 s with matching context|Valid and false at 2001/1000 s|Rounding to seconds would erase the excess
+C4|assess|missing|C2 with unknown right load|Insufficient evidence without conversion or predicate|An essential guard remains unknown
+C5|assess|malformed|C2 with denominator omitted on both sides|Reject before conversion or predicate|Neither descriptor supplies the required basis
+C6|assess|unsupported|C2 with unknown method meaning|Unsupported interpretation without conversion or predicate|Equal strings cannot supply missing semantics
+C7|assess|unauthorized|Grant C1 then substitute C2|Historical C1 only and deny C2|The same truth value does not bind new operands
+C8|assess|conflict|C2 with right method cpu against wall|Invalid comparison without conversion or predicate|Matched load makes the methodological difference decisive

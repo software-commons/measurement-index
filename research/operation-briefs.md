@@ -10,6 +10,28 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Use binding.controls with the [predictions](binding-oracle.psv) and
+[assumptions](binding-oracle.md). The [independent review](binding-review.md)
+binds [inputs](binding-requests.psv) and [outputs](binding-results.psv).
+Each seventh input includes a historical request and a replacement.
+Compare the original calculation with the corresponding first case.
+Check admission again with the replacement and at result release.
+The historical probe binds the listed reader files. The synthetic
+composition code is separately covered by the report source inventory.
+
+The M cases exercise quantity method validation through derivation.
+Evidence pins establish identity only. A3 checks a separately supplied
+proxy decision. Other A cases ask whether required labels match under
+a pinned rule. In C the host compares elapsed durations only after
+a valid match and a known conversion. False at 2001 ms is a valid
+comparison with a two-second limit. An unsupported meaning leaves the
+predicate unanswered. The limit belongs to this synthetic request.
+
+The separate near-ceiling regression in tests/test_operation_briefs.py
+supplies an excluded discrimination premise. Equal means and a narrow
+interval cannot override that decision. It does not infer a sensitivity
+limit from the observed endpoint fraction.
+
 Read trace.controls against the [prospective cases](trace-oracle.psv)
 and [scope notes](trace-oracle.md). Compare the [requests](trace-requests.psv)
 and [outputs](trace-results.psv) with the [independent review](trace-review.md).

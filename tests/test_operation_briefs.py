@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (489, 459, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (513, 483, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 78)
+        self.assertEqual(len(r["ungraded"]), 60)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
-        self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 67)
+        self.assertNotIn("op/assess/supported", r["ungraded"])
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 70)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -69,6 +69,67 @@ class Briefs(unittest.TestCase):
                     row["actual"][stage]["inspection"] = {}
                 self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
+    def test_method_rejection_precedes_execution(self):
+        from research import binding_controls as bc
+        with patch("measurement.method.QuantityEvaluation", side_effect=AssertionError):
+            for k in ("M3", "M4", "M5", "M6", "M8"):
+                out = bc.execute(k, bc.request(k))
+                self.assertEqual(out["error"], "unsupported" if k == "M6" else "invalid")
+
+    def test_conditional_comparison(self):
+        from research import binding_controls as bc
+        cases = self.receipt["binding"]["controls"]
+        for suffix, expected in (("1", True), ("2", True), ("3", False)):
+            report = cases["binding-C" + suffix]["actual"]
+            self.assertEqual(report["context"]["outcome"], "valid-comparison")
+            self.assertIs(report["le"], expected)
+        with patch.object(bc.UnitSystem, "convert", side_effect=AssertionError):
+            for k in ("C4", "C5", "C6", "C8"):
+                out = bc.execute(k, bc.request(k))
+                self.assertNotIn("le", out)
+                self.assertNotIn("conversion", out)
+        proxy = cases["binding-A3"]["actual"]
+        self.assertEqual((proxy["direct_status"], proxy["outcome"]), ("supported", "excluded"))
+        self.assertNotIn("value", proxy)
+        mismatch = cases["binding-A6"]["actual"]["context"]
+        self.assertEqual(mismatch["outcome"], "unsupported-interpretation")
+        self.assertEqual(mismatch["exclusions"], ["denominator"])
+
+    def test_binding_grants_do_not_cross_valid_requests(self):
+        from research import binding_controls as bc
+        for f in bc.OPS:
+            k = f + "7"
+            row = self.receipt["binding"]["controls"]["binding-" + k]
+            case, actual = row["request"], row["actual"]
+            self.assertEqual(case["original"], bc.request(f + "1"))
+            self.assertEqual(case["replacement"], bc.request(f + "2"))
+            self.assertEqual(actual["calculation"], bc.execute(f + "1", case["original"]))
+            self.assertEqual(actual["crossed"]["outcome"], "unauthorized")
+            self.assertNotIn("calculation", actual["crossed"])
+            self.assertTrue(bc.matches(k, case, actual))
+            changed = deepcopy(case)
+            changed["replacement"] = changed["original"]
+            self.assertFalse(bc.matches(k, changed, actual))
+
+    def test_matching_conditions_do_not_establish_discrimination(self):
+        from commons_engine import encode
+        from measurement import discrimination as disc
+        from research import binding_controls as bc
+        from research.discrimination_example import example, band
+        doc = example()
+        for side in ("left", "right"):
+            # 99 scores at 100 and one score at 50.
+            doc[side].update(mean=dict(numerator="199", denominator="2"),
+                             ceiling_share=dict(numerator="99", denominator="100"))
+        doc["analysis"]["interval"] = band(-1, 1)
+        pin = bc.fingerprint(doc)
+        decisions = {disc.binding(pin, p): "supported" for p in disc.PREMISES}
+        decisions[disc.binding(pin, "discrimination")] = "excluded"
+        result = disc.assess(encode(doc), pin, decisions=decisions)
+        self.assertTrue(result["observed_tie"])
+        self.assertEqual(result["inference"], "insufficient-sensitivity")
+        self.assertNotIn("criterion", result)
 
     def test_trace_status_and_evidence(self):
         cases = self.receipt["trace"]["controls"]
