@@ -1,0 +1,14 @@
+id|edits|mode|expected|hits
+seed|none|original|pass|0
+first-a|unrelated|original|pass|37
+first-ab|unrelated extra|original|pass|37
+back|none|original|pass|37
+first-b|extra|original|pass|37
+first-ba|extra unrelated|original|pass|37
+equal-tree|extra unrelated|sibling|pass|0
+other-tree|extra unrelated|longer|pass|0
+other-warm|extra unrelated|longer|pass|37
+original|extra unrelated|original|pass|0
+break|extra unrelated target|interrupt|interrupt|-
+restore|none|original|pass|0
+final|none|original|pass|37

@@ -201,10 +201,53 @@ def audit_stop(report, mode):
     return dict(outcome=mode)
 
 
-def audit(stream, candidate):
-    manifest = digest((ROOT / MANIFEST).read_bytes())
-    specs = list(rows(ROOT, MANIFEST, "id edits mode expected hits"))
-    require(manifest == FROZEN and len(specs) == 43, "changed trial manifest")
+WARM = "6ef5d7c444d7f277b153107683f3deee48b0d6d2e325c28614fc602b4e857e85"
+
+
+def warm_prefix(spec):
+    name = spec["id"].removesuffix("-compound")
+    if spec["id"] == "related-compound":
+        name = "denominator"
+    return dict(spec, id=name)
+
+
+def warm_witnesses(seed, report, name):
+    baseline = seed["result"]["inputs"]
+    expected = {k: v for k, v in report["result"]["inputs"].items() if baseline.get(k) == v}
+    require(expected and expected == report["shadow"]["witnesses"], "incomplete warm schema prefix")
+    hits = report["shadow"].get("investigations", {}).get("reused", {})
+    counts = dict(warm=37, scope=28, denominator=1, assignment=37, query=37, related=4)
+    counts["missing-edge"] = 34
+    require(len(hits) == counts.get(name, 0), "unexpected snapshot count")
+    observed = report["result"].get("snapshots", {})
+    rebuilt = report["shadow"].get("investigations", {}).get("rebuilt", [])
+    require(hits.keys() <= observed.keys() and
+            rebuilt == [k for k in DECISIONS if k in observed and k not in hits],
+            "incomplete warm rebuild prefix")
+
+
+def audit_blind(details, seed, obligations, history):
+    clean, trial = details["full"], details["shadow"]
+    require(not clean["ok"] and clean["error"] == ["ValueError", "changed investigation inputs"]
+            and trial["ok"] and "error" not in trial, "wrong blind fault")
+    require(clean["time"] == trial["time"], "different fault clocks")
+    check_inventory(dict(id="related"), dict(result=clean, inputs=details["inputs"],
+                    context=details["context"], full=details["full_trace"]), obligations, history)
+    require(not details["full_trace"]["witnesses"] and
+            not details["full_trace"]["investigations"]["reused"], "unclean fault reference")
+    require(trial == dict(seed["result"], time=clean["time"]), "unexpected stale result")
+    require(details["trace"]["investigations"]["reused"] == certificates(seed["snapshot_graph"]),
+            "missing stale witnesses")
+    require(details["trace"]["witnesses"] == details["expected"] == seed["result"]["inputs"],
+            "missing schema witnesses")
+    return dict(outcome="divergence", clean=digest(canonical(clean)), trial=digest(canonical(trial)))
+
+
+def audit(stream, candidate, *, warm=False):
+    path = "warm-trials.psv" if warm else MANIFEST
+    manifest = digest((ROOT / path).read_bytes())
+    specs = list(rows(ROOT, path, "id edits mode expected hits"))
+    require((manifest, len(specs)) == ((WARM, 38) if warm else (FROZEN, 43)), "changed trial manifest")
     require(len(candidate) == 40 and all(c in "0123456789abcdef" for c in candidate), "candidate")
     previous = None
     original = committed(candidate)
@@ -216,7 +259,10 @@ def audit(stream, candidate):
                                               "sces/releases/", "sces/advisories/")))
                for base in (BASE, EARLY)}
     machine = None
-    for file in ("shadow_trials.py", MANIFEST, "decision_basis.py", "packet.py"):
+    files = ["shadow_trials.py", path, "decision_basis.py", "packet.py"]
+    if warm:
+        files.append("warm_trials.py")
+    for file in files:
         require(original["research/" + file] == digest((ROOT / file).read_bytes()), "tool drift")
     summary = {}
     log = sha256()
@@ -242,11 +288,17 @@ def audit(stream, candidate):
             criteria.add("dirty")
         if name == "warm":
             criteria.add("schemas")
+        if warm:
+            criteria = {"outcome", "reset"}
+            if name != "seed" and "result" in report:
+                criteria.add("warm")
+            if name == "blind":
+                criteria.add("detected")
         require(row["criteria"].keys() == criteria, "incomplete criteria")
         context = report.get("context", report.get("details", {}))
         if isinstance(context, dict) and "context" in context:
             context = context["context"]
-        if "result" in report or spec["mode"] in ("stale", "omission"):
+        if "result" in report or spec["mode"] in ("stale", "omission", "blind"):
             require(context["policy"] == BUNDLE and context["validator"] == VALIDATOR
                     and context["reader"] == readers and context["base"] == base, "context drift")
             identity = {k: v for k, v in context.items() if k != "base"}
@@ -262,12 +314,18 @@ def audit(stream, candidate):
             retained = report if "result" in report else report["details"]
             require(expected == retained["inputs"], "unexpected input changes")
         if "result" in report:
-            check_inventory(spec, report, obligations, history)
+            check_inventory(warm_prefix(spec) if warm else spec, report, obligations, history)
             item = audit_pair(report, previous, spec)
-            previous = report if item["outcome"] == "pass" else None
+            if warm and name != "seed":
+                warm_witnesses(previous, report, warm_prefix(spec)["id"])
+            else:
+                previous = report if item["outcome"] == "pass" else None
+        elif warm and name == "blind":
+            item = audit_blind(report["details"], previous, obligations, history)
         else:
             item = audit_stop(report, spec["mode"])
-            previous = None
+            if not warm:
+                previous = None
         require(item["outcome"] == spec["expected"] == row["outcome"], "wrong outcome " + name)
         require(row["criteria"] and all(v is True for v in row["criteria"].values()), "failed trial " + name)
         summary[name] = item
@@ -277,7 +335,7 @@ def audit(stream, candidate):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("supply the exact JSONL file and expected candidate commit")
+    if len(sys.argv) != 3 and not (len(sys.argv) == 4 and sys.argv[3] == "--warm"):
+        raise SystemExit("supply the exact JSONL file and expected candidate commit [--warm]")
     with Path(sys.argv[1]).open("rb") as stream:
-        sys.stdout.buffer.write(encode(audit(stream, sys.argv[2])))
+        sys.stdout.buffer.write(encode(audit(stream, sys.argv[2], warm=len(sys.argv) == 4)))

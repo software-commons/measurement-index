@@ -2,6 +2,8 @@
 
 See the [isolated comparison trials](shadow-trials.md) for the frozen
 preselection cases, replay commands and limits of the retained evidence.
+The [warm and history experiments](shadow-paths.md) add seeded rejections,
+a stale graph control and consecutive changes of the trusted base.
 
 This development experiment covers the preselection registry. It has no authority to approve a candidate, change a disposition, replace a required check or write a publication. Keep running the [complete validation procedure](governance.md). Use an isolated project environment with the pinned SCES dependencies and a quiescent worktree. From the repository root supply the full trusted base commit, for example in PowerShell
 
