@@ -1,0 +1,34 @@
+{
+  "kind": "source",
+  "id": "nist-trace-2026",
+  "revision": 1,
+  "title": "Metrological Traceability: Frequently Asked Questions and NIST Policy",
+  "publisher": "National Institute of Standards and Technology",
+  "release": "NIST policy page updated May 27, 2026",
+  "published": "2026-05-27",
+  "locator": "https://www.nist.gov/metrology/metrological-traceability",
+  "role": "official-documentation",
+  "origin": "nist-trace-2026",
+  "scope": {
+    "edition": "nist-2026-05-27",
+    "language": "en",
+    "authority": "nist"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of original bytes.",
+  "preservation_limit": "Web reader provides no original byte digest. Reopen by edition and passage.",
+  "upstream": [
+    {
+      "kind": "source",
+      "id": "jcgm-200-2012",
+      "revision": 1
+    }
+  ],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, withdrawal, changed access or conflicting reading",
+      "Change of method, input scope or reference conditions"
+    ]
+  }
+}

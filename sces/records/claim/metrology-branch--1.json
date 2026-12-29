@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "metrology-branch",
+  "revision": 1,
+  "subject": "measurement-conditions",
+  "predicate": "method",
+  "statement": "VIM recommends traceability for each input value in a multiple-input model and allows a branching calibration hierarchy.",
+  "value": "multiple-inputs",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "200-2012",
+    "language": "en",
+    "authority": "jcgm",
+    "target": "branch"
+  },
+  "conditions": [
+    "Description limited to JCGM 200:2012."
+  ],
+  "limitations": [
+    "No assessment of an actual instrument, uncertainty budget, compliance or suitability for downstream use."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, withdrawal, changed access or conflicting reading",
+      "Change of method, input scope or reference conditions"
+    ]
+  }
+}

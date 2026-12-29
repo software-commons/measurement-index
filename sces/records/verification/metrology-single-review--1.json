@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_919835bdd01d4c4b8c804a6bcee1af0c",
+      "dependency": {
+        "id": "metrology-single-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.iso.org/standard/69418.html",
+      "retrieved_at": "2026-12-29T02:51:23Z",
+      "source": {
+        "id": "iso-5725-1-2023",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-single-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "International Organization for Standardization provides the matching English text for ISO 5725-1:2023 public abstract. The ISO abstract for edition 2, July 2023, expressly limits methods to one continuous-scale result and permits calculation from observations."
+    }
+  ],
+  "challenge": {
+    "method": "Contrasted reporting a mean with reporting multiple separate endpoints. Checked the listed corrigendum edition. Searched publisher sites for corrections and opposing readings (call_1fb191c61ef447acb6a8c1c63374a9c6).",
+    "results": "A mean can give one continuous result. Separate endpoints do not constitute one such result. The displayed 1998 correction concerns 1994. No applicable correction surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrology-single",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "5c8b31df53c3a41a6a26b7672a88837b81490c597eddd8f4b9fdb9485db0dd84",
+  "conclusion": "supported",
+  "id": "metrology-single-review",
+  "kind": "verification",
+  "limitations": [
+    "Only the public abstract was assessed. No paid clauses are inferred.",
+    "Web inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The ISO abstract for edition 2, July 2023, expressly limits methods to one continuous-scale result and permits calculation from observations.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:52:38Z",
+    "execution": "01a2bfb4-7ab9-77a3-bbab-7c4f9eea5460",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:50:06Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrology-independent.jsonl",
+      "sha256": "784916e35949216680c8e44bf2260f2de3ed72e6dcd586f7142889c7719a54c1"
+    }
+  }
+}

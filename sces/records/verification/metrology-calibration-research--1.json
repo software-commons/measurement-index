@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_021d0ed817fc442fa994adcf2fff245a",
+      "dependency": {
+        "id": "metrology-calibration-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T02:49:11Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-calibration-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM English entries in JCGM 200:2012 align with numbered definitions, including adjacent notes inspected separately. Publisher searches revealed no contrary amendment in the screened results. An adjustment alone omits the specified relationships. A correction can be a representation without being the only form."
+    }
+  ],
+  "claim": {
+    "id": "metrology-calibration",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "68ec2958ecd4112082c9a2a6dee0a7952cf2777eaf604664519f6e0d3e364ed1",
+  "conclusion": "supported",
+  "id": "metrology-calibration-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "An adjustment alone omits the specified relationships. A correction can be a representation without being the only form.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:49:57Z",
+    "execution": "01a2bfb2-653e-7911-baa3-0e67840dee7d",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:48:10Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrology-research.jsonl",
+      "sha256": "9ff075076ae344958a398666eb4bf25968815fae0f3ce51cb30d199a9c414c87"
+    }
+  }
+}

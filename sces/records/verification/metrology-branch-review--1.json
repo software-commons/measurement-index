@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_555073f6803d4d188723d6954ddf6db6",
+      "dependency": {
+        "id": "metrology-branch-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T02:50:53Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-branch-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Joint Committee for Guides in Metrology, hosted by BIPM provides the matching English text for JCGM 200:2012 (E/F), third edition. In 2.41 note 4 the recommendation covers each input quantity value. A network or branching hierarchy is possible."
+    }
+  ],
+  "challenge": {
+    "method": "Tested a negligible input and a nonbranching hierarchy. Searched publisher sites for corrections and opposing readings (call_1fb191c61ef447acb6a8c1c63374a9c6).",
+    "results": "Relative contribution changes the recommended effort. A linear path remains possible. No applicable correction surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrology-branch",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "5e5ea7ee0c68d26907cc1429dbf0ccf6418ee026056ba316c5710814e2f84c88",
+  "conclusion": "supported",
+  "id": "metrology-branch-review",
+  "kind": "verification",
+  "limitations": [
+    "The recommendation concerns measurement models with multiple input quantities.",
+    "Web inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "In 2.41 note 4 the recommendation covers each input quantity value. A network or branching hierarchy is possible.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:52:38Z",
+    "execution": "01a2bfb4-7ab9-77a3-bbab-7c4f9eea5460",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:50:06Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrology-independent.jsonl",
+      "sha256": "784916e35949216680c8e44bf2260f2de3ed72e6dcd586f7142889c7719a54c1"
+    }
+  }
+}

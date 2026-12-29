@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_034ce43cea6b407ab856a88b8136ff9a",
+      "dependency": {
+        "id": "metrology-vary-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T02:51:06Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-vary-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Joint Committee for Guides in Metrology, hosted by BIPM provides the matching English text for JCGM 200:2012 (E/F), third edition. Entry 2.25 ties precision to 2.24, which varies place, personnel and systems with repeated measurements on the same or similar objects. Note 1 allows procedure changes."
+    }
+  ],
+  "challenge": {
+    "method": "Tested the reading that different systems must use different procedures. Searched publisher sites for corrections and opposing readings (call_1fb191c61ef447acb6a8c1c63374a9c6).",
+    "results": "Note 1 permits procedure variation without requiring it. Note 2 recommends specifying fixed and changed conditions where practical. No applicable correction surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrology-vary",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "2ebfc5174cf6b83decca1a223809f64d5a7bb88e5f65bab95b25715d303453e9",
+  "conclusion": "supported",
+  "id": "metrology-vary-review",
+  "kind": "verification",
+  "limitations": [
+    "This is VIM terminology. No conclusion about a particular interlaboratory protocol follows.",
+    "Web inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Entry 2.25 ties precision to 2.24, which varies place, personnel and systems with repeated measurements on the same or similar objects. Note 1 allows procedure changes.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:52:38Z",
+    "execution": "01a2bfb4-7ab9-77a3-bbab-7c4f9eea5460",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:50:06Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrology-independent.jsonl",
+      "sha256": "784916e35949216680c8e44bf2260f2de3ed72e6dcd586f7142889c7719a54c1"
+    }
+  }
+}

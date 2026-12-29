@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "metrology-repeat",
+  "revision": 1,
+  "subject": "measurement-conditions",
+  "predicate": "method",
+  "statement": "VIM repeatability concerns precision for short-period replicates on the same or similar objects with procedure, operators, measuring system, operating conditions and location held fixed.",
+  "value": "repeatability-conditions",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "200-2012",
+    "language": "en",
+    "authority": "jcgm",
+    "target": "repeat"
+  },
+  "conditions": [
+    "Description limited to JCGM 200:2012."
+  ],
+  "limitations": [
+    "No assessment of an actual instrument, uncertainty budget, compliance or suitability for downstream use."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, withdrawal, changed access or conflicting reading",
+      "Change of method, input scope or reference conditions"
+    ]
+  }
+}

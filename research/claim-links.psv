@@ -69,3 +69,11 @@ composite-variation|1|09 15 16 search/index search/dependence|Separate propagati
 composite-importance|1|15 16 search/dependence|Coefficient and sensitivity distinctions
 composite-dominance|1|16 18 P search/index|Require strict gain without losses
 composite-orientation|1|18 25 P|Objective direction and feasibility
+metrology-repeat|1|12 search/precision|Short repeatability conditions
+metrology-vary|1|12 search/precision|Varied conditions for measurement reproducibility
+metrology-calibration|1|10 search/trace|Indication and result relations
+metrology-branch|1|10 search/trace|Multiple material input paths
+metrology-guard|1|25 search/conformity|Upper limit and sign of guard width
+metrology-chain|1|10 search/trace|Traceability evidence at all steps
+metrology-fitness|1|10 25 search/trace|Separate use-specific uncertainty needs
+metrology-single|1|12 search/precision|Limit transfer to ordinal and vector results

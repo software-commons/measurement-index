@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "metrology-single",
+  "revision": 1,
+  "subject": "measurement-conditions",
+  "predicate": "method",
+  "statement": "The public scope of ISO 5725-1:2023 restricts the methods considered to continuous-scale single test results, which may themselves be calculated from multiple observations.",
+  "value": "single-continuous",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "iso-5725-1-2023",
+    "language": "en",
+    "authority": "iso",
+    "target": "single"
+  },
+  "conditions": [
+    "Description limited to ISO 5725-1:2023 public abstract."
+  ],
+  "limitations": [
+    "No assessment of an actual instrument, uncertainty budget, compliance or suitability for downstream use."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, withdrawal, changed access or conflicting reading",
+      "Change of method, input scope or reference conditions"
+    ]
+  }
+}
