@@ -189,3 +189,4 @@ level-power|1|03 04 05 op/transcendental|The NIST guide expresses power level in
 level-decimal|1|03 04 05 op/transcendental|The NIST guide gives decibel values as 20 times the base-ten logarithm of the amplitude ratio for field level and 10 times that of the power ratio for power level.
 level-square|1|03 04 05 op/transcendental|The NIST guide notes equality of power and field levels when the power ratio equals the square of the amplitude ratio.
 level-reference|1|03 04 05 op/transcendental|The NIST guide calls for stating the reference when reporting these levels and permits planned omission of a repeated reference clearly given at the outset.
+level-reference|2|03 04 05 op/transcendental|Conditional reporting exception with explicit notice, independent of computational inputs

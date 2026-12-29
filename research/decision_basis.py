@@ -59,10 +59,22 @@ def _snapshot(subject, inputs, root, ledger, basis):
         files[name] = sha256(item.read_bytes()).hexdigest()
     assignments = {k: row for k, row in ledger.items()
                    if k.startswith(("search/", "gap/")) and subject in row["premises"]}
-    return dict(subject=subject, question=question,
-                assignments={k: row["premises"] for k, row in assignments.items()},
-                files=files, records={k: v["sha256"] for k, v in entries.items()},
-                artifacts=basis.artifacts(entries))
+    result = dict(subject=subject, question=question,
+                  assignments={k: row["premises"] for k, row in assignments.items()},
+                  files=files, records={k: v["sha256"] for k, v in entries.items()},
+                  artifacts=basis.artifacts(entries))
+    for link in links:
+        if link["evidence"] != "superseded":
+            continue
+        state = basis.dispositions[basis.identity(link)]
+        record = entries[basis.identity(state)]["record"]
+        if (record["target"] != key(link) or record["evidence"] != "superseded"
+                or record["verification"] != "independently-reviewed"):
+            raise ValueError("unverified supersession")
+        result.setdefault("supersessions", []).append(dict(
+            target=key(link), successor=record["successor"], disposition=state,
+            reason=record["reason"]))
+    return result
 
 
 def fingerprint(snapshot):
@@ -72,9 +84,32 @@ def fingerprint(snapshot):
 def check(snapshot, expected, eligible, editions):
     if fingerprint(snapshot) != expected:
         raise ValueError("changed investigation inputs")
-    claims = {("claim", link["id"], link["revision"])
-              for link in snapshot["question"]["claim_links"]}
-    if not claims or claims - set(eligible):
+    links = snapshot["question"]["claim_links"]
+    assigned = {ReviewBasis.identity(link): link for link in links}
+    if len(assigned) != len(links):
+        raise ValueError("duplicate assignment")
+    retired = set()
+    for edge in snapshot.get("supersessions", []):
+        old, new = edge["target"], edge["successor"]
+        before, after = map(ReviewBasis.identity, (old, new))
+        if (before in retired or before not in assigned or after not in assigned
+                or old["kind"] != "claim" or new["kind"] != "claim"
+                or old["id"] != new["id"] or new["revision"] <= old["revision"]
+                or assigned[before]["evidence"] != "superseded"
+                or assigned[before]["verification"] != "independently-reviewed"
+                or assigned[after]["evidence"] != "supported"
+                or assigned[after]["verification"] != "independently-reviewed"
+                or edge["disposition"]["kind"] != "disposition" or not edge["reason"].strip()
+                or ReviewBasis.identity(edge["disposition"]) not in snapshot["records"]):
+            raise ValueError("invalid or unresolved supersession")
+        retired.add(before)
+    if retired != {k for k, v in assigned.items() if v["evidence"] == "superseded"}:
+        raise ValueError("unaccounted supersession")
+    claims = {("claim", link["id"], link["revision"]) for k, link in assigned.items()
+              if k not in retired}
+    if (not claims or claims - set(eligible)
+            or any(v["evidence"] != "supported" or v["verification"] != "independently-reviewed"
+                   for k, v in assigned.items() if k not in retired)):
         raise ValueError("missing eligible evidence")
     require_editions(editions, claims)
     return sorted(claims)

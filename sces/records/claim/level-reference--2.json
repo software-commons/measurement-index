@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Description limited to SP 811 web chapter 8, updated August 18, 2025."
+  ],
+  "corroboration_required": false,
+  "id": "level-reference",
+  "kind": "claim",
+  "limitations": [
+    "Scope restricted to the stated field and power conventions. No empirical warrant, instrument calibration or claim about the current IEC edition."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "nist",
+    "edition": "nist-levels",
+    "language": "en",
+    "target": "reference"
+  },
+  "statement": "For field and power levels the NIST guide calls for reporting the reference. Within a given context it permits omitting repetitions of the same reference only with its value clearly stated initially and its planned omission explicitly pointed out.",
+  "subject": "logarithmic-level",
+  "value": "announced-omission-same-context"
+}

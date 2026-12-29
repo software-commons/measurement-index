@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1ae5f5c197854db79ead3e86ac64894b",
+      "dependency": {
+        "id": "level-reference-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+      "retrieved_at": "2026-12-29T06:13:15Z",
+      "source": {
+        "id": "nist-levels",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "level-reference-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The official English NIST page identifies chapter 8 and the August 18, 2025 update. Section 8.7 and its examples and numbered notes are intact in the web rendering. The reporting paragraph names both field and power levels. Note 2 qualifies the general direction for repeated use of one reference in one context. Neither neighboring note contradicts those conditions."
+    }
+  ],
+  "challenge": {
+    "method": "Tested silent repetition after an initial value, notice without a value, a changed reference and a new context against section 8.7 Notes 1 to 3. Compared the discussion of differences. Searched NIST for SP 811 section 8.7 errata and revised reference guidance.",
+    "results": "Each test loses at least one condition of the stated exception. Note 1 retains a reference in condensed table and figure notation. Note 3 restricts dBm. Cancellation in a difference concerns a different quantity. No contrary correction to the reviewed passage surfaced.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "level-reference",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d2f54aee29022aefef12c3c62ebb9fa511455b2f60c3ef2d2806d9b8ae6d4595",
+  "conclusion": "supported",
+  "id": "level-reference-review",
+  "kind": "verification",
+  "limitations": [
+    "Limited to NIST guidance in the dated web chapter. No current IEC interpretation or calibration finding. The adjacent power difference formula appears inconsistent with the definition and is unnecessary for this reporting claim.",
+    "Controlled web inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The general duty to report the reference and the stated exception read together support both safeguards. The author must give the value clearly at the outset and flag the intended omission for subsequent uses of that same reference in context.",
+  "revision": 2,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:14:01Z",
+    "execution": "01a2c06e-04fa-7d42-9da7-edf89a83c4d2",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:12:45Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/level-second-independent.jsonl",
+      "sha256": "be5b579ad19bdab69184e1c8729be05cc370dfb4f1cac34a3f509c43ff6afc81"
+    }
+  }
+}
