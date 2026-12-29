@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_b9912f2af1fb4ce2831ff98d6162e2a1",
+      "dependency": {
+        "id": "limits-fixed-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/apr.pdf",
+      "retrieved_at": "2026-12-29T02:21:00Z",
+      "source": {
+        "id": "nist-apr-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-fixed-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "PDF page 21, section 8.1.3.1, Censored Type I Data and the following note on right censoring. The Type I scenario records exact times for failures during the test and only survival through the chosen horizon for remaining units. The NIST chapter and June 27 print stamp agree with the PDF set listed as updated June 28, 2012 (call_3a0ef55cb1d4461daf8a80ba28afc6f7). No reversal identified in the linked online change log since the update (call_15bbf695d87b41088298ca5d6dac05cb)."
+    }
+  ],
+  "challenge": {
+    "method": "Checked the zero-failure and all-failure cases and whether a survivor is assigned the endpoint as its failure time.",
+    "results": "Both extreme counts are allowed. A surviving unit has no observed failure at the endpoint. Later failure times are missing.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "limits-fixed",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "f09385a142eb062990f9cfb3cf56a654a929215fc4c0305c11096de7d703ea07",
+  "conclusion": "supported",
+  "id": "limits-fixed-pdf-review",
+  "kind": "verification",
+  "limitations": [
+    "No automatic transfer of assumptions, estimation procedure or particular inference to another setting.",
+    "Direct PDF text inspection only. No byte digest supplied. The online log concerns HTML and cannot certify an unchanged PDF."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The Type I scenario records exact times for failures during the test and only survival through the chosen horizon for remaining units. Both extreme counts are allowed. A surviving unit has no observed failure at the endpoint. Later failure times are missing.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:22:18Z",
+    "execution": "01a2bf98-e099-75d2-95d1-015637203824",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:19:57Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/handbook-independent.jsonl",
+      "sha256": "7563049ebbd95a02a8f5ebe921baa4accc707081786992564bdba14ecca152f4"
+    }
+  }
+}

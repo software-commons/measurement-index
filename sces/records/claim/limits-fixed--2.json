@@ -1,0 +1,34 @@
+{
+  "kind": "claim",
+  "id": "limits-fixed",
+  "revision": 2,
+  "subject": "observation-limits",
+  "predicate": "method",
+  "statement": "For the fixed-duration reliability test, the handbook distinguishes exact observed failure times from survival through the end of the test, with failure times beyond that endpoint right censored.",
+  "value": "right-censoring",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "nist-sematech",
+    "edition": "handbook-pdf-20120628",
+    "language": "en",
+    "target": "fixed"
+  },
+  "conditions": [
+    "Handbook reliability testing example for non-repairable units only.",
+    "NIST printer-friendly chapter PDF, June 2012 update only."
+  ],
+  "limitations": [
+    "No automatic transfer of assumptions, estimation procedure or particular inference to another setting."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Revised applicability or conflicting reading of the passage"
+    ]
+  }
+}

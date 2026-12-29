@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_f5a901ac28524c6d89f59a1868bb3905",
+      "dependency": {
+        "id": "design-block-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/pri.pdf",
+      "retrieved_at": "2026-12-29T02:18:31Z",
+      "source": {
+        "id": "nist-pri-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-block-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "Publisher chapter, section and footer agree with the PDF update listing. The specific prose is readable. No competing correction to that passage identified in the scanned change log. The PDF holds nuisance factors fixed inside a block while the primary factor varies. Varying nuisance levels across blocks does not contradict the within-block restriction."
+    }
+  ],
+  "claim": {
+    "id": "design-block",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "b62cebb939ab2fa7f36da20b400f45b0a7878019823791add00f542e9922af6f",
+  "conclusion": "supported",
+  "id": "design-block-pdf-research",
+  "kind": "verification",
+  "limitations": [
+    "June 2012 PDF scope only. No original byte digest in the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The PDF holds nuisance factors fixed inside a block while the primary factor varies. Varying nuisance levels across blocks does not contradict the within-block restriction.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:19:46Z",
+    "execution": "01a2bf96-1354-7511-bd78-22459ea13673",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:17:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/handbook-research.jsonl",
+      "sha256": "6bed3d015bbd0b9fcd3df52d5e70877dc8631286b3fdb5e5592bb418ae23332f"
+    }
+  }
+}

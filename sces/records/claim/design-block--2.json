@@ -1,0 +1,34 @@
+{
+  "kind": "claim",
+  "id": "design-block",
+  "revision": 2,
+  "subject": "experimental-design",
+  "predicate": "method",
+  "statement": "In the handbook's randomized block design, blocks hold the controlled nuisance factors constant while the primary factor varies within them.",
+  "value": "within-block-contrast",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "nist-sematech",
+    "edition": "handbook-pdf-20120628",
+    "language": "en",
+    "target": "block"
+  },
+  "conditions": [
+    "Report of this handbook section only.",
+    "NIST printer-friendly chapter PDF, June 2012 update only."
+  ],
+  "limitations": [
+    "No assertion of adequacy of a particular design, independence, statistical power or causal identification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Correction, retraction, changed page or rights",
+      "Changed design scope or conflicting methodological guidance"
+    ]
+  }
+}

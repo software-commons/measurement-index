@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_be8aad026e304dffaec139d5061f8bd2",
+      "dependency": {
+        "id": "limits-interval-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/apr.pdf",
+      "retrieved_at": "2026-12-29T02:18:39Z",
+      "source": {
+        "id": "nist-apr-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-interval-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "Publisher chapter, section and footer agree with the PDF update listing. The specific prose is readable. No competing correction to that passage identified in the scanned change log. The passage describes a window containing the event. Its endpoints do not identify a unique value or a justified midpoint."
+    }
+  ],
+  "claim": {
+    "id": "limits-interval",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "bb6520e0263bfe56ea49f37ae18e59372ec74157ee7cb33a262b2a40c99951b0",
+  "conclusion": "supported",
+  "id": "limits-interval-pdf-research",
+  "kind": "verification",
+  "limitations": [
+    "June 2012 PDF scope only. No original byte digest in the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The passage describes a window containing the event. Its endpoints do not identify a unique value or a justified midpoint.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:19:46Z",
+    "execution": "01a2bf96-1354-7511-bd78-22459ea13673",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:17:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/handbook-research.jsonl",
+      "sha256": "6bed3d015bbd0b9fcd3df52d5e70877dc8631286b3fdb5e5592bb418ae23332f"
+    }
+  }
+}

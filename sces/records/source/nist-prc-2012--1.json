@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "nist-prc-2012",
+  "revision": 1,
+  "title": "7. Product and Process Comparisons",
+  "publisher": "NIST/SEMATECH e-Handbook of Statistical Methods",
+  "release": "Printer-friendly PDF edition. Update dated by the publisher at https://www.itl.nist.gov/div898/handbook/toolaids/pff/index.htm",
+  "published": "2012-06-28",
+  "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/prc.pdf",
+  "role": "official-documentation",
+  "origin": "nist-handbook",
+  "scope": {
+    "authority": "nist-sematech",
+    "edition": "handbook-pdf-20120628",
+    "language": "en"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. Publisher permits local electronic use. No PDF redistribution assumed.",
+  "preservation_limit": "Reopen the publisher PDF and confirm the chapter, section, June 27 print footer and June 28 update notice. Web inspection supplied no PDF byte digest. Do not substitute a live HTML section.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Change to edition, publisher location, correction or access terms",
+      "Changed interpretation or evidence of a different publication date"
+    ]
+  }
+}

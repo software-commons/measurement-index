@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_122f22888b8545b3966bf07ef2f4d648",
+      "dependency": {
+        "id": "design-pair-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/prc.pdf",
+      "retrieved_at": "2026-12-29T02:20:55Z",
+      "source": {
+        "id": "nist-prc-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-pair-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "PDF page 69, section 7.3.1.1, Definition of paired comparisons, opening paragraph. The definition links corresponding measurements from the two random samples and illustrates this with repeated measurements of each object. The NIST chapter and June 27 print stamp agree with the PDF set listed as updated June 28, 2012 (call_3a0ef55cb1d4461daf8a80ba28afc6f7). No reversal identified in the linked online change log since the update (call_15bbf695d87b41088298ca5d6dac05cb)."
+    }
+  ],
+  "challenge": {
+    "method": "Compared two equally long lists sorted independently with the same objects measured before and after cleaning.",
+    "results": "Rank alone supplies no natural object match. The repeated-object example supplies one. Validity of a paired test is a separate issue.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "design-pair",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d695019ad0a64c06a839ca8a7e47fa163364da482e2f1d85c3073e5bf07ca3fb",
+  "conclusion": "supported",
+  "id": "design-pair-pdf-review",
+  "kind": "verification",
+  "limitations": [
+    "No assertion of adequacy of a particular design, independence, statistical power or causal identification.",
+    "Direct PDF text inspection only. No byte digest supplied. The online log concerns HTML and cannot certify an unchanged PDF."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The definition links corresponding measurements from the two random samples and illustrates this with repeated measurements of each object. Rank alone supplies no natural object match. The repeated-object example supplies one. Validity of a paired test is a separate issue.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:22:18Z",
+    "execution": "01a2bf98-e099-75d2-95d1-015637203824",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:19:57Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/handbook-independent.jsonl",
+      "sha256": "7563049ebbd95a02a8f5ebe921baa4accc707081786992564bdba14ecca152f4"
+    }
+  }
+}

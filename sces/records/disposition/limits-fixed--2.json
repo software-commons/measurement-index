@@ -1,0 +1,35 @@
+{
+  "kind": "disposition",
+  "id": "limits-fixed",
+  "revision": 2,
+  "target": {
+    "kind": "claim",
+    "id": "limits-fixed",
+    "revision": 1
+  },
+  "evidence": "superseded",
+  "verification": "independently-reviewed",
+  "reason": "Preserve the original assessment of the undated HTML. Use the independently inspected dated PDF revision for MI-1. This supersession addresses edition scope and does not imply that the earlier passage was false.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:22:32Z",
+  "research": {
+    "kind": "verification",
+    "id": "limits-fixed-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "limits-fixed-review",
+    "revision": 1
+  },
+  "replaces": {
+    "kind": "disposition",
+    "id": "limits-fixed",
+    "revision": 1
+  },
+  "successor": {
+    "kind": "claim",
+    "id": "limits-fixed",
+    "revision": 2
+  }
+}

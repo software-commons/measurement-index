@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_be8aad026e304dffaec139d5061f8bd2",
+      "dependency": {
+        "id": "limits-stopping-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/apr.pdf",
+      "retrieved_at": "2026-12-29T02:18:39Z",
+      "source": {
+        "id": "nist-apr-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "limits-stopping-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "Publisher chapter, section and footer agree with the PDF update listing. The specific prose is readable. No competing correction to that passage identified in the scanned change log. The example stops at the fiftieth failure. The paragraph below generalizes to a prechosen count and does not fix elapsed time. This contrasts with the fixed duration above."
+    }
+  ],
+  "claim": {
+    "id": "limits-stopping",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "ae44bdca76a8f465a4b1e3be1564cbea359b0b815d1631fff19f788ec10bc00d",
+  "conclusion": "supported",
+  "id": "limits-stopping-pdf-research",
+  "kind": "verification",
+  "limitations": [
+    "June 2012 PDF scope only. No original byte digest in the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The example stops at the fiftieth failure. The paragraph below generalizes to a prechosen count and does not fix elapsed time. This contrasts with the fixed duration above.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:19:46Z",
+    "execution": "01a2bf96-1354-7511-bd78-22459ea13673",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:17:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/handbook-research.jsonl",
+      "sha256": "6bed3d015bbd0b9fcd3df52d5e70877dc8631286b3fdb5e5592bb418ae23332f"
+    }
+  }
+}

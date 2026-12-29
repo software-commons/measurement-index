@@ -30,3 +30,4 @@ The command rejects a selection containing a pending or ineligible claim. A reco
 - [Instruments and judgment](discovery/instruments.md)
 - [Experimental design](discovery/design.md)
 - [Missingness, censoring and detection](discovery/limits.md)
+- [Dated handbook editions](discovery/handbook.md)

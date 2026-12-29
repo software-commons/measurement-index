@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_b4e3100f7ff845fcb172d8cdf9e1e3cf",
+      "dependency": {
+        "id": "design-pair-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/prc.pdf",
+      "retrieved_at": "2026-12-29T02:18:35Z",
+      "source": {
+        "id": "nist-prc-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "design-pair-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "Publisher chapter, section and footer agree with the PDF update listing. The specific prose is readable. No competing correction to that passage identified in the scanned change log. The PDF explicitly invokes natural pairing across two random samples. The examples link the same objects. Equal lengths alone do not establish pairing."
+    }
+  ],
+  "claim": {
+    "id": "design-pair",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d695019ad0a64c06a839ca8a7e47fa163364da482e2f1d85c3073e5bf07ca3fb",
+  "conclusion": "supported",
+  "id": "design-pair-pdf-research",
+  "kind": "verification",
+  "limitations": [
+    "June 2012 PDF scope only. No original byte digest in the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The PDF explicitly invokes natural pairing across two random samples. The examples link the same objects. Equal lengths alone do not establish pairing.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:19:46Z",
+    "execution": "01a2bf96-1354-7511-bd78-22459ea13673",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:17:11Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/handbook-research.jsonl",
+      "sha256": "6bed3d015bbd0b9fcd3df52d5e70877dc8631286b3fdb5e5592bb418ae23332f"
+    }
+  }
+}
