@@ -370,6 +370,13 @@ def check_bodies(test, manifest, resolution, combined, references):
         from measurement import dependency_operations as route
         from research import dependency_example as example
         args = example.request(path, Path(directory))
+        from research import plan_replay
+        paired = plan_replay.compare(args)
+        test.assertEqual(digest(encode(paired)),
+                         "e78ef2ba23fa871eeeecd1c07a0f78f6634d6a367acf2b6d0b81768a8ebd252c")
+        test.assertTrue(paired["agreement"])
+        test.assertEqual(paired["admission"], "withheld")
+        test.assertIsNone(paired["approval"])
         test.assertEqual(args["expected"], "18db2a5f86ca000cc62657f8ad1be0fd0dd0bdbbdedd2cee4ed7298424296109")
         legacy = inspect(args["inputs"], args["key"], args["operation"],
                          semantics=args["semantics"], computations=args["computations"])
