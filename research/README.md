@@ -5,6 +5,9 @@ to trace every proposal back to its exact control and evidence records.
 It includes a separate check of disputed inputs and the limits of each
 reader's response.
 
+The [diagnostic decision](diagnostic-review.md) explains the 30
+class-only matches and identifies both locations for each affected input.
+
 Start a claim's independent execution only after its research run
 finishes. Parallel reviews may address other completed research.
 Call `research.pair_preflight.require_separate_runs(research, review)` before
