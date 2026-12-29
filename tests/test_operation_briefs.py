@@ -64,8 +64,12 @@ class Briefs(unittest.TestCase):
             for f in module.OPS:
                 key = f + "7"
                 row = deepcopy(self.receipt[name]["controls"][name + "-" + key])
+                denied = deepcopy(row["actual"])
+                denied["decision"]["decision"] = "denied"
                 for stage in ("start", "end", "after", "crossed"):
+                    denied[stage]["decision"] = module.fingerprint(denied["decision"])
                     row["actual"][stage]["inspection"] = {}
+                self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
 
     def test_mapping_profiles(self):
@@ -102,6 +106,24 @@ class Briefs(unittest.TestCase):
         with patch.object(mc, "ORACLE", "0"*64):
             with self.assertRaisesRegex(ValueError, "changed mapping"):
                 mc.report()
+
+    def test_mapping_request_binding(self):
+        from research import mapping_controls as mc
+        rows = self.receipt["mapping"]["controls"]
+        for a, b in (("O1", "O2"), ("O2", "O1")):
+            row = rows["mapping-" + a]
+            self.assertFalse(mc.matches(b, row["request"], row["actual"]))
+        row = rows["mapping-L5"]
+        self.assertFalse(mc.matches("L5", dict(row["request"], label="red"), row["actual"]))
+        with patch.object(mc, "REQUESTS", "0"*64):
+            with self.assertRaisesRegex(ValueError, "changed mapping request pins"):
+                mc.report()
+        original = mc.request
+        with (patch.object(mc, "request", side_effect=lambda k: original("O2" if k == "O1" else k)),
+              patch.object(mc, "execute") as execute):
+            with self.assertRaisesRegex(ValueError, "changed mapping request"):
+                mc.report()
+            execute.assert_not_called()
 
     def test_mapping_evidence_boundaries(self):
         from research import mapping_controls as mc

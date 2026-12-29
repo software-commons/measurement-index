@@ -11,7 +11,10 @@ no usable report. Zero means the sampled controls matched at this stage.
 ## Review path
 
 Read mapping.controls with the [independent mapping cases](mapping-oracle.psv)
-and [declared forms](mapping-oracle.md). Validate the complete map before
+and [declared forms](mapping-oracle.md). Before replay check the exact
+[independently reconstructed requests](mapping-requests.psv) by ID.
+The first and seventh inputs coincide in each group. Only the second
+input can serve as the named substitution. Validate the complete map before
 returning any label. L4 checks missing bytes at the host alone. L8 keeps
 the queried entry intact but collapses two source categories. O3 preserves
 a bijection while reversing the declared order. O4 and O8 use the mapped

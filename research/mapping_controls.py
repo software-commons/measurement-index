@@ -1,12 +1,16 @@
 """Finite label and rank controls. All links and authorization are synthetic."""
 
+from hashlib import sha256
+
 from commons_engine import DataError, UnsupportedOperation, encode, parse
 from measurement import judgment, scales
+from .ledger import ROOT
 from .limits_example import pin
 from .scope_probe import fingerprint, probe, verified
 from .series import replay
 
 OPS = dict(L="lookup", O="ordinal-map")
+REQUESTS = "c2dee949981936b0921fc7411f0aeb83d378b0a26369da485b8d326f97258847"
 BASE = ["measurement/scales.py", "measurement/exact.py", "measurement/units.py",
         "measurement/expression.py", "docs/scales.md", "schemas/domain/scale-change.schema.json",
         "schemas/domain/rational.schema.json"]
@@ -142,8 +146,26 @@ def expected(k, case):
                 reason="unresolved link or ratings")
 
 
-def matches(k, case, actual):
+def request_pins():
+    raw = (ROOT / "mapping-requests.psv").read_bytes()
+    if sha256(raw).hexdigest() != REQUESTS:
+        raise ValueError("changed mapping request pins")
+    header, *lines = raw.decode("ascii").splitlines()
+    pins = dict(line.split("|") for line in lines)
+    if (header != "id|sha256" or len(lines) != len(pins)
+            or set(pins) != {f + str(i) for f in OPS for i in range(1, 9)}):
+        raise ValueError("invalid mapping request pins")
+    return pins
+
+
+def matches(k, case, actual, pins=None):
+    if pins is None:
+        pins = request_pins()
+    if fingerprint(case) != pins[k]:
+        return False
     if k.endswith("7"):
+        if fingerprint(actual["replacement"]) != pins[k[0] + "2"]:
+            return False
         if not verified(contract(k[0]), case, request(k[0] + "2"), actual):
             return False
         actual = actual["calculation"]
@@ -151,4 +173,9 @@ def matches(k, case, actual):
 
 
 def report():
-    return replay("mapping", ORACLE, OPS, request, execute, matches)
+    pins = request_pins()
+    cases = {k: request(k) for k in pins}
+    if any(fingerprint(case) != pins[k] for k, case in cases.items()):
+        raise ValueError("changed mapping request")
+    return replay("mapping", ORACLE, OPS, cases.__getitem__, execute,
+                  lambda k, case, actual: matches(k, case, actual, pins))
