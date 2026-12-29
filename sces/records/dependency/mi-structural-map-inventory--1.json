@@ -1,0 +1,23 @@
+{
+  "basis": {
+    "id": "mi-projection-four",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "end": 351502,
+    "locator": "Entire canonical structure.json, records by ID, routing and rules by name. Rebuild using research.release.operational from the specified commit.",
+    "modality": "descriptive",
+    "sha256": "1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9",
+    "start": 0
+  },
+  "claim": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "mi-structural-map-inventory",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 1
+}

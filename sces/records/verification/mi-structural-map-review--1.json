@@ -1,0 +1,79 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_19a469eade47467e89203b93b7bf8608",
+      "dependency": {
+        "id": "mi-structural-map-inventory",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "urn:sha256:1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9",
+      "retrieved_at": "2026-12-29T23:04:37Z",
+      "sha256": "1a13b93e9cdb6b70e9c18661ca34d92c8778d7588d0b4814b305f84698a5a4d9",
+      "source": {
+        "id": "mi-projection-four",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "mi-structural-map-inventory",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The owner, commit, entity and lead pairs, ledger and reference files in Git tie the local projection to this implementation. The complete canonical byte range matches the source and claim digest. Both archives agree on bodies and link order after the revision adjustment. The fourth profile matches the projected fields. Scoped uses supersede the initial allocation lists for this comparison. Neither policy references nor query evidence are part of the stated maps. No contrary entry remained within this scope."
+    }
+  ],
+  "challenge": {
+    "method": "Compare 01 and 02 aliases, initial allocations and revised design-pair, duration definition versus selector bindings, sample-mean versus duration pins, and reversal of duration list order. Reverse graph direction, drop duration links and add a nonparticipant.",
+    "results": "Aliases, order, field maps and method pins distinguish the alternatives. Nine initial claim path lists differ from scoped uses, including changes captured by the reviewed specification. Design-pair resolves to revision 2. Reversed traversal gives only seven records and duration without its links gives one instead of 18. Extending the union to 41 disagrees with the participant list. No discrepancy in the cited inventory.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "e62679b185d22071eb679bfe110581e96a0133adf77c705a88af6d98630b6da3",
+  "conclusion": "supported",
+  "id": "mi-structural-map-review",
+  "kind": "verification",
+  "limitations": [
+    "The archives and manifest share an implementation lineage. These comparisons establish only the named data representation. No execution behavior, scientific validity, authorization, reuse rights, compatibility or release status was tested."
+  ],
+  "phase": "independent-review",
+  "reasoning": "All 116 Git identities reconcile to fourth-revision facts and body digests. Summing ordered prerequisite lists gives 510 links. Seven query descriptions match the archives and implementation. The seven pinned methods lead to 40 distinct records including the targets. Field mappings resolve against 218 scoped claim IDs.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/structural/mi-structural-map-replay.json",
+      "sha256": "4a2cef8752aedfc0d36a626e35b12bd671bfa8cc8b9b19371a5b08ee478670f9"
+    },
+    "reason": "Independent ledger and scoped-use join with fixed-point dependency closure. Counts and exact field checks agree.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T23:07:57Z",
+    "execution": "01a2c40b-7b1a-7743-adf5-7b1d7dd649d4",
+    "harness": "Codex 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T23:03:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/mi-structural-map-review.jsonl",
+      "sha256": "b112c64032fdd74c9024da597dec493d86d90f2e62eb363ef6d85820a36934e0"
+    }
+  }
+}
