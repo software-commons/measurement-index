@@ -35,8 +35,19 @@ def read(root, ref):
     return item, sha256(raw).hexdigest()
 
 
+def check_artifact(root, artifact):
+    parts = artifact["path"].split("/")
+    if (parts[:2] != ["sces", "artifacts"] or len(parts) < 3 or
+            any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", p) for p in parts)):
+        raise ValueError("invalid artifact path")
+    target = root.joinpath(*parts)
+    if (target.resolve() != target.absolute() or
+            sha256(target.read_bytes()).hexdigest() != artifact["sha256"]):
+        raise ValueError("artifact changed")
+
+
 def assemble(root, packet):
-    """One source per assessed edge. Derived premises use separate review records."""
+    """Bind each assessment to an inspected source or a pinned premise."""
     run = packet["run"]
     if set(run) != {"execution", "agent", "model", "harness", "started", "completed"}:
         raise ValueError("incomplete execution metadata")
@@ -68,11 +79,25 @@ def assemble(root, packet):
         claim, fingerprint = read(root, decision["claim"])
         if claim["kind"] != "claim" or fingerprint != decision["claim_sha256"]:
             raise ValueError("claim bytes changed")
+        if claim["category"] == "derived":
+            check_artifact(root, claim["method"])
+            if packet["phase"] == "independent-review":
+                check_artifact(root, decision["reproduction"]["artifact"])
         acquisitions, assessments = [], []
+        premises = set()
         for assessment in decision["assessments"]:
             binding, _ = read(root, assessment["dependency"])
             if binding["kind"] != "dependency" or binding["claim"] != key(claim):
                 raise ValueError("wrong dependency")
+            if binding["basis"]["kind"] == "claim":
+                premise, pin = read(root, binding["basis"])
+                if (claim["category"] != "derived" or binding["relation"] != "premise"
+                        or "capture" in assessment or assessment.get("premise_sha256") != pin
+                        or key(premise) == key(claim) or pin in premises):
+                    raise ValueError("invalid premise binding")
+                premises.add(pin)
+                assessments.append({k: v for k, v in assessment.items() if k != "premise_sha256"})
+                continue
             receipt = receipts[assessment["capture"]]
             if binding["basis"] != receipt["source"]:
                 raise ValueError("wrong source")
@@ -80,6 +105,8 @@ def assemble(root, packet):
             acquisitions.append(dict(dependency=key(binding), **{
                 k: v for k, v in receipt.items() if k not in ("execution", "event")}))
             assessments.append({k: v for k, v in assessment.items() if k != "capture"})
+        if claim["category"] == "derived" and not premises:
+            raise ValueError("derived claim needs a premise")
         record = dict(decision, kind="verification", phase=packet["phase"],
                       assessments=assessments, acquisitions=acquisitions,
                       run=dict(run, trace={"path": trace.as_posix(),

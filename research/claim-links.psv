@@ -115,3 +115,6 @@ process-approval|1|20 21 search/governance|Require exact candidate authorization
 process-withdrawal|1|20 R search/governance|Trace changes through the dependent closure
 process-reference|1|20 21 search/governance|No floating import or latest substitution
 process-replay|1|20 R search/governance|Separate historical and current authority
+translation-difference|1|03 04 05 op/subtract op/convert|Cancellation of a shared level offset
+translation-midpoint|1|03 05 06 op/mean op/convert|Commutation for a normalized equal-weight pair
+translation-quotient|1|03 05 op/divide op/convert|Origin sensitivity and an excluded transformed denominator

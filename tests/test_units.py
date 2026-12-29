@@ -61,6 +61,32 @@ class Units(unittest.TestCase):
         self.first = edge("kelvin", "celsius", offset=q(-27315, 100))
         self.second = edge("celsius", "half", q(2), q(10))
 
+    def test_translation_derivations(self):
+        from measurement.exact import Arithmetic, Undefined, parse_rational
+        system = graph(self.units, self.first)
+
+        def translated(n, role="level"):
+            return parse_rational(system.convert(render(n), "kelvin", "celsius", role)["value"])
+
+        for x, y, delta, midpoint, ratio in (
+            (300, 280, 20, Q(337, 20), Q(537, 137)),
+            (280, 300, -20, Q(337, 20), Q(137, 537)),
+            (300, 300, 0, Q(537, 20), Q(1)),
+            (300, Q(5463, 20), Q(537, 20), Q(537, 40), None),
+        ):
+            a, b = translated(Q(x)), translated(Q(y))
+            apply = Arithmetic().apply
+            self.assertEqual(apply("subtract", a, b), delta)
+            self.assertEqual(translated(Q(x-y), "difference"), delta)
+            self.assertEqual(apply("divide", apply("add", a, b), Q(2)), midpoint)
+            self.assertEqual(translated(Q(x+y, 2)), midpoint)
+            if ratio is None:
+                with self.assertRaises(Undefined):
+                    apply("divide", a, b)
+            else:
+                self.assertEqual(apply("divide", a, b), ratio)
+                self.assertEqual(ratio == Q(x, y), x == y)
+
     def test_level_and_interval(self):
         system = graph(self.units, self.first, self.second)
         for role, expected in (("level", q(0)), ("difference", q(27315, 100))):

@@ -1,0 +1,43 @@
+{
+  "kind": "claim",
+  "id": "translation-midpoint",
+  "revision": 1,
+  "subject": "thermodynamic-level-pair",
+  "predicate": "operation",
+  "statement": "Converting the arithmetic mean of two kelvin readings gives the arithmetic mean of their two converted Celsius readings.",
+  "value": "midpoint-translation",
+  "category": "derived",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "bipm",
+    "edition": "si-9-v4.01",
+    "language": "en",
+    "target": "celsius-level",
+    "source-unit": "kelvin",
+    "target-unit": "degree-celsius",
+    "operation": "mean"
+  },
+  "conditions": [
+    "Two positive rational numerical thermodynamic temperatures in kelvins, exact coordinates and arithmetic under the stated SI conversion."
+  ],
+  "limitations": [
+    "Numerical identity only. No sensor calibration, empirical validity, pooling permission or scientific interpretation of a ratio follows."
+  ],
+  "risks": [
+    "compatibility"
+  ],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Premise withdrawal, change of SI edition or correction",
+      "Revised method, changed coordinate domain or failed reproduction"
+    ]
+  },
+  "method": {
+    "path": "sces/artifacts/methods/temperature-levels-1.md",
+    "sha256": "faaba1007a4892ecd291d31fe76942f77ce464ac0747743bd2eb3128b7fd088f"
+  },
+  "derivation": "Temperature level translation method 1, midpoint rule. The two subtracted offsets are divided by two. Both paths give 337/20 for either order of the unequal pair, 537/20 for equal inputs and 537/40 with the second input at the Celsius origin."
+}

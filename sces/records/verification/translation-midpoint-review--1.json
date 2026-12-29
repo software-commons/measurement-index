@@ -1,0 +1,97 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_a11f502c53254e2db7e330f2ee505986",
+      "dependency": {
+        "id": "translation-midpoint-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+      "retrieved_at": "2026-12-29T03:50:34Z",
+      "sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a",
+      "source": {
+        "id": "bipm-si-9-401",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "translation-midpoint-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM title, DOI and June 2026 version match the registered publication. File and object 328 range digests agree. English p. 129 uses 273.15 for levels and equal unit magnitudes for intervals. The historical 273.16 and ITS-90 passages supply no contrary thermodynamic conversion. This context shares the premise origin."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "translation-midpoint-premise",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The supported, independently reviewed revision 1 matches the method digest pin and the reopened SI equation for these units and edition. Applied solely to exact thermodynamic levels. Adding back the offset to each coordinate increases their sum by twice the offset. The midpoint increases by exactly one offset and remains positive in kelvins."
+    }
+  ],
+  "challenge": {
+    "method": "Compared the unnormalized sum and checked opposite Celsius signs and the case with one zero Celsius coordinate.",
+    "results": "The translated sum 6137/20 differs from 337/10. Both midpoint paths give zero for symmetric inputs and 537/40 for 300 K paired with the Celsius origin.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "translation-midpoint",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "9e9f884b1f426de26fcd5b84c5683f3f72fed48d10e1975831dc7b323a4f92f0",
+  "conclusion": "supported",
+  "id": "translation-midpoint-review",
+  "kind": "verification",
+  "limitations": [
+    "Exact rational coordinates only. No empirical calibration, rounding, pooling or physical ratio inference.",
+    "Reopened the preserved edition only. No live correction search or independent second authority."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Adding back the offset to each coordinate increases their sum by twice the offset. The midpoint increases by exactly one offset and remains positive in kelvins.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/translation-1.md",
+      "sha256": "5a027afc2e1a168c7e2ad9bbd40f1f1160b4b05b9ef4e1a5c629a1e5374d5b46"
+    },
+    "reason": "The translated sum 6137/20 differs from 337/10. Both midpoint paths give zero for symmetric inputs and 537/40 for 300 K paired with the Celsius origin.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:52:03Z",
+    "execution": "01a2bfea-f198-7d23-b1a7-5cc1ae46ba99",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:49:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/translation-independent.jsonl",
+      "sha256": "e8d8fa0633b67e8982587907162716161b3dc0bf61a078490c965d85e74b525a"
+    }
+  }
+}
