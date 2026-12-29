@@ -92,3 +92,16 @@ and cleared state. The interrupted record carries the prescribed inputs
 and context by reconstruction from the preceding call and mutation.
 It lacks the final session inventory recheck. It cannot certify a complete
 comparison. The following two calls must recover cold and then warm.
+
+The [13-step audit](../research/path-trials-494714a.json) binds a
+94,910,348-byte local stream having SHA-256
+`b8e7f52a516c9b868f4de109e8440572ce4dac4119c0ce1c3dfa3dbd6dc7a3cd`.
+Independent streaming review reconstructed both synthetic commit IDs,
+checked every historical file against the source trees and verified
+all 12 completed comparisons. Both edit paths converged. Each change
+of base cleared both kinds of reuse. At interruption the paths agreed
+on rejection at 02 with 1,222 schema hits and four investigation hits
+on the alternate path. Recovery recorded zero hits, then 1,222 and 37
+respectively. This tests a caught exception in one process. It cannot
+establish crash recovery, publication parity or independent review of
+the complete dependency inventory and exact release builds.
