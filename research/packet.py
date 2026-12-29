@@ -41,9 +41,12 @@ def check_artifact(root, artifact):
             any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", p) for p in parts)):
         raise ValueError("invalid artifact path")
     target = root.joinpath(*parts)
-    if (target.resolve() != target.absolute() or
-            sha256(target.read_bytes()).hexdigest() != artifact["sha256"]):
+    if target.resolve() != target.absolute():
         raise ValueError("artifact changed")
+    raw = target.read_bytes()
+    if sha256(raw).hexdigest() != artifact["sha256"]:
+        raise ValueError("artifact changed")
+    return raw
 
 
 def assemble(root, packet):
