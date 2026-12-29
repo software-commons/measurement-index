@@ -1,0 +1,21 @@
+operation|original|replacement|why
+count|c01|c02|Four distinct eligible IDs give 4 and a closed empty frame gives 0.
+sum|s01|s02|The amounts total (2+5+2+0)/6 = 3/2 and the empty sum is 0.
+min|l01|l05|The first tied minimum is b at 2 and b at -10/15 = -2/3 falls below -9/15 and 0.
+max|h01|h05|The first tied maximum is b at 9 and b at -20/24 = -5/6 exceeds -21/24.
+mean|a01|a06|(-15+2+2)/6 divided by 3 gives -11/18 and (0+1+1+10)/4 gives 3.
+weighted-mean|w08|w09|Group sizes give (6+4)/5 = 2 and equal relative weights give (6+1)/2 = 7/2.
+median|m01|m07|Ranks 2 and 3 give (-1/2+2)/2 = 3/4 and the sole rank gives -1/7.
+quantile|q01|q03|At p=1/4 empirical rank 1 gives 1 and end knots give 1+(3/4)(4-1) = 13/4.
+component|baseline|zero|Selecting t gives 3 seconds and then 0 seconds.
+zip|baseline|zero|Subtract (1,-2) from (3,5) for (2,7) and from (0,0) for (-1,2).
+dot|baseline|zero|The z coordinate is 2*3-5 = 1 kg and then 2*0-0 = 0 kg.
+matmul|baseline|zero|Twice row t minus row x gives (8-1,6-2) = (7,4) and then (0,0).
+covariance|baseline|singular|Identity preserves (4,1,1,9) and (4,6,6,9) with final pivots 35/4 and 0.
+propagate|baseline|singular|The transformed rows (9,11) and (3,-8) contracted with the map give (29,-2,-2,11). The singular factor (7,-1) gives (49,-7,-7,1).
+fit|baseline|adverse|conditional-description becomes failed-premise when question/identification excludes a unique slope because zero predictors erase the slope term.
+optimize|baseline|adverse|conditional-description becomes failed-premise when verification excludes a witness of 2 under an upper bound of 1.
+simulate|baseline|adverse|conditional-description becomes failed-premise when assumption/condition excludes independent replicates after identical deterministic restarts.
+transcendental|baseline|adverse|conditional-description becomes inapplicable when applicability excludes -1 from the positive real logarithm domain.
+prove|baseline|adverse|conditional-description becomes failed-premise when verification excludes a strict conclusion because equality satisfies the weaker certificate.
+specialized-test|baseline|adverse|conditional-description becomes failed-premise when assumption/condition excludes pupil permutations that can split a school assigned as one unit.
