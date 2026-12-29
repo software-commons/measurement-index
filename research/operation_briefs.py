@@ -4,6 +4,7 @@ from hashlib import sha256
 import sys
 
 from . import access_controls as access
+from . import adverse_controls as adverse
 from . import binding_controls as binding
 from . import bounds_controls as bounds
 from . import common_controls as common
@@ -27,6 +28,7 @@ from .review_basis import inventory
 ORACLE = "da32005194afffa6800b1605fd8e7fc12c7454029cee0d0d7500e1bb814d3eaa"
 SCALAR_GRANTS = "6494c54e05464a6635ddbe646e36eddc44190e2a99c52c57c41774d4aca75baf"
 MIXED_GRANTS = "8511afe73c80aa52a14f2f2cbd3917c6e5b36216ab7ba5faf786695044dfa8cd"
+ADVERSE = "2b95fe1f8f84c456408a84bb0c39bc70c376ad389e19c62ee9c529db982ba7ab"
 POLICY = "efaa64cf272f219f03ea78433f0db3d05182d8a3"
 SCOPED = dict(history=history, order=order, mapping=mapping, bounds=bounds, binding=binding)
 
@@ -156,6 +158,16 @@ def report():
             if family == "binding":
                 control["boundary"] = binding.boundary(answer["id"])
             target.append(control)
+    challenges = adverse.report()
+    if sha256(scalar.wire(challenges)).hexdigest() != ADVERSE:
+        raise ValueError("changed adverse replay")
+    for key, row in challenges["controls"].items():
+        answer = row["answer"]
+        brief = briefs["op/" + answer["operation"]]
+        brief["branches"][answer["branch"]]["controls"].append(dict(
+            id="challenge/" + key, origin="independent-answer", matched=row["matched"],
+            boundary="scalar-expression" if "program" in row else "sample",
+            profile="research/challenge-oracle.md"))
     missing, failed, independent, tested = [], [], 0, 0
     for op, brief in briefs.items():
         for branch, entry in brief["branches"].items():
@@ -171,7 +183,8 @@ def report():
         tested += len(controls)
         independent += brief["independent_answers"]
         failed.extend(brief["failed"])
-    runs = [common_run, scalar_run, grants, mixed, sample_run, specialist_run, linear_run, *series.values()]
+    runs = [common_run, scalar_run, grants, mixed, challenges, sample_run, specialist_run,
+            linear_run, *series.values()]
     if tested != sum(r["tested"] for r in runs) or len(failed) != sum(r["failed"] for r in runs):
         raise ValueError("unreconciled case counts")
     files = ["research/" + name for name in (
@@ -203,6 +216,8 @@ def report():
                   "research/diff-requests.psv", "research/diff-results.psv"])
     files.extend(["research/trace-requests.psv", "research/trace-results.psv"])
     files.extend(["research/binding-requests.psv", "research/binding-results.psv"])
+    files.extend(["research/adverse_controls.py", "research/challenge-oracle.md",
+                  "research/challenge-oracle.psv"])
     files.extend(scalar_grants.FILES + ["research/scalar-grant-oracle.psv",
                                        "research/scalar-grant-oracle.md", "docs/operation-admission.md"])
     files.extend(mixed_grants.COMMON + ["research/mixed-grant-oracle.psv",
@@ -223,7 +238,7 @@ def report():
                 disputed=None, corrected=None, briefs=briefs, inventory=inventory(),
                 common=common_run, scalar=scalar_run, scalar_grants=grants, mixed_grants=mixed,
                 sample=sample_run, specialist=specialist_run,
-                linear=linear_run, **series)
+                linear=linear_run, adverse=challenges, **series)
 
 
 if __name__ == "__main__":

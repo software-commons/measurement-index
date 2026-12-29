@@ -14,14 +14,9 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (548, 518, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (573, 543, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 25)
-        self.assertFalse(any(k.endswith("/unauthorized") for k in r["ungraded"]))
-        self.assertNotIn("op/add/unauthorized", r["ungraded"])
-        self.assertIn("op/add/counterexample", r["ungraded"])
-        self.assertNotIn("op/divide/counterexample", r["ungraded"])
-        self.assertNotIn("op/assess/supported", r["ungraded"])
+        self.assertEqual(r["ungraded"], [])
         self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 70)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
@@ -70,6 +65,38 @@ class Briefs(unittest.TestCase):
                     row["actual"][stage]["inspection"] = {}
                 self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
+    def test_adverse_controls(self):
+        cases = self.receipt["adverse"]["controls"]
+        self.assertEqual(len(cases), 25)
+        for key, row in cases.items():
+            answer = row["answer"]
+            brief = self.receipt["briefs"]["op/" + answer["operation"]]
+            controls = brief["branches"][answer["branch"]]["controls"]
+            self.assertIn("challenge/" + key, [c["id"] for c in controls])
+            if "program" not in row:
+                self.assertEqual(set(row["actual"]), {"error", "reason"})
+                self.assertEqual(row["actual"]["error"], answer["expected"])
+        for op, value in (("and", False), ("or", True)):
+            r = cases[op + "-counterexample"]["actual"]
+            self.assertIs(r["value"], value)
+            self.assertEqual(r["gaps"][0]["path"], "/inputs/x1")
+        conditional = cases["if-counterexample"]["actual"]
+        self.assertEqual(conditional["visited"], ["/result", "/result/args/0"])
+        self.assertEqual(conditional["status"], "conflicting")
+        self.assertNotIn("value", conditional)
+        self.assertEqual(cases["not-counterexample"]["actual"]["status"], "failed")
+        self.assertEqual(cases["subtract-counterexample"]["actual"]["value"]["numerator"], "1")
+
+    def test_altered_adverse_report(self):
+        altered = deepcopy(self.receipt["adverse"])
+        altered["controls"]["and-counterexample"]["actual"]["gaps"].clear()
+        with (patch("research.operation_briefs.adverse.report", return_value=altered),
+              patch("research.operation_briefs.mixed_grants.report", return_value=self.receipt["mixed_grants"]),
+              patch("research.operation_briefs.scalar_grants.report", return_value=self.receipt["scalar_grants"]),
+              patch("research.operation_briefs.bounds.report", return_value=self.receipt["bounds"])):
+            with self.assertRaisesRegex(ValueError, "changed adverse replay"):
+                report()
 
     def test_historical_grants_complete(self):
         from research import mixed_grants as mg
