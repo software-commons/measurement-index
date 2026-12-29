@@ -202,6 +202,55 @@ class Differential(unittest.TestCase):
             self.compare()
         self.assertIsNone(self.session.previous)
 
+    def test_pinned_selection(self):
+        selection = self.root / "sces/publication.json"
+        selection.write_bytes(b"v1")
+        self.session.selection_pin = shadow.fingerprint(b"v1")
+        outputs = {"sces/releases/r/" + name: name.encode()
+                   for name in ("qualification.json", "claims.json")}
+        for name, raw in outputs.items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+
+        def publish(registry, base):
+            registry.check_history(base)
+            for _ in range(2):
+                registry.build({"claims": ["x"]}, registry.file("sces/publication.json"))
+            for name in outputs:
+                registry.file(name)
+            return "qualified"
+
+        with patch.object(SyntheticRegistry, "build", create=True, return_value=outputs), patch.object(
+                SyntheticRegistry, "validate_publication", publish):
+            self.assertFalse(self.compare()["exercised"])
+            self.assertTrue(self.compare()["exercised"])
+            selection.write_bytes(b"v2")
+            with self.assertRaisesRegex(ValueError, "different active selection"):
+                self.compare()
+            self.assertIsNone(self.session.previous)
+            self.session.selection_pin = shadow.fingerprint(b"v2")
+            self.assertFalse(self.compare()["exercised"])
+            (self.root / next(iter(outputs))).write_bytes(b"stale")
+            with self.assertRaises(shadow.Divergence):
+                self.compare()
+            self.assertTrue(self.session.disabled)
+
+    def test_missing_or_invalid_pin(self):
+        self.session.selection_pin = "a" * 64
+        with self.assertRaisesRegex(ValueError, "different active selection"):
+            self.compare()
+        (self.root / "sces/publication.json").write_bytes(b"v1")
+        self.session.selection_pin = ""
+        with self.assertRaisesRegex(ValueError, "different active selection"):
+            self.compare()
+
+    def test_empty_success_cannot_attest_publication(self):
+        (self.root / "sces/publication.json").write_bytes(b"v1")
+        self.session.selection_pin = shadow.fingerprint(b"v1")
+        with self.assertRaises(shadow.Divergence):
+            self.compare()
+
     def test_mixed_case_selection(self):
         (self.root / "sces/Publication.json").write_bytes(b"{}")
         with self.assertRaisesRegex(ValueError, "active selection"):
