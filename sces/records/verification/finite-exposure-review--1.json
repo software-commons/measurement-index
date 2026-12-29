@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_47cd6fd3d09f49f88cf4dcd26af9718d",
+      "dependency": {
+        "id": "finite-exposure-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T12:06:26Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "finite-exposure-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM hosted JCGM 200:2012 English 2.6 on printed page 18 includes calculations such as the local exposure calculation in the description of a procedure. Note 1 describes usual documentation. Neither adjacent 2.5 on methods nor 2.7 on reference procedures mandates this formula."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "finite-exposure-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The pinned procedure definition agrees with 2.6 in edition, language and descriptive force. One principle suffices. The exposure rule is a calculation under the local model. After within-subject union the denominator difference for two subjects is their shared length. A positive count and positive shared length suffice for different rates. Disjoint coverage or a zero count with positive denominators gives equality."
+    }
+  ],
+  "challenge": {
+    "method": "Place one distinct event at the first covered tick of each subject. Vary two intervals for A and one for B. Compare both rates and test excluded right endpoints.",
+    "results": "462 rate ties and 2,913 smaller subject-time rates. For A [0,2), B [1,3), two events at 3/2 give 1/2 against 2/3. A cannot contribute an event at 2.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "finite-exposure",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "31aafb7f52ef6d0bd9f5e6bc164ac65557866ef35b35bbee8df016614360fe29",
+  "conclusion": "supported",
+  "id": "finite-exposure-review",
+  "kind": "verification",
+  "limitations": [
+    "Event ownership must be retained. Neither convention is prescribed.",
+    "Synthetic exact inputs only. Premise and context share one authority inspected as extracted text without PDF bytes."
+  ],
+  "phase": "independent-review",
+  "reasoning": "After within-subject union the denominator difference for two subjects is their shared length. A positive count and positive shared length suffice for different rates. Disjoint coverage or a zero count with positive denominators gives equality.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/finite-1.md",
+      "sha256": "886760fad540df75939869db3ecb6f4d5e6e2899808f2a610b1516f72413614b"
+    },
+    "reason": "462 rate ties and 2,913 smaller subject-time rates. For A [0,2), B [1,3), two events at 3/2 give 1/2 against 2/3. A cannot contribute an event at 2.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T12:07:46Z",
+    "execution": "01a2c1b1-93de-77b3-83b6-18a9cf87a3ef",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T12:06:10Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/finite-independent.jsonl",
+      "sha256": "d607ce2be2bf8a37b8158a058080314483cdbd7ae29d4d24f01865033f5622a6"
+    }
+  }
+}

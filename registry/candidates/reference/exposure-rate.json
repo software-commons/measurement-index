@@ -33,6 +33,30 @@
         "sha256": "2bad77edaa4d07dc757f170247505a7ab5c0391701cfe3b9ff7cfaa8ad93b24d"
       },
       "use": "Motivation for exponent vectors under SI conventions"
+    },
+    {
+      "claim": {
+        "id": "finite-distinct",
+        "revision": 1,
+        "sha256": "e2a9f9fac28f0349d521229de1cf30bff3fc09c0a8a2cced95fd5b13422190db"
+      },
+      "use": "Count resolved IDs once under fixed membership. This assumes identity reconciliation."
+    },
+    {
+      "claim": {
+        "id": "finite-union",
+        "revision": 1,
+        "sha256": "0157d5e564833b30846b61b090072fb3f697d3a30e7a0d9a0407c920899a636e"
+      },
+      "use": "Length of the within-subject union under a common aligned half-open convention."
+    },
+    {
+      "claim": {
+        "id": "finite-exposure",
+        "revision": 1,
+        "sha256": "31aafb7f52ef6d0bd9f5e6bc164ac65557866ef35b35bbee8df016614360fe29"
+      },
+      "use": "Subject-time can differ from elapsed coverage. Check event support for the named subject."
     }
   ],
   "id": "exposure-rate",
@@ -54,7 +78,7 @@
   },
   "profile": "measurement/definition/1",
   "requires": "Require consistent units and window, aligned clocks, complete support and event enrollment. Reject occurrences outside their subject support or exposure inconsistent with the intervals.",
-  "revision": 1,
+  "revision": 2,
   "scale": "ratio",
   "scope": "Number of qualifying events per measured amount of exposure at risk."
 }

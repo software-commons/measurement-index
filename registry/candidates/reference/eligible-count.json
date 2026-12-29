@@ -25,6 +25,14 @@
         "sha256": "dfeb82012f3ec260f330766c6cba30ef311acb5a7b02c8fd7a6dae4f67c3ff17"
       },
       "use": "Reconcile omissions and duplicates"
+    },
+    {
+      "claim": {
+        "id": "finite-distinct",
+        "revision": 1,
+        "sha256": "e2a9f9fac28f0349d521229de1cf30bff3fc09c0a8a2cced95fd5b13422190db"
+      },
+      "use": "Count resolved IDs once under fixed membership. This assumes identity reconciliation."
     }
   ],
   "id": "eligible-count",
@@ -45,7 +53,7 @@
   },
   "profile": "measurement/definition/1",
   "requires": "Require complete enumeration, an identity reconciliation rule and no out-of-frame eligible ID. Repeated records for one event contribute once.",
-  "revision": 1,
+  "revision": 2,
   "scale": "absolute",
   "scope": "Number of distinct eligible opportunities within one closed frame."
 }
