@@ -13,6 +13,7 @@ from time import perf_counter_ns
 from .check_eligibility import BUNDLE, VALIDATOR, edition_report, eligible, load_policy
 from .coverage import coverage
 from .history_batch import history
+from .shadow_graph import Investigations, inventory
 
 REPOSITORY = "software-commons/measurement-index"
 
@@ -53,8 +54,15 @@ def environment(base):
                 interpreter=sys.version, platform=sys.platform, machine=platform.machine(),
                 executable=fingerprint(Path(sys.executable).read_bytes()),
                 libraries={k: version(k) for k in ("attrs", "jsonschema", "pyrsistent")},
-                reader={p.name: fingerprint(p.read_bytes())
-                        for p in sorted(Path(__file__).parent.glob("*.py"))})
+                reader=reader_files())
+
+
+def reader_files():
+    return {p.name: fingerprint(p.read_bytes())
+            for p in sorted(Path(__file__).parent.glob("*.py"))}
+
+
+LOADED = reader_files()
 
 
 def snapshot(root):
@@ -65,21 +73,7 @@ def snapshot(root):
             if p.is_file() and p.resolve() == p}
 
 
-def inventory(root):
-    """Guard the paired observation against edits outside the record set."""
-    files = {}
-    for parent in ("sces", "research"):
-        for path in sorted((root / parent).rglob("*")):
-            relative = path.relative_to(root)
-            if "__pycache__" in relative.parts:
-                continue
-            if path.resolve() != path:
-                raise ValueError(f"unexpected redirected input {relative}")
-            files[relative.as_posix()] = fingerprint(path.read_bytes()) if path.is_file() else None
-    return files
-
-
-def evaluate(root, policy, base, now, hits, *, shadow):
+def evaluate(root, policy, base, now, hits, *, shadow, investigations=None):
     start = perf_counter_ns()
     trace = {"witnesses": {}}
     result = {"schema": [], "checks": [], "time": now.isoformat()}
@@ -138,6 +132,10 @@ def evaluate(root, policy, base, now, hits, *, shadow):
         result["evidence"] = facts(review)
         result["checks"].append("coverage")
         result["coverage"] = coverage(root / "research")
+        if investigations is not None:
+            result["checks"].append("decision-basis")
+            trace["investigations"] = investigations.trace
+            investigations.run(root, result)
         result["ok"] = True
     except (ValueError, OSError, RecursionError) as exc:
         result.update(ok=False, error=[type(exc).__name__, str(exc)])
@@ -155,18 +153,24 @@ class Divergence(RuntimeError):
 class Session:
     """One trusted process. No disk cache and no way to skip the full run."""
 
-    def __init__(self):
+    def __init__(self, *, investigations=False):
         self.previous = None
         self.disabled = False
+        self.investigations = investigations
+        self.decisions = None
 
     def compare(self, root, policy_path, base):
         prior, self.previous = self.previous, None  # interruption invalidates the baseline
+        prior_decisions, self.decisions = self.decisions, None
         if self.disabled:
             raise Divergence("disabled after mismatch, use full validation")
         root = root.resolve(strict=True)
         if not re.fullmatch("[0-9a-f]{40}", base):
             raise ValueError("explicit trusted base required")
         context = environment(base)
+        if self.investigations and context["reader"] != LOADED:
+            self.disabled = True
+            raise Divergence("restart with the current reader before comparing")
         manifest = inventory(root)
         context["root"] = str(root)
         if "sces/publication.json" in manifest:
@@ -178,10 +182,12 @@ class Session:
         hits = {k: raw for k, raw in records.items()
                 if "schema/" + k not in changed and inputs.get(k) == raw}
         now = datetime.now(timezone.utc)
+        clean = Investigations(manifest, context) if self.investigations else None
+        trial = Investigations(manifest, context, prior_decisions if prior else None) if clean else None
         official = load_policy(policy_path)
-        full, full_trace = evaluate(root, official, base, now, {}, shadow=False)
+        full, full_trace = evaluate(root, official, base, now, {}, shadow=False, investigations=clean)
         reader = load_policy(policy_path)
-        alternate, trace = evaluate(root, reader, base, now, hits, shadow=True)
+        alternate, trace = evaluate(root, reader, base, now, hits, shadow=True, investigations=trial)
         a, b = official.canonical(full), reader.canonical(alternate)
         expected = {k: fingerprint(v) for k, v in hits.items()}
         if (a != b or context != dict(environment(base), root=str(root))
@@ -193,7 +199,10 @@ class Session:
         if full["ok"] and full.get("inputs") == {
                 k: fingerprint(v) for k, v in records.items()}:
             self.previous = (current, records)
+            if clean:
+                self.decisions = clean.baseline
         return dict(context=context, inputs=manifest, changed=sorted(changed), full=full_trace,
+                    snapshot_graph=self.decisions[0] if self.decisions else None,
                     exercised=bool(trace.get("batch")) and bool(trace["witnesses"]),
                     shadow=trace, result=full, sha256=fingerprint(a))
 
@@ -201,15 +210,16 @@ class Session:
 def main():
     if len(sys.argv) != 3:
         raise SystemExit("supply the pinned SCES checkout and trusted base commit")
-    session = Session()
+    session = Session(investigations=True)
     root = Path(__file__).resolve().parents[1]
     for phase in ("cold", "warm"):
         report = session.compare(root, Path(sys.argv[1]), sys.argv[2])
         print(json.dumps(dict(phase=phase, **report), sort_keys=True))
         if not report["result"]["ok"]:
             raise SystemExit(1)
-        if phase == "warm" and not report["exercised"]:
-            raise SystemExit("positive control did not exercise both optimizations")
+        if phase == "warm" and (not report["exercised"] or
+                                not report["shadow"]["investigations"]["reused"]):
+            raise SystemExit("positive control did not exercise all optimizations")
 
 
 if __name__ == "__main__":

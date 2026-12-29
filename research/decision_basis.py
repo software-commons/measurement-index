@@ -585,9 +585,14 @@ def reconciled(policy, root=ROOT.parent):
     """Produce one current view without altering the independently audited baseline."""
     eligibility = assess(root, policy)
     ledger = coverage(root / "research")
+    return _resolve(root, eligibility, ledger, _snapshot)
+
+
+def _resolve(root, eligibility, ledger, build_snapshot):
+    """Always recheck parents, the expected pin, eligibility, editions and assignments."""
     basis = ReviewBasis(root)
     for subject, (files, pin) in DECISIONS.items():
-        snapshot = _snapshot(subject, files, root, ledger, basis)
+        snapshot = build_snapshot(subject, files, root, ledger, basis)
         for parent, expected in snapshot.get("parents", {}).items():
             if (not expected or ledger[parent]["review"] != "closed-within-scope"
                     or ledger[parent].get("basis") != expected):
