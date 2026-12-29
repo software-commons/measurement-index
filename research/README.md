@@ -1,5 +1,15 @@
 # Measurement research
 
+Each derived method includes a [premise annex](method-premises.psv).
+Read it together with the exact method revision. It binds the original
+method, derived claim, dependency edge and premise revision by path
+and raw SHA-256. The annex preserves reviewed method bytes, including
+older methods that named premises without printing their digests.
+It also includes historical edges. Inclusion confers no eligibility.
+Run `python -B -m research.method_pins` to reconstruct the table and
+`python -B -m unittest tests.test_method_pins` to check it. Review
+differences against original records before accepting any new digest.
+
 The [reference replay](reference-replay.md) compares 38 independent
 predictions with synthetic calculations across the seven candidates.
 
