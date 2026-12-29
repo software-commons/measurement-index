@@ -13,6 +13,12 @@ Run `python -B -m research.coverage` after the official registry validation to a
 5. Close and record the research execution before starting its independent review. Parallel review can proceed on previously closed batches. Assign a fresh reviewer only the claim, cited targets and relevant scope. Require a new inspection, challenge and assessment before disclosing the prior rationale. Record both phases, including disagreements. An overlapping inspection may inform discovery but cannot qualify that claim. Adjudicate separately and retain superseded revisions. A later change requires impact review.
 6. Run the [repository checks](../docs/governance.md) and `python -I -B research/check_eligibility.py ../sces`. The latter applies the pinned SCES eligibility checks to all claims with a current supported and independently reviewed disposition. A count of zero gives no evidence of readiness. It does not assess research completeness, audit private provenance, test release authorization or replace the official validator.
 
+## Edition screen
+
+The eligibility command separately screens all linked publication dates against the MI-1 discovery frame. The date of the cited edition is distinct from the access event, verification date and later selection lock. A year, month or day clears the date screen only if the entire period is within the frame. Use a UTC timestamp at second precision when the source supplies one. Ambiguous, malformed, undated and later dates remain visible for review. The screen follows every recorded premise and source ancestor, including context and counterevidence. Never discard contrary evidence to clear a date warning.
+
+The command rejects a selection containing a pending or ineligible claim. A recorded publication date alone cannot establish edition identity or authorize selection. Verify the date against the exact edition and all other requirements independently. For an undated page, seek a dated authoritative edition or archival witness and separately review the affected source, dependency and claim revisions. Keep all earlier records. An amendment requires explicit review. No date is inferred from the access timestamp. The standalone check is additional to the pinned validator. Active selection remains disabled during development.
+
 ## Search log
 
 - [Vocabulary and target identity](discovery/vocabulary.md)

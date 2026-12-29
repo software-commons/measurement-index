@@ -10,7 +10,7 @@ import re
 import sys
 from time import perf_counter_ns
 
-from .check_eligibility import BUNDLE, VALIDATOR, eligible, load_policy
+from .check_eligibility import BUNDLE, VALIDATOR, edition_report, eligible, load_policy
 from .coverage import coverage
 from .history_batch import history
 
@@ -133,6 +133,8 @@ def evaluate(root, policy, base, now, hits, *, shadow):
         # Use fresh review state, just as the standalone eligibility check does.
         review = Observed(root, BUNDLE, now, repository=REPOSITORY)
         result["eligible"] = eligible(review, now)
+        result["checks"].append("edition-screen")
+        result["editions"] = edition_report(review, result["eligible"])
         result["evidence"] = facts(review)
         result["checks"].append("coverage")
         result["coverage"] = coverage(root / "research")
