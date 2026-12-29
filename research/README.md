@@ -273,6 +273,19 @@ bound elapsed time under two [floor rules](../docs/elapsed-grid.md).
 [censoring decision](decisions/C.md) and [independent review](decisions/C-review.md)
 use 19 and 22 together to test event bounds after interrupted follow-up.
 
+**D closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[population decision](decisions/D.md) and [independent review](decisions/D-review.md)
+trace membership across [changing denominators](../docs/population-flow.md).
+
+**S closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[sensitivity decision](decisions/S.md) and [independent review](decisions/S-review.md)
+distinguish saturation, low detection probability and justified equivalence.
+
+**L closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
+[longitudinal decision](decisions/L.md) retains the [failed challenge](decisions/L-review.md)
+and [independent correction review](decisions/L-fix-review.md).
+Evidence identities must agree across the assessment and change inputs.
+
 **R closed for the reviewed MI-1 scope on 2026-12-29 UTC.** The
 [reanalysis decision](decisions/R.md) and [independent review](decisions/R-review.md)
 distinguish formula revisions from changed evidence in a

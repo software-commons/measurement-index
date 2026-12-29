@@ -486,6 +486,37 @@ ASCERTAINMENT = (
     "research/decisions/C.md", "research/decisions/C-review.md", "tests/test_ascertainment.py",
 )
 
+FLOW = (
+    "research/decisions/D.md", "research/decisions/D-review.md",
+    *(f"research/discovery/{name}.md" for name in ("sampling", "sampling-citations", "survey", "resource")),
+    "docs/population-flow.md", "docs/populations.md", "research/flow_example.py",
+    "research/limits_example.py", "measurement/flow.py", "measurement/population.py",
+    "measurement/expression.py", "measurement/method.py", "measurement/exact.py",
+    "schemas/domain/population-flow.schema.json", "schemas/domain/population.schema.json",
+    "schemas/domain/observation-limits.schema.json", "tests/test_flow.py", "tests/test_population.py",
+)
+
+SATURATION = (
+    "research/decisions/S.md", "research/decisions/S-review.md", "docs/discrimination.md",
+    "research/discovery/sensitivity.md", "research/discovery/limits.md", "research/discovery/inference-scope.md",
+    "research/discrimination_example.py", "research/limits_example.py",
+    "measurement/discrimination.py", "measurement/intervals.py", "measurement/exact.py",
+    "measurement/expression.py", "measurement/method.py", "schemas/domain/discrimination.schema.json",
+    "schemas/domain/observation-limits.schema.json", "tests/test_discrimination.py", "tests/test_sparse_failures.py",
+)
+
+SUCCESSION = (
+    "research/decisions/L.md", "research/decisions/L-review.md",
+    "research/decisions/L-fix-review.md", "research/discovery/authority-pass.md",
+    "research/discovery/lineage.md", "research/discovery/experimental.md",
+    "docs/history.md", "docs/change.md", "docs/reuse.md",
+    *(f"measurement/{name}.py" for name in (
+        "change", "history", "reuse", "exact", "expression", "method", "units", "proxy")),
+    *(f"schemas/domain/{name}.schema.json" for name in (
+        "change", "history", "reuse", "reuse-rule", "unit-system")),
+    "tests/test_history.py", "tests/test_change.py", "tests/test_state_path.py", "tests/test_reuse.py",
+)
+
 DECISIONS = {
     "16": (VECTOR, "1615724b3c69366fdd67827e5efe37223376bbcb65174e8eb6c74decd81e1451"),
     "06": (POOLING, "02800dcd87713f4edf5a9276f428e1d9078c64ca6d5f21a6e7725a17a5dfe66c"),
@@ -518,6 +549,9 @@ DECISIONS = {
     "19": (GAPS, "0ac9783fb884dfea06e7ffefccff09ccb07d923bc4fcd654042b1cdd2c45d68a"),
     "22": (RESOLUTION, "59001bd7f4b590b52287fe803336457e477cf5c7112206df04456f50e6714f62"),
     "C": (ASCERTAINMENT, "beaa8b29ab92e2ea65de2c6240b625a8c137397b379719d48e2747c3aae90c50"),
+    "D": (FLOW, "296143eea443bb8269299b913c462b2c6e93e438df2c3207c091d95f99ca7083"),
+    "S": (SATURATION, "165f47e3619571a73652dcb55995ab1f584d745bcc7635214ee7e2cc8ceed2b4"),
+    "L": (SUCCESSION, "7ee35ba3127cce1658ccc154b65d6f8040b8cdd747e022ec50a67ad074c76e26"),
     "R": (REANALYSIS, "a67fbfbdafd9b6bdd73f39e41ca4dad29c4f6e4d66c33a3c33337edc17b7252e"),
 }
 
