@@ -7,8 +7,8 @@ from commons_engine import Engine, digest, encode, parse
 from measurement.product import Input, inspect
 from research import foundation, identities
 
-ARCHIVE = "ecad73c7a3a74093508965265b181c73af5dc779efde73b952245cd14f22e8df"
-DOCUMENT = "c7b205740c7c38f6da6cef076bbb68a5c90712af5d415b8c5a191d964063b37c"
+ARCHIVE = "45f986294e01b33db1fa7cfb76a4e341aa0ae08cfb940d811ab429dd8ad15f9c"
+DOCUMENT = "ff886310b7ca1dba48d89ba1dc0756085555a2774f260adbb150ded19d70db3a"
 
 
 def check_package(test, manifest):
@@ -54,6 +54,12 @@ def check_package(test, manifest):
         by_id = {row["id"]: name for name, row in entries.items()}
         test.assertEqual(profile["records"].keys(), by_id.keys())
         tasks = identities.build()
+        reference_pins = {}
+        for claim in manifest["claims"].values():
+            for use in claim["uses"]:
+                if "reference" in use:
+                    reference_pins.setdefault(use["reference"], []).append(use["definition"])
+        test.assertEqual(sum(map(len, reference_pins.values())), 37)
         for slot, item in entries.items():
             key = item["id"]
             report = engine.run("lookup", id=key)
@@ -65,6 +71,9 @@ def check_package(test, manifest):
             data = files["measurement/records/" + key + ".json"]
             body = parse(data)
             test.assertEqual(value["facts"]["body_sha256"]["value"], digest(data))
+            test.assertEqual(entry["revision"], 2)
+            test.assertEqual(entry["rule"]["revision"], 2)
+            test.assertEqual(entry["schema"]["revision"], 2)
             test.assertEqual(body["allocation"], item["lead"])
             test.assertEqual(body["selector"], slot)
             test.assertEqual(body["state"], "pre-seal")
@@ -75,6 +84,13 @@ def check_package(test, manifest):
                 original = (identities.BASE / item["origin"]["path"]).read_bytes()
                 test.assertEqual(body["definition"].encode(), original)
                 test.assertEqual(body["sha256"], digest(original))
+                test.assertEqual(set(reference_pins[slot]), {digest(encode(parse(original)))})
+            elif item["kind"] == "operation":
+                branches = body["branches"]
+                test.assertEqual(set(branches), set(foundation.BRANCHES) | {"conflict"})
+                if tasks[slot]["owner"] == "description":
+                    test.assertIn("conditional-description", branches["supported"])
+                    test.assertIn("unsupported-computation", branches["unsupported"])
             elif slot == "21":
                 test.assertIsNone(body["finding"])
                 test.assertIsNone(body["basis"])
@@ -105,8 +121,8 @@ def check_package(test, manifest):
 
 
 def check_answers(test, engine, doc):
-    raw = (identities.ROOT / "foundation-cases.json").read_bytes()
-    test.assertEqual(digest(raw), "74a65eff44a90e04c41d08dee63f699d1101381188c8d219261b64fc31d84766")
+    raw = (identities.ROOT / "second-cases.json").read_bytes()
+    test.assertEqual(digest(raw), "f36035c920fb19c405182ca8f3ce31ff9cf30d786a4acd956f4ea0da0730f9c4")
     cases = parse(raw)
     test.assertEqual(len(cases), 28)
     test.assertEqual({(c["operation"], c["case"]) for c in cases},

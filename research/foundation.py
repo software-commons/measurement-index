@@ -9,10 +9,11 @@ from . import candidate_inputs, identities
 from .decision_basis import DECISIONS
 from .ledger import BRANCHES, ROOT, build, rows
 
-SOURCE = "6bc3cd19fb6cf9776c9ea1dafd24f07131414d6d"
+SOURCE = "1e6a38513e793c3c63f5fb3ab2839c691482167c"
 REGISTRY = "9f13a9f7fb2844492a3806ec5d2441177cc76017069becf9f66a717ca896139c"
-SOURCES = "7e0c93a81728259592bc32af604a4d8d67000f7482dc611fb7958257b7969bba"
-EDITION = "1.0.0-candidate.1"
+SOURCES = "93827ebcd9236de6d22034ee3a4ef891432b203d8ea80a1a7869aa518d0f9252"
+EDITION = "1.0.0-candidate.2"
+REVISION = 2
 SPACES = ["operation", "reference", "specification", "theory"]
 SCHEMA = "schemas/domain/foundation-record.schema.json"
 RULE = "docs/foundation.md"
@@ -37,7 +38,7 @@ def documents():
 
 
 def feature(path, sources):
-    return dict(id=identities.OWNER + "/" + path, revision=1,
+    return dict(id=identities.OWNER + "/" + path, revision=1 if path == FEATURE else REVISION,
                 sha256=digest(sources[path].encode()))
 
 
@@ -70,7 +71,18 @@ def body(item, tasks, inputs, sources):
     data["task"] = dict(question=task["decision"], scope=task["required"],
                         challenge=task["test"], route=task["owner"])
     if item["kind"] == "operation":
-        return dict(data, branches=BRANCHES.copy())
+        branches = dict(BRANCHES, supported=task["required"],
+                        conflict="preserve conflicting evidence and withhold dependent conclusions")
+        if task["owner"] == "description":
+            branches.update(
+                supported="conditional-description only, never a procedure output",
+                unsupported="always unsupported-computation, report unsupported-interpretation separately",
+                conflict="insufficient evidence subject to the diagnostic precedence in docs/specialist.md",
+                counterexample="distinguish a failed premise from independently established inapplicability",
+            )
+        elif task["owner"] == "common":
+            branches["conflict"] = "retain Engine conflicting authority status and null result"
+        return dict(data, branches=branches)
     if slot == "21":
         return dict(data, finding=None, basis=None)
     return dict(data, finding=sources["research/decisions/" + slot + ".md"], basis=DECISIONS[slot][1])
@@ -87,9 +99,9 @@ def operations():
         "compare": op("compare", "Compare projection metadata only.", fields=sorted(PROJECTION)),
         "direct": op("traverse", "Inspect direct local prerequisites.", relation="needs"),
         "closure": op("dependencies", "Order the transitive local prerequisites.", relation="needs"),
-        "select": op("filter", "Select records by minimum entity revision.",
+        "select": op("filter", "Select records by minimum product record revision.",
                      inputs=dict(minimum="integer"), expression=threshold),
-        "check": op("rule", "Check one entity revision against a minimum.",
+        "check": op("rule", "Check one product record revision against a minimum.",
                     inputs=dict(minimum="integer"), expression=threshold, output="boolean"),
     }
 
@@ -102,7 +114,7 @@ def project(inputs):
         raise ValueError("different allocation inventory")
     records = identities.verify(inputs, registry)
     tasks, sources = build(), documents()
-    ledger = {POLICY: dict(status="policy", revision="1", locator=RULE)}
+    ledger = {POLICY: dict(status="policy", revision=str(REVISION), locator=RULE)}
     claims = {}
     for p in inputs["claims"]:
         claim = parse(text(p, inputs["records"][p]).encode())
@@ -128,8 +140,8 @@ def project(inputs):
             target = records[parent]
             links.append(dict(relation="needs", id=target["id"], **structural))
             edges.append(dict(role="needs", id=target["id"], namespace=target["kind"],
-                              kind=target["kind"], revision=target["revision"], dependency=True, external=None))
-        metadata = dict(namespace=item["kind"], kind=item["kind"], revision=item["revision"])
+                              kind=target["kind"], revision=REVISION, dependency=True, external=None))
+        metadata = dict(namespace=item["kind"], kind=item["kind"], revision=REVISION)
         facts = {k: dict(value=v, **structural) for k, v in dict(metadata, body_sha256=digest(raw)).items()}
         common.append(dict(id=key, label=item["label"], aliases=item["aliases"], facts=facts,
                            links=links, evidence=basis))
