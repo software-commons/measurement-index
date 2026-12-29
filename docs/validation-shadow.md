@@ -1,5 +1,8 @@
 # Local differential validation
 
+See the [isolated comparison trials](shadow-trials.md) for the frozen
+preselection cases, replay commands and limits of the retained evidence.
+
 This development experiment covers the preselection registry. It has no authority to approve a candidate, change a disposition, replace a required check or write a publication. Keep running the [complete validation procedure](governance.md). Use an isolated project environment with the pinned SCES dependencies and a quiescent worktree. From the repository root supply the full trusted base commit, for example in PowerShell
 
 ```powershell
