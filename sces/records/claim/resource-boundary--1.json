@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "resource-boundary",
+  "revision": 1,
+  "subject": "program-cost-estimates",
+  "predicate": "method",
+  "statement": "GAO's estimating guide pairs summation of work breakdown elements with checks for costs omitted or counted twice.",
+  "value": "check-scope",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "gao-cost-2020",
+    "language": "en",
+    "authority": "gao",
+    "target": "boundary"
+  },
+  "conditions": [
+    "Description limited to GAO-20-195G, March 2020."
+  ],
+  "limitations": [
+    "No prescription for other domains, verified implementation behavior, measured performance or downstream scientific qualification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

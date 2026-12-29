@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_f843bceeb5314069abcb2f25ba98c9f6",
+      "dependency": {
+        "id": "resource-basis-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.gao.gov/assets/gao-20-195g.pdf",
+      "retrieved_at": "2026-12-29T03:16:46Z",
+      "source": {
+        "id": "gao-cost-2020",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-basis-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The GAO cover identifies March 2020 and GAO-20-195G. The page header and Step 7 task list agree. PDF page 139, printed page 127, pairs a constant dollar basis with placement of costs in expected years according to the program schedule."
+    }
+  ],
+  "challenge": {
+    "method": "Considered whether a common price year requires posting all expenditures to one year. Searched for corrections by source and topic (call_1c7ea6c46c5d4505bc7c18c89fcc6b4a).",
+    "results": "The separate phasing bullet preserves multiple years of occurrence. No applicable correction surfaced in the inspected search results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "resource-basis",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "6a6d407ae751631f9b82903ca7f3f7d55d8b8e82bbd4e118631a0da2b75e43ec",
+  "conclusion": "supported",
+  "id": "resource-basis-review",
+  "kind": "verification",
+  "limitations": [
+    "This stage does not settle the price basis of subsequent budget reporting.",
+    "Web rendering supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "PDF page 139, printed page 127, pairs a constant dollar basis with placement of costs in expected years according to the program schedule.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:18:03Z",
+    "execution": "01a2bfcc-2447-7222-bd81-e9ab515046f5",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:15:57Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/resource-independent.jsonl",
+      "sha256": "24776984960f6bf2a354923c8197c7f83c8f34d9e8b20603104f03c079aede65"
+    }
+  }
+}

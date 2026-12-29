@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_da9a2a854f924723a03f7c56376e9302",
+      "dependency": {
+        "id": "resource-basis-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.gao.gov/assets/gao-20-195g.pdf",
+      "retrieved_at": "2026-12-29T03:13:17Z",
+      "source": {
+        "id": "gao-cost-2020",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-basis-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "GAO publisher PDF cover confirms March 2020 and GAO-20-195G. Cross-check update step 12 and the alternative methods in the same guide. No contrary correction to this passage identified in the screened results. A common price basis and the dates when expenses occur are separate dimensions. This is guidance in its program setting."
+    }
+  ],
+  "claim": {
+    "id": "resource-basis",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "6a6d407ae751631f9b82903ca7f3f7d55d8b8e82bbd4e118631a0da2b75e43ec",
+  "conclusion": "supported",
+  "id": "resource-basis-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "A common price basis and the dates when expenses occur are separate dimensions. This is guidance in its program setting.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:15:47Z",
+    "execution": "01a2bfc8-d4a0-7431-b2ae-c1fbb35e3355",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:12:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/resource-research.jsonl",
+      "sha256": "fd0d831015cefcd6d57a1272e27c0a143958e13427112cd1022249f66cf957e2"
+    }
+  }
+}

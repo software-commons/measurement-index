@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_82dad6bb6fe74094a383cc2f209fa8e7",
+      "dependency": {
+        "id": "resource-prorate-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://files.fasab.gov/pdffiles/handbook_sffas_4.pdf",
+      "retrieved_at": "2026-12-29T03:14:01Z",
+      "source": {
+        "id": "fasab-cost-24",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-prorate-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "FASAB's publisher PDF shows Handbook version 24 (9/25). The nearby technical support illustration distinguishes assignment from proration. No contrary correction to this passage identified in the screened results. The illustration permits multiple steps. It does not justify charging both intermediate and final amounts."
+    }
+  ],
+  "claim": {
+    "id": "resource-prorate",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "04fd054e70cd47fcb314eace792af0e09daaa47d824f7da56042d007faf36918",
+  "conclusion": "supported",
+  "id": "resource-prorate-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The illustration permits multiple steps. It does not justify charging both intermediate and final amounts.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:15:47Z",
+    "execution": "01a2bfc8-d4a0-7431-b2ae-c1fbb35e3355",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:12:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/resource-research.jsonl",
+      "sha256": "fd0d831015cefcd6d57a1272e27c0a143958e13427112cd1022249f66cf957e2"
+    }
+  }
+}

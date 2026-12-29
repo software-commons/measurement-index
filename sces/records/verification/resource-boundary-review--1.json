@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_f843bceeb5314069abcb2f25ba98c9f6",
+      "dependency": {
+        "id": "resource-boundary-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.gao.gov/assets/gao-20-195g.pdf",
+      "retrieved_at": "2026-12-29T03:16:46Z",
+      "source": {
+        "id": "gao-cost-2020",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-boundary-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The GAO cover identifies March 2020 and GAO-20-195G. The page header and Step 7 task list agree. On printed page 127 the instruction to sum work breakdown structure elements immediately precedes a validation check covering omissions and duplication."
+    }
+  ],
+  "challenge": {
+    "method": "Considered counting the same cost under two elements while omitting another expense of equal size. Searched for corrections by source and topic (call_1c7ea6c46c5d4505bc7c18c89fcc6b4a).",
+    "results": "A matching total could conceal both errors, which GAO separately identifies for inspection. No applicable correction surfaced in the inspected search results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "resource-boundary",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "dfeb82012f3ec260f330766c6cba30ef311acb5a7b02c8fd7a6dae4f67c3ff17",
+  "conclusion": "supported",
+  "id": "resource-boundary-review",
+  "kind": "verification",
+  "limitations": [
+    "GAO describes a check without guaranteeing complete detection.",
+    "Web rendering supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "On printed page 127 the instruction to sum work breakdown structure elements immediately precedes a validation check covering omissions and duplication.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:18:03Z",
+    "execution": "01a2bfcc-2447-7222-bd81-e9ab515046f5",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:15:57Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/resource-independent.jsonl",
+      "sha256": "24776984960f6bf2a354923c8197c7f83c8f34d9e8b20603104f03c079aede65"
+    }
+  }
+}

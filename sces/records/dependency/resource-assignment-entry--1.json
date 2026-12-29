@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "resource-assignment-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "resource-assignment",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "fasab-cost-24",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Paragraph 124, page 38",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "resource-warmup",
+  "revision": 1,
+  "subject": "measurement-overhead",
+  "predicate": "method",
+  "statement": "The nanoBench paper allows a configurable number of initial runs to be excluded from the result.",
+  "value": "initial-exclusions",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "abel-2020",
+    "language": "en",
+    "authority": "abel-reineke",
+    "target": "warmup"
+  },
+  "conditions": [
+    "Description limited to arXiv:1911.03282v2, March 6, 2020."
+  ],
+  "limitations": [
+    "No prescription for other domains, verified implementation behavior, measured performance or downstream scientific qualification."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

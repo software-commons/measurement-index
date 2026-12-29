@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1e463d2da8844a71a7972d35fd1acb58",
+      "dependency": {
+        "id": "resource-cpu-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.man7.org/linux/man-pages/man3/clock_gettime.3.html",
+      "retrieved_at": "2026-12-29T03:16:41Z",
+      "source": {
+        "id": "linux-clocks-507",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-cpu-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The man7 clock_gettime(3) rendering lists clock_getres and clock_gettime together. Its colophon confirms release 5.07, with footer CLOCK_GETRES(2) dated 2020-04-11. The two CPU clock entries contrast process-wide consumption across threads with consumption by the calling thread."
+    }
+  ],
+  "challenge": {
+    "method": "Tested the interpretation that this clock ID selects any other thread by name. Searched for corrections by source and topic (call_1c7ea6c46c5d4505bc7c18c89fcc6b4a).",
+    "results": "The entry identifies this thread. The contrast in accounting scope holds for the caller even when another thread runs concurrently. No applicable correction surfaced in the inspected search results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "resource-cpu",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "1fd77ebc9b171e559d0eb34b97ea0152f895ed5ae032ddb20af7e22872e59d8b",
+  "conclusion": "supported",
+  "id": "resource-cpu-review",
+  "kind": "verification",
+  "limitations": [
+    "Selected thread means the current thread for CLOCK_THREAD_CPUTIME_ID, documented since Linux 2.6.12.",
+    "Web rendering supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The two CPU clock entries contrast process-wide consumption across threads with consumption by the calling thread.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:18:03Z",
+    "execution": "01a2bfcc-2447-7222-bd81-e9ab515046f5",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:15:57Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/resource-independent.jsonl",
+      "sha256": "24776984960f6bf2a354923c8197c7f83c8f34d9e8b20603104f03c079aede65"
+    }
+  }
+}

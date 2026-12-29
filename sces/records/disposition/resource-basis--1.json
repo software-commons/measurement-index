@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "resource-basis",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "resource-basis",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the cited description. A common price basis and the dates when expenses occur are separate dimensions. This is guidance in its program setting.",
+  "finding": "none",
+  "recorded": "2026-12-29T03:18:29Z",
+  "research": {
+    "kind": "verification",
+    "id": "resource-basis-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "resource-basis-review",
+    "revision": 1
+  }
+}

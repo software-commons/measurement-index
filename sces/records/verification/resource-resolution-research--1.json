@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_c50bce0c7bfd4560a6ee6f4d65ebcd4b",
+      "dependency": {
+        "id": "resource-resolution-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.man7.org/linux/man-pages/man3/clock_gettime.3.html",
+      "retrieved_at": "2026-12-29T03:13:21Z",
+      "source": {
+        "id": "linux-clocks-507",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-resolution-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Manual colophon identifies release 5.07. Dated 2020-04-11 and rendered July 14. Scope restricted to this Linux description, not POSIX generally. No contrary correction to this passage identified in the screened results. Nondecreasing does not require strict increase. Reading precision is not proof of event duration."
+    }
+  ],
+  "claim": {
+    "id": "resource-resolution",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "8c3f38eff2df4f89899a68c32d94b2740988a9a3ae124c790fb8d89718576b70",
+  "conclusion": "supported",
+  "id": "resource-resolution-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "Nondecreasing does not require strict increase. Reading precision is not proof of event duration.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:15:47Z",
+    "execution": "01a2bfc8-d4a0-7431-b2ae-c1fbb35e3355",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:12:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/resource-research.jsonl",
+      "sha256": "fd0d831015cefcd6d57a1272e27c0a143958e13427112cd1022249f66cf957e2"
+    }
+  }
+}

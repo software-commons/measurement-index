@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_60c60785beca4c45b2deed9c2fe88d5e",
+      "dependency": {
+        "id": "resource-prorate-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://files.fasab.gov/pdffiles/handbook_sffas_4.pdf",
+      "retrieved_at": "2026-12-29T03:16:32Z",
+      "source": {
+        "id": "fasab-cost-24",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-prorate-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The board PDF identifies SFFAS 4 and repeats Handbook version 24 (9/25) on the cited page. Paragraphs 133 and 134 allow proration of shared support costs through segments to outputs and give examples of relevant allocation bases."
+    }
+  ],
+  "challenge": {
+    "method": "Tested mandatory two-stage allocation with a fixed headcount denominator. Searched for corrections by source and topic (call_1c7ea6c46c5d4505bc7c18c89fcc6b4a).",
+    "results": "Two stages are optional. Floor area and direct costs are also listed and the denominator practice is described as usual. No applicable correction surfaced in the inspected search results.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "resource-prorate",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "04fd054e70cd47fcb314eace792af0e09daaa47d824f7da56042d007faf36918",
+  "conclusion": "supported",
+  "id": "resource-prorate-review",
+  "kind": "verification",
+  "limitations": [
+    "Context concerns cases where direct tracing or causal assignment may be uneconomic.",
+    "Web rendering supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Paragraphs 133 and 134 allow proration of shared support costs through segments to outputs and give examples of relevant allocation bases.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:18:03Z",
+    "execution": "01a2bfcc-2447-7222-bd81-e9ab515046f5",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:15:57Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/resource-independent.jsonl",
+      "sha256": "24776984960f6bf2a354923c8197c7f83c8f34d9e8b20603104f03c079aede65"
+    }
+  }
+}

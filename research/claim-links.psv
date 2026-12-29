@@ -85,3 +85,14 @@ sampling-eligibility|1|08 19 D search/sample|Distinguish unknown eligibility fro
 sampling-replay|1|12 search/replication|Identify computational reproducibility conditions
 sampling-replicate|1|12 I search/replication|Independent data and shared question
 sampling-consistency|1|12 14 search/replication|Require a scoped criterion of agreement
+resource-boundary|1|06 H A E search/cost|Reconcile omissions and duplicates
+resource-basis|1|04 E search/cost|Separate monetary basis and accounting period
+resource-extrapolate|1|E R search/cost|Distinguish projected from recorded costs
+resource-revise|1|E R search/cost|Retain earlier estimates
+resource-resolution|1|10 22 search/clock|Equal reads and clock resolution
+resource-suspend|1|02 22 search/clock|Explicit suspension treatment
+resource-cpu|1|02 H E search/resource|Avoid recounting nested thread consumption
+resource-assignment|1|06 A E search/allocation|Distinguish assignment methods
+resource-prorate|1|06 H A E search/allocation|Pin shared cost allocation basis
+resource-overhead|1|10 22 search/clock|Pin overhead correction assumptions
+resource-warmup|1|10 22 D search/clock|Initial run exclusions

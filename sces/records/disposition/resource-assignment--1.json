@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "resource-assignment",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "resource-assignment",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the cited description. The ordering is a stated principle in this standard. It cannot decide another domain's allocation policy.",
+  "finding": "none",
+  "recorded": "2026-12-29T03:18:29Z",
+  "research": {
+    "kind": "verification",
+    "id": "resource-assignment-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "resource-assignment-review",
+    "revision": 1
+  }
+}
