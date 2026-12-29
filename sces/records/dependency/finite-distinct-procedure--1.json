@@ -1,0 +1,16 @@
+{
+  "kind": "dependency",
+  "id": "finite-distinct-procedure",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "finite-distinct",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "claim",
+    "id": "operational-procedure",
+    "revision": 1
+  },
+  "relation": "premise"
+}

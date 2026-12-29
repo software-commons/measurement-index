@@ -1,0 +1,41 @@
+{
+  "kind": "claim",
+  "id": "finite-center",
+  "revision": 1,
+  "category": "derived",
+  "conditions": [
+    "Only the center calculation under the exact finite models and preconditions of finite-support-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "For n positive, summing a x_i+b over the same n observation IDs gives a times the original sum plus n b. Dividing by n gives a times the original mean plus b. In (1,1,7) the mean is 3. Under 2x+5 the mean becomes 11. Collapsing the two equal readings before transforming would instead give 13.",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/finite-support-1.md",
+    "sha256": "5968606aea6267dc8ce400cb7a654180fdfe535666fd311141e79202336c1db2"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "center",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "The equally weighted arithmetic mean of a fixed nonempty finite sample commutes with a common positive affine change of coordinates.",
+  "subject": "finite-procedure",
+  "value": "center"
+}

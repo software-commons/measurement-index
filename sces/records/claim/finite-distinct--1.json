@@ -1,0 +1,41 @@
+{
+  "kind": "claim",
+  "id": "finite-distinct",
+  "revision": 1,
+  "category": "derived",
+  "conditions": [
+    "Only the distinct calculation under the exact finite models and preconditions of finite-support-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Each eligible identity contributes the indicator of membership in the frame intersection. A duplicate changes neither set nor any indicator. With frame {a,b,c} and eligible reports a,b,b the count is 2. Retagging the last b as eligible c yields 3. The empty frame gives the empty sum 0.",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/finite-support-1.md",
+    "sha256": "5968606aea6267dc8ce400cb7a654180fdfe535666fd311141e79202336c1db2"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "distinct",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "With a fixed eligible subset of a closed finite frame, duplicating a report of the same resolved eligible event cannot increase the distinct eligible count.",
+  "subject": "finite-procedure",
+  "value": "distinct"
+}

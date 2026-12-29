@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "finite-union-context",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "finite-union",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-200-2012",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "JCGM 200:2012, 2.6 and Note 1, printed p. 18",
+    "modality": "descriptive"
+  },
+  "relation": "context"
+}

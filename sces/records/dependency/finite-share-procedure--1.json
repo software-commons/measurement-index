@@ -1,0 +1,16 @@
+{
+  "kind": "dependency",
+  "id": "finite-share-procedure",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "finite-share",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "claim",
+    "id": "operational-procedure",
+    "revision": 1
+  },
+  "relation": "premise"
+}
