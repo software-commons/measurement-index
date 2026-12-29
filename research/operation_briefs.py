@@ -4,6 +4,7 @@ from hashlib import sha256
 import sys
 
 from . import common_controls as common
+from . import history_controls as history
 from . import linear_controls as linear
 from . import membership_controls as membership
 from . import quantity_controls as quantity
@@ -102,14 +103,18 @@ def report():
             dict(id=key, origin="independent-answer", matched=row["matched"]))
     quantity_run = quantity.report()
     membership_run = membership.report()
-    for family, run in (("quantity", quantity_run), ("membership", membership_run)):
+    history_run = history.report()
+    for family, run in (("quantity", quantity_run), ("membership", membership_run), ("history", history_run)):
         for key, row in run["controls"].items():
             answer = row["answer"]
             brief = briefs["op/" + answer["operation"]]
             brief["profile"] = "research/" + family + "-oracle.md"
             branch = answer["branch"]
             target = brief["conflicts"] if branch == "conflict" else brief["branches"][branch]["controls"]
-            target.append(dict(id=key, origin="independent-answer", matched=row["matched"]))
+            control = dict(id=key, origin="independent-answer", matched=row["matched"])
+            if key == "history-S4":
+                control["boundary"] = "host-only"
+            target.append(control)
     missing, failed, independent, tested = [], [], 0, 0
     for op, brief in briefs.items():
         for branch, entry in brief["branches"].items():
@@ -125,7 +130,8 @@ def report():
         tested += len(controls)
         independent += brief["independent_answers"]
         failed.extend(brief["failed"])
-    runs = [common_run, scalar_run, sample_run, specialist_run, linear_run, quantity_run, membership_run]
+    runs = [common_run, scalar_run, sample_run, specialist_run, linear_run, quantity_run,
+            membership_run, history_run]
     if tested != sum(r["tested"] for r in runs) or len(failed) != sum(r["failed"] for r in runs):
         raise ValueError("unreconciled case counts")
     files = ["research/" + name for name in (
@@ -151,7 +157,10 @@ def report():
     files.extend(membership.FILES + ["research/membership_controls.py", "research/membership-oracle.psv",
                   "research/membership-oracle.md", "research/scope_probe.py", "measurement/admission.py",
                   "research/admission_example.py", "docs/operation-admission.md"])
-    pins = {p: sha256((ROOT.parent / p).read_bytes()).hexdigest() for p in files}
+    files.extend(["research/history_controls.py", "research/history-oracle.psv", "research/history-oracle.md"])
+    for sources in history.FILES.values():
+        files.extend(sources)
+    pins = {p: sha256((ROOT.parent / p).read_bytes()).hexdigest() for p in dict.fromkeys(files)}
     pins.update(scalar_run["sources"])
     return dict(scope="development-only", required_policy=POLICY, sources=pins,
                 operation_count=len(briefs), branch_count=len(briefs)*len(BRANCHES),
@@ -159,7 +168,7 @@ def report():
                 independent_answers=independent, developer_answers=tested-independent,
                 disputed=None, corrected=None, briefs=briefs, inventory=inventory(),
                 common=common_run, scalar=scalar_run, sample=sample_run, specialist=specialist_run,
-                linear=linear_run, quantity=quantity_run, membership=membership_run)
+                linear=linear_run, quantity=quantity_run, membership=membership_run, history=history_run)
 
 
 if __name__ == "__main__":

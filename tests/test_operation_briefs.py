@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (361, 331, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (385, 355, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 174)
+        self.assertEqual(len(r["ungraded"]), 156)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 51)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 54)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -31,6 +31,46 @@ class Briefs(unittest.TestCase):
         self.assertEqual(r["briefs"]["op/add"]["branches"]["malformed"]["controls"][0]["origin"],
                          "developer")
         self.assertEqual(r["briefs"]["op/get"]["independent_answers"], 7)
+
+    def test_history_profiles(self):
+        from research import history_controls as hc
+        from research.series import BRANCHES
+        controls = self.receipt["history"]["controls"]
+        self.assertEqual(len(controls), 24)
+        for f, op in hc.OPS.items():
+            brief = self.receipt["briefs"]["op/" + op]
+            self.assertEqual(brief["independent_answers"], 8)
+            for i, branch in enumerate(BRANCHES, 1):
+                key = f + str(i)
+                label = "history-" + key
+                cases = brief["conflicts"] if i == 8 else brief["branches"][branch]["controls"]
+                self.assertIn(label, [c["id"] for c in cases])
+                row = controls[label]
+                actual = deepcopy(row["actual"])
+                if i == 7:
+                    self.assertEqual(row["request"], hc.request(f + "1"))
+                    actual["crossed"]["value"] = 0
+                elif key == "S2":
+                    actual["added"].remove("b")
+                elif key == "I4":
+                    actual["status"] = "conditional"
+                else:
+                    actual["value"] = 42
+                self.assertFalse(hc.matches(key, row["request"], actual), key)
+        with patch.object(hc, "ORACLE", "0"*64):
+            with self.assertRaisesRegex(ValueError, "changed history"):
+                hc.report()
+
+    def test_absent_history_never_executes_trace(self):
+        from research import history_controls as hc
+        branch = self.receipt["briefs"]["op/sequence"]["branches"]["missing"]
+        self.assertEqual(branch["controls"][0]["boundary"], "host-only")
+        with patch.object(hc.history, "trace") as reader:
+            self.assertEqual(hc.execute("S4", hc.request("S4"))["stage"], "host")
+            reader.assert_not_called()
+        substituted = hc.request("S1")
+        substituted["records"][substituted["target"]]["baseline"] = "a"
+        self.assertIn("unexpected history digest", hc.execute("S1", substituted)["detail"])
 
     def test_sheet_must_be_complete_before_replay(self):
         from research import membership_controls as mc
