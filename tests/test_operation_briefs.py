@@ -14,14 +14,14 @@ class Briefs(unittest.TestCase):
     def test_reconciliation(self):
         r = self.receipt
         self.assertEqual((r["operation_count"], r["branch_count"]), (70, 420))
-        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (465, 435, 30))
+        self.assertEqual((r["tested"], r["independent_answers"], r["developer_answers"]), (473, 443, 30))
         self.assertEqual(r["failed"], [])
-        self.assertEqual(len(r["ungraded"]), 96)
+        self.assertEqual(len(r["ungraded"]), 90)
         self.assertIn("op/add/unauthorized", r["ungraded"])
         self.assertIn("op/add/counterexample", r["ungraded"])
         self.assertNotIn("op/divide/counterexample", r["ungraded"])
         self.assertIn("op/assess/supported", r["ungraded"])
-        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 64)
+        self.assertEqual(sum(bool(b["tested"]) for b in r["briefs"].values()), 65)
         for op, brief in r["briefs"].items():
             self.assertIsNone(brief["protected_decision"])
             self.assertIsNone(brief["independent_execution"])
@@ -69,6 +69,60 @@ class Briefs(unittest.TestCase):
                     row["actual"][stage]["inspection"] = {}
                 self.assertFalse(module.matches(key, row["request"], denied))
                 self.assertFalse(module.matches(key, row["request"], row["actual"]))
+
+    def test_release_pair_impacts(self):
+        cases = self.receipt["diff"]["controls"]
+        brief = self.receipt["briefs"]["op/release-diff"]
+        self.assertEqual(brief["tested"], 8)
+        self.assertEqual([c["id"] for c in brief["conflicts"]], ["diff-R8"])
+        for key, case in cases.items():
+            result = case["actual"]
+            if "error" in result:
+                self.assertEqual(set(result), {"error", "reason"})
+                self.assertEqual(result["error"], "unsupported" if key == "diff-R6" else "invalid")
+                continue
+            self.assertEqual(result["admission"], "inspection-only")
+            self.assertEqual(result["compatibility"], "not-assessed")
+            for side in ("before", "after"):
+                self.assertEqual(result[side]["sha256"], case["request"][side][-1]["sha256"])
+        for name, component in (("R2", "projection"), ("R3", "evidence")):
+            records = cases["diff-" + name]["actual"]["records"]
+            a, b = records[0]["before"][0], records[0]["after"][0]
+            self.assertEqual([field for field in a if a[field] != b[field]], [component])
+        derived = cases["diff-R2"]["actual"]["records"][1]
+        self.assertEqual(derived["reason"], "dependent")
+        self.assertEqual(derived["before"], derived["after"])
+
+    def test_release_pair_preflight_and_result_drift(self):
+        from research import diff_controls as dc
+        original = dc.request
+
+        def substitute(k):
+            pair = original(k)
+            if k == "R8":
+                pair["before"], pair["after"] = pair["after"], pair["before"]
+            return pair
+
+        with patch.object(dc, "request", side_effect=substitute), patch.object(dc, "execute") as call:
+            with self.assertRaisesRegex(ValueError, "changed diff request"):
+                dc.report()
+            call.assert_not_called()
+        with patch.object(dc, "RESULTS", "0" * 64), patch.object(dc, "execute") as call:
+            with self.assertRaisesRegex(ValueError, "changed diff result pins"):
+                dc.report()
+            call.assert_not_called()
+        execute = dc.execute
+
+        def omit(k, case):
+            result = execute(k, case)
+            if k == "R2":
+                result["records"].pop()
+            return result
+
+        with patch.object(dc, "execute", side_effect=omit):
+            run = dc.report()
+            self.assertEqual(run["failed"], 1)
+            self.assertFalse(run["controls"]["diff-R2"]["matched"])
 
     def test_access_profiles(self):
         from research import access_controls as ac

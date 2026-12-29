@@ -9,9 +9,11 @@ from measurement.product import Input
 from measurement.release_diff import compare
 from .composite_example import method
 from .product_example import PROGRAM, SPACE, SYSTEM, edge, entry, example, project
-from .series import replay, request_pins
+from .series import reviewed_replay
 
 OPS = dict(R="release-diff")
+REQUESTS = "99a8faa4b6bbccd9a411b17ce7538aea12d48a8582b7e823ead138b5880b51cd"
+RESULTS = "9d5f42eec867e73942868e5bb10503204ef70da03fd18bbbc33f81b11d26311f"
 ORACLE = "ee6ab04f831e5d22214c893c6986d3df71e04ae5007cec50ab62428e25d70de6"
 
 
@@ -77,3 +79,7 @@ def closure(k, successor):
 
 def request(k):
     return dict(before=closure(k, False), after=closure(k, True))
+
+
+def report():
+    return reviewed_replay("diff", ORACLE, OPS, request, execute, REQUESTS, RESULTS, fingerprint)

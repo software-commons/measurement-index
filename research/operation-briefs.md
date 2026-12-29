@@ -10,6 +10,20 @@ no usable report. Zero means the sampled controls matched at this stage.
 
 ## Review path
 
+Read diff.controls against the [prospective predictions](diff-oracle.psv)
+and [construction notes](diff-oracle.md). The two sides have separate
+directories and independent owner mandates. Preserve each ordered list
+of ZIP bytes, namespaces and trusted document digests. A previous
+foundation cannot satisfy a missing successor input. R7 checks the
+owner mandate during loading. It makes no current permission decision.
+
+Compare exact [request](diff-requests.psv) and [result](diff-results.psv)
+digests with the [independent replay](diff-review.md). These regression pins follow the
+prospective predictions and also bind diagnostic wording. R2 marks the
+unchanged formula for dependent review. R3 changes only traced evidence
+among record fingerprints. A locator change alone cannot establish
+withdrawal. All successful comparisons leave compatibility unassessed.
+
 Read access.controls with the [offline scenarios](access-oracle.psv)
 and [assumptions](access-oracle.md). The requests retain exact ZIP bytes
 as base64 and separate synthetic receipt and trust inputs. Check the
