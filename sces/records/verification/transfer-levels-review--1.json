@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_310ec5b9c05a439dac2196eb079f9c16",
+      "dependency": {
+        "id": "transfer-levels-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6463271/",
+      "retrieved_at": "2026-12-29T06:49:15Z",
+      "source": {
+        "id": "buchholz-invariance",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "transfer-levels-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The PMC byline, DOI and December 2017 publication date identify the cited English Buchholz and Hartig article. The cited section matches the article context. The introduction distinguishes a shared loading pattern, equality of factor loadings and then equality of both loadings and indicator intercepts across groups."
+    }
+  ],
+  "challenge": {
+    "method": "Tested whether intercept equality replaces equal loadings and whether the next paragraph on partial invariance overturns the distinction. Checked source identity in call_bba43e723895450bb7e71e017b36f2f6.",
+    "results": "Scalar restrictions accumulate. The partial case permits subsets and limits generalization without changing the three descriptions.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "transfer-levels",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "099e2693b138deb450c46f9be3f5f9204c2b0ca9616f73c7f7dd344de0bba4e5",
+  "conclusion": "supported",
+  "id": "transfer-levels-review",
+  "kind": "verification",
+  "limitations": [
+    "The authors describe prior work here. This supports attribution alone and supplies no universal rule for comparisons.",
+    "Web text inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The introduction distinguishes a shared loading pattern, equality of factor loadings and then equality of both loadings and indicator intercepts across groups.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:49:50Z",
+    "execution": "01a2c08d-e57a-7960-8471-12881814ea55",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:47:34Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/transfer-independent.jsonl",
+      "sha256": "e9ae5fbfba07c6ed6c71c3bd131b8f16722902871d6756321a66865c8163e9e1"
+    }
+  }
+}

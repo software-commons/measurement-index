@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_58ba91e374124eddb5fbc70823c7ecc2",
+      "dependency": {
+        "id": "transfer-bias-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+      "retrieved_at": "2026-12-29T06:48:40Z",
+      "source": {
+        "id": "testing-standards-2014",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "transfer-bias-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The joint committee title and AERA imprint identify the English 2014 edition. Chapter 3, printed page 51 and the glossary agree on the conditional comparison. The paragraph after the DIF example makes an adequate explanation of the differential response necessary to justify a bias inference. This supports the descriptive reading of require."
+    }
+  ],
+  "challenge": {
+    "method": "Tested whether a DIF flag alone establishes bias and whether the wording states a formal numbered obligation. A literal search for substantive explanation missed the passage in call_57ffb99cd1d74df5af65b0c3cd6ff18c. Reopened it via DTF. Checked source identity in call_bba43e723895450bb7e71e017b36f2f6.",
+    "results": "The explanatory text expressly limits the inference from detection. Substantive paraphrases the quality of the explanation needed. No separate enforceable rule follows.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "transfer-bias",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "8bb87a9c03f9ef88565a779eca2e80c3565e45cb983b02110539311aa7c6d365",
+  "conclusion": "supported",
+  "id": "transfer-bias-review",
+  "kind": "verification",
+  "limitations": [
+    "The explanation is a necessary justification. Its sufficiency for any specific item remains untested.",
+    "Web text inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The paragraph after the DIF example makes an adequate explanation of the differential response necessary to justify a bias inference. This supports the descriptive reading of require.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:49:50Z",
+    "execution": "01a2c08d-e57a-7960-8471-12881814ea55",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:47:34Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/transfer-independent.jsonl",
+      "sha256": "e9ae5fbfba07c6ed6c71c3bd131b8f16722902871d6756321a66865c8163e9e1"
+    }
+  }
+}

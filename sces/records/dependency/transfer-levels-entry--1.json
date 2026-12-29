@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "transfer-levels-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "transfer-levels",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "buchholz-invariance",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Introduction, paragraph beginning Depending on the set of equal parameters, following the MGCFA discussion",
+    "modality": "descriptive"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_310ec5b9c05a439dac2196eb079f9c16",
+      "dependency": {
+        "id": "transfer-design-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6463271/",
+      "retrieved_at": "2026-12-29T06:49:15Z",
+      "source": {
+        "id": "buchholz-invariance",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "transfer-design-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The PMC byline, DOI and December 2017 publication date identify the cited English Buchholz and Hartig article. The cited section matches the article context. Simulation Design identifies Item 1 across 50 groups and Table 1 separates its location and discrimination manipulations, consistent with the abstract."
+    }
+  ],
+  "challenge": {
+    "method": "Checked the table row by row for simultaneous variation and compared the abstract with the discussion of releasing both parameters in PISA. Checked source identity in call_bba43e723895450bb7e71e017b36f2f6.",
+    "results": "The baseline has zero spread in both rows. Each of four positive spreads in one row aligns with zero in the other, in both directions. Releasing both parameters in applied fitting is a different procedure.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "transfer-design",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a8db733f0701fd134d70e468bf78f11fdd43b6ba82b22a4eb25f2c30ae0defc0",
+  "conclusion": "supported",
+  "id": "transfer-design-review",
+  "kind": "verification",
+  "limitations": [
+    "This checks the reported design only. No performance result depends on this review and no simulation was rerun.",
+    "Web text inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Simulation Design identifies Item 1 across 50 groups and Table 1 separates its location and discrimination manipulations, consistent with the abstract.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T06:49:50Z",
+    "execution": "01a2c08d-e57a-7960-8471-12881814ea55",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T06:47:34Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/transfer-independent.jsonl",
+      "sha256": "e9ae5fbfba07c6ed6c71c3bd131b8f16722902871d6756321a66865c8163e9e1"
+    }
+  }
+}

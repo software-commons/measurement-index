@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "transfer-levels",
+  "revision": 1,
+  "subject": "measurement-invariance",
+  "predicate": "method",
+  "statement": "In their multigroup factor analysis discussion Buchholz and Hartig distinguish configural, metric and scalar invariance using loading pattern, loadings and the addition of intercept restrictions respectively.",
+  "value": "model-levels",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "buchholz-invariance",
+    "language": "en",
+    "authority": "buchholz-hartig",
+    "target": "levels"
+  },
+  "conditions": [
+    "Description limited to Buchholz and Hartig, DOI 10.1177/0146621617748323, PMC6463271."
+  ],
+  "limitations": [
+    "No claim about statistical performance, a real instrument, universal comparison rules or sufficient evidence for actual transfer."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

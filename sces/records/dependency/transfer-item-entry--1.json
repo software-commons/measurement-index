@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "transfer-item-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "transfer-item",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "testing-standards-2014",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "Chapter 3, printed page 51, paragraph defining DIF and DTF",
+    "modality": "descriptive"
+  }
+}

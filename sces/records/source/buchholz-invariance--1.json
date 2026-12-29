@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "buchholz-invariance",
+  "revision": 1,
+  "title": "Comparing Attitudes Across Groups: An IRT-Based Item-Fit Statistic for the Analysis of Measurement Invariance",
+  "publisher": "Applied Psychological Measurement, hosted by PubMed Central",
+  "release": "Buchholz and Hartig, DOI 10.1177/0146621617748323, PMC6463271",
+  "published": "2017-12-27",
+  "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6463271/",
+  "role": "primary-study",
+  "origin": "buchholz-invariance",
+  "scope": {
+    "edition": "buchholz-invariance",
+    "language": "en",
+    "authority": "buchholz-hartig"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of source bytes.",
+  "preservation_limit": "Reopen by edition and passage. No original byte digest supplied by web reader.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}

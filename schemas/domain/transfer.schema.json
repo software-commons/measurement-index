@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Directional transfer argument (development)",
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "instrument",
+        "method",
+        "language",
+        "population",
+        "context",
+        "selection"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "instrument": {
+          "$ref": "#/$defs/pin"
+        },
+        "method": {
+          "$ref": "#/$defs/pin"
+        },
+        "language": {
+          "$ref": "#/$defs/pin"
+        },
+        "population": {
+          "$ref": "#/$defs/pin"
+        },
+        "context": {
+          "$ref": "#/$defs/pin"
+        },
+        "selection": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "required": [
+        "construct",
+        "purpose",
+        "estimand",
+        "model",
+        "link",
+        "anchors",
+        "uncertainty",
+        "limits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "construct": {
+          "$ref": "#/$defs/pin"
+        },
+        "purpose": {
+          "$ref": "#/$defs/pin"
+        },
+        "estimand": {
+          "$ref": "#/$defs/pin"
+        },
+        "model": {
+          "$ref": "#/$defs/pin"
+        },
+        "link": {
+          "$ref": "#/$defs/pin"
+        },
+        "anchors": {
+          "$ref": "#/$defs/pin"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/pin"
+        },
+        "limits": {
+          "$ref": "#/$defs/pin"
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "required": [
+        "construct-alignment",
+        "adaptation",
+        "parameter-restrictions",
+        "matching",
+        "item-functioning",
+        "test-functioning",
+        "selection",
+        "overlap",
+        "link-validation",
+        "precision",
+        "contrary-evidence",
+        "applicability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "construct-alignment": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "adaptation": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "parameter-restrictions": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "matching": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "item-functioning": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "test-functioning": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "selection": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "overlap": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "link-validation": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "precision": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "contrary-evidence": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        },
+        "applicability": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pin"
+            },
+            {
+              "type": "object",
+              "required": [
+                "missing"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "missing": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "source",
+    "destination",
+    "proposal",
+    "claims"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/transfer/1"
+    },
+    "source": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "destination": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "proposal": {
+      "$ref": "#/$defs/proposal"
+    },
+    "claims": {
+      "$ref": "#/$defs/claims"
+    }
+  }
+}

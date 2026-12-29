@@ -91,6 +91,27 @@ VALIDITY = (
 )
 
 
+TRANSFER = (
+    "research/decisions/23.md", "research/decisions/23-review.md",
+    "research/decisions/23-addendum.md",
+    *(f"research/discovery/{name}.md" for name in (
+        "transfer", "sampling", "sampling-citations", "validity", "orientation", "instruments")),
+    "docs/transfer.md", "schemas/domain/transfer.schema.json", "measurement/transfer.py",
+    "measurement/proxy.py", "measurement/method.py", "measurement/expression.py",
+    "research/transfer_example.py", "research/limits_example.py", "tests/test_transfer.py",
+    "sces/adoption.json", "AGENTS.md", "docs/governance.md", "research/scope-disposition.md",
+)
+
+INDICATOR = (
+    "research/decisions/V.md", "research/decisions/V-review.md",
+    "research/discovery/instruments.md", "research/discovery/orientation.md",
+    "research/discovery/validity.md", "docs/proxy.md", "schemas/domain/proxy.schema.json",
+    "measurement/proxy.py", "measurement/method.py", "measurement/expression.py",
+    "tests/test_indicator.py", "tests/test_proxy.py",
+    "sces/adoption.json", "AGENTS.md", "docs/governance.md", "research/scope-disposition.md",
+)
+
+
 def capture(subject, inputs, root=ROOT.parent):
     """Preserve all direct assignments and their premise, conflict and receipt history."""
     return _snapshot(subject, inputs, root, coverage(root / "research"), ReviewBasis(root))
@@ -116,6 +137,9 @@ def _snapshot(subject, inputs, root, ledger, basis):
                   assignments={k: row["premises"] for k, row in assignments.items()},
                   files=files, records={k: v["sha256"] for k, v in entries.items()},
                   artifacts=basis.artifacts(entries))
+    if question["premises"]:
+        result["parents"] = {k: DECISIONS[k][1] if k in DECISIONS else None
+                             for k in question["premises"]}
     for link in links:
         if link["evidence"] != "superseded":
             continue
@@ -175,6 +199,8 @@ DECISIONS = {
     "04": (UNITS, "33894e8a17a3238b3225a63209ca52416b4cfe94923ba0d39c556d4be0acd576"),
     "11": (VALIDITY, "6d59576e1a2d6ebb43b3072ab72bc215d0936bfbbecb0e3ca0a3a761bc2c3e52"),
     "18": (ORIENTATION, "7d3bf6e371fea099dbc671e6bf9c33c4ba29a7d2abf1f4799ce9abe24ef4f4f1"),
+    "23": (TRANSFER, "5709e46580c58b5eea7aa7caf465ae01079e39fe706d106e89b3e302538e81e0"),
+    "V": (INDICATOR, "f02970cbddd09b9f90acd565f666d4c9adbb8e0909528bc7a6f3bee0c9d399dd"),
 }
 
 
@@ -185,6 +211,10 @@ def reconciled(policy, root=ROOT.parent):
     basis = ReviewBasis(root)
     for subject, (files, pin) in DECISIONS.items():
         snapshot = _snapshot(subject, files, root, ledger, basis)
+        for parent, expected in snapshot.get("parents", {}).items():
+            if (not expected or ledger[parent]["review"] != "closed-within-scope"
+                    or ledger[parent].get("basis") != expected):
+                raise ValueError("unverified parent decision " + parent)
         claims = check(snapshot, pin, *eligibility)
         row = ledger[subject]
         del row["blocker"]
