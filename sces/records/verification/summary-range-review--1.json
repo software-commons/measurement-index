@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_1cc71a8ddfd04267905a56415093bcc4",
+      "dependency": {
+        "id": "summary-range-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/eda.pdf",
+      "retrieved_at": "2026-12-29T04:31:42Z",
+      "source": {
+        "id": "nist-eda-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "summary-range-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST lists this English EDA PDF in its June 28, 2012 update. The June 27 page timestamps fit that release. The cited section and surrounding text agree. Page 244 item 3 uses the maximum less the minimum and explicitly discounts the interior."
+    }
+  ],
+  "challenge": {
+    "method": "Compared the mid-range alternative on page 221 and moved the middle observation from 3 to 7 in (2,3,8). Checked the HTML change log in call_b2ebe41fdb464a04a75bb665579d8ea2.",
+    "results": "Both ranges equal 6. Averaging the endpoints gives 5 and describes a different statistic. No conflicting revision of this PDF passage surfaced.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "summary-range",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "a28d2305fcb4aec8e58986075ba2784e926a2c196d8888e54c928b8528717b4e",
+  "conclusion": "supported",
+  "id": "summary-range-review",
+  "kind": "verification",
+  "limitations": [
+    "No claim about central dispersion.",
+    "Publisher prose only. Web extraction lacks a PDF byte digest and omits some equations."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Page 244 item 3 uses the maximum less the minimum and explicitly discounts the interior.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:32:45Z",
+    "execution": "01a2c011-206e-7d21-96df-9ea1d733a643",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:31:19Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/summary-independent.jsonl",
+      "sha256": "53ed250f77340e3b7449d5227fefa61039a772416a96e8ee2642a65110152634"
+    }
+  }
+}

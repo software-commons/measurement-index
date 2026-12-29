@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_0511334b21554329a577b270afe30ce8",
+      "dependency": {
+        "id": "summary-skew-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/eda.pdf",
+      "retrieved_at": "2026-12-29T04:30:27Z",
+      "source": {
+        "id": "nist-eda-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "summary-skew-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The publisher PDF and its directory identify the June 2012 handbook rendering. I used legible English prose and checked the change log. The printed values are 1.001 and 0.684 respectively. This example cannot prove a universal ordering for asymmetric distributions."
+    }
+  ],
+  "claim": {
+    "id": "summary-skew",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "4efc16c50410d797406c44972c490538dbf11688e9d7d53005f30ebd00104ae7",
+  "conclusion": "supported",
+  "id": "summary-skew-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The printed values are 1.001 and 0.684 respectively. This example cannot prove a universal ordering for asymmetric distributions.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T04:31:08Z",
+    "execution": "01a2c00f-7b77-7310-8d8d-968fa9c6f4f0",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T04:29:57Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/summary-research.jsonl",
+      "sha256": "4a460f9dc08c773aef19049b46b757f0302063571cc60cec4664c0123fad0fd1"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "summary-quartiles",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "summary-quartiles",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review confirms the attributed handbook statement. The item defines the difference but cannot by itself fix the percentile estimator, especially for small samples.",
+  "finding": "none",
+  "recorded": "2026-12-29T04:33:48Z",
+  "research": {
+    "kind": "verification",
+    "id": "summary-quartiles-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "summary-quartiles-review",
+    "revision": 1
+  }
+}

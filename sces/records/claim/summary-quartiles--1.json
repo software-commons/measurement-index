@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "summary-quartiles",
+  "revision": 1,
+  "subject": "finite-sample-description",
+  "predicate": "method",
+  "statement": "The handbook defines the interquartile range by subtracting the 25th percentile from the 75th percentile.",
+  "value": "quartile-spread",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "handbook-pdf-20120628",
+    "language": "en",
+    "authority": "nist-sematech",
+    "target": "quartiles"
+  },
+  "conditions": [
+    "Description limited to Printer-friendly EDA chapter, June 2012 edition dated by https://www.itl.nist.gov/div898/handbook/toolaids/pff/index.htm."
+  ],
+  "limitations": [
+    "Attribution to legible chapter prose only. No choice of population model, exclusion rule or variance divisor is established."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  }
+}
