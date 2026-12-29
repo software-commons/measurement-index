@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from research import reference_replay as rr
+from research.coverage import coverage
 from research.exposure_example import q
 
 
@@ -25,10 +26,19 @@ class ReferenceReplay(unittest.TestCase):
             definition = self.run_data["candidates"][row["reference"]]
             self.assertEqual(row["definition"], definition["sha256"])
             self.assertEqual(row["request_digest"], rr.fingerprints(row["request"]))
-            self.assertEqual(definition["revision"], 2 if key[0] in "dq" else 1)
+            self.assertEqual(definition["revision"], 2 if key[0] in "dmq" else 1)
             self.assertEqual(definition["admission"], "inspection-only")
             if row["result"]["status"] != "conditional":
                 self.assertNotIn("value", row["result"])
+
+    def test_direct_leads(self):
+        ledger = coverage()
+        for name, definition in self.run_data["candidates"].items():
+            links = ledger["ref/" + name].get("claim_links", [])
+            bound = [item["claim"] for item in definition["evidence"]]
+            for row in links:
+                if row["evidence"] != "superseded":
+                    self.assertIn({k: row[k] for k in ("id", "revision", "sha256")}, bound)
 
     def test_clock(self):
         self.assertEqual(self.result("d2")["conversions"]["start"]["factor"], q(1, 1000))
