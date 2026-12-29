@@ -221,6 +221,11 @@ def evaluate(document_bytes, input_bytes):
     program = Compiler(document)
     inputs = parse(input_bytes)
     execution = Evaluation(bind(program.parameters, inputs))
+    return execute(program, execution, document, inputs)
+
+
+def execute(program, execution, document, inputs):
+    """Run an already checked program with its bound evaluator and preserve diagnostics."""
     result = execution.visit(program.root)
     report = {"definition": digest(encode(document)), "inputs": digest(encode(inputs)),
               "type": program.root.kind, "nodes": program.count,
