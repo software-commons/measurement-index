@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "series-dominance",
+  "kind": "disposition",
+  "reason": "Only free combination licenses the simultaneous tie argument. Dependence can prevent a full tie.",
+  "recorded": "2026-12-29T13:40:36Z",
+  "research": {
+    "id": "series-dominance-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "series-dominance-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "series-dominance",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

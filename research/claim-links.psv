@@ -235,3 +235,8 @@ scalar-power|1|op/power|Fixed integer powers on the stated domain with the induc
 scalar-order|1|op/eq op/lt op/le op/gt op/ge|Exact comparison under shared increasing recodings and Boolean equality under injection.
 scalar-completion|1|op/and op/or op/not|Local completion logic without dependency inferences.
 scalar-selection|1|op/if|Known unchanged guards under a common recoding of defined alternatives.
+series-conversion|1|op/convert op/parameter op/assess|Positive invertible affine maps within a compatible quantity kind.
+series-membership|1|op/union op/intersection op/difference op/partition|Finite lower and upper choices with explicit dependence limits.
+series-containment|1|op/in-range op/guard|Possibility intervals with endpoint inclusion.
+series-dominance|1|op/pareto|Universal dominance on freely combinable alternatives.
+series-normalization|1|op/validate-method|Fixed anchors and weights with a common positive affine change per axis.

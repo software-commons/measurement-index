@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_a9e258324ff54394915dc295b290c67e",
+      "dependency": {
+        "id": "series-conversion-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:34:40Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "series-conversion-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Checked active operational-procedure revision 1 and its disposition against the English definition. Authority, language, edition and procedure target match exactly. The added conversion calculation specifies a model step under series-1. The premise supplies that procedural framing only. The local argument below establishes the mathematical result."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "series-conversion-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "insufficient",
+      "reasoning": "BIPM PDF cover and printed page 18 identify the corrected third edition JCGM 200:2012. English 2.6 includes necessary calculations in an account based on a model, method and one or more principles. Note 1 describes usual documentation for an operator. This fits the premise without imposing a duty or establishing conversion. Same origin as the premise, context only. Checked extracted text by edition and page without original bytes. Link and paraphrase only."
+    }
+  ],
+  "claim": {
+    "id": "series-conversion",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "227e25e10032c0fc2f6e0e12934d28c9860bb31c9d7ecdd13e65154427ce73b8",
+  "conclusion": "supported",
+  "id": "series-conversion-research",
+  "kind": "verification",
+  "limitations": [
+    "Only a compatible kind with invertible edges. Agreement at one coordinate cannot establish map equality."
+  ],
+  "phase": "research",
+  "reasoning": "For routes P and Q between the same vertices, the walk Q inverse after P exists by positive slopes and exact reverse edges. Its identity forces P=Q. Route agreement forces identity by comparison with the empty walk. Each step multiplies a two-level difference by its slope since offsets subtract out. Python fractions checked 729 triangles with slopes 1/2,1,2 and offsets -1,0,1 against direct coefficient equality and differences at 3 and -2. Closing 4x+5 through the inverse of 4x+6 translated by -1/4.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:36:18Z",
+    "execution": "01a2c201-ce38-7f80-bb6a-a0c322e8dd90",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:33:48Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/series-research.jsonl",
+      "sha256": "5057907fe214355d06a87915cce41a78aea6684f96c2ca6ccd3b935f868888f3"
+    }
+  }
+}

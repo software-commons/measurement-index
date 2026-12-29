@@ -438,3 +438,7 @@ require evidence specific to the proposed use of historical observations.
 [unit decision](decisions/I.md) and [independent review](decisions/I-review.md)
 depend on the reviewed versions of 08, 12 and 13. Reconstructing row
 partitions cannot by itself establish independence or effective sample size.
+
+The [composition and interpretation dossiers](series-dossiers.md) link
+ten families of independent cases to scoped models and host duties.
+They leave all branch selections open for formal review.

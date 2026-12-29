@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "series-membership",
+  "kind": "disposition",
+  "reason": "The free choices attain both extremes, with the second operand reversed for difference. Dependence may destroy tightness.",
+  "recorded": "2026-12-29T13:40:36Z",
+  "research": {
+    "id": "series-membership-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "series-membership-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "series-membership",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

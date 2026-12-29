@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "series-normalization",
+  "kind": "disposition",
+  "reason": "A common allowed recoding per axis cancels in the ratio. Moving a single anchor need not preserve the sum.",
+  "recorded": "2026-12-29T13:40:36Z",
+  "research": {
+    "id": "series-normalization-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "series-normalization-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "series-normalization",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}
