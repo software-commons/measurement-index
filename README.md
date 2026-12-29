@@ -4,6 +4,9 @@ Measurement Index is intended to make numerical and qualitative comparisons inte
 
 ## Development status
 
+The [coverage assessment](docs/coverage.md) distinguishes discovery,
+identity allocation, evidence history and research depth.
+
 The [distribution inventory](docs/distribution.md) records upstream
 notices and source restrictions. Licensing for Measurement Index's
 own material remains undecided.
