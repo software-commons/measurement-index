@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the completion model and its stated scope in scalar-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "An absorbing value makes the binary result constant under every completion. Otherwise filling all missing conjuncts with true gives true and setting one false gives false. For disjunction fill all missing operands with false then set one true. Negation exchanges the two completions. Correlated inputs can give a smaller set: an unavailable bit and its complement cannot both be true although separate local choices allow it.",
+  "id": "scalar-completion",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/scalar-1.md",
+    "sha256": "c63ae9df993e4396602b6a9e936c6dd6da5188ced6eea4184be26682fab7de2f"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "completion",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "With local Cartesian completions a known false settles conjunction and a known true settles disjunction. With an unavailable operand and no such decisive value both outcomes occur. Negation preserves indeterminacy.",
+  "subject": "finite-procedure",
+  "value": "completion"
+}

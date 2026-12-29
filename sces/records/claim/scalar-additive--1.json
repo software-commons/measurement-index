@@ -1,0 +1,41 @@
+{
+  "category": "derived",
+  "conditions": [
+    "Only the additive model and its stated scope in scalar-1."
+  ],
+  "corroboration_required": false,
+  "derivation": "Distributivity gives g(x)+g(y)=g(x+y) and f(x)+g(y)=f(x+y). Equal shifts cancel in f(x)-f(y)=g(x-y). For positive a, |ax|=a|x|. Adding two levels instead carries an extra b. At x=y=1 with a=b=1 the sum becomes 4 instead of 3. Different shifts of equal levels can manufacture a nonzero difference. Magnitude at level -1 after the same shift gives 0 instead of the recoded magnitude 2.",
+  "id": "scalar-additive",
+  "kind": "claim",
+  "limitations": [
+    "No empirical validity, independence, selection policy or inference beyond the stipulated finite inputs."
+  ],
+  "method": {
+    "path": "sces/artifacts/methods/scalar-1.md",
+    "sha256": "c63ae9df993e4396602b6a9e936c6dd6da5188ced6eea4184be26682fab7de2f"
+  },
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "scientific-principle",
+  "revalidation": {
+    "due": "2027-12-28T00:00:00Z",
+    "triggers": [
+      "Change in premise, method, model assumptions or scope",
+      "Correction, counterexample or changed source status"
+    ]
+  },
+  "revision": 1,
+  "risks": [
+    "compatibility"
+  ],
+  "scope": {
+    "authority": "jcgm",
+    "calculation": "additive",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "procedure"
+  },
+  "statement": "Adding differences, adding a difference to a level, subtracting aligned levels and taking magnitudes of differences commute with their stated level or difference recodings.",
+  "subject": "finite-procedure",
+  "value": "additive"
+}

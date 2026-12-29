@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "scalar-selection",
+  "kind": "disposition",
+  "reason": "A known unchanged guard selects the same branch under the shared recoding. An absent guard is governed by local policy.",
+  "recorded": "2026-12-29T13:26:47Z",
+  "research": {
+    "id": "scalar-selection-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "scalar-selection-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "scalar-selection",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

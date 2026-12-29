@@ -1,0 +1,82 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_7d1349863ebf4e639d710b3df29bd773",
+      "dependency": {
+        "id": "scalar-selection-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:22:33Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scalar-selection-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The frozen revision 1 premise matches the inspected English definition including the role of calculations. Its JCGM edition, language, authority and procedure target are inherited exactly. It supplies the procedural setting for a typed conditional with stable guard truth. The checked scalar-1 method supplies the assumptions. No conflict with the terminology or extension to empirical validity follows."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scalar-selection-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover and printed page 18 agree on JCGM 200:2012 E/F, third edition. English 2.6 includes result calculations in a model-based procedure. Note 1 describes usual documentation practice. Adjacent 2.5 distinguishes a generic method. These passages are consistent with specifying a typed conditional with stable guard truth locally and provide context only. No formula or mandate is attributed to JCGM."
+    }
+  ],
+  "claim": {
+    "id": "scalar-selection",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "53745bb8a6544ba71ac4349f26726649c021801dc9da7f1ba943956ec2f2d323",
+  "conclusion": "supported",
+  "id": "scalar-selection-research",
+  "kind": "verification",
+  "limitations": [
+    "Conditional on the scalar-1 domain and permitted recodings. Bounded Python checks supplement the argument. No determination of empirical applicability, reader compliance or authorization."
+  ],
+  "phase": "research",
+  "reasoning": "Selection projects onto the same coordinate before and after recoding for each known guard. Exact checks with both guards passed for branch values and offsets in {-2,-1,0,1,2,1/3,-3/5} and slopes in {1/3,1,5/2}. Flipping truth switched 1 to 2. A lazy test skipped a raising alternative and skipped both under an unavailable guard. Withholding even equal constants follows the local convention alone.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:23:50Z",
+    "execution": "01a2c1f6-c126-7f22-9025-0de4fff5e3d8",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:21:43Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scalar-research.jsonl",
+      "sha256": "d7e7b922eb51bb4e6436966ff8e87388b1dbb3d14e4889c09ecdd4fca1c15dee"
+    }
+  }
+}

@@ -229,3 +229,9 @@ aggregate-fixed-weights|1|op/weighted-mean op/weighted-mean/supported|Fixed weig
 aggregate-pooled-means|1|op/weighted-mean op/weighted-mean/supported|The stated partition and exact group means guarantee that count weighting recovers the individual mean.
 aggregate-allocation|1|op/sum op/sum/supported|Reconstruction of a total under complete allocation of compatible nonnegative charges.
 aggregate-extrema|1|op/min op/max op/min/supported op/max/supported|Tie-stable selection under a strictly increasing common recoding.
+scalar-additive|1|op/add op/subtract op/abs|Aligned level and increment conventions under permitted affine recoding.
+scalar-multiplicative|1|op/multiply op/divide|Induced factors for products and defined quotients under positive factor changes.
+scalar-power|1|op/power|Fixed integer powers on the stated domain with the induced factor.
+scalar-order|1|op/eq op/lt op/le op/gt op/ge|Exact comparison under shared increasing recodings and Boolean equality under injection.
+scalar-completion|1|op/and op/or op/not|Local completion logic without dependency inferences.
+scalar-selection|1|op/if|Known unchanged guards under a common recoding of defined alternatives.

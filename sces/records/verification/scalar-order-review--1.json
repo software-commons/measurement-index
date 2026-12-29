@@ -1,0 +1,96 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_ed5eee4bc04347608535adaaaa17ddb8",
+      "dependency": {
+        "id": "scalar-order-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T13:24:32Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scalar-order-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM PDF cover and page header match JCGM 200:2012 third edition. English 2.6 on printed page 18 includes result calculations in a procedure. Note 1 describes ordinary documentation practice. Neither prescribes nor contradicts the local order calculation. This binding supplies descriptive context only."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "scalar-order-procedure",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Checked operational-procedure revision 1 and its supported independent disposition against the original definition. One or more principles, a method, a model and applicable calculations agree with that text. The pinned premise retains the same edition, language, authority and target. The order restriction comes from scalar-1. Each rational pair has one of three comparison signs. A common strictly increasing function leaves each sign unchanged and therefore preserves and reflects every listed predicate. A Boolean injection distinguishes the two images."
+    }
+  ],
+  "challenge": {
+    "method": "Test a translated cubic with ties, Boolean complementation, decreasing maps and truncation.",
+    "results": "125 rational tests and four Boolean pairs agreed. Negation reversed 1 and 2. Truncation merged 1/7 and 1/8.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "scalar-order",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "43c1bbfe280b8569bd3cd1bbc6ac50b29975aff4a2ec5a74550bafa8a13f267f",
+  "conclusion": "supported",
+  "id": "scalar-order-review",
+  "kind": "verification",
+  "limitations": [
+    "Strict increase applies to the shared numeric domain. Boolean injection concerns equality alone.",
+    "The premise and context share a single authority. PDF text was inspected through the web reader without original bytes or digest. No empirical applicability follows."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Each rational pair has one of three comparison signs. A common strictly increasing function leaves each sign unchanged and therefore preserves and reflects every listed predicate. A Boolean injection distinguishes the two images.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/reproductions/scalar-1.md",
+      "sha256": "891533b6bbba2788c705cfdcbf3c5d080e5018154a8043c42350cdd462e7ff07"
+    },
+    "reason": "125 rational tests and four Boolean pairs agreed. Negation reversed 1 and 2. Truncation merged 1/7 and 1/8.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T13:26:23Z",
+    "execution": "01a2c1f8-fa2b-7611-919b-6b4bdad226c7",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T13:24:09Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/scalar-independent.jsonl",
+      "sha256": "5f15cdfa9e7d2de1c0f82f4a648516098cabb5d75b8217a3a067ce93a4db3f70"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "jcgm-200-2012",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "JCGM 200:2012, 2.6 and Note 1, printed p. 18",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "scalar-completion",
+    "kind": "claim",
+    "revision": 1
+  },
+  "id": "scalar-completion-context",
+  "kind": "dependency",
+  "relation": "context",
+  "revision": 1
+}

@@ -8,9 +8,9 @@ from commons_engine import DataError, VERSION, digest, encode
 from measurement import pooling
 from measurement.sample import summarize
 from . import operation_briefs, sample_controls as sample
-from .check_eligibility import BUNDLE, EDITION_LIMIT, assess, require_editions
+from .check_eligibility import BUNDLE, EDITION_LIMIT, assess
 from .ledger import BRANCHES, ROOT, rows
-from .review_basis import ReviewBasis
+from .dossier_basis import evidence
 from .reference_inputs import enrollment
 from .reference_replay import execute
 
@@ -169,25 +169,6 @@ def roles(op, branch, case):
     return dict(mathematical_context=basis, limits=limits, host=host)
 
 
-def evidence(names, eligibility):
-    refs = {n: dict(kind="claim", id=n, revision=2 if n in SECOND else 1) for n in sorted(names)}
-    basis = ReviewBasis()
-    entries = basis.collect(refs.values())
-    required = {(r["kind"], r["id"], r["revision"]) for entry in entries.values()
-                if (r := entry["record"])["kind"] == "claim"}
-    eligible, editions = eligibility
-    if required - set(eligible):
-        raise ValueError("ineligible sample premise")
-    require_editions(editions, required)
-    index = {}
-    for name, ref in refs.items():
-        location = basis.identity(ref)
-        index[name] = dict(record=location, sha256=entries[location]["sha256"],
-                           dependencies=sorted(basis.identity(k) for k in basis.edges[location]))
-    return dict(index=index, records=entries, artifacts=basis.artifacts(entries),
-                editions=[dict(item, claim=list(item["claim"])) for item in editions if item["claim"] in required])
-
-
 def assemble(run, eligibility):
     samples = run["sample"]
     if (pin(samples) != REPLAY or pin(run["adverse"]) != operation_briefs.ADVERSE or
@@ -232,7 +213,7 @@ def assemble(run, eligibility):
                             selection=None, protected_decision=None)
     if seen != receipts.keys() or len(seen) != 80:
         raise ValueError("unreconciled sample controls")
-    files = ["research/sample_dossiers.py", "research/sample-trace.psv", "research/sample-dossiers.md",
+    files = ["research/dossier_basis.py", "research/sample_dossiers.py", "research/sample-trace.psv", "research/sample-dossiers.md",
              "research/adverse_controls.py", "research/mixed_grants.py", "research/check_eligibility.py",
              "research/reference_replay.py", "research/reference_inputs.py",
              "research/reference_inventory.py", "research/exposure_example.py",
@@ -243,7 +224,8 @@ def assemble(run, eligibility):
     return dict(scope="proposal-only", policy=operation_briefs.POLICY, engine=VERSION,
                 engine_commit=run["common"]["required_engine_commit"], sces=BUNDLE, cutoff=EDITION_LIMIT,
                 sources=sources, system=samples["system"], predictions=predicted, receipts=receipts,
-                evidence=evidence(names, eligibility), dossiers=dossiers, selected_branches=0,
+                evidence=evidence("sample", {n: 2 if n in SECOND else 1 for n in names}, eligibility),
+                dossiers=dossiers, selected_branches=0,
                 conflicts=conflicts(samples), pooled=pool_witness(samples),
                 tested=len(seen), branches=len(dossiers)*len(BRANCHES))
 
