@@ -7,6 +7,9 @@ Measurement Index is intended to make numerical and qualitative comparisons inte
 [Rebuild the offline inspection candidate](research/scoped-package.md)
 and follow its [reading rule](docs/reviewed-foundation.md). The product
 preserves reviewed evidence restrictions and has no release authority.
+The [offline reader kit](research/consumer-kit.md) demonstrates how a
+separate owner can depend on a shared reference. Run the
+[isolated example](consumer/README.md) without installing project packages.
 
 Inspect the [seven draft reference measurements](docs/definitions.md) and their [worked examples](research/reference-cases.md). Their scientific qualification remains open.
 
