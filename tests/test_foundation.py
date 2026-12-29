@@ -85,6 +85,7 @@ def check_package(test, manifest, register, reports):
         test.assertIsNone(combined["approval"])
         from research import reference_assessment
         references = reference_assessment.join(manifest, combined)
+        check_resolution(test, manifest, combined, references, assessments)
         test.assertEqual(digest(encode(references)),
                          "edbd620e691bf7f6e1a832adde110fc2e024e411719f557e29ba9d9c24158e46")
         test.assertEqual(references["decisions"], {"accept": 17, "narrow": 20})
@@ -306,6 +307,44 @@ def check_answers(test, engine, doc):
         actual = engine.run(op, **case["inputs"])
         test.assertEqual(encode({k: actual[k] for k in ("status", "value")}), encode(case["expect"]))
     test.assertEqual(digest(encode(doc)), DOCUMENT)
+
+
+def check_resolution(test, manifest, combined, references, assessments):
+    from research import use_resolution
+    resolution = use_resolution.resolve(manifest, combined, references, assessments)
+    test.assertEqual(digest(encode(resolution)),
+                     "78244d15a2bdb1569f90d833f254c148fa0bff68e47a72063191cb98673a6e09")
+    test.assertEqual(sum(map(len, resolution["slots"].values())), 1107)
+    test.assertEqual(len(resolution["claims"]), 218)
+    test.assertEqual({Path(p).stem for p in resolution["dropped"]},
+                     {k + "--1" for k in ("aggregate-allocation", "predicate-conjunction",
+                                         "predicate-conjunction-input", "sensitivity-units")})
+    expected = {(path, i): u for path, c in manifest["claims"].items()
+                for i, u in enumerate(c["uses"])}
+    for path, claim in resolution["claims"].items():
+        for binding in claim["uses"]:
+            source = expected.pop((path, binding["original_index"]))
+            if binding.get("decision") == "narrow":
+                test.assertEqual(binding["use"], references["references"][binding["reference"]]
+                                 ["uses"][path]["reason"])
+                source = dict(source, use=binding["use"])
+            test.assertEqual({k: binding[k] for k in source}, source)
+    test.assertEqual(len(expected), 35)
+    for row in resolution["withheld"]:
+        source = expected.pop((row["path"], row["original_index"]))
+        test.assertEqual({k: row[k] for k in source}, source)
+        test.assertTrue(row["limit"])
+    test.assertFalse(expected)
+    test.assertEqual(set(resolution["revisions"]), {"08", "I"})
+    for row in resolution["revisions"].values():
+        test.assertTrue(row["review_required"])
+        test.assertNotIn("sensitivity-units", row["text"])
+    test.assertIsNone(resolution["selection"])
+    test.assertIsNone(resolution["approval"])
+    with test.assertRaisesRegex(ValueError, "different resolution basis"):
+        use_resolution.resolve(manifest, combined, dict(references, approval=True), assessments)
+    with test.assertRaisesRegex(ValueError, "different family decision"):
+        use_resolution.resolve(manifest, combined, references, dict(assessments, common={}))
 
 
 class AllocationTests(unittest.TestCase):
