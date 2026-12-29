@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Opportunity population (development)",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "type": "object",
+  "required": [
+    "profile",
+    "frame",
+    "closure",
+    "opportunities",
+    "observations",
+    "sets",
+    "proportions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "const": "measurement/population/1"
+    },
+    "frame": {
+      "$ref": "#/$defs/id"
+    },
+    "closure": {
+      "type": "object",
+      "required": [
+        "closed",
+        "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "closed": {
+          "type": "boolean"
+        },
+        "basis": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "opportunities": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "maxProperties": 4096,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "assignment",
+          "sampling",
+          "inference",
+          "cluster",
+          "replication"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "assignment": {
+            "$ref": "#/$defs/id"
+          },
+          "sampling": {
+            "$ref": "#/$defs/id"
+          },
+          "inference": {
+            "$ref": "#/$defs/id"
+          },
+          "cluster": {
+            "$ref": "#/$defs/id"
+          },
+          "replication": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "maxProperties": 4096,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "opportunity",
+          "repeat",
+          "event"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "opportunity": {
+            "$ref": "#/$defs/id"
+          },
+          "repeat": {
+            "$ref": "#/$defs/id"
+          },
+          "event": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "sets": {
+      "type": "array",
+      "maxItems": 4096,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "rule",
+              "op",
+              "included",
+              "excluded",
+              "pending"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "rule": {
+                "$ref": "#/$defs/id"
+              },
+              "op": {
+                "const": "predicate"
+              },
+              "included": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "uniqueItems": true,
+                "maxItems": 4096
+              },
+              "excluded": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "uniqueItems": true,
+                "maxItems": 4096
+              },
+              "pending": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "uniqueItems": true,
+                "maxItems": 4096
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "rule",
+              "op",
+              "left",
+              "right"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "rule": {
+                "$ref": "#/$defs/id"
+              },
+              "op": {
+                "enum": [
+                  "union",
+                  "intersection",
+                  "difference"
+                ]
+              },
+              "left": {
+                "$ref": "#/$defs/id"
+              },
+              "right": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "proportions": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "maxProperties": 4096,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "numerator",
+          "denominator",
+          "estimand"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "numerator": {
+            "$ref": "#/$defs/id"
+          },
+          "denominator": {
+            "$ref": "#/$defs/id"
+          },
+          "estimand": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    }
+  }
+}
