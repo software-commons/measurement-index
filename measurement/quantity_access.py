@@ -67,12 +67,12 @@ def _check(view, inputs, replay):
     return issues
 
 
-def _decision(raw, trusted, scope_pin, at):
+def _decision(raw, trusted, scope_pin, at, *, profile=PROFILE):
     if raw is None or trusted is None or digest(raw) != trusted:
         return "no-trusted-decision"
     doc = parse(raw)
     fields(doc, ("profile", "scope", "decision", "review", "from", "until"), "/decision")
-    require(doc["profile"] == PROFILE and doc["decision"] in ("approved", "withdrawn", "denied"),
+    require(doc["profile"] == profile and doc["decision"] in ("approved", "withdrawn", "denied"),
             "/decision", "invalid review decision")
     check_ref(doc["review"], "/decision/review")
     start, end = _time(doc["from"]), _time(doc["until"])
