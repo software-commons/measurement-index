@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "metrology-fitness-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "metrology-fitness",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-trace-2026",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "3.2 Policy, point 5",
+    "modality": "descriptive"
+  }
+}

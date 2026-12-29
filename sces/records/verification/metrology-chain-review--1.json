@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_cf4bf584d5094a969c0f29fc525a6103",
+      "dependency": {
+        "id": "metrology-chain-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nist.gov/metrology/metrological-traceability",
+      "retrieved_at": "2026-12-29T02:51:13Z",
+      "source": {
+        "id": "nist-trace-2026",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-chain-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "National Institute of Standards and Technology provides the matching English text for NIST policy page updated May 27, 2026. Point 1 in 3.2 adopts VIM 2.41 for results, including documentation, continuity to a reference and uncertainty from each calibration."
+    }
+  ],
+  "challenge": {
+    "method": "Considered a certificate for equipment with a missing link in the result history. Searched publisher sites for corrections and opposing readings (call_1fb191c61ef447acb6a8c1c63374a9c6).",
+    "results": "A missing calibration link violates continuity. Points 3 and 4 keep responsibility with the result provider and limit NIST assurances. No applicable correction surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrology-chain",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "51c18556a6292e56432e1a6d22dda874f756805c075d9c786a6d4c89a533acee",
+  "conclusion": "supported",
+  "id": "metrology-chain-review",
+  "kind": "verification",
+  "limitations": [
+    "NIST relies on VIM. Continuous means unbroken linkage. The footer records creation in 2010 and update on 27 May 2026.",
+    "Web inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Point 1 in 3.2 adopts VIM 2.41 for results, including documentation, continuity to a reference and uncertainty from each calibration.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:52:38Z",
+    "execution": "01a2bfb4-7ab9-77a3-bbab-7c4f9eea5460",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:50:06Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrology-independent.jsonl",
+      "sha256": "784916e35949216680c8e44bf2260f2de3ed72e6dcd586f7142889c7719a54c1"
+    }
+  }
+}

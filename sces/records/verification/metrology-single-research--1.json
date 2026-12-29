@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_efc5571b406a49059746bb254cdeb31d",
+      "dependency": {
+        "id": "metrology-single-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.iso.org/standard/69418.html",
+      "retrieved_at": "2026-12-29T02:48:33Z",
+      "source": {
+        "id": "iso-5725-1-2023",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-single-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "ISO catalogue entry identifies part 1 and year, independently of parts 2 and 6. Public abstract only. Publisher searches revealed no contrary amendment in the screened results. The single-value restriction applies to the test result. The public summary does not authorize transferring the method to ordinal scores."
+    }
+  ],
+  "claim": {
+    "id": "metrology-single",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "5c8b31df53c3a41a6a26b7672a88837b81490c597eddd8f4b9fdb9485db0dd84",
+  "conclusion": "supported",
+  "id": "metrology-single-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The single-value restriction applies to the test result. The public summary does not authorize transferring the method to ordinal scores.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:49:57Z",
+    "execution": "01a2bfb2-653e-7911-baa3-0e67840dee7d",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:48:10Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrology-research.jsonl",
+      "sha256": "9ff075076ae344958a398666eb4bf25968815fae0f3ce51cb30d199a9c414c87"
+    }
+  }
+}

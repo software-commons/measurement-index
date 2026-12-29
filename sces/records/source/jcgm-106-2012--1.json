@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "jcgm-106-2012",
+  "revision": 1,
+  "title": "The role of measurement uncertainty in conformity assessment",
+  "publisher": "Joint Committee for Guides in Metrology, hosted by BIPM",
+  "release": "JCGM 106:2012",
+  "published": "2012",
+  "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf/fe9537d2-e7d7-e146-5abb-2649c3450b25",
+  "role": "official-documentation",
+  "origin": "jcgm-106-2012",
+  "scope": {
+    "edition": "106-2012",
+    "language": "en",
+    "authority": "jcgm"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of original bytes.",
+  "preservation_limit": "Web reader provides no original byte digest. Reopen by edition and passage.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, withdrawal, changed access or conflicting reading",
+      "Change of method, input scope or reference conditions"
+    ]
+  }
+}

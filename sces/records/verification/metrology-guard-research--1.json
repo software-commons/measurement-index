@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_90c9bf859ae349f6992727a44b987ed2",
+      "dependency": {
+        "id": "metrology-guard-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf/fe9537d2-e7d7-e146-5abb-2649c3450b25",
+      "retrieved_at": "2026-12-29T02:48:37Z",
+      "source": {
+        "id": "jcgm-106-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-guard-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM JCGM 106:2012 clause matches figure 9 and the later positive-width example. Publisher searches revealed no contrary amendment in the screened results. The sign follows the upper case. The shared-risk zero-width example is distinct and no target risk level follows from the sign."
+    }
+  ],
+  "claim": {
+    "id": "metrology-guard",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "d1d7764bdc33965ece32ebdba7345ffaf4dd900aea4bf4244d832dd411112651",
+  "conclusion": "supported",
+  "id": "metrology-guard-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "The sign follows the upper case. The shared-risk zero-width example is distinct and no target risk level follows from the sign.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:49:57Z",
+    "execution": "01a2bfb2-653e-7911-baa3-0e67840dee7d",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:48:10Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrology-research.jsonl",
+      "sha256": "9ff075076ae344958a398666eb4bf25968815fae0f3ce51cb30d199a9c414c87"
+    }
+  }
+}

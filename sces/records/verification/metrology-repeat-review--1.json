@@ -1,0 +1,71 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_2097e0db3240439e8f58fd76857df177",
+      "dependency": {
+        "id": "metrology-repeat-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-29T02:51:03Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-repeat-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "Joint Committee for Guides in Metrology, hosted by BIPM provides the matching English text for JCGM 200:2012 (E/F), third edition. Entry 2.21 refers precision to the set in 2.20. That set fixes the five listed factors and calls for short-term replication with the same or similar objects."
+    }
+  ],
+  "challenge": {
+    "method": "Considered switching operators while keeping the system and object fixed, and using similar objects with unchanged operators. Searched publisher sites for corrections and opposing readings (call_1fb191c61ef447acb6a8c1c63374a9c6).",
+    "results": "Switching operators breaks a listed condition. Similar objects are allowed if the remaining conditions hold. No applicable correction surfaced in the results inspected.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrology-repeat",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "122b7857612bbb6d5c04cf5fe78229b06efecb8ffd1ddf0da963ddf02e959c39",
+  "conclusion": "supported",
+  "id": "metrology-repeat-review",
+  "kind": "verification",
+  "limitations": [
+    "The specified set matters under note 1. No numerical time threshold is inferred.",
+    "Web inspection supplied no original byte digest."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Entry 2.21 refers precision to the set in 2.20. That set fixes the five listed factors and calls for short-term replication with the same or similar objects.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:52:38Z",
+    "execution": "01a2bfb4-7ab9-77a3-bbab-7c4f9eea5460",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:50:06Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrology-independent.jsonl",
+      "sha256": "784916e35949216680c8e44bf2260f2de3ed72e6dcd586f7142889c7719a54c1"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "metrology-chain-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "metrology-chain",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "nist-trace-2026",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "3.2 Policy, point 1",
+    "modality": "descriptive"
+  }
+}

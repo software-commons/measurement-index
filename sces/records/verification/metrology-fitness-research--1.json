@@ -1,0 +1,65 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_aa31983844f44bbf9ca3d15a318810f2",
+      "dependency": {
+        "id": "metrology-fitness-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.nist.gov/metrology/metrological-traceability",
+      "retrieved_at": "2026-12-29T02:48:43Z",
+      "source": {
+        "id": "nist-trace-2026",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-fitness-entry",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "NIST policy page dated May 27, 2026, points 1 and 5 checked with FAQ and VIM attribution. Publisher searches revealed no contrary amendment in the screened results. No magnitude bound follows from a chain. The point concerns use-specific adequacy and sets no general threshold."
+    }
+  ],
+  "claim": {
+    "id": "metrology-fitness",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "b84563620045de292ceaf25584f97a3dddc45b91ea1097002394031c3879b412",
+  "conclusion": "supported",
+  "id": "metrology-fitness-research",
+  "kind": "verification",
+  "limitations": [
+    "Statement about the cited method only. No original byte digest from the web view."
+  ],
+  "phase": "research",
+  "reasoning": "No magnitude bound follows from a chain. The point concerns use-specific adequacy and sets no general threshold.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T02:49:57Z",
+    "execution": "01a2bfb2-653e-7911-baa3-0e67840dee7d",
+    "harness": "Codex desktop, functions.exec web reader",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T02:48:10Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/metrology-research.jsonl",
+      "sha256": "9ff075076ae344958a398666eb4bf25968815fae0f3ce51cb30d199a9c414c87"
+    }
+  }
+}

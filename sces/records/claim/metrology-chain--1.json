@@ -1,0 +1,33 @@
+{
+  "kind": "claim",
+  "id": "metrology-chain",
+  "revision": 1,
+  "subject": "measurement-conditions",
+  "predicate": "method",
+  "statement": "NIST adopts metrological traceability as relating a result to a reference via a documented continuous calibration chain with uncertainty contributions at every step.",
+  "value": "result-traceability",
+  "category": "descriptive",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "edition": "nist-2026-05-27",
+    "language": "en",
+    "authority": "nist",
+    "target": "chain"
+  },
+  "conditions": [
+    "Description limited to NIST policy page updated May 27, 2026."
+  ],
+  "limitations": [
+    "No assessment of an actual instrument, uncertainty budget, compliance or suitability for downstream use."
+  ],
+  "risks": [],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, withdrawal, changed access or conflicting reading",
+      "Change of method, input scope or reference conditions"
+    ]
+  }
+}

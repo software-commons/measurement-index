@@ -1,0 +1,25 @@
+{
+  "kind": "disposition",
+  "id": "metrology-fitness",
+  "revision": 1,
+  "target": {
+    "kind": "claim",
+    "id": "metrology-fitness",
+    "revision": 1
+  },
+  "evidence": "supported",
+  "verification": "independently-reviewed",
+  "reason": "Independent review supports the cited scope. No magnitude bound follows from a chain. The point concerns use-specific adequacy and sets no general threshold.",
+  "finding": "none",
+  "recorded": "2026-12-29T02:53:04Z",
+  "research": {
+    "kind": "verification",
+    "id": "metrology-fitness-research",
+    "revision": 1
+  },
+  "review": {
+    "kind": "verification",
+    "id": "metrology-fitness-review",
+    "revision": 1
+  }
+}

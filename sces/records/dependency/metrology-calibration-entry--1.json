@@ -1,0 +1,20 @@
+{
+  "kind": "dependency",
+  "id": "metrology-calibration-entry",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "metrology-calibration",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "source",
+    "id": "jcgm-200-2012",
+    "revision": 1
+  },
+  "relation": "support",
+  "citation": {
+    "locator": "2.39, definition and notes 1–2",
+    "modality": "descriptive"
+  }
+}

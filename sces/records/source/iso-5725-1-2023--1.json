@@ -1,0 +1,28 @@
+{
+  "kind": "source",
+  "id": "iso-5725-1-2023",
+  "revision": 1,
+  "title": "Accuracy (trueness and precision) of measurement methods and results — Part 1: General principles and definitions",
+  "publisher": "International Organization for Standardization",
+  "release": "ISO 5725-1:2023 public abstract",
+  "published": "2023",
+  "locator": "https://www.iso.org/standard/69418.html",
+  "role": "official-documentation",
+  "origin": "iso-5725-1-2023",
+  "scope": {
+    "edition": "iso-5725-1-2023",
+    "language": "en",
+    "authority": "iso"
+  },
+  "access": "public",
+  "reuse": "Link and paraphrase only. No redistribution of original bytes.",
+  "preservation_limit": "Web reader provides no original byte digest. Reopen by edition and passage.",
+  "upstream": [],
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, withdrawal, changed access or conflicting reading",
+      "Change of method, input scope or reference conditions"
+    ]
+  }
+}
