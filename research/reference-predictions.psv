@@ -1,0 +1,39 @@
+id|status|value|reason
+d1|known|740/1|The matched request spans 1160 minus 420 ms.
+d2|known|9/2|The task spans 5750 minus 1250 ms including suspension, or 4500 ms divided by 1000 in seconds.
+d3|invalid|-|End 8 precedes start 9 on the same clock by one unit.
+d4|known|0/1|Both readings are 10 ticks. Recorded zero allows positive physical elapsed time below resolution.
+d5|insufficient|-|The end is missing. Censoring at 12 after start 5 gives a lower bound of 7.
+d6|invalid|-|Unaligned clock origins violate the common timeline requirement and no verified bridge permits subtraction.
+c1|known|2/1|Distinct eligible IDs a and c belong to the three-member frame.
+c2|known|1/1|Only x qualifies among x and y. The repeated source denotes the same x and its zero score counts.
+c3|known|0/1|The closed empty frame has zero distinct eligible IDs.
+c4|insufficient|-|An open frame leaves the number of unobserved eligible IDs unresolved.
+c5|invalid|-|Eligible b falls outside the frame containing only a.
+p1|known|1/2|Successes a and c give 2 qualifying among 4 eligible.
+p2|known|1/3|Retained y gives 1 qualifying among 3 eligible.
+p3|undefined|-|The closed frame has 0 qualifying and 0 eligible, so division by zero is undefined.
+p4|invalid|-|The counts are 1 and 1 but qualifying b is absent from the eligible set containing only a.
+p5|insufficient|-|Pending membership leaves the required sets unresolved.
+e1|known|3/4|The union for A is [0,4) hours. All 3 transactions at 0, 1 and 2 fall within those 4 hours.
+e2|known|4/7|Both events at 1 are supported. A contributes 2 and B contributes 3/2 for 7/2 device-days and 2 events.
+e3|invalid|-|A has 2 units of support in [0,2). The sole event at 2 falls on the excluded endpoint.
+e4|undefined|-|The empty frame has 0 events and 0 exposure, so division by zero is undefined.
+e5|insufficient|-|Incomplete capture leaves the event count unresolved.
+m1|known|11/3|The 3 durations sum to 11 counting both readings of 1.
+m2|known|5/2|The 2 prices sum to 5 cents.
+m3|undefined|-|The sample size is 0, so no mean exists.
+m4|insufficient|-|One of 2 required readings is missing, leaving the sum unresolved.
+m5|invalid|-|A duplicate observation ID violates the one-reading-per-ID rule.
+q1|known|3/1|Order d,b,c,a retains both readings of 3. Rank 3 of 4 at p=3/4 selects c by ID order.
+q2|known|4/1|Order b,c,a gives rank 1 of 3 at p=1/3, selecting b.
+q3|known|4/1|At p=0 the minimum is rank 1 of 3, selecting b.
+q4|known|7/1|At p=1 the maximum is rank 3 of 3, selecting a.
+q5|undefined|-|At p=1/2 the empty sample has no observation to select.
+q6|insufficient|-|A missing reading prevents establishing the minimum at p=0.
+q7|invalid|-|Probability 2 exceeds the upper endpoint 1.
+j1|known|mid|Usability responses mid, mid, mid give complete unanimity.
+j2|known|low|Inspection responses low, low, low give complete unanimity.
+j3|conflict|-|Responses low, high, missing show disagreement regardless of the third response.
+j4|insufficient|-|Responses mid, mid, missing agree among respondents but leave one of three slots unresolved.
+j5|invalid|-|The supplied code other has no anchor among low, mid and high.
