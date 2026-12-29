@@ -1,0 +1,17 @@
+id|operation|branch|scenario|expected|why
+L1|lookup|supported|A key Red|low|Exact capitalized key
+L2|lookup|supported|A key red|high|Distinct lowercase key
+L3|lookup|counterexample|A key RED|DataError|No exact key or fallback
+L4|lookup|missing|L1 map bytes unavailable at host|withhold before lookup|A pin cannot supply missing bytes
+L5|lookup|malformed|L1 append Red to source list|DataError|Duplicate source declaration
+L6|lookup|unsupported|L1 profile measurement/scale-change/99|UnsupportedOperation|Unknown profile
+L7|lookup|unauthorized|L1 grant change only key to red|withhold calculation|L2 lies outside original request
+L8|lookup|conflict|A key Red with both keys mapping to low|DataError|Even the unchanged key requires an admissible map
+O1|ordinal-map|supported|B declared order|admissible|Target positions 0 1 2
+O2|ordinal-map|supported|C declared order|admissible|Same ranks with different spellings
+O3|ordinal-map|counterexample|B reverse mapped values only|inadmissible order|Positions 2 1 0 reverse ranks despite bijection
+O4|ordinal-map|missing|B mapped judgment left 9 and unobserved|insufficient evidence retain unobserved|One rating cannot resolve the full panel
+O5|ordinal-map|malformed|B omit key 1 from map|DataError|Source coverage incomplete
+O6|ordinal-map|unsupported|B profile measurement/scale-change/99|UnsupportedOperation|Unknown profile
+O7|ordinal-map|unauthorized|O1 grant substitute pinned C for pinned B|withhold calculation|O2 is valid under another input digest
+O8|ordinal-map|conflict|B mapped judgment left 9 and 1|insufficient evidence retain disagreement|A valid link cannot reconcile dissent
