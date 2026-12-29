@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Affine units over resolved identifiers (development)",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "measurement/affine-units/1"
+    },
+    "units": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "basis": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "dimension": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "additionalProperties": {
+              "$ref": "rational.schema.json"
+            }
+          },
+          "origin": {
+            "enum": [
+              "absolute",
+              "shifted"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "basis",
+          "dimension",
+          "origin"
+        ],
+        "additionalProperties": false
+      },
+      "minProperties": 1
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "factor": {
+            "$ref": "rational.schema.json"
+          },
+          "offset": {
+            "$ref": "rational.schema.json"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "factor",
+          "offset"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "units",
+    "edges"
+  ],
+  "additionalProperties": false
+}
