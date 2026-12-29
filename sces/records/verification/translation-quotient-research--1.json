@@ -1,0 +1,83 @@
+{
+  "acquisitions": [
+    {
+      "capture": "call_3c4d4ec6e805457e950ee21b9ddfce29",
+      "dependency": {
+        "id": "translation-quotient-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "locator": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf",
+      "retrieved_at": "2026-12-29T03:48:03Z",
+      "sha256": "1122cf38e25b23d780a30607c68f7350b2b6d1f9970a89947aaa87a45ecbb20a",
+      "source": {
+        "id": "bipm-si-9-401",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "translation-quotient-premise",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The exact qualified level equation has the same edition and target. Cross multiplication leaves equal multiples of the nonzero offset. The forward pair gives 15/14 versus 537/137. The reversed pair gives 14/15 versus 137/537. Equal levels give unity. At the excluded origin the Celsius ratio is undefined although the kelvin ratio is 2000/1821."
+    },
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "translation-quotient-context",
+        "kind": "dependency",
+        "revision": 1
+      },
+      "outcome": "supports",
+      "reasoning": "The verified BIPM page gives the numerical offset 273.15 and distinguishes levels from intervals and approximations under ITS-90. This confirms the input convention alone. The quotient conclusion is a local derivation."
+    }
+  ],
+  "claim": {
+    "id": "translation-quotient",
+    "kind": "claim",
+    "revision": 1
+  },
+  "claim_sha256": "fc820cade54b2d8834f0344abc45c74cf7e9e5d4425a1e06eb54a0f45317b3ea",
+  "conclusion": "supported",
+  "id": "translation-quotient-research",
+  "kind": "verification",
+  "limitations": [
+    "Numerical identity only. No sensor calibration, empirical validity, pooling permission or scientific interpretation of a ratio follows."
+  ],
+  "phase": "research",
+  "reasoning": "Cross multiplication leaves equal multiples of the nonzero offset. The forward pair gives 15/14 versus 537/137. The reversed pair gives 14/15 versus 137/537. Equal levels give unity. At the excluded origin the Celsius ratio is undefined although the kelvin ratio is 2000/1821. I checked the domain and opposite cases by exact Fraction arithmetic and algebra, outside any rounding or calibration model.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-29T03:49:27Z",
+    "execution": "01a2bfe8-5789-7570-85e6-9cb492906657",
+    "harness": "Codex desktop, functions.exec with pypdf 7.4.2 and Python fractions",
+    "model": "gpt-6.3-astra",
+    "started": "2026-12-29T03:47:36Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/translation-research.jsonl",
+      "sha256": "a85426e69a907a243a4e6e293df1bd7905bded2eb1f57f7c93eaac309acc4511"
+    }
+  }
+}

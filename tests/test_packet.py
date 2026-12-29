@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import json
 import unittest
 
-from research.packet import assemble, write_new
+from research.packet import assemble, check_artifact, write_new
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,6 +37,38 @@ class Packet(unittest.TestCase):
             write_new(root, files)
             with self.assertRaises(FileExistsError):
                 write_new(root, files)
+
+    def test_method_and_reproduction_require_local_exact_bytes(self):
+        claim = ROOT / "sces/records/claim/translation-midpoint--1.json"
+        method = json.loads(claim.read_bytes())["method"]
+        check_artifact(ROOT, method)
+        for patch in ({"sha256": "0"*64}, {"path": "sces/artifacts/../adoption.json"},
+                      {"path": "/sces/artifacts/x"}, {"path": "sces/artifacts/C:/x"}):
+            with self.assertRaises(ValueError):
+                check_artifact(ROOT, dict(method, **patch))
+
+    def test_premise_is_not_a_source_receipt(self):
+        name = ROOT / "sces/records/verification/translation-midpoint-research--1.json"
+        decision = json.loads(name.read_bytes())
+        run = decision.pop("run")
+        trace = run.pop("trace")
+        receipt = json.loads((ROOT / trace["path"]).read_bytes())
+        packet = dict(id="translation-research", run=run, phase=decision.pop("phase"),
+                      receipts=[receipt], decisions=[decision])
+        decision.pop("kind")
+        acquisition, = decision.pop("acquisitions")
+        premise, context = decision["assessments"]
+        context["capture"] = acquisition["capture"]
+        premise["premise_sha256"] = "15f1900149dd88d384e395339a13231d5fde906ed6adf955fc3b46d29d21fc0d"
+        self.assertEqual(assemble(ROOT, packet)[name.relative_to(ROOT)], name.read_bytes())
+        for change in ({"premise_sha256": "f"*64}, {"capture": receipt["capture"]}):
+            edit = deepcopy(packet)
+            edit["decisions"][0]["assessments"][0].update(change)
+            with self.assertRaisesRegex(ValueError, "invalid premise binding"):
+                assemble(ROOT, edit)
+        decision["assessments"].remove(premise)
+        with self.assertRaisesRegex(ValueError, "needs a premise"):
+            assemble(ROOT, packet)
 
     def test_reject_changes(self):
         for item, change in [

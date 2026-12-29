@@ -1,0 +1,16 @@
+{
+  "kind": "dependency",
+  "id": "translation-quotient-premise",
+  "revision": 1,
+  "claim": {
+    "kind": "claim",
+    "id": "translation-quotient",
+    "revision": 1
+  },
+  "basis": {
+    "kind": "claim",
+    "id": "si-celsius-level",
+    "revision": 1
+  },
+  "relation": "premise"
+}

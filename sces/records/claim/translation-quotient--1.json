@@ -1,0 +1,44 @@
+{
+  "kind": "claim",
+  "id": "translation-quotient",
+  "revision": 1,
+  "subject": "thermodynamic-level-pair",
+  "predicate": "operation",
+  "statement": "For two positive kelvin readings with the second distinct from 273.15, the numerical ratio of Celsius readings equals the numerical ratio of kelvin readings exactly when the readings are equal.",
+  "value": "quotient-translation",
+  "category": "derived",
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "scope": {
+    "authority": "bipm",
+    "edition": "si-9-v4.01",
+    "language": "en",
+    "target": "celsius-level",
+    "source-unit": "kelvin",
+    "target-unit": "degree-celsius",
+    "operation": "divide"
+  },
+  "conditions": [
+    "Two positive rational numerical thermodynamic temperatures in kelvins, exact coordinates and arithmetic under the stated SI conversion.",
+    "The second level differs from 273.15 K."
+  ],
+  "limitations": [
+    "Numerical identity only. No sensor calibration, empirical validity, pooling permission or scientific interpretation of a ratio follows."
+  ],
+  "risks": [
+    "compatibility"
+  ],
+  "corroboration_required": false,
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Premise withdrawal, change of SI edition or correction",
+      "Revised method, changed coordinate domain or failed reproduction"
+    ]
+  },
+  "method": {
+    "path": "sces/artifacts/methods/temperature-levels-1.md",
+    "sha256": "faaba1007a4892ecd291d31fe76942f77ce464ac0747743bd2eb3128b7fd088f"
+  },
+  "derivation": "Temperature level translation method 1, quotient rule. Cross multiplication leaves equal multiples of the nonzero offset. The forward pair gives 15/14 versus 537/137. The reversed pair gives 14/15 versus 137/537. Equal levels give unity. At the excluded origin the Celsius ratio is undefined although the kelvin ratio is 2000/1821."
+}
