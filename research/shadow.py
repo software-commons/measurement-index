@@ -74,7 +74,7 @@ def snapshot(root):
             if p.is_file() and p.resolve() == p}
 
 
-def evaluate(root, policy, base, now, hits, *, shadow, investigations=None):
+def evaluate(root, policy, base, now, hits, *, shadow, investigations=None, inspection=None):
     start = perf_counter_ns()
     trace = {"witnesses": {}, "calls": []}
     result = {"schema": [], "checks": [], "time": now.isoformat()}
@@ -141,11 +141,15 @@ def evaluate(root, policy, base, now, hits, *, shadow, investigations=None):
         result["editions"] = edition_report(review, result["eligible"])
         result["evidence"] = facts(review)
         result["checks"].append("coverage")
-        result["coverage"] = coverage(root / "research")
+        historical = root if inspection is None else inspection
+        if inspection is not None:
+            from .edition_parity import supplement
+            result["implementation"] = supplement(result)
+        result["coverage"] = coverage(historical / "research")
         if investigations is not None:
             result["checks"].append("decision-basis")
             trace["investigations"] = investigations.trace
-            investigations.run(root, result)
+            investigations.run(historical, result)
         result["ok"] = True
     except (ValueError, OSError, RecursionError) as exc:
         result.update(ok=False, error=[type(exc).__name__, str(exc)])
@@ -191,7 +195,10 @@ class Divergence(RuntimeError):
 class Session:
     """One trusted process. No disk cache and no way to skip the full run."""
 
-    def __init__(self, *, investigations=False, selection_pin=None):
+    def __init__(self, *, investigations=False, selection_pin=None, inspection=None):
+        if inspection is not None and not (investigations and selection_pin):
+            raise ValueError("inspection requires selected investigations")
+        self.inspection = inspection
         self.previous = None
         self.disabled = False
         self.investigations = investigations
@@ -228,6 +235,12 @@ class Session:
             context["selection"] = self.selection_pin
         elif (root / selection).exists() or present:
             raise ValueError("active selection outside shadow scope, run full validation")
+        investigation_inputs = manifest
+        options = {}
+        if self.inspection is not None:
+            from .edition_parity import reconcile
+            investigation_inputs, context["inspection"] = reconcile(manifest, self.inspection)
+            options["inspection"] = self.inspection
         records = snapshot(root)
         current = graph(context, records)
         old, inputs = prior or ({}, {})
@@ -235,15 +248,17 @@ class Session:
         hits = {k: raw for k, raw in records.items()
                 if "schema/" + k not in changed and inputs.get(k) == raw}
         now = datetime.now(timezone.utc)
-        clean = Investigations(manifest, context) if self.investigations else None
-        trial = Investigations(manifest, context, prior_decisions if prior else None) if clean else None
+        clean = Investigations(investigation_inputs, context) if self.investigations else None
+        trial = Investigations(investigation_inputs, context, prior_decisions if prior else None) if clean else None
         official = load_policy(policy_path)
-        full, full_trace = evaluate(root, official, base, now, {}, shadow=False, investigations=clean)
+        full, full_trace = evaluate(root, official, base, now, {}, shadow=False, investigations=clean, **options)
         reader = load_policy(policy_path)
-        alternate, trace = evaluate(root, reader, base, now, hits, shadow=True, investigations=trial)
+        alternate, trace = evaluate(root, reader, base, now, hits, shadow=True, investigations=trial, **options)
         a, b = official.canonical(full), reader.canonical(alternate)
         expected = {k: fingerprint(v) for k, v in hits.items()}
         current_context = dict(environment(base), root=str(root))
+        if self.inspection is not None:
+            _, current_context["inspection"] = reconcile(manifest, self.inspection)
         if self.selection_pin is not None:
             current_context["selection"] = self.selection_pin
         if (a != b or context != current_context
