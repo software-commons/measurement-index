@@ -126,7 +126,7 @@ def evidence(spec, outer, report, registry, paths):
 
 def check_credits(page):
     # The projected guide includes both source credits and unresolved-use limits.
-    require(digest(page) == "e6c3bee7b0240fe258e7f10130c93532ded4aade74f3599b18627a0124f9750e",
+    require(digest(page) == "a0a5206e07b39a2232f726d0886ba426cc3149348ba09deb75bc557ebbc7b495",
             "distribution source credits changed")
 
 

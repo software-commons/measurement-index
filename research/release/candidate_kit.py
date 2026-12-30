@@ -26,6 +26,10 @@ def specialize(name, raw, archive, document):
         require(raw.count(previous.encode()) == 1, "unexpected input binding")
         raw = raw.replace(previous.encode(), current.encode())
     require(raw.count(combined_lab.EDITION.encode()) == 1, "unexpected edition binding")
+    if name.endswith("/owner_upgrade.py"):
+        old = b"    pin = issue(path, 4)"
+        require(raw.count(old) == 1, "unexpected publisher target")
+        raw = raw.replace(old, b'    reject(bad, issue(bad, 4), "wrong target")\n    pin = issue(path, 5)')
     return raw.replace(combined_lab.EDITION.encode(), b"1.0.0")
 
 

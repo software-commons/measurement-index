@@ -66,8 +66,9 @@ python -I -B -S reading/research/release/owner_upgrade.py .
 The first checks a conditional 26/7 repeats and withholds reviewed use.
 The second checks 21 addresses and refuses a stale dependency and plan.
 The original rehearsal reports and commands in the reading tree describe
-their original inputs. These two copies change only the edition and the
-archive and knowledge digests. Expect new example identities. Neither
+their original inputs. These copies bind the edition and both digests.
+The publisher example rejects target revisions 3 and 4 before
+referencing revision 5. Expect new example identities. Neither
 exercise needs a network or approval. Further research links point to
 the source revision and are optional for these examples. Other commands
 in the research material may require a complete source checkout.
