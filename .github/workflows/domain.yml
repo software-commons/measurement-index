@@ -19,6 +19,20 @@ jobs:
       - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
           python-version: '3.12'
+      - name: Verify any documentation event against the first selected tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git --no-replace-objects merge-base --is-ancestor 9949d26bbcb8ceb02ae7940d37b80cc1e7b3e94c "$GITHUB_SHA"; then
+            router_sha256=56a94154fdc880b302ce1fa5eed28b641cb21959db3debd8e8b013a83c2f6783
+            echo "$router_sha256  research/release/maintenance_event.py" | sha256sum -c -
+            python -I -B -S research/release/maintenance_event.py
+            python -I -B -S tests/test_maintenance_event.py -v
+            echo "MI_REPLAY=maintenance" >> "$GITHUB_ENV"
+          else
+            [[ $? == 1 ]]
+            echo "MI_REPLAY=original" >> "$GITHUB_ENV"
+          fi
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: software-commons/commons-engine
@@ -49,9 +63,16 @@ jobs:
         run: |
           set -euo pipefail
           root=$(mktemp -d "$RUNNER_TEMP/mi-check.XXXXXXXX")
-          source_commit=$(python -I -B -S research/release/event_source.py)
+          if [[ "$MI_REPLAY" == maintenance ]]; then
+            source_commit=9f04256a05b1ddaf9bd2769cdabeb4a94507a02d
+            candidate_commit=9949d26bbcb8ceb02ae7940d37b80cc1e7b3e94c
+          else
+            [[ "$MI_REPLAY" == original ]]
+            source_commit=$(python -I -B -S research/release/event_source.py)
+            candidate_commit="$GITHUB_SHA"
+          fi
           mode=development
-          if [[ "$source_commit" != "$GITHUB_SHA" ]]; then
+          if [[ "$source_commit" != "$candidate_commit" ]]; then
             [[ "$REVIEWED_REPORT" =~ ^[0-9a-f]{64}$ ]]
             mode=selected
           fi
@@ -62,12 +83,13 @@ jobs:
           test ! -e sces/publication.json && test ! -L sces/publication.json || exit 1
           if [[ "$mode" == selected ]]; then
             git init -q "$root/candidate"
-            git -C "$root/candidate" fetch -q --no-tags --no-write-fetch-head "$GITHUB_WORKSPACE" "$GITHUB_SHA"
-            git -C "$root/candidate" checkout -q --detach "$GITHUB_SHA"
-            python -B -m research.release.candidate_verification selected "$root/candidate" "$source_commit" "$GITHUB_SHA" "$REVIEWED_REPORT"
+            git -C "$root/candidate" fetch -q --no-tags --no-write-fetch-head "$GITHUB_WORKSPACE" "$candidate_commit"
+            git -C "$root/candidate" checkout -q --detach "$candidate_commit"
+            python -B -m research.release.candidate_verification selected "$root/candidate" "$source_commit" "$candidate_commit" "$REVIEWED_REPORT"
           fi
           echo "MI_ROOT=$root" >> "$GITHUB_ENV"
           echo "MI_MODE=$mode" >> "$GITHUB_ENV"
+          echo "MI_CANDIDATE=$candidate_commit" >> "$GITHUB_ENV"
           python -B -m unittest discover -s tests -v
       - name: Require rejection and cold recovery after active selection changes
         shell: bash
@@ -192,7 +214,7 @@ jobs:
             candidate=$(git rev-parse HEAD)
           else
             [[ "$MI_MODE" == selected ]]
-            candidate="$GITHUB_SHA"
+            candidate="$MI_CANDIDATE"
             pin="$REVIEWED_REPORT"
           fi
           cd "$MI_ROOT/source"
@@ -240,4 +262,9 @@ jobs:
           selection=$(sha256sum "$MI_ROOT/candidate/sces/publication.json" | cut -d' ' -f1)
           python -B -m research.edition_parity "$MI_ROOT/candidate" "$live/.evidence-policy" "$source_commit" "$selection" "$out/inspection" "$out/comparison"
           test ! -e "$MI_ROOT/source/sces/publication.json"
-          echo "verified $MI_MODE $source_commit $candidate $pin $manifest $kit $traces"
+          if [[ "$MI_REPLAY" == maintenance ]]; then
+            [[ "$MI_MODE" == selected ]]
+            echo "documentation replay $GITHUB_SHA $source_commit $candidate $pin $manifest $kit $traces"
+          else
+            echo "verified $MI_MODE $source_commit $candidate $pin $manifest $kit $traces"
+          fi
