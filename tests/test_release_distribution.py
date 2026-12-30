@@ -49,7 +49,8 @@ class Distribution(unittest.TestCase):
             page = z.read("README.md")
         check_credits(page)
         for name in (b"authority-gaps", b"guard-refresh", b"PROV-DM", b"SI Brochure",
-                     b"commons_engine/LICENSE", b"separate decision"):
+                     b"commons_engine/LICENSE", b"separate decision", b"Version 2.0](LICENSE)",
+                     b"original code, scientific definitions and documentation", b"Third-party"):
             self.assertIn(name, page)
             with self.assertRaisesRegex(ValueError, "source credits"):
                 check_credits(page.replace(name, b""))

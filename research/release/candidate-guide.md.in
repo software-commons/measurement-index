@@ -31,6 +31,14 @@ The [metadata host](reading/docs/recorded-use.md) is a separate installation.
 Keep the Commons Engine [license](commons_engine/LICENSE) and [notice](commons_engine/NOTICE).
 Never put the reading directory on the import path.
 
+## Project license
+
+The [Apache License, Version 2.0](LICENSE) covers Measurement Index’s
+original code, scientific definitions and documentation. Third-party
+materials retain their own terms and restrictions. Preserve source
+credits and notices with extracts. Check the scope of each source
+record before redistributing evidence or third-party text.
+
 ## Source credits and reuse
 
 The selection adapts the Software Commons action evidence supplement 1.0,

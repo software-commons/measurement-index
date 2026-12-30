@@ -15,6 +15,16 @@ class ProjectTerms(unittest.TestCase):
         self.files = {"LICENSE": b"synthetic test only\n", "NOTICE": b"fixture only\n"}
         self.pins = {k: digest(v) for k, v in self.files.items()}
 
+    def test_project_license(self):
+        root = Path(__file__).resolve().parents[1]
+        raw = (root / "LICENSE").read_bytes()
+        self.assertEqual(digest(raw), "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30")
+        self.assertEqual(terms.verify({"LICENSE": raw}, required=True), {"LICENSE": raw})
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            terms.verify({"commons_engine/LICENSE": raw}, required=True)
+        with self.assertRaisesRegex(ValueError, "different project"):
+            terms.verify({"LICENSE": raw + b" "}, required=True)
+
     def test_no_inferred_grant(self):
         with patch.object(terms, "PINS", {}):
             self.assertEqual(terms.verify({"commons_engine/LICENSE": b"fixture"}), {})

@@ -1,12 +1,20 @@
 # Distribution inventory and source credits
 
-**Development status.** No project license has been selected for
-Measurement Index code, data, schemas, guides or original research.
-This inventory grants no rights or release approval. The
-[organization's index policy](https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/INDEX_POLICY.md)
-requires a separate statement for this index. Keep public release
-pending until an authorized decision covers the actual outputs,
-exceptions and retained third-party terms.
+## Project license
+
+The [Apache License, Version 2.0](../LICENSE) covers Measurement Index’s
+original code, scientific definitions and documentation. It does not
+relicense third-party content. Preserve the applicable terms, attribution,
+notices and restrictions for upstream software, publications, source
+evidence and excerpts. Follow the source records for each revision.
+
+The first-edition package carries the project LICENSE at its root.
+The Engine’s own license and notice remain under commons_engine.
+Keep these distinctions with extracted files. Review each proposed
+redistribution separately. Licensing does not establish scientific
+qualification or approve a release. See the
+[organization’s index policy](https://github.com/software-commons/.github/blob/6f4a00c43d0fa31469294469ce9df0bf785f534f/docs/INDEX_POLICY.md)
+and the [materials checks](../research/release/materials.md).
 
 The [first-edition review](../research/release/source-use.md) identifies
 policy wording retained in historical claims and the research ledger.

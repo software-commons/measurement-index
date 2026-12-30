@@ -3,8 +3,8 @@
 from commons_engine import digest
 from .registry_epochs import require
 
-# Empty for development. Change only with the corresponding reviewed source files.
-PINS = {}
+# Project license only. The Engine's separate files retain their own bindings.
+PINS = {"LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"}
 NAMES = frozenset({"LICENSE", "NOTICE"})
 
 
