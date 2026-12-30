@@ -133,6 +133,8 @@ The [scalar operation review](scalar-review.md) includes bounded derivations, co
 
 The [common operation review](common-review.md) links 49 development controls to independently reconstructed expectations and scoped evidence.
 
+**Citation correction.** In the [preserved independent replay](common-reexecution.md), read the final bullet as referring to `INTERPRETATION_1.md` lines 11 and 22 through 23. The archived note has a misencoded dash between the last two line numbers. Its original bytes remain bound to the [review inventory](dispositions.json).
+
 ## Evidence workflow
 
 1. Record searches and actual access separately. Distinguish editions and common origin. Preserve authorized bytes or record the precise inspection route and preservation limit.
