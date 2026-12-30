@@ -205,7 +205,7 @@ jobs:
           [[ "$kit" =~ ^[0-9a-f]{64}$ && "$manifest" =~ ^[0-9a-f]{64}$ ]]
           python -I -B -S research/release/companion_check.py "$out/candidate/consumer.zip" "$kit" "$manifest"
           cmp "$out/combined/library.zip" "$out/candidate/library.zip"
-          echo "e17367b1cd50f1d0ad03ae71984eac00319c5a1bdc22d6b0b49b5196011abe8f  $out/candidate/cases.json" | sha256sum -c -
+          echo "93e532777888f3f18982f5711fbb3fc5f0809ff9038b9e355264a816362fc5d6  $out/candidate/cases.json" | sha256sum -c -
           cd "$MI_ROOT/source"
           traces=$(python -B -m research.release.candidate_verification exercise "$out/candidate" "$out/combined" "$source_commit" "$candidate" "$pin" "$manifest" "$tree" "$out/selected-traces.json")
           [[ "$traces" =~ ^[0-9a-f]{64}$ ]]

@@ -154,8 +154,14 @@ def cases(raw, historical=True):
         elif op_name in ("select", "check") and row["case"] in ("negative", "boundary"):
             row["inputs"]["minimum"] += revision - 3
     result = encode(rows).replace(b'"mi-local-structure"', b'"mi-structural-map"')
+    if not historical:
+        # The lookup and both comparison sides address the revised specification.
+        prior = b"0faa9d79357e848b09b918cf3c71742bc7d1778d67a5aaa4f01e29294ac3dcad"
+        current = b"40637fc8e21500cc6e77c071fcfad2eb0c89e01021f2661637700a2805c17867"
+        require(result.count(prior) == 3, "specification case coverage")
+        result = result.replace(prior, current)
     expected = ("123c3321aa07046a7e93518eeed816aa036de9141264217609e7b5cbba6cc186" if historical
-                else "e17367b1cd50f1d0ad03ae71984eac00319c5a1bdc22d6b0b49b5196011abe8f")
+                else "93e532777888f3f18982f5711fbb3fc5f0809ff9038b9e355264a816362fc5d6")
     require(digest(result) == expected, "unexpected translated cases")
     return result
 
