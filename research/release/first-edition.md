@@ -2,8 +2,9 @@
 
 Use [the adopted policies](../../docs/governance.md), the reviewed build
 environment and separate clean local Git repositories. This procedure
-prepares unapproved artifacts. The default branch still rejects an active
-selection. No workflow here publishes, issues a receipt or seals a release.
+prepares unapproved artifacts. [First selection checks](selected-verification.md)
+require the unselected predecessor and an external report pin.
+No workflow here publishes, issues a receipt or seals a release.
 
 ## Inputs and custody
 

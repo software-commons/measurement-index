@@ -42,24 +42,54 @@ jobs:
           python -I -m pip install --disable-pip-version-check -r .evidence-policy/tools/sces/requirements.txt setuptools==80.9.0 wheel==0.45.1
           python -I -m pip install --no-index --no-build-isolation --no-deps ./.engine
           python -I -B .action-policy/tools/qualification/knowledge.py .action-policy/knowledge/v1/example .action-policy/knowledge/v1/example/cases.json --fixture
-      - run: python -B -m unittest discover -s tests -v
+      - name: Select trusted source and separate any first-edition candidate
+        shell: bash
+        env:
+          REVIEWED_REPORT: ${{ vars.MI_FIRST_REPORT_SHA256 }}
+        run: |
+          set -euo pipefail
+          root=$(mktemp -d "$RUNNER_TEMP/mi-check.XXXXXXXX")
+          source_commit=$(python -I -B -S research/release/event_source.py)
+          mode=development
+          if [[ "$source_commit" != "$GITHUB_SHA" ]]; then
+            [[ "$REVIEWED_REPORT" =~ ^[0-9a-f]{64}$ ]]
+            mode=selected
+          fi
+          git init -q "$root/source"
+          git -C "$root/source" fetch -q --no-tags --no-write-fetch-head "$GITHUB_WORKSPACE" "$source_commit"
+          git -C "$root/source" checkout -q --detach "$source_commit"
+          cd "$root/source"
+          test ! -e sces/publication.json && test ! -L sces/publication.json || exit 1
+          if [[ "$mode" == selected ]]; then
+            git init -q "$root/candidate"
+            git -C "$root/candidate" fetch -q --no-tags --no-write-fetch-head "$GITHUB_WORKSPACE" "$GITHUB_SHA"
+            git -C "$root/candidate" checkout -q --detach "$GITHUB_SHA"
+            python -B -m research.release.candidate_verification selected "$root/candidate" "$source_commit" "$GITHUB_SHA" "$REVIEWED_REPORT"
+          fi
+          echo "MI_ROOT=$root" >> "$GITHUB_ENV"
+          echo "MI_MODE=$mode" >> "$GITHUB_ENV"
+          python -B -m unittest discover -s tests -v
       - name: Require rejection and cold recovery after active selection changes
         shell: bash
         run: |
           set -euo pipefail
           out=$(mktemp -d "$RUNNER_TEMP/measurement-transitions.XXXXXXXX")
-          python -B -m research.selection_checks.transitions .evidence-policy "$out/logs"
+          cd "$MI_ROOT/source"
+          python -B -m research.selection_checks.transitions "$GITHUB_WORKSPACE/.evidence-policy" "$out/logs"
           python -I -B research/selection_checks/transition_oracle.py "$out/logs"
-          python -B -m research.selection_checks.predecessor .evidence-policy "$out/active-base"
+          python -B -m research.selection_checks.predecessor "$GITHUB_WORKSPACE/.evidence-policy" "$out/active-base"
       - name: Rebuild both pre-seal projections and verify scoped uses twice
         shell: bash
+        env:
+          REVIEWED_REPORT: ${{ vars.MI_FIRST_REPORT_SHA256 }}
         run: |
           set -euo pipefail
+          cd "$MI_ROOT/source"
           test ! -e sces/publication.json && test ! -L sces/publication.json || exit 1
           out=$(mktemp -d "$RUNNER_TEMP/measurement.XXXXXXXX")
-          live="$PWD"
+          live="$GITHUB_WORKSPACE"
           source_commit=$(git rev-parse HEAD)
-          python -B -m research.release.registry_epochs .evidence-policy "$out/inspection"
+          python -B -m research.release.registry_epochs "$live/.evidence-policy" "$out/inspection"
           cd "$out/inspection"
           for pass in 1 2; do
             python -B -m research.scoped_package "$live/.evidence-policy" "$out/$pass.zip" "$out/$pass.previous.zip" "$out/$pass.rows.json" > "$out/$pass.build"
@@ -126,12 +156,12 @@ jobs:
           echo "673283939a5458d07c66ad6edbafd14baeaff5be2f18503f8efb1064155a3c49  $out/scope.json" | sha256sum -c -
           python -B -m research.release.coverage_snapshot "$out/scope.json" "$out/1.rows.json" "$out/premises.json"
           python -B -m research.operation_decisions "$out/1.zip" "$out/1.rows.json" "$out/controls.json" > "$out/trace.json"
-          cd "$live"
+          cd "$MI_ROOT/source"
           cmp sces/artifacts/structural/mi-projection-four.json "$out/op-1/structure.json"
-          python -B -m research.release.combined_lab "$out/selected" .evidence-policy "$out/1.zip" | tee "$out/builder.log"
+          python -B -m research.release.combined_lab "$out/selected" "$live/.evidence-policy" "$out/1.zip" | tee "$out/builder.log"
           report=$(awk '/^[0-9a-f]+ / && length($1)==64 {print $1}' "$out/builder.log")
           [[ "$report" =~ ^[0-9a-f]{64}$ ]]
-          python -B -m research.release.combined_projection "$out/selected" .engine .action-policy "$out/1.zip" "$out/combined" "$report"
+          python -B -m research.release.combined_projection "$out/selected" "$live/.engine" "$live/.action-policy" "$out/1.zip" "$out/combined" "$report"
           echo "a11770666fc6f1f15dbf25e25d6d7c7f2bc34d00801afa8d091a030bb9190d87  $out/combined/foundation.zip" | sha256sum -c -
           python -B -m research.release.combined_traces "$out/combined" "$out/traces.json"
           python -I -B -S research/release/transfer.py "$out/combined" "$out/inspection" "$out/1.rows.json" "$out/premises.json" "$out/scope.json" > "$out/transfer.json"
@@ -148,17 +178,26 @@ jobs:
           python -I -B -S research/release/isolated_recorded.py "$out/combined" "$out/traces.json" a85baa15d4512738b276e6b2b05e0c37341bf7850c165692bf290bea194feeaa
           echo "9c5485453df63244d95d5b9e1c39c284431685c4e7a68673a9c8748370e29764  $out/trace.json" | sha256sum -c -
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
-          # Disposable, detached candidate. Never install the selection in the live checkout.
-          git init -q "$out/first"
-          cd "$out/first"
-          git fetch -q --no-tags --no-write-fetch-head "$live" "$source_commit"
-          git checkout -q --detach "$source_commit"
-          python -B -m research.release.first_edition prepare "$source_commit" "$live/.evidence-policy" "$out/1.zip" | tee "$out/first.log"
-          pin=$(awk '$1=="prepared" && NF==3 {print $3}' "$out/first.log")
-          [[ "$pin" =~ ^[0-9a-f]{64}$ ]]
-          git add -- sces/publication.json sces/releases/measurement-index-v1/{claims,qualification}.json
-          git -c user.name=Rehearsal -c user.email=offline@example.invalid commit -q --no-gpg-sign -m 'Disposable selection for validation only'
-          candidate=$(git rev-parse HEAD)
+          if [[ "$MI_MODE" == development ]]; then
+            git init -q "$MI_ROOT/candidate"
+            cd "$MI_ROOT/candidate"
+            git fetch -q --no-tags --no-write-fetch-head "$MI_ROOT/source" "$source_commit"
+            git checkout -q --detach "$source_commit"
+            python -B -m research.release.first_edition prepare "$source_commit" "$live/.evidence-policy" "$out/1.zip" | tee "$out/first.log"
+            pin=$(awk '$1=="prepared" && NF==3 {print $3}' "$out/first.log")
+            [[ "$pin" =~ ^[0-9a-f]{64}$ ]]
+            git add -- sces/publication.json sces/releases/measurement-index-v1/{claims,qualification}.json
+            git -c user.name=Rehearsal -c user.email=offline@example.invalid commit -q --no-gpg-sign -m 'Disposable selection for validation only'
+            candidate=$(git rev-parse HEAD)
+          else
+            [[ "$MI_MODE" == selected ]]
+            candidate="$GITHUB_SHA"
+            pin="$REVIEWED_REPORT"
+          fi
+          cd "$MI_ROOT/source"
+          tree=$(python -B -m research.release.candidate_verification selected "$MI_ROOT/candidate" "$source_commit" "$candidate" "$pin")
+          [[ "$tree" =~ ^[0-9a-f]{64}$ ]]
+          cd "$MI_ROOT/candidate"
           python -B -m research.release.first_edition build "$source_commit" "$candidate" "$pin" "$live/.evidence-policy" "$live/.engine" "$live/.action-policy" "$out/1.zip" "$out/candidate" | tee "$out/product.log"
           kit=$(awk '$1=="consumer" && NF==2 {print $2}' "$out/product.log")
           manifest=$(awk '$1=="built" && NF==2 {print $2}' "$out/product.log")
@@ -166,4 +205,10 @@ jobs:
           python -I -B -S research/release/companion_check.py "$out/candidate/consumer.zip" "$kit" "$manifest"
           cmp "$out/combined/library.zip" "$out/candidate/library.zip"
           cmp "$out/combined/cases.json" "$out/candidate/cases.json"
-          test ! -e "$live/sces/publication.json"
+          cd "$MI_ROOT/source"
+          traces=$(python -B -m research.release.candidate_verification exercise "$out/candidate" "$out/combined" "$source_commit" "$candidate" "$pin" "$manifest" "$tree" "$out/selected-traces.json")
+          [[ "$traces" =~ ^[0-9a-f]{64}$ ]]
+          python -I -B -S research/release/isolated_recorded.py "$out/candidate" "$out/selected-traces.json" "$traces"
+          python -I -B -S research/release/operational_checks.py --candidate "$pin" "$manifest" "$out/candidate" "$out/1.extended.zip" "$out/1.examples"
+          echo "verified $MI_MODE $source_commit $candidate $pin $manifest $kit $traces"
+          test ! -e "$MI_ROOT/source/sces/publication.json"
