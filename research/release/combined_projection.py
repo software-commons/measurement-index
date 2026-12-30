@@ -1,4 +1,4 @@
-"""Bind a detached, externally pinned SCES rehearsal to the descriptive projection."""
+"""Bind the exact selected evidence to the fourth descriptive projection."""
 
 from pathlib import Path
 import subprocess
@@ -36,13 +36,13 @@ def extract(policy, destination):
     return destination / CHECKER
 
 
-def selection(root, pin, ancestor):
+def selection(root, pin, ancestor, target=lab):
     report, rows = active_traces.active(root, pin)
     actual = parse(read(root, SELECTION))
     keys = [(c["kind"], c["id"], c["revision"]) for c in report["claims"]]
-    require(encode(actual) == encode(lab.choice(keys, report["evaluated_at"])), "selection scope")
+    require(encode(actual) == encode(target.choice(keys, report["evaluated_at"])), "selection scope")
     files = epochs.inventory(root)
-    for path in (SELECTION, lab.REPORT, lab.FOLDER + "claims.json"):
+    for path in (SELECTION, target.REPORT, target.FOLDER + "claims.json"):
         del files[path]
     epochs.partition(files)
     spec = read_bodies(ancestor)["specification"]
@@ -100,13 +100,22 @@ def describe(doc, files, routing, manifest):
         "Detached selection rehearsal only. No operational permission or publication."])
 
 
-def project(ancestor, implementation, manifest, report):
+def project(ancestor, implementation, manifest, report, target=lab):
     require(report.get("outcome") == "structure-and-recorded-review-qualified"
-            and report.get("synthetic") is False and report.get("source_commit") == lab.SOURCE
-            and report.get("release") == lab.RELEASE and report.get("dataset_version") == lab.EDITION,
-            "expected detached qualification report")
-    doc, files, routing = op.project(ancestor, implementation, lab.SOURCE, lab.EDITION)
+            and report.get("synthetic") is False and report.get("source_commit") == target.SOURCE
+            and report.get("release") == target.RELEASE and report.get("dataset_version") == target.EDITION,
+            "expected matching qualification report")
+    doc, files, routing = op.project(ancestor, implementation, target.SOURCE, target.EDITION)
     describe(doc, files, routing, manifest)
+    if target is not lab:
+        limitations = doc["coverage"]["limitations"]
+        require(limitations[0] == "Pre-seal. All evidence uses await independent publication review."
+                and limitations[-1] == "Detached selection rehearsal only. No operational permission or publication.",
+                "different development limitations")
+        doc["coverage"]["limitations"] = [
+            "Pre-seal states describe the original investigation. They confer no authority.",
+            *limitations[1:-1],
+            "Use requires separate verification, release approval and applicable host decisions."]
     evidence = doc["evidence"]
     require(len(report["claims"]) == 219 and
             {v["id"] for v in report["claims"]} == evidence.keys() - {op.POLICY}, "different evidence set")
@@ -155,14 +164,14 @@ def no_authority(path, identity, routes):
                 {"no-receipt", "no-trusted-decision", "unqualified"}, "unexpected authority")
 
 
-def adverse(root, checker, artifact, tests, pin):
+def adverse(root, checker, artifact, tests, pin, target=lab):
     """Exercise the official reader's active-selection boundary on disposable copies."""
     with TemporaryDirectory() as temp:
         copy = Path(temp).resolve()
-        for path in ("sces/adoption.json", lab.REPORT, lab.FOLDER + "claims.json", SELECTION):
-            target = copy / path
-            target.parent.mkdir(exist_ok=True, parents=True)
-            target.write_bytes(read(root, path))
+        for path in ("sces/adoption.json", target.REPORT, target.FOLDER + "claims.json", SELECTION):
+            dest = copy / path
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            dest.write_bytes(read(root, path))
 
         def refused(expected, error):
             result = subprocess.run([sys.executable, "-I", "-B", str(checker), str(artifact),
@@ -172,9 +181,9 @@ def adverse(root, checker, artifact, tests, pin):
                     result.stderr or "unexpected acceptance")
 
         refused("0"*64, "unexpected SCES report digest")
-        advisory = copy / "sces/advisories" / (lab.RELEASE + ".json")
+        advisory = copy / "sces/advisories" / (target.RELEASE + ".json")
         advisory.parent.mkdir()
-        advisory.write_bytes(encode(dict(report=dict(path=lab.REPORT, sha256=pin),
+        advisory.write_bytes(encode(dict(report=dict(path=target.REPORT, sha256=pin),
                                          affected=parse(read(copy, SELECTION))["claims"],
                                          recorded=lab.stamp(), reason="Disposable reader check only.")))
         refused(pin, "inactive or mismatched release")
@@ -186,12 +195,12 @@ def adverse(root, checker, artifact, tests, pin):
             raise ValueError("accepted withdrawal")
 
 
-def run(root, engine, policy, archive, output, pin):
+def run(root, engine, policy, archive, output, pin, target=lab):
     require(not output.is_relative_to(root) and not output.is_relative_to(lab.REPO), "external output")
     ancestor = archive.read_bytes()
-    report = selection(root, pin, ancestor)
+    report = selection(root, pin, ancestor, target)
     lib, implementation = op.library(engine)
-    args = ancestor, implementation, read(root, epochs.MANIFEST), report
+    args = ancestor, implementation, read(root, epochs.MANIFEST), report, target
     package, identity, routes = project(*args)
     require((package, identity, routes) == project(*args), "rebuild disagreement")
     corpus = cases(read(root, "research/third-cases.json"))
@@ -204,14 +213,14 @@ def run(root, engine, policy, archive, output, pin):
         checker = extract(policy, Path(temp))
         raw = subprocess.check_output([sys.executable, "-I", "-B", str(checker), str(artifact), str(tests),
                                        "--index", str(root), "--report-sha256", pin])
-        adverse(root, checker, artifact, tests, pin)
+        adverse(root, checker, artifact, tests, pin, target)
     checked = parse(raw)
     reader, _ = Engine.open_product(artifact, sha256=identity)
     no_authority(artifact, identity, routes)
     require(encode(checked) == encode(dict(candidate=reader.identity, interpreter=reader.identity["engine"],
             selected_bindings=219, published=False, report_sha256=pin, cases=28,
             cases_sha256=digest(corpus))), "different common result")
-    require(selection(root, pin, ancestor) == report and artifact.read_bytes() == package
+    require(selection(root, pin, ancestor, target) == report and artifact.read_bytes() == package
             and tests.read_bytes() == corpus and (output / "library.zip").read_bytes() == lib,
             "changed during check")
     routes.update(archive=digest(package), library=digest(lib), knowledge=identity, common=checked,

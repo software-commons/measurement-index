@@ -148,3 +148,18 @@ jobs:
           python -I -B -S research/release/isolated_recorded.py "$out/combined" "$out/traces.json" a85baa15d4512738b276e6b2b05e0c37341bf7850c165692bf290bea194feeaa
           echo "9c5485453df63244d95d5b9e1c39c284431685c4e7a68673a9c8748370e29764  $out/trace.json" | sha256sum -c -
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
+          # Disposable, detached candidate. Never install the selection in the live checkout.
+          git init -q "$out/first"
+          cd "$out/first"
+          git fetch -q --no-tags --no-write-fetch-head "$live" "$source_commit"
+          git checkout -q --detach "$source_commit"
+          python -B -m research.release.first_edition prepare "$source_commit" "$live/.evidence-policy" "$out/1.zip" | tee "$out/first.log"
+          pin=$(awk '$1=="prepared" && NF==3 {print $3}' "$out/first.log")
+          [[ "$pin" =~ ^[0-9a-f]{64}$ ]]
+          git add -- sces/publication.json sces/releases/measurement-index-v1/{claims,qualification}.json
+          git -c user.name=Rehearsal -c user.email=offline@example.invalid commit -q --no-gpg-sign -m 'Disposable selection for validation only'
+          candidate=$(git rev-parse HEAD)
+          python -B -m research.release.first_edition build "$source_commit" "$candidate" "$pin" "$live/.evidence-policy" "$live/.engine" "$live/.action-policy" "$out/1.zip" "$out/candidate"
+          cmp "$out/combined/library.zip" "$out/candidate/library.zip"
+          cmp "$out/combined/cases.json" "$out/candidate/cases.json"
+          test ! -e "$live/sces/publication.json"
