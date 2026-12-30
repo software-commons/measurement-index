@@ -7,6 +7,9 @@ changes an evaluation time, activates a dataset or grants authority.
 
 ## Independent custody
 
+After admission, follow the [snapshot inventory procedure](snapshot.md)
+for the original read-only tree and the external audit requirements.
+
 Address the [initial review](retention-review.md) before relying on an event.
 
 1. Obtain authenticated metadata for the final main push in
