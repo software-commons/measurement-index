@@ -7,6 +7,9 @@ require the unselected predecessor, external report pin and
 [advance distribution review](distribution.md).
 No workflow here publishes, issues a receipt or seals a release.
 
+For the six offline consumer examples and cross-edition replay, follow
+[the handoff procedure](role-handoff.md).
+
 ## Inputs and custody
 
 Start with a trusted full Git commit S that contains the recipe, all

@@ -214,6 +214,17 @@ jobs:
           python -B -m research.release.revised_uses "$out/candidate" "$out/combined" "$out/1.rows.json" "$out/premises.json" "$out/transfer.json" "$out/current-replay.json" "$manifest" > "$out/revised-uses.json"
           sha256sum "$out/revised-uses.json"
           python -I -B -S research/release/operational_checks.py --candidate "$pin" "$manifest" "$out/candidate" "$out/1.extended.zip" "$out/1.examples"
+          reader=2fe805193ff8fdf082d8a22921d354e34c990d3b72caf9f602db98c489ed7772
+          previous=a11770666fc6f1f15dbf25e25d6d7c7f2bc34d00801afa8d091a030bb9190d87
+          document=193a77eb28c8aec7dd0461bbf7d5ae2c52659a26b9d427a0f3538a6438167648
+          old_roles() {
+            python -I -B -S research/release/role_handoff.py "$out/combined" "$reader" "$previous" "$document" 1.0.0-rehearsal.4 4
+          }
+          old_roles > "$out/previous-roles.json"
+          read -r current identity < <(python -I -B -S -c 'import json,sys; m=json.load(open(sys.argv[1],"rb")); print(m["files"]["foundation.zip"],m["document"])' "$out/candidate/candidate.json")
+          python -I -B -S research/release/role_handoff.py "$out/candidate" "$reader" "$current" "$identity" 1.0.0 5 > "$out/current-roles.json"
+          old_roles > "$out/replay-roles.json"
+          python -I -B -S research/release/role_handoff.py compare "$out/previous-roles.json" "$out/current-roles.json" "$out/replay-roles.json"
           if [[ "$MI_MODE" == selected ]]; then
             [[ "$REVIEWED_DISTRIBUTION" =~ ^[0-9a-f]{64}$ ]]
           else
