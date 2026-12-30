@@ -1,4 +1,4 @@
-"""Complete trace reconstruction and counterfactuals on the combined rehearsal only."""
+"""Trace reconstruction and counterfactuals on a pinned fourth projection."""
 
 from copy import deepcopy
 from pathlib import Path
@@ -61,10 +61,10 @@ def trace(engine, doc, corpus, oracles, installation):
     return dict(runs=runs, challenges=challenges, changes=changes, guards=guards)
 
 
-def check(folder):
+def check(folder, archive=ARCHIVE, document=DOCUMENT):
     package = folder / "foundation.zip"
-    require(digest(package.read_bytes()) == ARCHIVE, "archive substitution")
-    engine, _ = Engine.open_product(package, sha256=DOCUMENT)
+    require(digest(package.read_bytes()) == archive, "archive substitution")
+    engine, _ = Engine.open_product(package, sha256=document)
     doc = read_package(package)
     corpus = cases((lab.REPO / "research/third-cases.json").read_bytes())
     require(corpus == (folder / "cases.json").read_bytes(), "case substitution")
@@ -75,8 +75,8 @@ def check(folder):
     host = digest(Path(recorded.__file__).read_bytes())
     installation = digest(encode(dict(library=library, host=host)))
     report = trace(engine, doc, parse(corpus), oracle, installation)
-    require(digest(encode(doc)) == DOCUMENT and digest(package.read_bytes()) == ARCHIVE, "archive drift")
-    return dict(report, document=DOCUMENT, archive=ARCHIVE, cases=digest(corpus), library=library, host=host,
+    require(digest(encode(doc)) == document and digest(package.read_bytes()) == archive, "archive drift")
+    return dict(report, document=document, archive=archive, cases=digest(corpus), library=library, host=host,
                 original_oracle=prior.TRACES, authority=None)
 
 

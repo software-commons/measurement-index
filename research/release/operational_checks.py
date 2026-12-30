@@ -21,7 +21,7 @@ def pin(path, expected):
     check(sha256(path.read_bytes()).hexdigest() == expected, "changed " + path.name)
 
 
-def exercise(folder, examples, results, tmp, *, report=None):
+def exercise(folder, examples, results, tmp, *, report=None, candidate=None):
     library = folder / "library.zip"
     pin(library, LIBRARY)
     pin(examples, EXAMPLES)
@@ -36,7 +36,18 @@ def exercise(folder, examples, results, tmp, *, report=None):
     combined = report is not None
     raw_route = routing.read_bytes()
     route = parse(raw_route)
-    if combined:
+    if candidate is not None:
+        manifest = folder / "candidate.json"
+        pin(manifest, candidate)
+        spec = parse(manifest.read_bytes())
+        check(combined and spec["approval"] is None and encode(route) == raw_route
+              and digest(raw_route) == spec["files"]["routing.json"]
+              and route["archive"] == spec["files"]["foundation.zip"]
+              and route["knowledge"] == spec["document"]
+              and route["common"]["report_sha256"] == report ==
+              spec["selection"]["sces/releases/measurement-index-v1/qualification.json"],
+              "different candidate")
+    elif combined:
         check(encode(route) == raw_route and len(report) == 64
               and all(c in "0123456789abcdef" for c in report)
               and route["common"].pop("report_sha256") == report, "wrong SCES report")
@@ -62,6 +73,8 @@ def exercise(folder, examples, results, tmp, *, report=None):
     source = Input(path, route["knowledge"], reader.OWNER, tuple(profile["namespaces"]))
     origin = (("4ad97537b5922c5293682274a81641e8ec163481", "1.0.0-rehearsal.4")
               if combined else (route["source"], route["edition"]))
+    if candidate is not None:
+        origin = spec["source"], "1.0.0"
     check(digest(encode(doc)) == source.sha256 and (doc["source"], doc["edition"]) == origin,
           "document binding")
     check(len(profile["records"]) == 116 and len(set(route["participants"])) == 40,
@@ -226,6 +239,9 @@ def verify_combined(source, route, files, samples, baseline):
 
 if __name__ == "__main__":
     with TemporaryDirectory() as temp:
-        combined = sys.argv[1:2] == ["--combined"]
-        exercise(*map(Path, sys.argv[3:] if combined else sys.argv[1:]), Path(temp),
-                 report=sys.argv[2] if combined else None)
+        if sys.argv[1:2] == ["--candidate"]:
+            exercise(*map(Path, sys.argv[4:]), Path(temp), report=sys.argv[2], candidate=sys.argv[3])
+        else:
+            combined = sys.argv[1:2] == ["--combined"]
+            exercise(*map(Path, sys.argv[3:] if combined else sys.argv[1:]), Path(temp),
+                     report=sys.argv[2] if combined else None)
