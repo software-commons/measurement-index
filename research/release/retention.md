@@ -21,8 +21,12 @@ Address the [initial review](retention-review.md) before relying on an event.
    established digest from before submission. Require completed successful
    jobs even if this line exists. The tool checks the marker and bytes.
    Only the custodian can establish their origin and the event's authority.
-3. Outside the repository, record exactly the six fields source, candidate,
-   report, manifest, kit and traces as lowercase hex strings. Add log with
+3. Outside the repository, record source, candidate, report, manifest,
+   kit and traces as lowercase hex strings. For a selected event require
+   exactly one [distribution line](distribution.md) in the same step log.
+   Add distribution, distribution_manifest and proof from that line in
+   order. Check the distribution against the retained advance decision.
+   Omit those three extra keys only for local-rehearsal. Add log with
    the SHA-256 of the original step log and run with the value
    `software-commons/measurement-index/actions/runs/<id>/attempts/<attempt>`.
    Serialize a flat JSON object in sorted key order with no spaces and one
@@ -46,9 +50,14 @@ bytes before and after. Run with the pinned Engine available.
 
 ```sh
 python -B -m research.release.retain_event retain "$COPY" "$HANDOFF" "$HANDOFF_SHA" "$LOG" "$SCES" "$SCIRS" "$ENGINE" "$WHEELS" "$DEB" "$REFERENCE" "$SAVED"
-python -B -m research.release.retain_event replay "$SAVED" "$SAVED_SHA" "$HANDOFF_SHA" "$OUTPUT"
+python -B -m research.release.retain_event replay "$SAVED" "$SAVED_SHA" "$HANDOFF_SHA" "$OUTPUT" "$ADVANCE_COPY"
 ```
 
+ADVANCE_COPY is the independently held distribution.zip reviewed before
+activation. Omit the last argument only for local-rehearsal. For selected
+events require both first-distribution and second-distribution directories
+to contain identical copies of distribution.zip and event.json. Check
+their hashes in comparison.json and against the authenticated handoff.
 Trust SAVED_SHA only after checking the retained inventory, handoff and
 candidate against the custodian's records. Preserve the printed retained
 and compared digests independently. The historical reference is fixed

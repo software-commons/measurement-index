@@ -7,6 +7,7 @@ import re
 import sys
 
 from . import offline_candidate as offline
+from .distribution import project
 from .combined_traces import ARCHIVE
 from .candidate_verification import selected, exercise
 from .first_edition import Edition, read, require
@@ -16,9 +17,10 @@ def binding(raw, expected, log):
     require(offline.pin(raw) == expected, "untrusted handoff")
     fields = ("source", "candidate", "report", "manifest", "kit", "traces")
     entry = json.loads(raw)
-    require(offline.canonical(entry) == raw and set(entry) == {*fields, "run", "log"},
+    public = () if entry["run"] == "local-rehearsal" else ("distribution", "distribution_manifest", "proof")
+    require(offline.canonical(entry) == raw and set(entry) == {*fields, *public, "run", "log"},
             "unexpected handoff")
-    for k in fields:
+    for k in fields + public:
         length = 40 if k in fields[:2] else 64
         require(re.fullmatch("[0-9a-f]{%d}" % length, entry[k]) and entry[k] != "0"*length,
                 "invalid identity")
@@ -32,6 +34,10 @@ def binding(raw, expected, log):
         markers = [s for s in log.decode().splitlines() if re.search(r"(?:^|\s)verified (selected|development) ", s)]
         require(len(markers) == 1 and re.fullmatch(r"(?:\S+Z )?" + re.escape(line), markers[0]),
                 "missing or ambiguous event verification")
+        expected_line = "distribution " + " ".join(entry[k] for k in public)
+        lines = [s for s in log.decode().splitlines() if re.match(r"^(?:\S+Z )?distribution ", s)]
+        require(len(lines) == 1 and re.fullmatch(r"(?:\S+Z )?" + re.escape(expected_line), lines[0]),
+                "missing or ambiguous distribution")
     else:
         require(bool(log), "missing rehearsal record")
     return entry
@@ -76,7 +82,7 @@ def retain(root, handoff, trusted, log, policy, interpretation, engine, wheels, 
     return offline.pin(saved)
 
 
-def replay(directory, trusted, handoff, destination):
+def replay(directory, trusted, handoff, destination, reviewed=None):
     outside(destination, directory)
     reference = directory / "reference"
     offline.restore(reference, {"foundation.zip": ARCHIVE})
@@ -87,21 +93,38 @@ def replay(directory, trusted, handoff, destination):
             and record["handoff"] == handoff, "different retention method or handoff")
     selection = offline.restore(directory / "selection", record["selection"])
     event = binding(selection["handoff.json"], handoff, selection["verification.log"])
+    require((reviewed is None) == (event["run"] == "local-rehearsal"), "expected advance review copy")
+    if reviewed is not None:
+        approved_bytes = reviewed.read_bytes()
+        require(offline.pin(approved_bytes) == event["distribution"], "different advance review copy")
     require(all(record[k] == event[k] for k in ("source", "candidate", "report")),
             "retained identity mismatch")
     offline.rebuild(directory, trusted, destination)
+    distribution = None
     for label in ("first", "second"):
         folder = destination / label
-        require(offline.pin(read(folder, "consumer.zip")) == event["kit"], "wrong kit")
+        kit = read(folder, "consumer.zip")
+        require(offline.pin(kit) == event["kit"], "wrong kit")
         manifest = read(folder, "candidate.json")
         require(offline.pin(manifest) == event["manifest"] and json.loads(manifest)["selection"] ==
                 {key: offline.pin(selection[Path(key).name]) for key in Edition.OUTPUTS},
                 "different retained selection")
+        if event["run"] != "local-rehearsal":
+            data, proof = project(kit, event["source"], event["candidate"], record["tree"],
+                                  event["report"], event["manifest"], event["kit"])
+            require(data == approved_bytes and offline.pin(proof) == event["proof"]
+                    and json.loads(proof)["distribution_manifest"] == event["distribution_manifest"],
+                    "different distribution")
+            current = {"distribution.zip": data, "event.json": proof}
+            require(distribution is None or distribution == current, "different distribution copies")
+            distribution = current
+            offline.store(destination / (label + "-distribution"), current)
     traces = exercise(destination / "first", reference, event["source"], event["candidate"],
                       event["report"], event["manifest"], record["tree"], destination / "traces.json")
     require(traces == event["traces"], "different event traces")
     result = offline.canonical(dict(run=event["run"], handoff=handoff, retained=trusted, traces=traces,
                                     reproduction=offline.pin(read(destination, "reproduction.json")),
+                                    distribution=offline.hashes(distribution) if distribution else None,
                                     approval=None))
     (destination / "comparison.json").write_bytes(result)
     return offline.pin(result)
@@ -113,6 +136,7 @@ if __name__ == "__main__":
     if mode == "retain":
         print("retained", retain(Path(args[0]).resolve(), Path(args[1]), args[2], *map(Path, args[3:])))
     elif mode == "replay":
-        print("compared", replay(Path(args[0]).resolve(), args[1], args[2], Path(args[3]).resolve()))
+        print("compared", replay(Path(args[0]).resolve(), args[1], args[2], Path(args[3]).resolve(),
+                                 *map(Path, args[4:])))
     else:
         raise ValueError("expected retain or replay")

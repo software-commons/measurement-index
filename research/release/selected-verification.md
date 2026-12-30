@@ -12,7 +12,8 @@ event commit S and build a temporary selection C. Its pin is disposable.
 For an actual first selection, use the pull request base, merge group base
 or pre-push main commit as S and the event checkout as C. Require the
 independently reviewed qualification report SHA-256 in MI_FIRST_REPORT_SHA256
-before submission. This repository variable cannot establish authorization.
+and the [reviewed distribution](distribution.md) SHA-256 in
+MI_FIRST_DISTRIBUTION_SHA256 before submission. Neither variable establishes authorization.
 Verify branch protections, the workflow and routing script independently
 before trusting a check. The runner loads those files from the event tree.
 

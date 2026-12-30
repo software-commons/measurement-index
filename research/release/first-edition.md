@@ -3,7 +3,8 @@
 Use [the adopted policies](../../docs/governance.md), the reviewed build
 environment and separate clean local Git repositories. This procedure
 prepares unapproved artifacts. [First selection checks](selected-verification.md)
-require the unselected predecessor and an external report pin.
+require the unselected predecessor, external report pin and
+[advance distribution review](distribution.md).
 No workflow here publishes, issues a receipt or seals a release.
 
 ## Inputs and custody
@@ -121,9 +122,9 @@ The separate [disconnected build record](offline-candidate.md) covers
 two fresh workers and a retained local selection. It preserves one
 evaluation time across both builds.
 
-The domain workflow exercises this path on a local throwaway commit in
-a detached repository without remotes. It checks the library and cases
-against the historical rehearsal. Its source is the workflow checkout.
+Development runs exercise this path on a local throwaway commit in
+a detached repository without remotes. They check the library and cases
+against the historical rehearsal. Their source is the workflow checkout.
 Neither that checkout nor its ephemeral child constitutes an authorized
 freeze. An actual candidate still needs protected checks on the exact
 reviewed commit, full disconnected builds, independent consumer kit
