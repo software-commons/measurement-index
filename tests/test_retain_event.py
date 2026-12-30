@@ -13,12 +13,15 @@ class Handoff(unittest.TestCase):
     def setUp(self):
         self.keys = ("source", "candidate", "report", "manifest", "kit", "traces")
         self.info = {name: str(i+1)*(40 if i < 2 else 64) for i, name in enumerate(self.keys)}
-        self.log = ("2000-01-01T00:00:00Z verified selected " +
+        self.log = ("distribution " + " ".join(x*64 for x in "789") + "\n" +
+                    "2000-01-01T00:00:00Z verified selected " +
                     " ".join(self.info.values()) + "\n").encode()
         self.info["run"] = "software-commons/measurement-index/actions/runs/1/attempts/2"
 
     def check(self, log, **changes):
         info = dict(self.info, log=offline.pin(log)) | changes
+        if info["run"] != "local-rehearsal":
+            info.update(distribution="7"*64, distribution_manifest="8"*64, proof="9"*64)
         raw = offline.canonical(info)
         return binding(raw, offline.pin(raw), log)
 
@@ -30,7 +33,8 @@ class Handoff(unittest.TestCase):
 
     def test_ambiguous_or_wrong_record(self):
         for bad in (b"", self.log*2, self.log.replace(b"selected", b"development"),
-                    b"echo " + self.log, self.log.rstrip() + b" extra"):
+                    b"echo " + self.log, self.log.rstrip() + b" extra",
+                    self.log.split(b"\n", 1)[1], self.log.replace(b"7"*64, b"0"*64)):
             with self.assertRaises(ValueError):
                 self.check(bad)
         for name in self.keys:

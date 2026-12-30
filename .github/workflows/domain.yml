@@ -82,6 +82,7 @@ jobs:
         shell: bash
         env:
           REVIEWED_REPORT: ${{ vars.MI_FIRST_REPORT_SHA256 }}
+          REVIEWED_DISTRIBUTION: ${{ vars.MI_FIRST_DISTRIBUTION_SHA256 }}
         run: |
           set -euo pipefail
           cd "$MI_ROOT/source"
@@ -210,5 +211,14 @@ jobs:
           [[ "$traces" =~ ^[0-9a-f]{64}$ ]]
           python -I -B -S research/release/isolated_recorded.py "$out/candidate" "$out/selected-traces.json" "$traces"
           python -I -B -S research/release/operational_checks.py --candidate "$pin" "$manifest" "$out/candidate" "$out/1.extended.zip" "$out/1.examples"
-          echo "verified $MI_MODE $source_commit $candidate $pin $manifest $kit $traces"
+          if [[ "$MI_MODE" == selected ]]; then
+            [[ "$REVIEWED_DISTRIBUTION" =~ ^[0-9a-f]{64}$ ]]
+          else
+            REVIEWED_DISTRIBUTION=rehearsal
+          fi
+          python -B -m research.release.distribution "$out/candidate" "$out/distribution" "$REVIEWED_DISTRIBUTION" "$source_commit" "$candidate" "$tree" "$pin" "$manifest" "$kit" | tee "$out/distribution.log"
+          read -r label distribution content proof < "$out/distribution.log"
+          [[ "$label" == distribution && "$distribution" =~ ^[0-9a-f]{64}$ && "$content" =~ ^[0-9a-f]{64}$ && "$proof" =~ ^[0-9a-f]{64}$ ]]
+          python -I -B -S research/release/companion_check.py "$out/distribution/distribution.zip" "$distribution" "$content" "$tree"
           test ! -e "$MI_ROOT/source/sces/publication.json"
+          echo "verified $MI_MODE $source_commit $candidate $pin $manifest $kit $traces"

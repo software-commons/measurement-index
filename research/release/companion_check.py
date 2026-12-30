@@ -40,12 +40,18 @@ def validate(root, expected):
             check(target.is_relative_to(root) and target.is_file(), str(page) + " -> " + link)
 
 
-def candidate_inputs(root, manifest, pin):
+def candidate_inputs(root, manifest, pin, tree=None):
     raw = (root / "candidate.json").read_bytes()
     check(digest(raw) == pin == manifest["manifest"], "candidate manifest mismatch")
     candidate = json.loads(raw)
-    check(all(candidate[k] == manifest[k] for k in ("candidate", "source", "document", "approval"))
-          and candidate["candidate"] != candidate["source"], "wrong candidate")
+    check(all(candidate[k] == manifest[k] for k in ("source", "document", "approval")),
+          "wrong candidate")
+    if tree is None:
+        check(candidate["candidate"] == manifest["candidate"] != candidate["source"], "wrong event")
+    else:
+        check(re.fullmatch("[a-f0-9]{64}", tree) and tree != "0"*64
+              and candidate["tracked_blobs"] == manifest["tracked_blobs"] == tree
+              and "candidate" not in candidate and "candidate" not in manifest, "wrong file map")
     for name, sha in candidate["files"].items():
         check(manifest["files"][name] == sha, "wrong product " + name)
     for name, sha in candidate["selection"].items():
@@ -80,7 +86,7 @@ def candidate_inputs(root, manifest, pin):
         check(digest(template) == expected, "example logic drift")
 
 
-def replay(raw, root, kit_pin=KIT, candidate_pin=None):
+def replay(raw, root, kit_pin=KIT, candidate_pin=None, tree=None):
     check(digest(raw) == kit_pin, "different companion")
     current = candidate_pin is not None
     with ZipFile(BytesIO(raw)) as archive:
@@ -88,14 +94,14 @@ def replay(raw, root, kit_pin=KIT, candidate_pin=None):
         check(len(names) == len(set(names)) == (251 if current else 246), "unexpected files")
         index = archive.read("inventory.json")
         manifest = json.loads(index)
-        check(manifest["approval"] is None and manifest["stage"] ==
-              ("candidate" if current else "pre-seal"), "approval drift")
+        stage = "distribution" if tree is not None else ("candidate" if current else "pre-seal")
+        check(manifest["approval"] is None and manifest["stage"] == stage, "approval drift")
         expected = manifest["files"] | {"inventory.json": digest(index)}
         check(set(names) == expected.keys(), "unexpected member")
         archive.extractall(root)
     validate(root, expected)
     if current:
-        candidate_inputs(root, manifest, candidate_pin)
+        candidate_inputs(root, manifest, candidate_pin, tree)
     with ZipFile(root / "library.zip") as library:
         for item in library.namelist():
             if item.endswith(".md"):
@@ -131,5 +137,5 @@ def replay(raw, root, kit_pin=KIT, candidate_pin=None):
 if __name__ == "__main__":
     check(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode, "use -I -B -S")
     with TemporaryDirectory() as temp:
-        check(len(sys.argv) in (2, 4), "expected historical kit or candidate kit and both pins")
+        check(len(sys.argv) in (2, 4, 5), "expected historical kit, event pins or distribution pins and tree")
         replay(Path(sys.argv[1]).read_bytes(), Path(temp).resolve(), *sys.argv[2:])
