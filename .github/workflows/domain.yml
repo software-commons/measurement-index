@@ -210,6 +210,9 @@ jobs:
           traces=$(python -B -m research.release.candidate_verification exercise "$out/candidate" "$out/combined" "$source_commit" "$candidate" "$pin" "$manifest" "$tree" "$out/selected-traces.json")
           [[ "$traces" =~ ^[0-9a-f]{64}$ ]]
           python -I -B -S research/release/isolated_recorded.py "$out/candidate" "$out/selected-traces.json" "$traces"
+          python -I -B -S research/release/transfer.py "$out/candidate" "$out/inspection" "$out/1.rows.json" "$out/premises.json" "$out/scope.json" "$manifest" > "$out/current-replay.json"
+          python -B -m research.release.revised_uses "$out/candidate" "$out/combined" "$out/1.rows.json" "$out/premises.json" "$out/transfer.json" "$out/current-replay.json" "$manifest" > "$out/revised-uses.json"
+          sha256sum "$out/revised-uses.json"
           python -I -B -S research/release/operational_checks.py --candidate "$pin" "$manifest" "$out/candidate" "$out/1.extended.zip" "$out/1.examples"
           if [[ "$MI_MODE" == selected ]]; then
             [[ "$REVIEWED_DISTRIBUTION" =~ ^[0-9a-f]{64}$ ]]
@@ -222,9 +225,7 @@ jobs:
           python -I -B -S research/release/companion_check.py "$out/distribution/distribution.zip" "$distribution" "$content" "$tree"
           python -B -m research.release.materials "$out/distribution/distribution.zip" "$distribution" "$live/.engine" "$source_commit" "$pin" "$out/materials.json"
           python -B -m consumer.release_authority "$out/distribution" "$distribution" "$proof" "$source_commit" "$candidate" "$pin" 14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce
-          if [[ "$MI_MODE" == selected ]]; then
-            selection=$(sha256sum "$MI_ROOT/candidate/sces/publication.json" | cut -d' ' -f1)
-            python -B -m research.edition_parity "$MI_ROOT/candidate" "$live/.evidence-policy" "$source_commit" "$selection" "$out/inspection" "$out/comparison"
-          fi
+          selection=$(sha256sum "$MI_ROOT/candidate/sces/publication.json" | cut -d' ' -f1)
+          python -B -m research.edition_parity "$MI_ROOT/candidate" "$live/.evidence-policy" "$source_commit" "$selection" "$out/inspection" "$out/comparison"
           test ! -e "$MI_ROOT/source/sces/publication.json"
           echo "verified $MI_MODE $source_commit $candidate $pin $manifest $kit $traces"

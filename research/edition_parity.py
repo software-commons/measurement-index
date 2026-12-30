@@ -45,6 +45,20 @@ def reconcile(manifest, inspection):
                       implementation=fifth.EXTENSION, registry=fifth.CURRENT)
 
 
+def investigation_period(result, keys, editions):
+    """Replay original decisions without giving retired claims present eligibility."""
+    old = {("claim", name, 1) for name in fifth.words.NAMES}
+    new = {("claim", name, 2) for name in fifth.words.NAMES}
+    current = set(result["eligible"])
+    require(set(keys) - current == old and current - set(keys) == new | {fifth.CLAIM},
+            "unexpected registry eligibility change")
+    for build in result["builds"]:
+        chosen = {(r["kind"], r["id"], r["revision"]) for r in build["claims"]}
+        require(new <= chosen <= current and not chosen & old, "unresolved wording changes")
+    return dict(eligible=keys, editions=editions, checks=[], coverage=result["coverage"],
+                registry=epochs.INSPECTION, authority=None)
+
+
 def supplement(result):
     key = fifth.CLAIM
     require(key in result["eligible"] and len(result["builds"]) == 2, "structural eligibility")
