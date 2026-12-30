@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn822view1",
+      "dependency": {
+        "id": "metrology-vary-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-30T06:15:19Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-vary-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "I checked the BIPM-hosted JCGM 200:2012 title page and English 2.24 through 2.25. The two sentences separate variation across settings from the allowable object choices and procedural variation. Note 2 concerns documenting these conditions."
+    }
+  ],
+  "challenge": {
+    "method": "Test whether changing only the operator is enough and whether a common procedure across different laboratories defeats the definition.",
+    "results": "Changing operators within one site lacks the variation in location and system. Note 1 permits differing procedures without requiring them.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrology-vary",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "07c4f298c4aeb68047c60157717e63d508f64d3839171722e586cdc7a6e517f6",
+  "conclusion": "supported",
+  "id": "metrology-vary-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "The statement describes the concept only. A protocol should identify both changed and retained conditions as practicable."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The rewrite preserves variation across the named dimensions and treats the procedure as optional to vary.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

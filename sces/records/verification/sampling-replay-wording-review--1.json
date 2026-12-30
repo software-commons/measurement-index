@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn832view0",
+      "dependency": {
+        "id": "sampling-replay-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.nationalacademies.org/read/25303/chapter/2",
+      "retrieved_at": "2026-12-30T06:16:07Z",
+      "source": {
+        "id": "nas-replication-2019",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sampling-replay-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The canonical chapter URL was inaccessible in the web reader. I inspected https://researchcompliance.caltech.edu/documents/25314/25303.pdf#page=24 and matched National Academies Press, title, 2019 and DOI 10.17226/25303 on the front matter. This is the same report, with no independent corroboration from the host. The Executive Summary opening definition on PDF page 24 lists five controls. The rewrite frames them as what analysts keep fixed."
+    }
+  ],
+  "challenge": {
+    "method": "Compare a rerun on new data and a rerun on original inputs subject to numerical variation. Check the report's discussion of bitwise agreement.",
+    "results": "New data would change a controlled input. The report allows context-dependent tolerances, so agreement means computational consistency.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sampling-replay",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "bb8d0f318cb97e031757e800f7ccc75eb2b057f00d35656f71e92b7163055216",
+  "conclusion": "supported",
+  "id": "sampling-replay-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "No requirement of identical bits, assurance of success or universal usage across disciplines."
+  ],
+  "phase": "independent-review",
+  "reasoning": "All five controls are present. The statement describes the committee's criterion for success.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

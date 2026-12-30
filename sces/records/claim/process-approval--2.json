@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Description limited to Evidence supplement for actionable knowledge 1.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3."
+  ],
+  "corroboration_required": false,
+  "id": "process-approval",
+  "kind": "claim",
+  "limitations": [
+    "No assertion of implementation conformance, protected approval or validity of a specific product."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "software-commons",
+    "edition": "commons-action-1",
+    "language": "en",
+    "target": "approval"
+  },
+  "statement": "For publication, the action supplement requires one candidate to undergo both the pinned SCES workflow and the protected action checks. Independent approval must be authenticated and specific to the exact artifacts.",
+  "subject": "governed-interpretation",
+  "value": "same-candidate"
+}

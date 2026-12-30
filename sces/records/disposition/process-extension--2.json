@@ -1,0 +1,35 @@
+{
+  "evidence": "superseded",
+  "finding": "none",
+  "id": "process-extension",
+  "kind": "disposition",
+  "reason": "Retain the assessed original for historical reconstruction. Revision 2 expresses the same scoped obligation independently to respect the source use limits. No change in governing edition or scientific force.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "replaces": {
+    "id": "process-extension",
+    "kind": "disposition",
+    "revision": 1
+  },
+  "research": {
+    "id": "process-extension-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "process-extension-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 2,
+  "successor": {
+    "id": "process-extension",
+    "kind": "claim",
+    "revision": 2
+  },
+  "target": {
+    "id": "process-extension",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

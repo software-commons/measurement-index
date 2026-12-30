@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "metrology-vary-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Changing operators within one site lacks the variation in location and system. Note 1 permits differing procedures without requiring them.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "metrology-vary-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "metrology-vary-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "metrology-vary",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

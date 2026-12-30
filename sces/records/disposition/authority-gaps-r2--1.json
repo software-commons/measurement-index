@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "authority-gaps-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. The conjunction can be false while the gap remains reportable. The rule for determining truth supplies no exception to retaining material gaps.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "authority-gaps-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "authority-gaps-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "authority-gaps",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

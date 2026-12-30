@@ -1,0 +1,67 @@
+{
+  "acquisitions": [
+    {
+      "capture": "exec_command:chunk_id:dee05a",
+      "dependency": {
+        "id": "guard-trace-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-30T06:06:59Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "guard-trace-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The adopted Software Commons commit, document heading and registry locator agree for Common interpretation contract 1.0. The raw blob matched the registered SHA-256. The English governing source covers this edition. Line 15 enumerates the five version dimensions, input and operation digests, conditional receipt, evidence, document-linked scope limits and unresolved fields. The candidate preserves each category, including the conditional receipt. No conflicting provision found in the pinned texts."
+    }
+  ],
+  "claim": {
+    "id": "guard-trace",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "c32f86fbad3bb2982c1c82f36ca5697aa947c8f64512de99e220a4c69c1aae06",
+  "conclusion": "supported",
+  "id": "guard-trace-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "The claim describes result provenance. Separate replay inputs remain subject to line 35.",
+    "No claim of implementation conformance or authorization. Local diagnostic names are outside this obligation."
+  ],
+  "phase": "research",
+  "reasoning": "Line 15 enumerates the five version dimensions, input and operation digests, conditional receipt, evidence, document-linked scope limits and unresolved fields. The candidate preserves each category, including the conditional receipt.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:08:04Z",
+    "execution": "01a2c58e-8a70-7360-b76c-d2433db5e52b",
+    "harness": "Codex desktop, functions.exec with exec_command chunk IDs, PowerShell, Python and git cat-file",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:06:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/mi-wording-fresh.jsonl",
+      "sha256": "e75262f655ff6d3a678647a0bbb03fc32a8543c5994a6155809ae9fc3ce4cc57"
+    }
+  }
+}

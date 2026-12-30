@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "authority-compare-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. The row requires both values for each entry and provides a distinct unknown state. A differences-only report drops required information.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "authority-compare-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "authority-compare-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "authority-compare",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

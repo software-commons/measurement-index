@@ -1,0 +1,36 @@
+{
+  "category": "normative",
+  "conditions": [
+    "Applied only under the adopted Common interpretation contract 1.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3. Operation-specific requirements apply when that feature is used."
+  ],
+  "corroboration_required": false,
+  "id": "authority-dependencies",
+  "kind": "claim",
+  "limitations": [
+    "No assertion of implementation conformance, domain applicability, execution capability or current authorization."
+  ],
+  "modality": "required",
+  "polarity": "affirmative",
+  "predicate": "operation",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 2,
+  "risks": [
+    "normative-semantics"
+  ],
+  "scope": {
+    "authority": "software-commons",
+    "edition": "commons-interpretation-1",
+    "language": "en",
+    "operation": "dependencies",
+    "target": "dependencies"
+  },
+  "statement": "Traverse the designated local relation depth first with sorted visits. Emit each prerequisite before its dependents, omit the starting record and reject any cycle.",
+  "subject": "common-interpretation",
+  "value": "dependencies-obligation"
+}

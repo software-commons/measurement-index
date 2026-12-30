@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "guard-refresh-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Historical replay and a stale receipt cannot satisfy the consumer duty. A check alone cannot ensure that authorization will be granted.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "guard-refresh-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "guard-refresh-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "guard-refresh",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

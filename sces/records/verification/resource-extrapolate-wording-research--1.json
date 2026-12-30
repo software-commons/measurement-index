@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run turn810view3 turn815view1",
+      "dependency": {
+        "id": "resource-extrapolate-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.gao.gov/assets/gao-20-195g.pdf",
+      "retrieved_at": "2026-12-30T06:12:40Z",
+      "source": {
+        "id": "gao-cost-2020",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-extrapolate-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The GAO guide cover identifies March 2020 and GAO-20-195G. The footer on PDF page 130 confirms the guide and printed page 118. The opening paragraph under Extrapolation from Actual Costs draws a future estimate from costs already incurred for the same item. Examples include moving averages, learning curves and estimates at completion. The following discussion explicitly includes labor hours as well as money."
+    }
+  ],
+  "claim": {
+    "id": "resource-extrapolate",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d71e28800eacc35d615a69c57b24df3839427cafed263825b59a66fc8303a6a8",
+  "conclusion": "supported",
+  "id": "resource-extrapolate-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "Use actual costs for greater precision where expenditure could imply disbursements alone. Pages 118–119 caution about changes in production, invalid data and use outside the observed range.",
+    "Only rendered text was available for inspection. No original byte digest was supplied."
+  ],
+  "phase": "research",
+  "reasoning": "The description preserves the item and the direction of prediction. Expenditure is supportable in the sense of actual resources consumed. The passage gives no cash-payment requirement.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:14:02Z",
+    "execution": "01a2c592-5c30-7f10-a705-49d8cf128b03",
+    "harness": "Codex desktop, science_wording subagent, functions.exec web.run and PowerShell",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:10:40Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-fresh.jsonl",
+      "sha256": "c97e378b0b8cdc77685a24f9c375046858761f129bf2d7df7d5c22b8835654a2"
+    }
+  }
+}

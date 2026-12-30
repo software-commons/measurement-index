@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "linux-clocks-507",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "DESCRIPTION, CLOCK_PROCESS_CPUTIME_ID and CLOCK_THREAD_CPUTIME_ID",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "resource-cpu",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "resource-cpu-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 2
+}

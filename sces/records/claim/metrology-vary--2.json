@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Description limited to JCGM 200:2012."
+  ],
+  "corroboration_required": false,
+  "id": "metrology-vary",
+  "kind": "claim",
+  "limitations": [
+    "No assessment of an actual instrument, uncertainty budget, compliance or suitability for downstream use."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, withdrawal, changed access or conflicting reading",
+      "Change of method, input scope or reference conditions"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "jcgm",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "vary"
+  },
+  "statement": "VIM treats reproducibility as precision across locations with changes of operator and measuring system. Replicates concern a single object or similar objects, and the procedures can differ.",
+  "subject": "measurement-conditions",
+  "value": "reproducibility-conditions"
+}

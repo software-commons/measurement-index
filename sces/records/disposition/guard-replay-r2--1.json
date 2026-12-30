@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "guard-replay-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Reserialization may change the original bytes. Result digests identify inputs but do not by themselves preserve those inputs for replay.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "guard-replay-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "guard-replay-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "guard-replay",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

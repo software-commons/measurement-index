@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Description limited to JCGM 200:2012 third edition, English terminology."
+  ],
+  "corroboration_required": false,
+  "id": "uncertainty-precision",
+  "kind": "claim",
+  "limitations": [
+    "Scoped metrological usage only. No actual calibration, correction, coverage guarantee or instrument qualification."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "jcgm",
+    "edition": "200-2012",
+    "language": "en",
+    "target": "precision"
+  },
+  "statement": "VIM uses precision to describe how closely repeated measurements or indications agree under stated conditions, whether the observations concern one object or several similar ones.",
+  "subject": "measurement-terminology",
+  "value": "vim-precision"
+}

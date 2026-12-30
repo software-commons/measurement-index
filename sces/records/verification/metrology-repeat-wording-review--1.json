@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn821view0",
+      "dependency": {
+        "id": "metrology-repeat-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-30T06:15:07Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "metrology-repeat-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM's JCGM 200:2012 third edition, English 2.20 and 2.21, links the precision concept to a specified set of controls. The rewrite groups the controls around what operators do and preserves the short period, object alternatives and fixed setup."
+    }
+  ],
+  "challenge": {
+    "method": "Compare a short series on similar objects with a long series at one site after a new calibration, using 2.22 as the rival reading.",
+    "results": "The similar objects are allowed. An extended series with recalibration can illustrate intermediate precision and falls outside the stated controls.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "metrology-repeat",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "8266dbe1149f9d3ad2c63a7c0229518b662396abda9fc80c260559fd3820c13c",
+  "conclusion": "supported",
+  "id": "metrology-repeat-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "No duration threshold or evidence that a particular series met the conditions."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Both the kind of agreement and the relevant conditions survive the paraphrase.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "resource-extrapolate-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. The guide expressly permits labor hours, material dollars and aggregate costs. Another item's history cannot alone supply this same-item basis. Major changes call for adjustment or another approach.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "resource-extrapolate-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "resource-extrapolate-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "resource-extrapolate",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

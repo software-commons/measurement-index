@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "exec-chunk-5e3ae4",
+      "dependency": {
+        "id": "guard-replay-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-30T06:08:59Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "guard-replay-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "I checked the Software Commons .github origin, adopted commit, English title and edition, and matched the raw Git blob SHA-256 to the registered source. I used Common interpretation contract 1.0 as the governing operation profile. At INTERPRETATION_1.md line 35 in the adopted Git blob, the passage supports the scoped replay claim. The replay clause requires preservation of request bytes and all external inputs together with the result. Reserialization may change the original bytes. Result digests identify inputs but do not by themselves preserve those inputs for replay."
+    }
+  ],
+  "challenge": {
+    "method": "Compare a parsed and reserialized request and external input digests alone with the result metadata requirements on line 15.",
+    "results": "Reserialization may change the original bytes. Result digests identify inputs but do not by themselves preserve those inputs for replay.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "guard-replay",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "dc3a98604d1beb310ce55d88a0cf4ae014a239e61eca1bb4daec849092cd6a9b",
+  "conclusion": "supported",
+  "id": "guard-replay-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "No claim of implementation conformance or authorization. Local diagnostic names are outside this obligation.",
+    "Textual review at the pinned revision only. Boundary cases assess the contract wording without executing a product or qualifying a release."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The replay clause requires preservation of request bytes and all external inputs together with the result.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:10:13Z",
+    "execution": "01a2c590-4754-7b72-ad5a-46cbdd9e0c86",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:08:21Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/policy-wording-repeat.jsonl",
+      "sha256": "0c1bc0e74bb1e58f9b32e68eb690ed0b7ecbea753be4ca09b9bce33ee7c835ff"
+    }
+  }
+}

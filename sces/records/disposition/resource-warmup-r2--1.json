@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "resource-warmup-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. An early run can be excluded even at the median. Trimming by value belongs to a separate aggregation option. Warm-up runs still execute.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "resource-warmup-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "resource-warmup-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "resource-warmup",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

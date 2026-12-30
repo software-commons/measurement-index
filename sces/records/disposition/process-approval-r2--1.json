@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "process-approval-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Neither case satisfies gate E. The introduction separately rules out publication authority from structural success alone.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "process-approval-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "process-approval-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "process-approval",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

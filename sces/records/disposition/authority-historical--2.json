@@ -1,0 +1,35 @@
+{
+  "evidence": "superseded",
+  "finding": "none",
+  "id": "authority-historical",
+  "kind": "disposition",
+  "reason": "Retain the assessed original for historical reconstruction. Revision 2 expresses the same scoped obligation independently to respect the source use limits. No change in governing edition or scientific force.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "replaces": {
+    "id": "authority-historical",
+    "kind": "disposition",
+    "revision": 1
+  },
+  "research": {
+    "id": "authority-historical-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "authority-historical-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 2,
+  "successor": {
+    "id": "authority-historical",
+    "kind": "claim",
+    "revision": 2
+  },
+  "target": {
+    "id": "authority-historical",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

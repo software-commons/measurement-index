@@ -1,0 +1,67 @@
+{
+  "acquisitions": [
+    {
+      "capture": "exec_command:chunk_id:afae92",
+      "dependency": {
+        "id": "process-rebind-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/SCIRS_2_0.md",
+      "retrieved_at": "2026-12-30T06:07:16Z",
+      "sha256": "a54b42f065ed0f88b642298eb1517ee6553d81d8fd99a336c28404a6539b4db0",
+      "source": {
+        "id": "commons-scirs-2",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-rebind-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The adopted Software Commons commit, document heading and registry locator agree for Software Commons Index Repository Standard 2.0. The raw blob matched the registered SHA-256. The English official-documentation source covers this edition. Required publications item 3 at line 15 treats each listed change of binding as a new qualification candidate even with prior bytes. Retaining historical editions preserves the earlier decision under its original controls. No conflicting provision found in the pinned texts."
+    }
+  ],
+  "claim": {
+    "id": "process-rebind",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "ce8ffdd960b8c68d1cf5ad537c9e898801c4a15d57d5ceacb81ccb2f0bfb4aa6",
+  "conclusion": "supported",
+  "id": "process-rebind-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "No claim of retroactive application or automatic qualification follows.",
+    "No assertion of implementation conformance, protected approval or validity of a specific product."
+  ],
+  "phase": "research",
+  "reasoning": "Required publications item 3 at line 15 treats each listed change of binding as a new qualification candidate even with prior bytes. Retaining historical editions preserves the earlier decision under its original controls.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:08:04Z",
+    "execution": "01a2c58e-8a70-7360-b76c-d2433db5e52b",
+    "harness": "Codex desktop, functions.exec with exec_command chunk IDs, PowerShell, Python and git cat-file",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:06:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/mi-wording-fresh.jsonl",
+      "sha256": "e75262f655ff6d3a678647a0bbb03fc32a8543c5994a6155809ae9fc3ce4cc57"
+    }
+  }
+}

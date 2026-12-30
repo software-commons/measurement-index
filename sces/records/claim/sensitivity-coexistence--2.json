@@ -1,0 +1,32 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Original illustrative outcomes of Figure 1 only."
+  ],
+  "corroboration_required": false,
+  "id": "sensitivity-coexistence",
+  "kind": "claim",
+  "limitations": [
+    "No qualification of a new design, data analysis, margin choice, parameter estimate or universal decision rule."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Publisher correction, retraction or changed access",
+      "Competing interpretation, new use or model change"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "edition": "spps-8-355",
+    "language": "en",
+    "target": "coexistence"
+  },
+  "statement": "In the example from Lakens, the data support equivalence within the chosen margins even though the test against a zero effect also reaches statistical significance.",
+  "subject": "measurement-discrimination",
+  "value": "joint-scenario"
+}

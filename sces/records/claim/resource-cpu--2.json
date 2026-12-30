@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Description limited to Linux man-pages 5.07, page dated April 11, 2020."
+  ],
+  "corroboration_required": false,
+  "id": "resource-cpu",
+  "kind": "claim",
+  "limitations": [
+    "No prescription for other domains, verified implementation behavior, measured performance or downstream scientific qualification."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "linux-man-pages",
+    "edition": "linux-clocks-507",
+    "language": "en",
+    "target": "cpu"
+  },
+  "statement": "The Linux manual describes one CPU clock for an individual thread and another that accounts for the CPU usage of every thread belonging to a process.",
+  "subject": "linux-clock-basis",
+  "value": "cpu-grain"
+}

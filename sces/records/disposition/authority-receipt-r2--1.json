@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "authority-receipt-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. The document digest is a separate check. Local checksums lack the independent list provenance. Receipt review and the other checks in line 35 still apply.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "authority-receipt-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "authority-receipt-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "authority-receipt",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "gao-cost-2020",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "PDF page 130, Other Estimating Methods, Extrapolation from Actual Costs",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "resource-extrapolate",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "resource-extrapolate-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 2
+}

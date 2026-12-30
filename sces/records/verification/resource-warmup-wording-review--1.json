@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn829view0",
+      "dependency": {
+        "id": "resource-warmup-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://arxiv.org/pdf/1911.03282",
+      "retrieved_at": "2026-12-30T06:15:52Z",
+      "source": {
+        "id": "abel-2020",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-warmup-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The arXiv PDF identifies Abel and Reineke, version 1911.03282v2 dated 6 March 2020. Section III-C on PDF page 3 and Algorithm 2 agree with III-H. The revision puts the user choice first and identifies the affected executions by position."
+    }
+  ],
+  "challenge": {
+    "method": "Compare removing early runs to trimming the largest and smallest observations, including a first run near the median.",
+    "results": "An early run can be excluded even at the median. Trimming by value belongs to a separate aggregation option. Warm-up runs still execute.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "resource-warmup",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "72e35101d8d03b42417e07311edf9ed6aee78ceed3e8641f0f60b8bd806e5eec",
+  "conclusion": "supported",
+  "id": "resource-warmup-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "No default count, overhead estimate or observed benefit follows."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The user can choose how many initial runs to leave out of the result.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run turn810view4 turn816view1 turn817view0",
+      "dependency": {
+        "id": "resource-warmup-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://arxiv.org/pdf/1911.03282",
+      "retrieved_at": "2026-12-30T06:12:49Z",
+      "source": {
+        "id": "abel-2020",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-warmup-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The nanoBench PDF names Abel and Reineke and carries arXiv:1911.03282v2, 6 March 2020. I checked the section text against Algorithm 2. Section III-C on PDF page 3 allows configuring the number of initial runs left out of the result. Algorithm 2 executes those runs before retaining readings. Section III-H confirms the setting. Trimming observations by rank is a separate option."
+    }
+  ],
+  "claim": {
+    "id": "resource-warmup",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "72e35101d8d03b42417e07311edf9ed6aee78ceed3e8641f0f60b8bd806e5eec",
+  "conclusion": "supported",
+  "id": "resource-warmup-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "No default count, sufficiency of warm-up or performance benefit was tested.",
+    "Only rendered text was available for inspection. No original byte digest was supplied."
+  ],
+  "phase": "research",
+  "reasoning": "The claim correctly describes exclusion from the reported result while preserving execution of the early runs.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:14:02Z",
+    "execution": "01a2c592-5c30-7f10-a705-49d8cf128b03",
+    "harness": "Codex desktop, science_wording subagent, functions.exec web.run and PowerShell",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:10:40Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-fresh.jsonl",
+      "sha256": "c97e378b0b8cdc77685a24f9c375046858761f129bf2d7df7d5c22b8835654a2"
+    }
+  }
+}

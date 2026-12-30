@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "process-replay-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Including both endpoints conflicts with the half-open interval. A past evaluation cannot establish current status. The claim leaves endpoint orientation unspecified.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "process-replay-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "process-replay-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "process-replay",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

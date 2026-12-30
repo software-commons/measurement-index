@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "authority-get-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Exact identity controls the first case. The second lacks a unique fallback. The broader substring rule belongs to search.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "authority-get-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "authority-get-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "authority-get",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

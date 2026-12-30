@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "commons-interpretation-1",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "Evidence and replay, second paragraph",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "process-replay",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "process-replay-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 2
+}

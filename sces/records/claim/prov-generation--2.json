@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Use the English PROV-DM recommendation dated 30 April 2013."
+  ],
+  "corroboration_required": false,
+  "id": "prov-generation",
+  "kind": "claim",
+  "limitations": [
+    "Terminology only. No claim of implementation conformance, validated lineage or scientific comparability."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "terminology",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed recommendation, withdrawal, correction, access or reuse conditions",
+      "Revised interpretation, scope or mapping"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "w3c",
+    "edition": "prov-dm-20130430",
+    "language": "en",
+    "target": "generation"
+  },
+  "statement": "In PROV-DM, generation occurs at the instant an activity finishes creating an entity.",
+  "subject": "provenance",
+  "value": "completion"
+}

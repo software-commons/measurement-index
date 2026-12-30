@@ -1,0 +1,72 @@
+{
+  "acquisitions": [
+    {
+      "capture": "exec-chunk-c35409",
+      "dependency": {
+        "id": "process-extension-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/SCIRS_2_0.md",
+      "retrieved_at": "2026-12-30T06:09:04Z",
+      "sha256": "a54b42f065ed0f88b642298eb1517ee6553d81d8fd99a336c28404a6539b4db0",
+      "source": {
+        "id": "commons-scirs-2",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "process-extension-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "I checked the Software Commons .github origin, adopted commit, English title and edition, and matched the raw Git blob SHA-256 to the registered source. I used Software Commons Index Repository Standard 2.0 as official documentation of the stated method. At Product boundary, the passage supports the scoped extension claim. The product boundary separates installation of specialized code from reading data and requires identity, pinning and review. Import choice cannot come from data. Review does not waive the import prohibition. Separate installation concerns separation from the data package. The text does not prescribe an installer or a distinct environment for every extension."
+    }
+  ],
+  "challenge": {
+    "method": "Consider a data field naming an already reviewed and pinned module for dynamic import.",
+    "results": "Review does not waive the import prohibition. Separate installation concerns separation from the data package. The text does not prescribe an installer or a distinct environment for every extension.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "process-extension",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "845c892ee1e96566c95ed98f95108f75c5b60f77cc9e6d862bace7e7c364b732",
+  "conclusion": "supported",
+  "id": "process-extension-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "No assertion of implementation conformance, protected approval or validity of a specific product.",
+    "Textual review at the pinned revision only. Boundary cases assess the contract wording without executing a product or qualifying a release."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The product boundary separates installation of specialized code from reading data and requires identity, pinning and review. Import choice cannot come from data.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:10:13Z",
+    "execution": "01a2c590-4754-7b72-ad5a-46cbdd9e0c86",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:08:21Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/policy-wording-repeat.jsonl",
+      "sha256": "0c1bc0e74bb1e58f9b32e68eb690ed0b7ecbea753be4ca09b9bce33ee7c835ff"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Description limited to Common interpretation contract 1.0 at efaa64cf272f219f03ea78433f0db3d05182d8a3."
+  ],
+  "corroboration_required": false,
+  "id": "process-replay",
+  "kind": "claim",
+  "limitations": [
+    "No assertion of implementation conformance, protected approval or validity of a specific product."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "software-commons",
+    "edition": "commons-interpretation-1",
+    "language": "en",
+    "target": "replay"
+  },
+  "statement": "Under the common contract, validity spans a UTC interval that includes only one endpoint. Choosing an evaluation instant in the past establishes only historical status.",
+  "subject": "governed-interpretation",
+  "value": "time-bound-authority"
+}

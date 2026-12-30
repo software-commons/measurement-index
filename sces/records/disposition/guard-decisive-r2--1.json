@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "guard-decisive-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. The first pair resolves false and the second true. In the controls the unknown propagates. Preserving evidence gaps is compatible with logical decisiveness.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "guard-decisive-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "guard-decisive-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "guard-decisive",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

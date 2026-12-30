@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "commons-interpretation-1",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "Document and version negotiation, final paragraph",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "process-reference",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "process-reference-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 2
+}

@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "sampling-replicate-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Reusing one dataset fails the separate-data condition. Estimates can remain consistent in light of uncertainty. The summary also associates replication with similar methods.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "sampling-replicate-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "sampling-replicate-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "sampling-replicate",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

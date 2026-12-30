@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run turn810view2 turn813view2 turn814view1",
+      "dependency": {
+        "id": "resource-cpu-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.man7.org/linux/man-pages/man3/clock_gettime.3.html",
+      "retrieved_at": "2026-12-30T06:12:34Z",
+      "source": {
+        "id": "linux-clocks-507",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-cpu-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The man7 clock_gettime(3) page has the internal CLOCK_GETRES(2) heading. Its colophon identifies Linux man-pages 5.07 and the footer gives 2020-04-11. DESCRIPTION assigns CLOCK_THREAD_CPUTIME_ID to the calling thread and CLOCK_PROCESS_CPUTIME_ID to consumption across all process threads. A one-thread process could yield similar readings without merging these definitions."
+    }
+  ],
+  "claim": {
+    "id": "resource-cpu",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d15d79974b523082c25c5976e3a8e8f57f0988c5698d7a2abe6ce9f220ab9f91",
+  "conclusion": "supported",
+  "id": "resource-cpu-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "The historical glibc and multiprocessor cautions in NOTES preclude a general accuracy inference. This observation concerns the dated page.",
+    "Only rendered text was available for inspection. No original byte digest was supplied."
+  ],
+  "phase": "research",
+  "reasoning": "The manual describes distinct accounting scopes. Both entries give Linux 2.6.12 as the kernel support starting point.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:14:02Z",
+    "execution": "01a2c592-5c30-7f10-a705-49d8cf128b03",
+    "harness": "Codex desktop, science_wording subagent, functions.exec web.run and PowerShell",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:10:40Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-fresh.jsonl",
+      "sha256": "c97e378b0b8cdc77685a24f9c375046858761f129bf2d7df7d5c22b8835654a2"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "sensitivity-coexistence-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. C places the 90% interval inside the margins while the 95% interval misses zero. D reaches neither conclusion. The two criteria in C can hold simultaneously.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "sensitivity-coexistence-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "sensitivity-coexistence-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "sensitivity-coexistence",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

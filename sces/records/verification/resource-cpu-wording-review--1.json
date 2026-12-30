@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn828view0",
+      "dependency": {
+        "id": "resource-cpu-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.man7.org/linux/man-pages/man3/clock_gettime.3.html",
+      "retrieved_at": "2026-12-30T06:15:44Z",
+      "source": {
+        "id": "linux-clocks-507",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-cpu-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "I checked man7's English clock_gettime(3) HTML heading, the embedded CLOCK_GETRES(2) page and the 5.07 colophon dated 2020-04-11. DESCRIPTION gives distinct thread and process CPU time identifiers. The rewrite contrasts accounting boundaries without reproducing the entries."
+    }
+  ],
+  "challenge": {
+    "method": "Test a sleeping caller with a busy sibling and inspect the historical SMP caveat for a competing interpretation.",
+    "results": "The sibling contributes to process time while the caller's clock concerns its own consumption. Pre-kernel timer migration issues concern implementation reliability.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "resource-cpu",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d15d79974b523082c25c5976e3a8e8f57f0988c5698d7a2abe6ce9f220ab9f91",
+  "conclusion": "supported",
+  "id": "resource-cpu-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "No assertion about utilization percentages, elapsed time or accuracy on a specific system."
+  ],
+  "phase": "independent-review",
+  "reasoning": "CPU usage in this clock context is consumed processor time across the specified threads.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}
