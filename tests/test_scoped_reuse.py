@@ -3,6 +3,45 @@
 import unittest
 
 from research.release.transfer import findings, occurrences
+from research.release.operational_checks import reference_scope, single_gaps
+
+
+class ReferenceRestrictions(unittest.TestCase):
+    def setUp(self):
+        self.ref = dict(id="x", revision=2, sha256="a"*64)
+        self.definition = dict(evidence=[dict(claim=self.ref, use="illustration")])
+        self.use = dict(decision="narrow", reason="illustration", reference="ref/example",
+                        definition="pin", use="illustration")
+
+    def scope(self, *uses):
+        bindings = {"sces/records/claim/x--2.json": dict(uses=uses)}
+        return reference_scope("ref/example", dict(sha256="pin"), self.definition, bindings)
+
+    def test_consequences(self):
+        self.assertEqual(self.scope(self.use), 1)
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            self.scope(self.use, self.use)
+        with self.assertRaisesRegex(ValueError, "unbound"):
+            self.scope(dict(self.use, definition="previous"))
+        self.definition["evidence"][0]["use"] = "proof"
+        with self.assertRaisesRegex(ValueError, "lost narrowed wording"):
+            self.scope(dict(self.use, use="proof"))
+
+    def test_single_loss(self):
+        def check_gap(**overrides):
+            def trial(resolve):
+                self.assertIsNone(resolve("x", 2))
+                self.assertEqual(resolve("x", 1), b"other")
+                result = dict(unresolved=[self.ref], missing=[], status="insufficient",
+                              reason="missing records")
+                return result | overrides
+            single_gaps(trial, self.definition, {}, lambda *_: b"other", None, False, False)
+        check_gap()
+        with self.assertRaisesRegex(ValueError, "wrong gap"):
+            check_gap(unresolved=[dict(self.ref, revision=1)])
+        for field in ("result", "calculation", "value", "lower_bound"):
+            with self.assertRaisesRegex(ValueError, "escaped"):
+                check_gap(**{field: 0})
 
 
 class TransferTests(unittest.TestCase):
