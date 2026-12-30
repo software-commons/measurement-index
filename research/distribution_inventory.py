@@ -81,13 +81,21 @@ def originals(sources, artifacts):
 
 
 def contents(spec):
+    from .release.domain_reader import LEGACY, historical
+    base = reviewed_bodies.base
+    base.text("research/foundation-sources.psv", base.SOURCES)
+    documents = {r["path"]: base.text(historical(r["path"]) if r["path"] in LEGACY else r["path"],
+                                      r["sha256"])
+                 for r in base.rows(ROOT, "foundation-sources.psv", "path sha256")}
     texts = {}
     for section in ("evidence", "schemas", "methods", "guides"):
         for path, text in spec[section].items():
             raw = text.encode()
             check(path not in texts, "ambiguous text path")
             if path == reviewed_bodies.SCHEMA:
-                expected = encode(reviewed_bodies.grammar(reviewed_bodies.base.documents()))
+                expected = encode(reviewed_bodies.grammar(documents))
+            elif path in LEGACY:
+                expected = documents[path].encode()
             else:
                 expected = (ROOT.parent / path).read_bytes()
             check(raw == expected, "embedded text drift " + path)

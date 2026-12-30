@@ -66,8 +66,12 @@ def evidence(spec, outer, report, registry, paths):
     require(len(inputs) == 1274 and digest(encode({k: pins[k] for k in inputs})) == report["inputs_sha256"],
             "selection input drift")
     embedded = historical.contents(spec)
-    originals = companion.blobs(paths, embedded.keys() - {historical.reviewed_bodies.SCHEMA})
-    require(len(embedded) == 834 and all(digest(v) == embedded[k]["sha256"] for k, v in originals.items()),
+    from . import domain_reader
+    keys = embedded.keys() - {historical.reviewed_bodies.SCHEMA}
+    sources = {k: domain_reader.historical(k) if k in domain_reader.LEGACY else k for k in keys}
+    originals = companion.blobs(paths, set(sources.values()))
+    require(len(embedded) == 834 and len(originals) == len(keys)
+            and all(digest(originals[path]) == embedded[k]["sha256"] for k, path in sources.items()),
             "different embedded evidence")
     rows = parse(outer["selection/claims.json"])
     claims = basis(rows, registry)
