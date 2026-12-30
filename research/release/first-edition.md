@@ -116,6 +116,10 @@ authorization for use.
 
 ## What CI establishes
 
+The separate [disconnected build record](offline-candidate.md) covers
+two fresh workers and a retained local selection. It preserves one
+evaluation time across both builds.
+
 The domain workflow exercises this path on a local throwaway commit in
 a detached repository without remotes. It checks the library and cases
 against the historical rehearsal. Its source is the workflow checkout.
