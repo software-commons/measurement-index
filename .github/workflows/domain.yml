@@ -220,5 +220,6 @@ jobs:
           read -r label distribution content proof < "$out/distribution.log"
           [[ "$label" == distribution && "$distribution" =~ ^[0-9a-f]{64}$ && "$content" =~ ^[0-9a-f]{64}$ && "$proof" =~ ^[0-9a-f]{64}$ ]]
           python -I -B -S research/release/companion_check.py "$out/distribution/distribution.zip" "$distribution" "$content" "$tree"
+          python -B -m research.release.materials "$out/distribution/distribution.zip" "$distribution" "$live/.engine" "$source_commit" "$pin" "$out/materials.json"
           test ! -e "$MI_ROOT/source/sces/publication.json"
           echo "verified $MI_MODE $source_commit $candidate $pin $manifest $kit $traces"
