@@ -1,0 +1,24 @@
+# Archived grammar and local warrant
+
+Independent predictions before implementation review, against measurement-index b41ef70e6d8151673064906930b6ec6e41892b85. Development fixtures only. No observed results, release authority, downstream exercise or qualification claimed.
+
+Basis: plan §11, docs/governance.md, docs/product.md steps 3–7 and inspection, docs/operation-admission.md steps 1–6 and replay. SCES-1.0 ab26f278422772f2d9e5d4dd016407d14372a710 (policy digest 14da3f31f697ab828d4a4560f060dbe511861020db54bea7bc531e20ea0855ce) Evidence Standard §§4–9 and Codex Research Protocol. Organization efaa64cf272f219f03ea78433f0db3d05182d8a3 action review, action evidence, interpretation and SCIRS-2.0.
+
+## Setup
+
+Use an isolated synthetic host snapshot with an independently trusted outside owner and no current foundation approval. Hold the archived bytes, question, raw input and use fixed across the comparison. Track structural validity, interpretation support, premise standing, local decision and eligibility for current use separately. Retain reasons and exact bindings even on failure. Never change real approvals or the system clock.
+
+## Predicted outcomes
+
+| Case | Expected observation and reason |
+| --- | --- |
+| Positive, independent definition | A distinct owner-native profile cites exact archived grammar by owner, edition, location and digest. Its own installed implementation, scoped rules, controlling evidence, verification, reviewed conformance and current decision cover the new local definition. With all local prerequisites satisfied, the simulated local decision can succeed without foundation approval. No upstream fact, current endorsement or Commons qualification follows. |
+| Boundary, same result | A shared fact and a separately established local premise could yield identical values. Only the latter can support current local use in this snapshot. Preserve common origin and attribution, and count a shared source once. Equal answers prove neither independence nor authority. |
+| Boundary, existing product | A nonfoundation product/1 with only interface use still pins and supplies the foundation first. Valid bytes can be inspected. Even with every feature and local approval present and zero contributing foundation records, operation-access/1 cannot admit without the foundation receipt. The same holds for an unapproved association-only package. Dropping the required package or changing its pin fails inspection. |
+| Negative, material import | Bind the external owner, dataset, edition, digest, target and revision. Show every edge through the actual prerequisite, including transitive edges. Valid structure may remain inspectable. A missing, expired or withdrawn external approval blocks current use. A renewed receipt over stale scientific support also fails. The local decision alone cannot cure either condition. |
+| Negative, incomplete local warrant | Without applicable local evidence, independent verification, reviewed conformance, exact mandate or a current scoped decision, withhold local use even with valid grammar. Missing evidence leaves the conclusion unresolved. A syntax check alone establishes no scientific proposition. |
+| Adversarial, concealed dependency | Compare required inputs from the known operation and reviewed provenance against declared links. Reject a deleted prerequisite, association or metadata substitution, wrapper, transitive omission, copied assertion labeled local, or undeclared evidence origin. A generic inspector cannot prove semantic completeness or detect every undisclosed copy. Preserve that review limit. |
+| Adversarial, substituted authority | Reject a different grammar digest, owner, revision, rule, implementation, request or proof under an old decision. An adjacent checksum, publisher-supplied trust, invented approval, historical decision or authorization for another scope cannot fill a trust gap. A changed citation invalidates the bound conformance claim. |
+| Boundary, time | For an Engine receipt, the first valid UTC second is included and expiry excluded. A preserved valid historical snapshot at the original instant permits historical replay only. If applicable trust disappears between admission and finish, discard the provisional output. No change to scientific edition or original history follows. |
+
+Keep the independent path outside product/1 and operation-access/1 unless all their prerequisites are met. A separate owner may pin archived specification text as a citation without importing a foundation package. It must honor every actual import under its own contract. A closed fixture with known dependencies and independently fixed host inputs is enough to illustrate the distinction. A switch declared by the publisher is insufficient. These predictions leave post-seal independent proof and all publication gates open.
