@@ -133,7 +133,8 @@ def check_credits(page):
 def inventory(raw, pin, engine, source, report_pin):
     require(digest(raw) == pin, "unexpected distribution")
     from . import domain_reader
-    outer, index = unpack(raw, "inventory.json", "files", 252)
+    from . import project_terms
+    outer, index = unpack(raw, "inventory.json", "files", 252 + len(project_terms.PINS))
     check_credits(outer["README.md"])
     domain, descriptor = unpack(outer["domain.zip"], "domain.json", "files", 171)
     foundation, doc = unpack(outer["foundation.zip"], "knowledge.json", "attachments", 118)
@@ -161,6 +162,7 @@ def inventory(raw, pin, engine, source, report_pin):
             and all(outer[k] == credits[k] for k in ("commons_engine/LICENSE", "commons_engine/NOTICE")),
             "engine credit drift")
     paths = companion.inventory(source)
+    require(project_terms.verify(outer) == project_terms.from_source(paths), "project terms drift")
     reading, guides = companion.reading_copy(outer["library.zip"], source)
     corrected = companion.blobs(paths, domain_reader.CURRENT)
     require(domain_reader.build(outer["library.zip"], corrected) == outer["domain.zip"]

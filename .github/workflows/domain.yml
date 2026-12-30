@@ -227,6 +227,7 @@ jobs:
           python -I -B -S research/release/role_handoff.py compare "$out/previous-roles.json" "$out/current-roles.json" "$out/replay-roles.json"
           if [[ "$MI_MODE" == selected ]]; then
             [[ "$REVIEWED_DISTRIBUTION" =~ ^[0-9a-f]{64}$ ]]
+            python -B -m research.release.project_terms "$source_commit"
           else
             REVIEWED_DISTRIBUTION=rehearsal
           fi

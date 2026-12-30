@@ -25,7 +25,20 @@ def example(event="b"*40, guide=b"binds the exact source and candidate,", report
     return data, info["source"], event, tree, digest(report), digest(record), digest(data)
 
 
+@patch.dict("research.release.project_terms.PINS", {}, clear=True)
 class Distribution(unittest.TestCase):
+    def test_reviewed_build_requires_project_terms_even_on_digest_match(self):
+        case = example()
+        expected = digest(project(*case)[0])
+        with TemporaryDirectory() as name:
+            base = Path(name).resolve()
+            (base / "consumer.zip").write_bytes(case[0])
+            with patch("research.release.companion.inventory", return_value={}) as inventory:
+                with self.assertRaisesRegex(ValueError, "missing project license"):
+                    build(base, base / "wrong", expected, *case[1:])
+                inventory.assert_called_once_with(case[1])
+            self.assertFalse((base / "wrong").exists())
+
     def test_projected_source_credits_and_limits_are_bound(self):
         from io import BytesIO
         from zipfile import ZipFile

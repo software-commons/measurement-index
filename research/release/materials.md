@@ -59,6 +59,35 @@ distinct artifacts. Neither the preserved SI PDF nor the structural
 observation file appears as an intact byte sequence in any inventoried
 member. Preserve each separately with its recorded terms.
 
+## Project terms
+
+The first-edition builder reserves root LICENSE and optional NOTICE for
+Measurement Index. Keep upstream files under commons_engine unchanged.
+Before selection, obtain the owner's explicit grant and review its scope,
+exceptions, source-specific restrictions and any separate credits. Commit
+the exact approved files, their SHA-256 values in project_terms.PINS and
+the corresponding distribution guide and digest changes together. Review
+the source commit and repeat the two builds and independent checks.
+If the decision needs other files or different terms per channel, review
+that layout explicitly before proceeding.
+
+With no pins and no files, only a development rehearsal is supported.
+The selected-event workflow runs the following command against the
+unselected predecessor. It must reject missing or different terms.
+
+```sh
+python -B -m research.release.project_terms "$SOURCE"
+```
+
+The reviewed distribution command repeats the source check even on a
+matching archive digest. The source check uses Git bytes. The builder compares the checkout,
+includes the same bytes in the event kit and binds them in inventory.json.
+The projection preserves the files. The materials check compares them
+against the source again. Inspect the terms independently before relying
+on a distribution or redistributing any component separately. Matching
+digests establish identity only. Use historical verifiers with their
+original pins for earlier editions.
+
 ## Approval boundary
 
 Check the [wording corrections](wording.md) and
