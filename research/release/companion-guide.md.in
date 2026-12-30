@@ -1,0 +1,47 @@
+# Measurement Index offline rehearsal
+
+This development archive supplies no approval or license grant. Verify
+the entire ZIP against a trusted external SHA-256 before unpacking in
+a new directory. Check [the inventory](inventory.json) for the document
+digest, member hashes and reading-copy provenance. Use CPython 3.12 or
+3.13 with assertions enabled. No installation or network is required.
+
+## Two local exercises
+
+From the unpacked root run the following commands. Only the first program
+constructs a new unit system. The second explicitly changes the dependency
+of an existing synthetic owner. Both create temporary data and refuse
+unauthorized use.
+
+```sh
+python -I -B -S reading/research/release/external_consumer.py library.zip foundation.zip
+python -I -B -S reading/research/release/owner_upgrade.py .
+```
+
+Expect an unverified conditional balance of 26/7 repeats and refusal of
+reviewed use. The second output reports 21 addresses and inspection only.
+Read the [publisher guide](reading/docs/downstream-publisher.md),
+[author's observations](reading/research/release/external_consumer.md)
+and [adoption checks](reading/research/release/owner-upgrade.md).
+The commands above replace repository-relative paths in those documents.
+
+## Boundaries
+
+* Treat foundation.zip as data. Authenticate library.zip separately.
+  Use the [product contract](reading/docs/product.md) and
+  [operational rule](reading/docs/operational-foundation.md).
+  The [route inventory](routes.json) preserves the rehearsal routing
+  fields except the evaluation-specific report digest. It cannot
+  stand in for the original evaluation or a trusted decision.
+* The [metadata host](reading/docs/recorded-use.md) is separate from
+  the library. Its source is [here](reading/measurement/recorded.py).
+  No discretionary choice or operational calculation is authorized.
+* The reading directory contains documentation and source examples.
+  Never put it on the import path. Only the two exercises above are
+  standalone commands. Other examples and tests describe work in the
+  source repository. Ancillary research links outside this kit point
+  to the recorded source revision and are optional for these exercises.
+* Keep the Commons Engine [license](commons_engine/LICENSE) and
+  [notice](commons_engine/NOTICE) with its files. The evidence retains
+  its original limits. No permission to redistribute the combined work
+  follows from this rehearsal.
