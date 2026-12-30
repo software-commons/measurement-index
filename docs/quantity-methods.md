@@ -25,7 +25,8 @@ establish applicability to another rule.
 | Absolute value | Same amount or difference type |
 | Comparison | Identical operand types yield Boolean |
 | Conditional | Boolean guard and two branches of the declared result type |
-| Product, quotient or power involving quantities | No levels. Require an explicit derived type, matching dimension product and positive exact unit factor |
+| Product, quotient or power involving quantities | No level inputs or level output. Require an explicit derived type, matching dimension product and positive exact unit factor |
+| Quantity raised to the literal exponent one | Preserve the identical quantity type and use factor one. Even a dimensionally identical different type is invalid. Use explicit conversion separately. |
 | Multiplication by a scalar or division by a scalar | Preserve the quantity type and use unit factor one |
 | Pure scalar operations | Preserve the scalar program's typing |
 

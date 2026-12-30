@@ -30,6 +30,7 @@ def feature(name, sha):
 
 
 def library(engine):
+    from .domain_reader import LEGACY, historical
     check(VERSION == "1.1.1", "engine version")
     files = {}
     for inventory, pin in (("kit-sources.psv", consumer_kit.SOURCES),
@@ -43,7 +44,7 @@ def library(engine):
             else:
                 check(name not in files, "duplicate source")
                 base = engine if name.startswith("commons_engine/") else ROOT.parent
-                files[name] = verified(base / name, expected)
+                files[name] = verified(base / (historical(name) if name in LEGACY else name), expected)
     for name, pin in EXTRA.items():
         check(name not in files, "duplicate input")
         files[name] = verified(ROOT.parent / name, pin)

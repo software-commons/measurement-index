@@ -30,7 +30,9 @@ def _validate(matrix, math):
             for j in range(i):
                 a, b, c = matrix[i][i], matrix[j][j], matrix[i][j]
                 if None not in (a, b, c):
-                    require(math.apply("multiply", a, b) >= math.apply("multiply", c, c),
+                    product = math.apply("multiply", a, b)
+                    square = math.apply("multiply", c, c)
+                    require(math.apply("compare", product, square) >= 0,
                             "/covariance", "impossible covariance pair")
         return
     # Successive exact Schur complements. A zero pivot requires a zero row.

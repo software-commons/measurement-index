@@ -66,8 +66,12 @@ def evidence(spec, outer, report, registry, paths):
     require(len(inputs) == 1274 and digest(encode({k: pins[k] for k in inputs})) == report["inputs_sha256"],
             "selection input drift")
     embedded = historical.contents(spec)
-    originals = companion.blobs(paths, embedded.keys() - {historical.reviewed_bodies.SCHEMA})
-    require(len(embedded) == 834 and all(digest(v) == embedded[k]["sha256"] for k, v in originals.items()),
+    from . import domain_reader
+    keys = embedded.keys() - {historical.reviewed_bodies.SCHEMA}
+    sources = {k: domain_reader.historical(k) if k in domain_reader.LEGACY else k for k in keys}
+    originals = companion.blobs(paths, set(sources.values()))
+    require(len(embedded) == 834 and len(originals) == len(keys)
+            and all(digest(originals[path]) == embedded[k]["sha256"] for k, path in sources.items()),
             "different embedded evidence")
     rows = parse(outer["selection/claims.json"])
     claims = basis(rows, registry)
@@ -122,7 +126,9 @@ def evidence(spec, outer, report, registry, paths):
 
 def inventory(raw, pin, engine, source, report_pin):
     require(digest(raw) == pin, "unexpected distribution")
-    outer, index = unpack(raw, "inventory.json", "files", 251)
+    from . import domain_reader
+    outer, index = unpack(raw, "inventory.json", "files", 252)
+    domain, descriptor = unpack(outer["domain.zip"], "domain.json", "files", 171)
     foundation, doc = unpack(outer["foundation.zip"], "knowledge.json", "attachments", 118)
     library, lib = unpack(outer["library.zip"], "library.json", "files", 171)
     edition = Edition(source)
@@ -149,13 +155,20 @@ def inventory(raw, pin, engine, source, report_pin):
             "engine credit drift")
     paths = companion.inventory(source)
     reading, guides = companion.reading_copy(outer["library.zip"], source)
+    corrected = companion.blobs(paths, domain_reader.CURRENT)
+    require(domain_reader.build(outer["library.zip"], corrected) == outer["domain.zip"]
+            and descriptor["approval"] is None, "domain installation drift")
+    reading.update({k: v for k, v in corrected.items() if k.endswith(".md")})
     for name in candidate_kit.SCRIPTS:
         reading[name] = candidate_kit.specialize(name, reading[name], digest(outer["foundation.zip"]),
                                                 index["document"])
     require(index["guides"] == guides and reading == {k[8:]: v for k, v in outer.items()
                                                      if k.startswith("reading/")}, "reading drift")
     original = companion.blobs(paths, reading.keys() | (library.keys() - credits.keys() - {"library.json"}))
-    require(all(library[k] == original[k] for k in library.keys() - credits.keys() - {"library.json"}),
+    legacy = companion.blobs(paths, {domain_reader.historical(k) for k in corrected})
+    require(all(domain[k] == original[k] and library[k] ==
+                (legacy[domain_reader.historical(k)] if k in corrected else original[k])
+                for k in library.keys() - credits.keys() - {"library.json"}),
             "reader source drift")
     changes = {k: digest(original[k]) for k, v in reading.items() if v != original[k]}
     require(changes.keys() == candidate_kit.SCRIPTS.keys() | guides["ancillary_sources"].keys(),
@@ -167,11 +180,11 @@ def inventory(raw, pin, engine, source, report_pin):
     for key, item in result["artifacts"].items():
         if item["originals"]:
             require(not item["embedded"] and not item["reading"]
-                    and all(registry[key] not in v for group in (outer, foundation, library)
+                    and all(registry[key] not in v for group in (outer, foundation, library, domain)
                             for v in group.values()), "original source bytes in package")
     return dict(source=source, report=report_pin, distribution=pin, outer=hashes(outer),
                 foundation=hashes(foundation), library=hashes(library), engine=hashes(credits),
-                originals=hashes(original), transformed=changes, approval=None,
+                originals=hashes(original | legacy), domain=hashes(domain), transformed=changes, approval=None,
                 evidence=result)
 
 

@@ -114,6 +114,8 @@ def materialize(output):
             shutil.copytree(item, target, symlinks=True)
         else:
             shutil.copyfile(item, target)
+    from .domain_reader import restore
+    restore(output)
     for name in previous:
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
