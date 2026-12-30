@@ -149,7 +149,14 @@ def evaluate(root, policy, base, now, hits, *, shadow, investigations=None, insp
         if investigations is not None:
             result["checks"].append("decision-basis")
             trace["investigations"] = investigations.trace
-            investigations.run(historical, result)
+            target = result
+            if inspection is not None:
+                from .edition_parity import investigation_period
+                prior = policy.Registry(historical, BUNDLE, now, repository=REPOSITORY)
+                keys = eligible(prior, now)
+                target = result["historical"] = investigation_period(
+                    result, keys, edition_report(prior, keys))
+            investigations.run(historical, target)
         result["ok"] = True
     except (ValueError, OSError, RecursionError) as exc:
         result.update(ok=False, error=[type(exc).__name__, str(exc)])

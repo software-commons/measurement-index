@@ -151,11 +151,16 @@ def findings(rows, scope, history, decisions, replay, pin):
     return result, dict(totals), remaining
 
 
-def run(folder, inspection, ledger, premises, surface, temp):
+def run(folder, inspection, ledger, premises, surface, temp, *, manifest=None):
     check(sys.flags.isolated and sys.flags.no_site and sys.flags.dont_write_bytecode, "use -I -B -S")
     kit = temp / "library.zip"
     kit.write_bytes(verified(folder / "library.zip", LIBRARY))
-    raw = verified(folder / "foundation.zip", DATA)
+    archive = DATA
+    if manifest is not None:
+        product = json.loads(verified(folder / "candidate.json", manifest))
+        archive = product["files"]["foundation.zip"]
+        check(product["files"]["library.zip"] == LIBRARY, "changed reader")
+    raw = verified(folder / "foundation.zip", archive)
     verified(inspection / "research/reader_replay.py", HARNESS)
     sys.path.extend([str(kit), str(inspection)])
     from commons_engine import encode, parse
@@ -168,6 +173,12 @@ def run(folder, inspection, ledger, premises, surface, temp):
     replay = lab.replay(kit, raw, rows)
     # The historical function emits its original baseline labels. Compare in memory only.
     check(lab.pin(replay) == REPLAY, "behavior differs from baseline")
+    if manifest is not None:
+        # Revision-specific bindings are checked independently by revised_uses.
+        verified(kit, LIBRARY)
+        verified(folder / "foundation.zip", archive)
+        return encode(dict(archive=archive, library=LIBRARY, harness=HARNESS, baseline=REPLAY,
+                           ledger=lab.ROWS, manifest=manifest, approval=None))
     # Import decision tooling after measuring the replay's actual module population.
     from research import dispositions
     decisions = dispositions.report(ledger)
@@ -188,4 +199,6 @@ def run(folder, inspection, ledger, premises, surface, temp):
 
 if __name__ == "__main__":
     with TemporaryDirectory() as tmp:
-        sys.stdout.buffer.write(run(*(Path(p).resolve() for p in sys.argv[1:]), Path(tmp).resolve()))
+        args = sys.argv[1:]
+        pin = args.pop() if len(args) == 6 else None
+        sys.stdout.buffer.write(run(*(Path(p).resolve() for p in args), Path(tmp).resolve(), manifest=pin))

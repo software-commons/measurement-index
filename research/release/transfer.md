@@ -1,5 +1,8 @@
 # Scope of reuse on the fourth projection
 
+For the fifth projection see the [independent scope review](revised-uses-review.md)
+and [reconciliation](revised-uses.md).
+
 The [independent comparison](preseal-transfer-review.md) supports
 carrying 385 conditional investigation findings as history. The
 [replay](transfer.py) ties each to the fourth projection. Retain the
