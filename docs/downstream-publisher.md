@@ -127,3 +127,48 @@ receipts for both products and a trusted decision. No allocation ran.
 These checks cover a pre-freeze example with simulated support.
 They cannot qualify a scientific method or replace the independent
 challenges against a sealed edition.
+
+## Adopting a different edition
+
+The [upgrade exercise](../research/release/owner-upgrade.md) moves the
+same publisher to the combined rehearsal edition. Even when the imported
+definition bytes are identical, check the new document, entry revision,
+reading rule and dependency plan. Issue a revised owner record when
+changing its required link. An old plan bound to the previous document
+cannot authorize a new one.
+
+## Defining local units and a formula
+
+The [independent loom publisher](../research/release/external_consumer.py)
+shows a complete two-record manifest. Its [author's report](../research/release/external_consumer.md)
+records an interoperability issue with the packaged quantity guide.
+For [reviewed quantity use](quantity-access.md), use these exact strings.
+
+| Field | Required value |
+| --- | --- |
+| Operation on both entries | `derive` |
+| Record kind for the unit system | `units` |
+| Record kind for the method | `formula` |
+| Single required edge from the formula | `role="basis"`, `kind="units"`, `dependency=True` in Python |
+
+Match the target namespace, ID, revision and package. Bind the method's
+`system` field to the canonical unit body digest. Inspect the ordered
+`dependencies` array. Expect the units first and the formula second.
+Each row names an owner and ID. Its `record` contains the entry, body
+and lookup. Verify all three against the publisher mandate before use.
+The schema filename `unit-system.schema.json` does not supply the record
+kind. Using `unit-system` consistently on the entry and its link passes
+structural inspection but the reviewed adapter cannot interpret it.
+
+From the repository root, with the [combined rehearsal](../research/release/combined-selection.md)
+in a sibling directory, run
+
+```sh
+python -I -B -S research/release/external_consumer.py ../combined-four/library.zip ../combined-four/foundation.zip
+```
+
+The owner defines a repeat as seven picks for this example. Five repeats
+less nine picks leave 26 picks, or 26/7 repeats. The direct arithmetic
+uses invented inputs. The reviewed operation withholds the result.
+The example uses the shared specification without importing a shared
+record. The allocation example above exercises a shared record dependency.

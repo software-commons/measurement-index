@@ -135,6 +135,11 @@ jobs:
           echo "a11770666fc6f1f15dbf25e25d6d7c7f2bc34d00801afa8d091a030bb9190d87  $out/combined/foundation.zip" | sha256sum -c -
           python -B -m research.release.combined_traces "$out/combined" "$out/traces.json"
           python -I -B -S research/release/operational_checks.py --combined "$report" "$out/combined" "$out/1.extended.zip" "$out/1.examples"
+          python -I -B -S research/release/owner_upgrade.py "$out/combined" > "$out/upgrade.json"
+          echo "686db7c10c6ba65d095e134acffb2ddff4cf4973c01b2f8c4dba059606218195  $out/upgrade.json" | sha256sum -c -
+          python -I -B -S research/release/external_consumer.py "$out/combined/library.zip" "$out/combined/foundation.zip" > "$out/loom.txt"
+          grep -Fx 'loom-sampler 1.0.0 ce87892687ce4de73e24fab5e32ab814393dda50bbefa5cba3b646e9ba1647fd lookup unqualified, approved discovery empty' "$out/loom.txt"
+          grep -Fx 'conditional unverified balance 26/7 repeats' "$out/loom.txt"
           python -I -B -S research/release/isolated_recorded.py "$out/combined" "$out/traces.json" a85baa15d4512738b276e6b2b05e0c37341bf7850c165692bf290bea194feeaa
           echo "9c5485453df63244d95d5b9e1c39c284431685c4e7a68673a9c8748370e29764  $out/trace.json" | sha256sum -c -
           cat "$out/1.build" "$out/1.previous.check" "$out/1.check"
