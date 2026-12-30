@@ -31,6 +31,29 @@ The [metadata host](reading/docs/recorded-use.md) is a separate installation.
 Keep the Commons Engine [license](commons_engine/LICENSE) and [notice](commons_engine/NOTICE).
 Never put the reading directory on the import path.
 
+## Source credits and reuse
+
+The selection adapts the Software Commons action evidence supplement 1.0,
+Common interpretation contract 1.0 and SCIRS 2.0 from
+[Software Commons](https://github.com/software-commons/.github/tree/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards).
+The [Apache 2.0 text](commons_engine/LICENSE) also matches that repository's
+license. These claims select, reorder and condense requirements. In
+particular, revision 1 of `authority-gaps` retains a sentence and revision
+1 of `guard-refresh` retains a clause, with capitalization changes, from
+[lines 33 and 35](https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md#L33-L35).
+Both cite revision 2 of `commons-interpretation-1`. Its recorded use is
+limited to links and paraphrases. Require a separate decision covering
+the retained wording before distribution. Preserve these credits with
+the claims and their embedded copies.
+
+Provenance concepts draw on the World Wide Web Consortium's
+[PROV-DM](https://www.w3.org/TR/2013/REC-prov-dm-20130430/), Recommendation
+of 30 April 2013. SI references use the Bureau International des Poids
+et Mesures [SI Brochure](https://doi.org/10.59161/AUEZ1291), ninth edition,
+version 4.01. The original PDF is outside this package.
+Check the source records and applicable external authorization before
+reuse. Component licenses do not establish terms for the whole index.
+
 ## Local examples
 
 Use CPython 3.12 or 3.13 with assertions enabled. From this unpacked root run

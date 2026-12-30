@@ -26,6 +26,21 @@ def example(event="b"*40, guide=b"binds the exact source and candidate,", report
 
 
 class Distribution(unittest.TestCase):
+    def test_projected_source_credits_and_limits_are_bound(self):
+        from io import BytesIO
+        from zipfile import ZipFile
+        from research.release.materials import check_credits
+        root = Path(__file__).resolve().parents[1]
+        guide = (root / "research/release/candidate-guide.md.in").read_bytes()
+        with ZipFile(BytesIO(project(*example(guide=guide))[0])) as z:
+            page = z.read("README.md")
+        check_credits(page)
+        for name in (b"authority-gaps", b"guard-refresh", b"PROV-DM", b"SI Brochure",
+                     b"commons_engine/LICENSE", b"separate decision"):
+            self.assertIn(name, page)
+            with self.assertRaisesRegex(ValueError, "source credits"):
+                check_credits(page.replace(name, b""))
+
     def test_two_reconstructions_require_advance_copy_and_exact_event(self):
         case = example()
         kit, source, head, tree, report, manifest, kit_pin = case
