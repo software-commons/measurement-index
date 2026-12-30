@@ -9,7 +9,7 @@ import sys
 from commons_engine import digest, encode, parse
 from ..selection_lab import REPO, REPOSITORY, SELECTION, require, stamp
 from ..selection_projection import read
-from . import combined_lab as lab, combined_projection as projection
+from . import candidate_kit, combined_lab as lab, combined_projection as projection
 from .. import scoped_review
 
 
@@ -130,6 +130,12 @@ def build(target, head, pin, policy, engine, interpretation, archive, output):
                            files=files, document=routing["knowledge"], approval=None))
     with (output / "candidate.json").open("xb") as stream:
         stream.write(manifest)
+    kit = candidate_kit.assemble(REPO, output, target, head, manifest, pin)
+    require(kit == candidate_kit.assemble(REPO, output, target, head, manifest, pin)
+            and custody(REPO, target.SOURCE, head) == tree_pin, "different kit or checkout")
+    with (output / "consumer.zip").open("xb") as stream:
+        stream.write(kit)
+    print("consumer", digest(kit))
     print("built", digest(manifest))
 
 

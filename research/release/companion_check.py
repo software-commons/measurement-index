@@ -13,6 +13,10 @@ from zipfile import ZipFile
 KIT = "ad4630502a741ff99807c19bd3d68c9dda8df33b27b24a9c37e755f20be3a25d"
 UPGRADE = "686db7c10c6ba65d095e134acffb2ddff4cf4973c01b2f8c4dba059606218195"
 LOOM = "ce87892687ce4de73e24fab5e32ab814393dda50bbefa5cba3b646e9ba1647fd"
+TEMPLATES = {
+    "research/release/external_consumer.py": "7119728c63f930dc215215ba1e3f310c57a674c56dcdb372092502ecdf00aa65",
+    "research/release/owner_upgrade.py": "ea981a20117d3c0358a22c3ebace111de14fcfb8b997a25df1726ca8795302a5",
+}
 
 
 def check(ok, message):
@@ -36,18 +40,62 @@ def validate(root, expected):
             check(target.is_relative_to(root) and target.is_file(), str(page) + " -> " + link)
 
 
-def replay(raw, root):
-    check(digest(raw) == KIT, "different companion")
+def candidate_inputs(root, manifest, pin):
+    raw = (root / "candidate.json").read_bytes()
+    check(digest(raw) == pin == manifest["manifest"], "candidate manifest mismatch")
+    candidate = json.loads(raw)
+    check(all(candidate[k] == manifest[k] for k in ("candidate", "source", "document", "approval"))
+          and candidate["candidate"] != candidate["source"], "wrong candidate")
+    for name, sha in candidate["files"].items():
+        check(manifest["files"][name] == sha, "wrong product " + name)
+    for name, sha in candidate["selection"].items():
+        check(manifest["files"]["selection/" + Path(name).name] == sha, "wrong selection " + name)
+    folder = "sces/releases/measurement-index-v1/"
+    check(candidate["selection"].keys() ==
+          {"sces/publication.json", folder + "claims.json", folder + "qualification.json"}
+          and candidate["files"].keys() == {"foundation.zip", "library.zip", "routing.json", "cases.json"}
+          and manifest["templates"] == TEMPLATES, "incomplete candidate")
+    report = (root / "selection/qualification.json").read_bytes()
+    evaluation = json.loads(report)
+    check(digest(report) == manifest["report"] and evaluation["source_commit"] == candidate["source"]
+          and evaluation["selection_sha256"] == candidate["selection"]["sces/publication.json"]
+          and evaluation["artifacts"] == [dict(path=folder + "claims.json",
+                                               sha256=candidate["selection"][folder + "claims.json"])]
+          and evaluation["synthetic"] is False and evaluation["dataset_version"] == "1.0.0",
+          "wrong report")
+    with ZipFile(root / "foundation.zip") as data:
+        knowledge = data.read("knowledge.json")
+    doc = json.loads(knowledge)
+    check(digest(knowledge) == candidate["document"] and doc["edition"] == "1.0.0"
+          and doc["source"] == candidate["source"],
+          "wrong edition")
+    for name, expected in manifest["templates"].items():
+        template = (root / "reading" / name).read_bytes()
+        for current, original in (
+                (candidate["document"], "193a77eb28c8aec7dd0461bbf7d5ae2c52659a26b9d427a0f3538a6438167648"),
+                (candidate["files"]["foundation.zip"], "a11770666fc6f1f15dbf25e25d6d7c7f2bc34d00801afa8d091a030bb9190d87")):
+            check(template.count(current.encode()) == 1, "example binding")
+            template = template.replace(current.encode(), original.encode())
+        template = template.replace(b'edition="1.0.0"', b'edition="1.0.0-rehearsal.4"')
+        check(digest(template) == expected, "example logic drift")
+
+
+def replay(raw, root, kit_pin=KIT, candidate_pin=None):
+    check(digest(raw) == kit_pin, "different companion")
+    current = candidate_pin is not None
     with ZipFile(BytesIO(raw)) as archive:
         names = archive.namelist()
-        check(len(names) == len(set(names)) == 246, "unexpected files")
+        check(len(names) == len(set(names)) == (251 if current else 246), "unexpected files")
         index = archive.read("inventory.json")
         manifest = json.loads(index)
-        check(manifest["approval"] is None and manifest["stage"] == "pre-seal", "approval drift")
+        check(manifest["approval"] is None and manifest["stage"] ==
+              ("candidate" if current else "pre-seal"), "approval drift")
         expected = manifest["files"] | {"inventory.json": digest(index)}
         check(set(names) == expected.keys(), "unexpected member")
         archive.extractall(root)
     validate(root, expected)
+    if current:
+        candidate_inputs(root, manifest, candidate_pin)
     with ZipFile(root / "library.zip") as library:
         for item in library.namelist():
             if item.endswith(".md"):
@@ -66,13 +114,22 @@ def replay(raw, root):
                                                cwd=root))
         validate(root, expected)
     lines = outputs[0].decode().splitlines()
-    check("loom-sampler 1.0.0 " + LOOM + " lookup unqualified, approved discovery empty" in lines
+    identity = "[0-9a-f]{64}" if current else LOOM
+    check(any(re.fullmatch(r"loom-sampler 1\.0\.0 " + identity +
+                           " lookup unqualified, approved discovery empty", line) for line in lines)
           and "conditional unverified balance 26/7 repeats" in lines, "loom result")
-    check(digest(outputs[1]) == UPGRADE, "owner upgrade")
+    if current:
+        upgrade = json.loads(outputs[1])
+        check(upgrade["foundation"] == manifest["document"] and upgrade["addresses"] == 21
+              and upgrade["approval"] is None and upgrade["scope"] == "inspection-only", "candidate upgrade")
+        print("examples", *(digest(data) for data in outputs))
+    else:
+        check(digest(outputs[1]) == UPGRADE, "owner upgrade")
     print("Verified offline reading links, member inventory, both examples and unchanged files.")
 
 
 if __name__ == "__main__":
     check(sys.flags.isolated and sys.flags.no_site and sys.dont_write_bytecode, "use -I -B -S")
     with TemporaryDirectory() as temp:
-        replay(Path(sys.argv[1]).read_bytes(), Path(temp).resolve())
+        check(len(sys.argv) in (2, 4), "expected historical kit or candidate kit and both pins")
+        replay(Path(sys.argv[1]).read_bytes(), Path(temp).resolve(), *sys.argv[2:])

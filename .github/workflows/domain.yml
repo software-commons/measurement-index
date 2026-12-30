@@ -159,7 +159,11 @@ jobs:
           git add -- sces/publication.json sces/releases/measurement-index-v1/{claims,qualification}.json
           git -c user.name=Rehearsal -c user.email=offline@example.invalid commit -q --no-gpg-sign -m 'Disposable selection for validation only'
           candidate=$(git rev-parse HEAD)
-          python -B -m research.release.first_edition build "$source_commit" "$candidate" "$pin" "$live/.evidence-policy" "$live/.engine" "$live/.action-policy" "$out/1.zip" "$out/candidate"
+          python -B -m research.release.first_edition build "$source_commit" "$candidate" "$pin" "$live/.evidence-policy" "$live/.engine" "$live/.action-policy" "$out/1.zip" "$out/candidate" | tee "$out/product.log"
+          kit=$(awk '$1=="consumer" && NF==2 {print $2}' "$out/product.log")
+          manifest=$(awk '$1=="built" && NF==2 {print $2}' "$out/product.log")
+          [[ "$kit" =~ ^[0-9a-f]{64}$ && "$manifest" =~ ^[0-9a-f]{64}$ ]]
+          python -I -B -S research/release/companion_check.py "$out/candidate/consumer.zip" "$kit" "$manifest"
           cmp "$out/combined/library.zip" "$out/candidate/library.zip"
           cmp "$out/combined/cases.json" "$out/candidate/cases.json"
           test ! -e "$live/sces/publication.json"
