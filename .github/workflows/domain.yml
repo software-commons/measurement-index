@@ -221,5 +221,9 @@ jobs:
           [[ "$label" == distribution && "$distribution" =~ ^[0-9a-f]{64}$ && "$content" =~ ^[0-9a-f]{64}$ && "$proof" =~ ^[0-9a-f]{64}$ ]]
           python -I -B -S research/release/companion_check.py "$out/distribution/distribution.zip" "$distribution" "$content" "$tree"
           python -B -m research.release.materials "$out/distribution/distribution.zip" "$distribution" "$live/.engine" "$source_commit" "$pin" "$out/materials.json"
+          if [[ "$MI_MODE" == selected ]]; then
+            selection=$(sha256sum "$MI_ROOT/candidate/sces/publication.json" | cut -d' ' -f1)
+            python -B -m research.edition_parity "$MI_ROOT/candidate" "$live/.evidence-policy" "$source_commit" "$selection" "$out/inspection" "$out/comparison"
+          fi
           test ! -e "$MI_ROOT/source/sces/publication.json"
           echo "verified $MI_MODE $source_commit $candidate $pin $manifest $kit $traces"

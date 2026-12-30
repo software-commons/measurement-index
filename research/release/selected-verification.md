@@ -24,6 +24,7 @@ the selected registry and rebuild the kit on C. Check its document against
 the pinned rehearsal after replacing only source, three edition fields
 and two limitations. Replay the common traces, counterfactuals, evidence
 changes, read guards and reference checks against the selected product.
+For actual selected events also require the [full and incremental comparison](edition-parity.md).
 A PR merge, merge group and final main commit can have distinct identities.
 Never transfer a kit or review across them solely on the report digest.
 

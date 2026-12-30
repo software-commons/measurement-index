@@ -5,11 +5,11 @@ import sys
 from .shadow import DECISIONS, Session, fingerprint
 
 
-def run(root, policy, base, pin, destination):
+def run(root, policy, base, pin, destination, *, inspection=None):
     if destination.resolve().is_relative_to(root.resolve()):
         raise ValueError("external logs required")
     destination.mkdir()
-    session = Session(investigations=True, selection_pin=pin)
+    session = Session(investigations=True, selection_pin=pin, inspection=inspection)
     baseline = None
     for mode in ("cold", "warm"):
         pair = session.compare(root, policy, base)
