@@ -1,0 +1,111 @@
+{
+  "system": "2bbdac20ee50ab13189becb98c86ccb0b17e3f1272355eb4e343f6ff8a283929",
+  "system_size": 172,
+  "cases": {
+    "dense": [
+      {
+        "n": 63,
+        "error": null,
+        "request": "8196b53b77d2610699f834917f7ef4b210d87b79c1b8c8fb8c40b5dd12b7e2a4",
+        "size": 548860,
+        "output": "99187332f41b00cf635b5ccad4f4e68c28d79026bbbadd88875477f54824b657",
+        "output_size": 286370
+      },
+      {
+        "n": 64,
+        "error": null,
+        "request": "ab272f707f05b6bc390def7506b1b4b59e475bf249029d2c49cdfb1059c41617",
+        "size": 566398,
+        "output": "0612f908a7203c74294b0b00c257d87a1d63fd9d2ccced7f0b3f7720cb08c8cd",
+        "output_size": 295520
+      },
+      {
+        "n": 65,
+        "error": "/inputs: axis count",
+        "request": "9041f2cda33107785dee5233eb4bb6e0aae8f0257dab3af98e10d4b68f17c119",
+        "size": 584212,
+        "output": "c5a173227b448330c38d4e6ee17d16cdf693b108fcffb19d7608cf646fcd3e1d",
+        "output_size": 38
+      }
+    ],
+    "outputs": [
+      {
+        "n": 63,
+        "error": null,
+        "request": "8d4937d6e4cb7b4b9cdd68b0299226dc887c42aa0d742cd4cbb0a74e5f992c3b",
+        "size": 5776,
+        "output": "428239942b79fd3f9d02f4eb900cbf4329fab6f6c4feaa4947a740d77b2d78d1",
+        "output_size": 274463
+      },
+      {
+        "n": 64,
+        "error": null,
+        "request": "826f49c7fe383d64ec4caff737ab58790695cb58090f87f8efbd2fecd3258d3b",
+        "size": 5860,
+        "output": "57d391f4e9da4a3a259a8f696d641829cc2bab7eeb6ebe359a4ca8a2bd615e82",
+        "output_size": 283232
+      },
+      {
+        "n": 65,
+        "error": "/outputs: axis count",
+        "request": "31a7654227294747f521fdab1622dcaf7f23a14e8c1fa46549923c4a808111fb",
+        "size": 5944,
+        "output": "8f38c068b652740ccdc9a23d6ca3404fa87f678396a0bd4045244d68d3032af6",
+        "output_size": 39
+      }
+    ],
+    "pair": [
+      {
+        "n": 4095,
+        "error": null,
+        "request": "fdb5b92774d7b458f02a79e536b75f8bbcd209c89c71b51f36be38111f4e8fcc",
+        "size": 2482,
+        "output": "6785c022a50d59d28507e0137df3632da54d7ee3863707d5026c9036d29c8ecb",
+        "output_size": 264
+      },
+      {
+        "n": 4096,
+        "error": null,
+        "request": "4466c442d7cf97a6520e0938b6ec8232a6500e775891e1f6c1e372bab58dfcd4",
+        "size": 2483,
+        "output": "7a92bbf9616816094e5cc07430acef0be57558cabff2dfd0bce2ad9b10ed863a",
+        "output_size": 264
+      },
+      {
+        "n": 4097,
+        "error": "integer-bits",
+        "request": "9025152632cce1fc26685c95879deb78b6feb0847c390236fae59d80b8d1d886",
+        "size": 2483,
+        "output": "fa4bf50126970085acb36a41c1dd7f2386b0d8cf7f366be407318f71621fb279",
+        "output_size": 31
+      }
+    ],
+    "right": [
+      {
+        "n": 4095,
+        "error": null,
+        "request": "4656441759bd309543f009c43abd92c2b17cc7f1762723892925abc5c77a5566",
+        "size": 3716,
+        "output": "b772d4c43fdfdd8ba2b6a54caeffbf07ee682ef86a344c90b440491d528cdd0b",
+        "output_size": 264
+      },
+      {
+        "n": 4096,
+        "error": null,
+        "request": "263e0e1eb35247c0a9a374c3326705fd12ea41042c7ed4cf57832d9f7b037a99",
+        "size": 3716,
+        "output": "f928381425ec90c84efd0613cdf6ea25c685c11e00b9ae542bdea4d8ef81163e",
+        "output_size": 264
+      },
+      {
+        "n": 4097,
+        "error": "integer-bits",
+        "request": "510c90dc5d0079f27f10b212ea068a0fc0f265b967371ea7c162918c707ec803",
+        "size": 3716,
+        "output": "fa4bf50126970085acb36a41c1dd7f2386b0d8cf7f366be407318f71621fb279",
+        "output_size": 31
+      }
+    ]
+  },
+  "driver": "a2bbbe03578a79b746f503f4e2a7530bd033d14e44a7e2fa0a3b5a3d06587ea8"
+}
