@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import commons_engine
-from research.release import registry_epochs as epochs
+from research.release import registry_epochs as epochs, fifth
 
 
 class RegistryEpochs(unittest.TestCase):
@@ -21,11 +21,21 @@ class RegistryEpochs(unittest.TestCase):
 
     def test_strict_partition(self):
         files = epochs.inventory(epochs.BASE)
+        self.assertEqual(len(files), 1640)
+        self.assertEqual(len(fifth.previous(files)), 1451)
+        self.assertEqual(len(fifth.additions()), 178)
+        self.assertEqual(len(fifth.SELECTED), 10)
+        self.assertNotIn(fifth.SUPERSESSION, fifth.SELECTED)
+        with self.assertRaises(ValueError):
+            epochs.partition(fifth.previous(files))
+        with self.assertRaises(ValueError):
+            epochs.partition_four(files)
         self.assertEqual(len(epochs.partition(files)), 1441)
         for key in (epochs.MANIFEST, "sces/adoption.json", "sces/records/claim/unmapped--1.json"):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 epochs.partition(dict(files, **{key: "0"*64}))
-        for key in epochs.ADDITIONS:
+        for key in epochs.ADDITIONS | fifth.SELECTED | {fifth.SUPERSESSION, fifth.CLAIM_PATH,
+                                                       "sces/records/claim/authority-gaps--2.json"}:
             with self.subTest(missing=key), self.assertRaises(ValueError):
                 epochs.partition({k: v for k, v in files.items() if k != key})
 

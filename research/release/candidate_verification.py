@@ -35,6 +35,21 @@ def selected(root, base, head, pin):
 
 def expected_product(reference, source):
     require(digest(encode(reference)) == traces.DOCUMENT, "unexpected reference projection")
+    from .restatement import NAMES
+    require(reference["evidence"]["mi-local-structure"]["revision"] == "4", "wrong policy edition")
+    reference["evidence"]["mi-local-structure"]["revision"] = "5"
+    for key in (*NAMES, "mi-structural-map"):
+        require(reference["evidence"][key]["revision"] == "1", "unexpected reference revision")
+        reference["evidence"][key]["revision"] = "2"
+    for row in reference["records"]:
+        require(row["facts"]["revision"]["value"] == 4, "wrong predecessor revision")
+        row["facts"]["revision"]["value"] = 5
+    spec, = (row for row in reference["records"] if row["facts"]["kind"]["value"] == "specification")
+    identity = "40637fc8e21500cc6e77c071fcfad2eb0c89e01021f2661637700a2805c17867"
+    spec["facts"]["body_sha256"]["value"] = identity
+    reference["attachments"]["measurement/records/" + spec["id"] + ".json"] = identity
+    reference["attachments"]["measurement/profile.json"] = (
+        "5267490be2e08b5dad6c8cbfbe028f016d64f610bfc13b1e96c329279ab262c1")
     reference["source"] = source
     for item in (reference, reference["rules"], reference["schema"]):
         item["edition"] = Edition.EDITION

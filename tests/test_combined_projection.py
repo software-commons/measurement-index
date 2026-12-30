@@ -35,6 +35,21 @@ class Combined(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "qualification report"):
                 c.project(None, None, None, row)
 
+    def test_new_numbering_preserves_the_case_population(self):
+        raw = (c.lab.REPO / "research/third-cases.json").read_bytes()
+        fourth, fifth = (c.parse(c.cases(raw, flag)) for flag in (True, False))
+        self.assertEqual(len(fifth), 28)
+        for before, after in zip(fourth, fifth, strict=True):
+            expected = deepcopy(before)
+            op = expected["operation"]
+            if op in ("select", "check") and expected["case"] in ("negative", "boundary"):
+                expected["inputs"]["minimum"] += 1
+            if op == "lookup":
+                expected["expect"]["value"]["facts"]["revision"]["value"] = 5
+            if op == "compare":
+                expected["expect"]["value"]["revision"].update(left=5, right=5)
+            self.assertEqual(after, expected)
+
     def test_no_extra_authority(self):
         for original in ([], [c.MAP], [c.op.POLICY]*2, [c.MAP, c.op.POLICY]):
             row = deepcopy(original)

@@ -1,0 +1,23 @@
+{
+  "basis": {
+    "id": "mi-projection-five",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "end": 351502,
+    "locator": "Full canonical structure.json, local identities by ID, bindings and routes by name. Reconstruct via research.release.restatement at the cited source commit.",
+    "modality": "descriptive",
+    "sha256": "562527ae0f017decd3edf8cca92d4776ca98fa0bac091860a600609b926712fb",
+    "start": 0
+  },
+  "claim": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "mi-structural-map-inventory",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 2
+}

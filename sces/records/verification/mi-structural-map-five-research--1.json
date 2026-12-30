@@ -1,0 +1,67 @@
+{
+  "acquisitions": [
+    {
+      "capture": "6a536579-5abe-4fdf-9e81-bca681d44fe3",
+      "dependency": {
+        "id": "mi-structural-map-inventory",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "urn:sha256:562527ae0f017decd3edf8cca92d4776ca98fa0bac091860a600609b926712fb",
+      "retrieved_at": "2026-12-30T06:20:58Z",
+      "sha256": "562527ae0f017decd3edf8cca92d4776ca98fa0bac091860a600609b926712fb",
+      "source": {
+        "id": "mi-projection-five",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "mi-structural-map-inventory",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "I read the complete first-party inventory at [0,351502). The SHA-256 of those bytes equals the citation, source URN and claim target. I verified the clean local Measurement Index HEAD 8523dbcdb303cbdc5560b31328c685b524479894 and rebuilt with research.release.restatement, the third archive 815480e1575182a2faea5ac686ca72d2594d56774e7a47d860dddf80f2cf898b and Engine a86b40ced8a6c064b47033a14bcfcbd16f16a35f. All four files matched the supplied fifth projection byte for byte. Its foundation identifies that source and 1.0.0-candidate.5. This lineage establishes the local implementation origin. I compared every ID against knowledge.json and measurement/profile.json, checked label and alias lists, recomputed all body hashes, compared facts and ordered link roles and destinations, and checked claims and field maps after removing mi-local-structure. I found no repeated IDs, dangling, external or wrong-revision links, changed order or binding mismatches. The specification has an empty alias list, so alias fields do not imply an alias for every identity. All seven query descriptions agree after omitting evidence. I matched the library.json digest and identified the seven target IDs from reference body selectors. Following dependency links to a fixed point gives precisely the 40 listed participants including the roots, also the records carrying both library operations. The specification pins the supplied resolution ledger."
+    }
+  ],
+  "claim": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "3aa5af553f6b92c595cde388d5a7bd32f51a832933c7e98d06d37e45ab7d2b64",
+  "conclusion": "supported",
+  "id": "mi-structural-map-five-research",
+  "kind": "verification",
+  "limitations": [
+    "One local implementation lineage. Reconstruction and archive comparison supply consistency checks only. The unpublished manifest establishes neither external identity nor scientific support, compatibility, necessity, execution results, qualification, authorization or reuse rights.",
+    "Research only. Independent assessment remains required. Reopen on changed inputs, mapping, scope, access, correction or conflicting replay."
+  ],
+  "phase": "research",
+  "reasoning": "The inventory describes 116 distinct local records with revision 5 facts and 510 ordered needs links. It preserves 218 distinct claim IDs across records after policy exclusion. Query descriptions and reference routes are separate collections. The exact edition, authority, source commit and manifest digest agree across the claim and its supporting source. The archive comparisons revealed no contrary instance within that scope.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:22:09Z",
+    "execution": "01a2c59b-0e1f-7452-bcea-39ad34ad3e69",
+    "harness": "Codex desktop / functions.exec / PowerShell",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:20:09Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/mi-structural-map-five-research.jsonl",
+      "sha256": "99d60e11a93d9842221f9c2698f2c1e6f4614d5cae3b7bfa88cce893cf34f77c"
+    }
+  }
+}

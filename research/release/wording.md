@@ -88,3 +88,40 @@ held one as evidence and one as a use description. The selected claim
 was a third occurrence. Recheck all locations in the actual distribution.
 Keep the resolution ledger for independent inspection. Nothing in this
 step activates a selection or approves the new structure.
+
+## Independent reconstruction
+
+The frozen implementation input is 8523dbcdb303cbdc5560b31328c685b524479894
+at 2026-12-30 06:19:28 UTC. The new implementation claim and both reviews
+postdate that observation. The complete registry includes 1,640 files.
+It preserves the 1,451 predecessor files, the 178 additions above and
+eleven records and artifacts for the fifth structural observation.
+Of the eleven, the disposition retiring the previous structural claim
+belongs only to history. The new 219-claim selection requires 1,278
+inputs including 103 scientific artifacts, 436 scientific verifications
+and ten structural inputs. The fifth structural claim is descriptive.
+
+The [review script](fifth-verify.py) is retained with repository LF
+endings. To reproduce the [original record](../../sces/artifacts/structural/mi-structural-map-five-replay.json)
+use an empty external workspace with trusted clones named measurement-index
+and engine containing the referenced commits, the pinned third package
+as ledger-third.zip and the four rebuild outputs above in mi-projection-five.
+Create the previously absent mi-map-five/sces/artifacts/structural directory.
+Reconstruct the script's original CRLF bytes before running with assertions
+enabled. Do not run in a workspace containing an earlier replay record.
+
+```python
+from pathlib import Path
+from hashlib import sha256
+source = Path("measurement-index/research/release/fifth-verify.py").read_bytes()
+script = source.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+assert sha256(script).hexdigest() == "5932d078db46ef63bb2255b59ac84af51fc1199b783e1f6bb15db45869c67418"
+with Path("fifth-verify.py").open("xb") as output:
+    output.write(script)
+```
+
+Run `python -I -B fifth-verify.py` from that external workspace. Compare
+the output bytes to the retained replay. The independent reconstruction
+agreed on 351,502 bytes. Thirteen mutations changed the encoding. These
+are inventory comparisons. Separate tests exercise reader rejection.
+The generated grammar came from the pinned third package.

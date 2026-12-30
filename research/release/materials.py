@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 from commons_engine import digest, encode, parse
 from .. import distribution_inventory as historical
-from . import candidate_kit, companion, registry_epochs as epochs
+from . import candidate_kit, companion, registry_epochs as epochs, fifth
 from .first_edition import Edition, require
 
 
@@ -62,8 +62,8 @@ def evidence(spec, outer, report, registry, paths):
     pins = hashes(registry)
     epochs.partition(pins)
     inputs = (spec["evidence"].keys() | spec["verification"].keys() | spec["artifacts"].keys()
-              | epochs.ADDITIONS | {"sces/adoption.json"})
-    require(len(inputs) == 1274 and digest(encode({k: pins[k] for k in inputs})) == report["inputs_sha256"],
+              | fifth.SELECTED | {"sces/adoption.json"})
+    require(len(inputs) == 1278 and digest(encode({k: pins[k] for k in inputs})) == report["inputs_sha256"],
             "selection input drift")
     embedded = historical.contents(spec)
     from . import domain_reader
@@ -88,7 +88,7 @@ def evidence(spec, outer, report, registry, paths):
         require(item["run"]["execution"] == entry["execution"]
                 and item["conclusion"] == entry["result"] == "supported"
                 and trace["path"] in inputs and pins[trace["path"]] == trace["sha256"]
-                and (key in epochs.ADDITIONS or spec["verification"][key] == pins[key]),
+                and (key in fifth.SELECTED or spec["verification"][key] == pins[key]),
                 "different review record")
         executions[entry["phase"]].add(entry["execution"])
         require(owner in claims and item["claim_sha256"] == pins[owner]
@@ -118,7 +118,7 @@ def evidence(spec, outer, report, registry, paths):
             target = artifacts[source["path"]]
             require(target["sha256"] == source["sha256"], "original mismatch")
             target["originals"].append(key)
-    require(len(sources) == 51 and len(used) == 42 and used <= sources.keys() and len(artifacts) == 108
+    require(len(sources) == 52 and len(used) == 42 and used <= sources.keys() and len(artifacts) == 116
             and used == {k for k in sources if k in inputs}, "source inventory")
     return dict(texts=embedded, sources=sources, artifacts=artifacts, claims=claims,
                 verifications=checks, inputs={k: pins[k] for k in inputs})
@@ -126,7 +126,7 @@ def evidence(spec, outer, report, registry, paths):
 
 def check_credits(page):
     # The projected guide includes both source credits and unresolved-use limits.
-    require(digest(page) == "93d24b9e0c7f071a946c3fb7e298665a0872749d2bb3dc866571b69cd6c18d15",
+    require(digest(page) == "e6c3bee7b0240fe258e7f10130c93532ded4aade74f3599b18627a0124f9750e",
             "distribution source credits changed")
 
 

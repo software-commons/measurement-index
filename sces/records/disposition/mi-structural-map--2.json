@@ -1,0 +1,35 @@
+{
+  "evidence": "superseded",
+  "finding": "none",
+  "id": "mi-structural-map",
+  "kind": "disposition",
+  "reason": "The fourth inventory describes the older bindings. Retain it only for that history. The new specification binds the requalified statements and requires a separate implementation observation.",
+  "recorded": "2026-12-30T06:29:21Z",
+  "replaces": {
+    "id": "mi-structural-map",
+    "kind": "disposition",
+    "revision": 1
+  },
+  "research": {
+    "id": "mi-structural-map-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "mi-structural-map-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 2,
+  "successor": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 2
+  },
+  "target": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}
