@@ -5,6 +5,7 @@ import sys
 
 from commons_engine import digest, encode
 from .release import registry_epochs as epochs
+from .release import domain_reader
 from .release.first_edition import Edition, require
 from .shadow_graph import inventory
 from .selection_parity import run
@@ -17,6 +18,10 @@ def expected_view(manifest):
     previous = epochs.partition(registry)
     expected = {k: v for k, v in manifest.items() if not k.startswith("sces/")}
     expected.update(previous)
+    for name, value in domain_reader.LEGACY.items():
+        require(manifest.get(name) == domain_reader.CURRENT[name]
+                and manifest.get(domain_reader.historical(name)) == value, "reader correction drift")
+        expected[name] = value
     for name in previous:
         for parent in Path(name).parents:
             if parent != Path("."):

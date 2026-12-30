@@ -64,6 +64,8 @@ def assemble(root, output, target, head, manifest, report_pin):
     for name in SCRIPTS:
         reading[name] = specialize(name, reading[name], routing["archive"], spec["document"])
     files["README.md"] = read(root, "research/release/candidate-guide.md.in")
+    from .domain_reader import attach
+    attach(files, reading, target.SOURCE)
     info = dict(source=target.SOURCE, candidate=head, manifest=digest(manifest),
                 document=spec["document"], report=report_pin, stage="candidate", approval=None,
                 guides=guides, templates=SCRIPTS)

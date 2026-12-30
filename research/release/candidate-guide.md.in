@@ -18,6 +18,15 @@ from the candidate. Preserve the report alongside the data. The data ZIP
 alone does not identify the candidate commit.
 
 Treat foundation.zip as data only. Authenticate library.zip separately.
+Use library.zip for the recorded reference routes and historical replay.
+It predates a comparison limit correction. For new domain calculations
+install [domain.zip](domain.zip) alone in an isolated process. Verify
+its inventory digest and domain.json, including the reader version and
+all files. Never mix modules from the two installations. The corrected
+[covariance](reading/docs/covariance.md) and [quantity](reading/docs/quantity-methods.md)
+guides govern this adapter. Require independent review for its actual
+use. It cannot inherit an earlier operation decision or replace the
+library named by routing.json.
 The [metadata host](reading/docs/recorded-use.md) is a separate installation.
 Keep the Commons Engine [license](commons_engine/LICENSE) and [notice](commons_engine/NOTICE).
 Never put the reading directory on the import path.

@@ -40,6 +40,60 @@ def validate(root, expected):
             check(target.is_relative_to(root) and target.is_file(), str(page) + " -> " + link)
 
 
+def check_domain(root):
+    path = root / "domain.zip"
+    check(digest(path.read_bytes()) == "00ff05123d77dd96d68a48959ac40bc8a1c0da86a6179a2ed3969df4e34ae2ed",
+          "wrong domain installation")
+    with ZipFile(path) as reader:
+        metadata = json.loads(reader.read("domain.json"))
+        check(metadata["predecessor"] == digest((root / "library.zip").read_bytes())
+              and metadata["approval"] is None and metadata["files"] ==
+              {n: digest(reader.read(n)) for n in reader.namelist() if n != "domain.json"},
+              "wrong domain reader inventory")
+    subprocess.run([sys.executable, "-I", "-B", "-S", "-c", """
+import sys
+from fractions import Fraction as F
+sys.path.insert(0, sys.argv[1])
+from measurement import covariance
+from commons_engine import UnsupportedOperation, DataError, digest, encode
+from measurement.units import PROFILE as units
+from measurement.exact import render
+assert covariance.__file__.startswith(sys.argv[1])
+system = encode(dict(profile=units, edges=[], units={"s": dict(kind="time", basis="synthetic",
+                dimension={"time":render(F(1))}, origin="absolute")}))
+ref = dict(id="synthetic", revision=1, sha256="a"*64)
+axes = dict.fromkeys("xyz", "s")
+def row(items):
+    return {key:dict(units=["s","s"], value=render(F(v))) if v is not None
+            else dict(missing="absent") for key,v in zip(axes,items,strict=True)}
+def exercise(a,c):
+    raw = encode(dict(profile=covariance.PROFILE, system=digest(system), inputs=axes,
+        outputs={"out":"s"}, linear={"out":row([1,0,0])}, model_evidence=ref,
+        covariance_evidence=ref, covariance=dict(x=row([1,c,0]), y=row([c,a,0]), z=row([0,0,None]))))
+    return covariance.propagate(raw, digest(raw), system)
+accepted = exercise(2**4094-1, F(1,2))
+assert accepted["status"] == "insufficient" and "covariance" not in accepted
+assert accepted["gaps"] == {"/covariance/z/z":"absent"}
+for a,c,error in [(2**4094,F(1,2),UnsupportedOperation),(F(1,4),2**2047,UnsupportedOperation),
+                  (F(1,4),2**2047-1,DataError)]:
+    try:
+        exercise(a,c)
+    except error as exc:
+        assert ("integer-bits" if error is UnsupportedOperation else "impossible covariance pair") in str(exc)
+    else:
+        raise ValueError("unbounded pair")
+for n in [2**4094 - 1, 2**4094]:
+    meter = covariance.Arithmetic()
+    try:
+        covariance._validate([[F(1), F(1,2), None], [F(1,2), F(n), None], [None]*3], meter)
+    except UnsupportedOperation as exc:
+        assert n == 2**4094 and str(exc) == "integer-bits"
+    else:
+        assert n < 2**4094
+    assert meter.used == 3
+""", str(path.resolve())], check=True)
+
+
 def candidate_inputs(root, manifest, pin, tree=None):
     raw = (root / "candidate.json").read_bytes()
     check(digest(raw) == pin == manifest["manifest"], "candidate manifest mismatch")
@@ -91,7 +145,7 @@ def replay(raw, root, kit_pin=KIT, candidate_pin=None, tree=None):
     current = candidate_pin is not None
     with ZipFile(BytesIO(raw)) as archive:
         names = archive.namelist()
-        check(len(names) == len(set(names)) == (251 if current else 246), "unexpected files")
+        check(len(names) == len(set(names)) == (252 if current else 246), "unexpected files")
         index = archive.read("inventory.json")
         manifest = json.loads(index)
         stage = "distribution" if tree is not None else ("candidate" if current else "pre-seal")
@@ -102,7 +156,8 @@ def replay(raw, root, kit_pin=KIT, candidate_pin=None, tree=None):
     validate(root, expected)
     if current:
         candidate_inputs(root, manifest, candidate_pin, tree)
-    with ZipFile(root / "library.zip") as library:
+        check_domain(root)
+    with ZipFile(root / ("domain.zip" if current else "library.zip")) as library:
         for item in library.namelist():
             if item.endswith(".md"):
                 check((root / "reading" / item).read_bytes() == library.read(item), "guide drift")

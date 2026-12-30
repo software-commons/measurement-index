@@ -28,7 +28,8 @@ def project(raw, source, candidate, tree, report, manifest, kit):
         require(re.fullmatch("[0-9a-f]{%d}" % size, value) and value != "0"*size, "invalid identity")
     require(source != candidate, "missing event")
     with ZipFile(BytesIO(raw)) as package:
-        require(len(set(package.namelist())) == len(package.namelist()) == 251, "unexpected inventory")
+        require(len(set(package.namelist())) == len(package.namelist()) == 252
+                and "domain.zip" in package.namelist(), "unexpected inventory")
         files = {key: package.read(key) for key in package.namelist()}
     require(archive(files) == raw, "noncanonical event kit")
     inventory = parse(files.pop("inventory.json"))

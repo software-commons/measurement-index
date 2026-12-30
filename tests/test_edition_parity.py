@@ -29,9 +29,17 @@ class Inspection(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         records = parity.epochs.inventory(root)
         files = records | dict.fromkeys(parity.Edition.OUTPUTS, "fixture")
+        for name in parity.domain_reader.CURRENT:
+            for path in (name, parity.domain_reader.historical(name)):
+                files[path] = parity.digest((root / path).read_bytes())
         for test in (root / "tests/inspection").glob("test_*.py"):
             files[test.relative_to(root).as_posix()] = parity.digest(test.read_bytes())
         historical = parity.expected_view(files)
+        for name, value in parity.domain_reader.LEGACY.items():
+            self.assertEqual(historical[name], value)
+            for path in (name, parity.domain_reader.historical(name)):
+                with self.assertRaisesRegex(ValueError, "reader correction drift"):
+                    parity.expected_view(files | {path: "drift"})
         self.assertFalse(parity.epochs.ADDITIONS.intersection(historical))
         self.assertTrue(parity.epochs.ADDITIONS <= records.keys())
         self.assertIn("tests/test_editions.py", historical)

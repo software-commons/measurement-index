@@ -17,6 +17,7 @@ def example(event="b"*40, guide=b"binds the exact source and candidate,", report
     record = encode(dict(info, tracked_blobs=tree, selection={k: digest(report) for k in Edition.OUTPUTS}))
     files = {"candidate.json": record, "selection/qualification.json": report, "README.md": guide}
     files.update({str(k): b"fixture" for k in range(247)})
+    files["domain.zip"] = b"fixture"
     files["inventory.json"] = encode(dict(info, stage="candidate", manifest=digest(record),
                                           report=digest(report),
                                           files={k: digest(v) for k, v in files.items()}))

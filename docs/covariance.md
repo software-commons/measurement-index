@@ -50,6 +50,40 @@ budget exhaustion raise UnsupportedOperation. The shared budget includes
 unit resolution. Evaluation uses sorted labels and exact rational arithmetic.
 All numerical results remain conditional, with evidence status unverified.
 
+## Exact evaluation order
+
+Use the corrected domain reader. The historical reference library
+predates the incomplete-pair comparison correction. Never use that
+library for a new covariance assessment.
+
+Resolve units, then read both matrices. Visit coordinates in sorted
+label order throughout. Check the input lower triangle by row including
+the diagonal for mirrored values and availability, nonnegative variances
+and forbidden nonzero coupling to a known zero variance. These equality,
+zero and sign tests cost no scalar calls. Complete this scan before
+testing pairs. A missing coefficient alone does not make the covariance
+incomplete.
+
+* If any covariance cell is missing, visit each pair i > j by row and
+  then column. Skip only if a diagonal or the pair value is missing.
+  Multiply Uii by Ujj, square Uij by multiplication, then compare the
+  two reduced products with the [exact core](exact.md). Charge all three
+  calls even for zeros or equal products. Bound both comparison cross
+  products before deciding order. Reject a smaller diagonal product.
+  Stop on the first error or unsupported step.
+* Otherwise work on the upper triangle. At pivot k reject a negative
+  pivot. A zero pivot requires a zero remaining row and skips elimination.
+  For each i > k with nonzero Aki, divide Aki by Akk once. For each
+  j from i through the last column, multiply this factor by Akj and
+  subtract from Aij in place. Do both calls even if Akj is zero.
+  Skip the entire update for a zero Aki. No additional pair pass runs.
+
+Only after validation return insufficient for remaining gaps. Otherwise
+for each output row i compute dot products with every row of U, then
+dot that intermediate row with each map row j up to and including i.
+Mirror the results without further arithmetic. Each dot starts at zero
+and charges one multiply then one add per coordinate, including zeros.
+
 The descriptive source study is [tracked separately](../research/discovery/model.md).
 The derivation above is a development argument for this explicit operation.
 It carries no scientific publication or applicability decision.
