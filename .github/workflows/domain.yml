@@ -134,6 +134,8 @@ jobs:
           python -B -m research.release.combined_projection "$out/selected" .engine .action-policy "$out/1.zip" "$out/combined" "$report"
           echo "a11770666fc6f1f15dbf25e25d6d7c7f2bc34d00801afa8d091a030bb9190d87  $out/combined/foundation.zip" | sha256sum -c -
           python -B -m research.release.combined_traces "$out/combined" "$out/traces.json"
+          python -I -B -S research/release/transfer.py "$out/combined" "$out/inspection" "$out/1.rows.json" "$out/premises.json" "$out/scope.json" > "$out/transfer.json"
+          echo "26e4ade38397d36ffbce55e9f7dc4f483a198f42f9dac49a316ca07dfaf073f6  $out/transfer.json" | sha256sum -c -
           python -I -B -S research/release/operational_checks.py --combined "$report" "$out/combined" "$out/1.extended.zip" "$out/1.examples"
           for pass in 1 2; do
             python -B -m research.release.companion "$out/combined" "$report" "$out/companion-$pass.zip"
