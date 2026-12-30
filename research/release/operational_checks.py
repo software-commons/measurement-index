@@ -21,7 +21,7 @@ def pin(path, expected):
     check(sha256(path.read_bytes()).hexdigest() == expected, "changed " + path.name)
 
 
-def exercise(folder, examples, results, tmp):
+def exercise(folder, examples, results, tmp, *, report=None):
     library = folder / "library.zip"
     pin(library, LIBRARY)
     pin(examples, EXAMPLES)
@@ -32,8 +32,18 @@ def exercise(folder, examples, results, tmp):
     from measurement import admission, reference_reader as reader
     from measurement.product import FILE, Input
 
-    route = parse((folder / "routing.json").read_bytes())
-    pin(folder / "structure.json", route["structure"])
+    routing = folder / "routing.json"
+    combined = report is not None
+    raw_route = routing.read_bytes()
+    route = parse(raw_route)
+    if combined:
+        check(encode(route) == raw_route and len(report) == 64
+              and all(c in "0123456789abcdef" for c in report)
+              and route["common"].pop("report_sha256") == report, "wrong SCES report")
+        check(digest(encode(route)) ==
+              "81e9868e804c892cc8d83c734aab775bf8491782bd90eaf0f033d4a13c4d4e94", "routing drift")
+    else:
+        pin(folder / "structure.json", route["structure"])
     path = folder / "foundation.zip"
     pin(path, route["archive"])
     with ZipFile(path) as archive:
@@ -50,8 +60,10 @@ def exercise(folder, examples, results, tmp):
     baseline = parse(results.read_bytes())["examples"]
     profile = parse(files[FILE])
     source = Input(path, route["knowledge"], reader.OWNER, tuple(profile["namespaces"]))
-    check(digest(encode(doc)) == source.sha256 and doc["source"] == route["source"]
-          and doc["edition"] == route["edition"], "document binding")
+    origin = (("4ad97537b5922c5293682274a81641e8ec163481", "1.0.0-rehearsal.4")
+              if combined else (route["source"], route["edition"]))
+    check(digest(encode(doc)) == source.sha256 and (doc["source"], doc["edition"]) == origin,
+          "document binding")
     check(len(profile["records"]) == 116 and len(set(route["participants"])) == 40,
           "unexpected scope")
     check(set(route["targets"]) == reader.METHODS.keys(), "missing method")
@@ -60,6 +72,8 @@ def exercise(folder, examples, results, tmp):
         if key in route["participants"]:
             ops.update((reader.CALCULATE, reader.COMPARE))
         check(entry["operations"].keys() == ops, "scope leak")
+    if combined:
+        return verify_combined(source, route, files, samples, baseline)
     # Change document identity before stipulating any support. Never persist a decision.
     doc["coverage"]["limitations"].append("Synthetic exercise only. No actual authority.")
     for key, item in doc["evidence"].items():
@@ -139,6 +153,79 @@ def exercise(folder, examples, results, tmp):
     print("14 synthetic replays, 14 absent decisions and five adverse controls passed")
 
 
+def verify_combined(source, route, files, samples, baseline):
+    """Separate public refusal from private method checks. Never mint a receipt."""
+    from commons_engine import digest, encode, parse
+    from measurement import reference_reader as reader
+    from measurement.product import FILE
+
+    records = parse(files[FILE])["records"]
+    bodies = {key: parse(files["measurement/records/" + key + ".json"]) for key in records}
+    spec, = (b for b in bodies.values() if b["kind"] == "specification")
+    check(route["approval"] is None and len(set(route["targets"].values())) == 7, "scope")
+
+    def claims(k, r):
+        return spec["evidence"][f"sces/records/claim/{k}--{r}.json"].encode()
+
+    def forbidden(*args):
+        raise ValueError("accessed support before admission")
+
+    omissions = 0
+    for method, key in route["targets"].items():
+        slot = "ref/" + method
+        sample, body = samples[slot], bodies[key]
+        check(body["selector"] == slot, "target mismatch")
+        axes = {v["meaning"] for v in body["design"]["rule"]["conditions"].values()}
+        for op, field in ((reader.CALCULATE, "calculation"), (reader.COMPARE, "comparison")):
+            compare = op == reader.COMPARE
+            packet = sample["assessment" if compare else "packet"]
+            raw = encode(packet)
+            system = encode(sample["system"]) if not compare and method == "duration" else None
+            options = dict(use="check", installed={op: route["implementation"]},
+                           semantics=[digest(encode(p)) for p in route["semantics"]],
+                           computations=[digest(encode(route["implementation"]))])
+            result = reader.read(key, op, raw, refresh=lambda: (source, options),
+                                 resolve_support=forbidden, understood=axes, system=system)
+            start = result["start"]
+            check(result["result"] is None and "end" not in result
+                  and start["outcome"] == "unauthorized"
+                  and start["inspection"]["capability"] == "features-present"
+                  and {i["reason"] for i in start["issues"]} ==
+                  {"no-receipt", "no-trusted-decision", "unqualified"}, slot + " authority")
+            closure = start["inspection"]["dependencies"]
+            check([r["record"]["body"] for r in closure
+                   if r["record"]["entry"]["kind"] == "specification"] == [spec],
+                  "wrong specification")
+
+            def support(label, revision):
+                if revision != 1:
+                    return None
+                if compare:
+                    return encode(label)
+                if system:
+                    return encode(sample["records"][label])
+                return encode(sample["record"] if label == packet["assessment"]["id"]
+                              else dict(key=label))
+
+            def trial(resolve=claims, local=support, meanings=axes):
+                return reader._evaluate(body, op, raw, digest(raw), resolve_claim=resolve,
+                                        resolve_support=local, understood=meanings, system=system)
+
+            check(encode(trial()) == encode(baseline[slot][field]), slot + " result")
+            for missing in (trial(resolve=lambda *_: None), trial(local=lambda *_: None)):
+                check(missing["outcome"] == "insufficient-evidence" if compare
+                      else missing["status"] == "insufficient", slot + " evidence")
+            if compare:
+                for axis in axes:
+                    omissions += 1
+                    check(trial(meanings=axes - {axis})["outcome"] == "unsupported-interpretation",
+                          axis)
+    check(omissions == 37, "design scope")
+    print("14 public refusals, 14 private replays, 28 evidence gaps and all axis omissions passed")
+
+
 if __name__ == "__main__":
     with TemporaryDirectory() as temp:
-        exercise(*map(Path, sys.argv[1:]), Path(temp))
+        combined = sys.argv[1:2] == ["--combined"]
+        exercise(*map(Path, sys.argv[3:] if combined else sys.argv[1:]), Path(temp),
+                 report=sys.argv[2] if combined else None)

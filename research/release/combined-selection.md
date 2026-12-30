@@ -64,10 +64,27 @@ revision tests accordingly and bind the new structural evidence key.
 All responses must remain unqualified before approval. The organization
 checker uses a real selection and no fixture flag. Require refusal on
 an incorrect report digest and with an advisory in a disposable copy.
-Check both installed reference operations without a receipt or a use
-decision. The tested target is duration. No science is inferred from
-these negative tests. Historical reproduction and successful controlled
-dispatch under synthetic approvals have separate scopes.
+The projection smoke test checks both installed operations for duration.
+Repeat across all seven references with the exact example inputs, the
+extended inspection kit and the pinned example results from CI.
+
+```sh
+python -I -B -S research/release/operational_checks.py --combined "$PIN" ../combined-four ../1.extended.zip ../1.examples
+```
+
+The report digest must match the trusted builder output for this run.
+Every other routing field is pinned across runs. The public reader
+must see the features and the unique specification
+in each closure, and withhold all 14 results before support access.
+No approval is simulated for this package. Separately exercise private
+dispatch from the isolated library with its packaged definitions and
+claims. Check all 14 results byte for byte, then remove claims and host
+support independently. Omit each of 37 required meanings individually.
+An evidence gap and an unsupported meaning must remain distinguishable.
+This preserves the inspection examples' conditional scope. It establishes
+neither approved use nor independent scientific qualification. Historical
+reproduction and controlled dispatch under synthetic approvals have
+separate scopes.
 
 Release acceptance still requires the protected candidate, independent
 checks on those exact bytes, disconnected builds, distribution review,
