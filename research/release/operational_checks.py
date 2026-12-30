@@ -21,7 +21,7 @@ def pin(path, expected):
     check(sha256(path.read_bytes()).hexdigest() == expected, "changed " + path.name)
 
 
-def exercise(folder, examples, results, tmp, *, combined=False):
+def exercise(folder, examples, results, tmp, *, report=None):
     library = folder / "library.zip"
     pin(library, LIBRARY)
     pin(examples, EXAMPLES)
@@ -33,10 +33,16 @@ def exercise(folder, examples, results, tmp, *, combined=False):
     from measurement.product import FILE, Input
 
     routing = folder / "routing.json"
+    combined = report is not None
+    raw_route = routing.read_bytes()
+    route = parse(raw_route)
     if combined:
-        pin(routing, "a903bf57c62d25e9a81c84b5f74b94124c4d1b0cdf78228232c5a91f8cc0315e")
-    route = parse(routing.read_bytes())
-    if not combined:
+        check(encode(route) == raw_route and len(report) == 64
+              and all(c in "0123456789abcdef" for c in report)
+              and route["common"].pop("report_sha256") == report, "wrong SCES report")
+        check(digest(encode(route)) ==
+              "81e9868e804c892cc8d83c734aab775bf8491782bd90eaf0f033d4a13c4d4e94", "routing drift")
+    else:
         pin(folder / "structure.json", route["structure"])
     path = folder / "foundation.zip"
     pin(path, route["archive"])
@@ -221,4 +227,5 @@ def verify_combined(source, route, files, samples, baseline):
 if __name__ == "__main__":
     with TemporaryDirectory() as temp:
         combined = sys.argv[1:2] == ["--combined"]
-        exercise(*map(Path, sys.argv[2:] if combined else sys.argv[1:]), Path(temp), combined=combined)
+        exercise(*map(Path, sys.argv[3:] if combined else sys.argv[1:]), Path(temp),
+                 report=sys.argv[2] if combined else None)

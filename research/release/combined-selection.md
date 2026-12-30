@@ -69,10 +69,12 @@ Repeat across all seven references with the exact example inputs, the
 extended inspection kit and the pinned example results from CI.
 
 ```sh
-python -I -B -S research/release/operational_checks.py --combined ../combined-four ../1.extended.zip ../1.examples
+python -I -B -S research/release/operational_checks.py --combined "$PIN" ../combined-four ../1.extended.zip ../1.examples
 ```
 
-The public reader must see the features and the unique specification
+The report digest must match the trusted builder output for this run.
+Every other routing field is pinned across runs. The public reader
+must see the features and the unique specification
 in each closure, and withhold all 14 results before support access.
 No approval is simulated for this package. Separately exercise private
 dispatch from the isolated library with its packaged definitions and
