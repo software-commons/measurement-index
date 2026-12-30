@@ -1,0 +1,11 @@
+# Offline companion review
+
+Both README exercises passed on Windows with CPython 3.13.5. I found no blocking issue for the stated offline rehearsal. This assessment grants no approval, operational authority or distribution rights.
+
+I checked the supplied SHA-256 before opening the ZIP. It matched `ad4630502a741ff99807c19bd3d68c9dda8df33b27b24a9c37e755f20be3a25d`. The ZIP and both inner archives passed CRC checks. All 245 files besides inventory.json matched its complete file list and hashes. The foundation knowledge.json digest matched the inventory and routes. The library and foundation hashes matched the routing fields. The Commons Engine license and notice matched the library copies.
+
+I checked 314 relative Markdown links in 98 documents. All targets were present. Reversing the revision-specific GitHub link substitutions in 12 guides recovered all 12 original SHA-256 values. Ancillary research and historical commands depend on outside material as disclosed. Start with the root README for the applicable commands and paths. I did not consult a checkout or verify remote content, source history or the original evaluation.
+
+After reading the scripts, I unpacked the archive in a fresh temporary directory and ran only the two README commands serially with the supplied interpreter and `-I -B -S`. Both exited zero. All 246 extracted files were unchanged and no files were added. The loom script adds the verified library to the import path. The upgrade also adds a temporary directory with a verified copy of the publisher script. Neither adds the reading tree or imports the foundation. I did not test Python 3.12.
+
+The loom reported empty approved discovery, unqualified lookup and a conditional unverified balance of 26/7 repeats. It rejected the source mismatch and withheld reviewed use for unsupported interpretation, unsupported computation and absent authorization. The alternative unit kind remained unsupported. The upgrade rejected the stale foundation, wrong revision and prior plan. It reported 21 addresses, inspection-only scope and null approval. The assertion checking denial without receipts or trusted decision passed. These results cover the supplied synthetic examples only.

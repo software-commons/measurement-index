@@ -4,6 +4,10 @@ Measurement Index is intended to make numerical and qualitative comparisons inte
 
 ## Development status
 
+The [offline consumer rehearsal](research/release/companion.md) packages
+the fourth foundation projection, its reader, local documentation and
+two standalone downstream exercises. It carries no release approval.
+
 The [coverage assessment](docs/coverage.md) distinguishes discovery,
 identity allocation, evidence history and research depth.
 
