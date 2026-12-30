@@ -118,6 +118,8 @@ def materialize(output):
     modules = {p.stem[5:]: digest(p.read_bytes()) for p in tests.glob("test_*.py")}
     require(digest(encode(modules)) == TESTS, "inspection suite drift")
     output.mkdir()
+    from .project_terms import copy_for_inspection
+    copy_for_inspection(BASE, output)
     for name in ("consumer", "docs", "measurement", "registry", "research", "schemas", "tests",
                  ".github", ".gitattributes", ".gitignore", "AGENTS.md", "README.md"):
         item = BASE / name

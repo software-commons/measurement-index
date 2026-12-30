@@ -67,6 +67,11 @@ def assemble(root, output, target, head, manifest, report_pin):
     reading, guides = companion.reading_copy(files["library.zip"], target.SOURCE)
     for name in SCRIPTS:
         reading[name] = specialize(name, reading[name], routing["archive"], spec["document"])
+    from . import project_terms
+    terms = project_terms.from_source(companion.inventory(target.SOURCE))
+    for name, data in terms.items():
+        require(read(root, name) == data, "checkout terms drift")
+    files.update(terms)
     files["README.md"] = read(root, "research/release/candidate-guide.md.in")
     from .domain_reader import attach
     attach(files, reading, target.SOURCE)

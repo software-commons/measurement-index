@@ -9,6 +9,7 @@ from zipfile import ZipFile, ZipInfo
 from commons_engine import digest, encode, parse
 
 from .first_edition import Edition, read, require
+from . import project_terms
 
 
 def archive(files):
@@ -28,9 +29,10 @@ def project(raw, source, candidate, tree, report, manifest, kit):
         require(re.fullmatch("[0-9a-f]{%d}" % size, value) and value != "0"*size, "invalid identity")
     require(source != candidate, "missing event")
     with ZipFile(BytesIO(raw)) as package:
-        require(len(set(package.namelist())) == len(package.namelist()) == 252
+        require(len(set(package.namelist())) == len(package.namelist()) == 252 + len(project_terms.PINS)
                 and "domain.zip" in package.namelist(), "unexpected inventory")
         files = {key: package.read(key) for key in package.namelist()}
+    project_terms.verify(files)
     require(archive(files) == raw, "noncanonical event kit")
     inventory = parse(files.pop("inventory.json"))
     require(inventory["files"] == {key: digest(value) for key, value in files.items()}
@@ -69,6 +71,9 @@ def build(folder, destination, expected, *pins):
     data, proof = project(raw, *pins)
     record = parse(proof)
     require(expected == "rehearsal" or digest(data) == expected, "different reviewed distribution")
+    if expected != "rehearsal":
+        from .companion import inventory
+        project_terms.from_source(inventory(record["source"]), required=True)
     require(not any(destination.resolve().is_relative_to(base) for base in
                     (folder.resolve(), Path(__file__).resolve().parents[2])), "use separate output")
     destination.mkdir()

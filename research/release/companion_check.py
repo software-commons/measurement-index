@@ -149,7 +149,11 @@ def replay(raw, root, kit_pin=KIT, candidate_pin=None, tree=None):
     current = candidate_pin is not None
     with ZipFile(BytesIO(raw)) as archive:
         names = archive.namelist()
-        check(len(names) == len(set(names)) == (252 if current else 246), "unexpected files")
+        terms = set(names) & {"LICENSE", "NOTICE"}
+        check(not terms or (current and "LICENSE" in terms), "unexpected project terms")
+        check(len(names) == len(set(names)) == (252 + len(terms) if current else 246), "unexpected files")
+        for name in terms:
+            check(archive.read(name).strip(), "empty project terms")
         index = archive.read("inventory.json")
         manifest = json.loads(index)
         stage = "distribution" if tree is not None else ("candidate" if current else "pre-seal")
