@@ -1,0 +1,101 @@
+# Source and selection for the first edition
+
+Use [the adopted policies](../../docs/governance.md), the reviewed build
+environment and separate clean local Git repositories. This procedure
+prepares unapproved artifacts. The default branch still rejects an active
+selection. No workflow here publishes, issues a receipt or seals a release.
+
+## Inputs and custody
+
+Start with a trusted full Git commit S that contains the recipe, all
+source and evidence inputs, an unselected registry, scope decisions and
+the required distribution and build arrangements. Verify protection,
+independent review and environment pins separately. A Git object name
+identifies contents. It cannot attest permission or completeness.
+Supply an independently verified SCES checkout, interpretation policy,
+Commons Engine and a rebuilt [inspection input](../scoped-package.md)
+outside the worktree. Install only reviewed dependencies. Use clean
+detached checkouts with no remotes, replacement objects, untracked or
+ignored files, bytecode or line-ending conversions. Never run this
+on a working branch. The code and policies must be trusted before use.
+
+At S, reconstruct the earlier registry and original test layout before
+building the inspection input. Supply absolute paths for the policy,
+new external view and both new ZIPs. Keep the generated files outside
+the view and source checkout.
+
+```sh
+python -B -m research.release.registry_epochs "$SCES" "$VIEW"
+(cd "$VIEW" && python -B -m research.scoped_package "$SCES" "$INSPECTION" "$PREVIOUS")
+```
+
+The [builder](first_edition.py) checks the tracked paths against Git
+blobs, including the recipe. It uses the [same scope checks](combined-selection.md)
+for 218 precisely referenced scientific claims and one later structural
+claim. The two cutoffs remain separate. No other claim becomes eligible
+through registration alone. Keep [the reuse limits](transfer.md) and
+the policy on discretionary decisions. If this exact selection is no
+longer supportable, stop and obtain a revised review before rebuilding.
+
+## Prepare outside the canonical checkout
+
+From a disposable checkout at S with an independently supplied full
+commit ID, use absolute paths to the prerequisites.
+
+```sh
+python -B -m research.release.first_edition prepare "$S" "$SCES" "$INSPECTION"
+```
+
+The driver checks eligibility, writes the selection, invokes the pinned
+SCES validator with --write-build and repeats validation against S.
+Require exit zero and retain the final prepared line with the tracked
+blob map digest and report digest. Preserve the whole original report.
+Do not trust a digest read back from untrusted candidate files.
+Each prepare records a fresh evaluation time. For reproduction retain
+C and the trusted digest and run build again. Never recreate the selection
+to stand in for an earlier evaluation.
+
+A later candidate C must descend from S. Its final tree adds only
+sces/publication.json and claims.json and qualification.json under
+sces/releases/measurement-index-v1/. No other changed or removed input
+is permitted. Candidate custody must independently verify S, C, the
+trusted base and the exact report digest. A changed merge identity
+requires a new candidate review. This is a first-edition procedure.
+It rejects reusing a previously selected source.
+
+## Verify the candidate
+
+In a separate clean detached checkout of C with S in its history run
+
+```sh
+python -B -m research.release.first_edition build "$S" "$C" "$PIN" "$SCES" "$ENGINE" "$POLICY" "$INSPECTION" "$OUTPUT"
+```
+
+Use a fresh external output directory. Require exit zero, a final built
+line and the corresponding candidate.json digest. Preserve that manifest
+with the exact inputs. It binds both commits, the candidate blob map,
+the three selection files, the foundation, library, cases, routing
+and knowledge identity. Retain the acquisition and environment records
+separately. Discard incomplete output from consideration.
+
+The production path revalidates SCES against S, checks exact selected
+claim texts, dependencies and input hashes, then runs the adopted
+interpretation checker without a fixture flag. It checks withdrawal,
+an incorrect report digest and unapproved reference access. Revision
+four retains its reviewed structure. Original body states identify the
+investigation stage. The first-edition product still requires independent
+authorization for use.
+
+## What CI establishes
+
+The domain workflow exercises this path on a local throwaway commit in
+a detached repository without remotes. It checks the library and cases
+against the historical rehearsal. Its source is the workflow checkout.
+Neither that checkout nor its ephemeral child constitutes an authorized
+freeze. An actual candidate still needs protected checks on the exact
+reviewed commit, full disconnected builds, a release-specific consumer
+kit, operational review, rights clearance, custody and all sealed
+challenges. Never transfer a CI rehearsal digest to a release.
+The [independent development review](edition-review.md) identified the
+historical layout prerequisite now included above. It covered source
+inspection only.

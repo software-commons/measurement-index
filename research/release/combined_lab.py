@@ -43,7 +43,7 @@ def choice(keys, evaluated):
                 claims=[dict(kind=k, id=name, revision=rev) for k, name, rev in sorted(keys)])
 
 
-def select(root, policy, ancestor):
+def population(root, policy, ancestor):
     partition(inventory(root))
     spec = read_bodies(ancestor)["specification"]
     reg = policy.Registry(root, BUNDLE, datetime.now(timezone.utc), repository=REPOSITORY)
@@ -54,7 +54,12 @@ def select(root, policy, ancestor):
             and reg.records[CLAIM]["value"] == digest((root / MANIFEST).read_bytes()) == SUBJECT,
             "implementation scope")
     reg.check_eligibility(CLAIM, reg.now)
-    selection = choice(science | {CLAIM}, stamp())
+    return reg, science | {CLAIM}
+
+
+def select(root, policy, ancestor):
+    reg, keys = population(root, policy, ancestor)
+    selection = choice(keys, stamp())
     reg.schema_check("selection", selection, SELECTION)
     with (root / SELECTION).open("xb") as stream:
         stream.write(policy.canonical(selection))
