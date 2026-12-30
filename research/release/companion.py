@@ -16,7 +16,7 @@ from .owner_upgrade import ARCHIVE, AUTHOR, DOC
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = "fafdb80014878b4d54436ff08b218b4a2f2ca243"
 ROUTE = "81e9868e804c892cc8d83c734aab775bf8491782bd90eaf0f033d4a13c4d4e94"
-URL = "https://github.com/software-commons/measurement-index/blob/" + SOURCE + "/"
+URL = "https://github.com/software-commons/measurement-index/blob/"
 LINK = re.compile(r"\]\(([^)]+)\)")
 SUPPLEMENT = {
     "docs/downstream-publisher.md", "docs/recorded-use.md", "docs/governance.md", "docs/probe.md",
@@ -34,9 +34,9 @@ def git(*args, data=None):
     return subprocess.check_output(["git", "--no-replace-objects", *args], input=data, cwd=ROOT)
 
 
-def inventory():
+def inventory(source=SOURCE):
     paths = {}
-    for line in git("ls-tree", "-rz", SOURCE).split(b"\0")[:-1]:
+    for line in git("ls-tree", "-rz", source).split(b"\0")[:-1]:
         header, path = line.decode().split("\t", 1)
         mode, kind, key = header.split()
         if mode in {"100644", "100755"} and kind == "blob":
@@ -81,12 +81,12 @@ def targets(files):
     return result
 
 
-def reading_copy(library):
+def reading_copy(library, source=SOURCE):
     with ZipFile(BytesIO(library)) as archive:
         bundled = {k: archive.read(k) for k in archive.namelist()}
     missing = targets(bundled) - bundled.keys()
     require(len(missing) == 102, "changed guide scope")
-    paths = inventory()
+    paths = inventory(source)
     guides = {n: v for n, v in bundled.items() if n.endswith(".md")}
     guides.update(blobs(paths, SUPPLEMENT))
     needed = targets(guides) - guides.keys()
@@ -100,7 +100,7 @@ def reading_copy(library):
             if path not in members:
                 require(path in paths and name.startswith("research/"), "missing " + name + " -> " + path)
                 redirects.setdefault(name, {})[path] = paths[path]
-                return "](" + URL + path + fragment + ")"
+                return "](" + URL + source + "/" + path + fragment + ")"
         local[name] = links(name, original, reference)
     files = guides | local
     require(targets(files) <= files.keys(), "unresolved reading copy")
@@ -123,13 +123,18 @@ def build(folder, report):
     reading, provenance = reading_copy(library)
     files = {"library.zip": library, "foundation.zip": foundation, "routes.json": route,
              "README.md": Path(__file__).with_name("companion-guide.md.in").read_bytes()}
-    files.update({"reading/" + n: v for n, v in reading.items()})
+    return pack(files, reading, dict(source=SOURCE, document=DOC, approval=None,
+                                     stage="pre-seal", guides=provenance))
+
+
+def pack(files, reading, info):
+    files = files | {"reading/" + n: v for n, v in reading.items()}
+    library = files["library.zip"]
     with ZipFile(BytesIO(library)) as archive:
         for item in ("LICENSE", "NOTICE"):
             path = "commons_engine/" + item
             files[path] = archive.read(path)
-    files["inventory.json"] = encode(dict(source=SOURCE, document=DOC, approval=None,
-        stage="pre-seal", guides=provenance, files={n: digest(v) for n, v in files.items()}))
+    files["inventory.json"] = encode(dict(info, files={n: digest(v) for n, v in files.items()}))
     require(targets({"README.md": files["README.md"]}) <= files.keys(), "broken entry point")
     output = BytesIO()
     with ZipFile(output, "w") as archive:

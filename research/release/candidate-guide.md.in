@@ -1,0 +1,41 @@
+# Measurement Index 1.0.0 candidate
+
+Check the entire ZIP and the [candidate manifest](candidate.json) against
+independently trusted SHA-256 values before use. Unpack into a new directory.
+The [inventory](inventory.json) binds the exact source and candidate,
+knowledge document, selection report, example templates and file hashes.
+A successful build establishes no authorization, distribution permission
+or scientific finding about an application.
+
+## Reading offline
+
+Open the [product format](reading/docs/product.md), [reading rule](reading/docs/operational-foundation.md)
+and [publisher guide](reading/docs/downstream-publisher.md).
+The [routing file](routing.json) describes the target map and operational
+limits. The [selection](selection/publication.json), [claims](selection/claims.json)
+and [SCES report](selection/qualification.json) reproduce the three files
+from the candidate. Preserve the report alongside the data. The data ZIP
+alone does not identify the candidate commit.
+
+Treat foundation.zip as data only. Authenticate library.zip separately.
+The [metadata host](reading/docs/recorded-use.md) is a separate installation.
+Keep the Commons Engine [license](commons_engine/LICENSE) and [notice](commons_engine/NOTICE).
+Never put the reading directory on the import path.
+
+## Local examples
+
+Use CPython 3.12 or 3.13 with assertions enabled. From this unpacked root run
+
+```sh
+python -I -B -S reading/research/release/external_consumer.py library.zip foundation.zip
+python -I -B -S reading/research/release/owner_upgrade.py .
+```
+
+The first checks a conditional 26/7 repeats and withholds reviewed use.
+The second checks 21 addresses and refuses a stale dependency and plan.
+The original rehearsal reports and commands in the reading tree describe
+their original inputs. These two copies change only the edition and the
+archive and knowledge digests. Expect new example identities. Neither
+exercise needs a network or approval. Further research links point to
+the source revision and are optional for these examples. Other commands
+in the research material may require a complete source checkout.

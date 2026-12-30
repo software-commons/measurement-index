@@ -71,12 +71,40 @@ In a separate clean detached checkout of C with S in its history run
 python -B -m research.release.first_edition build "$S" "$C" "$PIN" "$SCES" "$ENGINE" "$POLICY" "$INSPECTION" "$OUTPUT"
 ```
 
-Use a fresh external output directory. Require exit zero, a final built
-line and the corresponding candidate.json digest. Preserve that manifest
+Use a fresh external output directory. Require exit zero, a consumer
+line with the consumer.zip digest and a final built line with the
+candidate.json digest. Preserve that manifest
 with the exact inputs. It binds both commits, the candidate blob map,
 the three selection files, the foundation, library, cases, routing
 and knowledge identity. Retain the acquisition and environment records
 separately. Discard incomplete output from consideration.
+
+## Consumer kit
+
+The builder assembles consumer.zip twice and compares every byte.
+Keep both external digests under independent custody with the exact
+commits and report identity. The kit contains candidate.json, all four
+product files, the three original selection files under selection/,
+reading material from S and the Engine license and notice. The outer
+inventory binds the candidate manifest. The manifest does not contain
+the enclosing archive's digest. Authenticate the latter separately.
+No approval or release receipt is included.
+
+Use the verified checker from the reviewed source, with the external
+archive and manifest pins in that order.
+
+```sh
+python -I -B -S research/release/companion_check.py "$OUTPUT/consumer.zip" "$KIT_PIN" "$MANIFEST_PIN"
+```
+
+The checker reopens the candidate and report, checks local links and
+hashes, reverses the three substitutions in each example and verifies
+the resulting program against a fixed original digest. It runs the
+two examples in isolation and checks for changes to the unpacked files.
+The two printed example hashes cover raw stdout in command order.
+Preserve the original [historical rehearsal](companion.md) independently.
+Example authoring predates this candidate and cannot serve as a sealed
+independent challenge.
 
 The production path revalidates SCES against S, checks exact selected
 claim texts, dependencies and input hashes, then runs the adopted
@@ -93,8 +121,8 @@ a detached repository without remotes. It checks the library and cases
 against the historical rehearsal. Its source is the workflow checkout.
 Neither that checkout nor its ephemeral child constitutes an authorized
 freeze. An actual candidate still needs protected checks on the exact
-reviewed commit, full disconnected builds, a release-specific consumer
-kit, operational review, rights clearance, custody and all sealed
+reviewed commit, full disconnected builds, independent consumer kit
+verification, operational review, rights clearance, custody and all sealed
 challenges. Never transfer a CI rehearsal digest to a release.
 The [independent development review](edition-review.md) identified the
 historical layout prerequisite now included above. It covered source
