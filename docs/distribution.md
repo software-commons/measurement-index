@@ -8,6 +8,11 @@ requires a separate statement for this index. Keep public release
 pending until an authorized decision covers the actual outputs,
 exceptions and retained third-party terms.
 
+The [first-edition review](../research/release/source-use.md) identifies
+policy wording retained in two claims and the research ledger. Preserve
+the policy credits and resolve the recorded paraphrase restriction before
+distribution. The counts below describe earlier inspection packages.
+
 ## Archive boundaries
 
 The [inspection scope](inspection-scope.md) maps each record to its

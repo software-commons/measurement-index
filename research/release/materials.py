@@ -124,10 +124,17 @@ def evidence(spec, outer, report, registry, paths):
                 verifications=checks, inputs={k: pins[k] for k in inputs})
 
 
+def check_credits(page):
+    # The projected guide includes both source credits and unresolved-use limits.
+    require(digest(page) == "93d24b9e0c7f071a946c3fb7e298665a0872749d2bb3dc866571b69cd6c18d15",
+            "distribution source credits changed")
+
+
 def inventory(raw, pin, engine, source, report_pin):
     require(digest(raw) == pin, "unexpected distribution")
     from . import domain_reader
     outer, index = unpack(raw, "inventory.json", "files", 252)
+    check_credits(outer["README.md"])
     domain, descriptor = unpack(outer["domain.zip"], "domain.json", "files", 171)
     foundation, doc = unpack(outer["foundation.zip"], "knowledge.json", "attachments", 118)
     library, lib = unpack(outer["library.zip"], "library.json", "files", 171)
