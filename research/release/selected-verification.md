@@ -31,7 +31,8 @@ Never transfer a kit or review across them solely on the report digest.
 Runner output is temporary. The verification log identifies mode, S, C,
 report, manifest, kit and traces. Before relying on a final run, retain its
 event identity, run identity, logs and all check records outside the tree.
-Preserve exact S and C objects and dependencies. Independently reconstruct
+Preserve exact S and C objects and dependencies using the [retention procedure](retention.md).
+Independently reconstruct
 and retain all candidate outputs and traces offline against the logged pins
 using the actual C without issuing another commit. Missing bytes, mismatched
 digests or absent independent custody block sealing. The [offline rehearsal](offline-candidate.md)
