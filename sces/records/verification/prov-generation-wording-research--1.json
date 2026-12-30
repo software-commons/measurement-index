@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run turn810view1 turn813view1",
+      "dependency": {
+        "id": "prov-generation-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "retrieved_at": "2026-12-30T06:12:30Z",
+      "source": {
+        "id": "w3c-prov-dm-2013",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "prov-generation-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The dated W3C text identifies PROV-DM as the 30 April 2013 Recommendation. The linked PROV-DM erratum dm-1 concerns the XML Schema namespace in §1.4. It leaves §5.1.3 intact. Section 5.1.3 places generation precisely at completion of producing a new entity and explicitly treats the event as instantaneous. The earlier overview allows production itself to take time."
+    }
+  ],
+  "claim": {
+    "id": "prov-generation",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "ef92325bc843f17de5caddf60a2de50a90b80f9e0233f86f20796c1c6c8f6d8a",
+  "conclusion": "supported",
+  "id": "prov-generation-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "The timing of later use and the presence of a recorded timestamp are separate issues. The linked errata were checked at https://www.w3.org/2011/prov/errata.html (web.run turn815view0).",
+    "Only rendered text was available for inspection. No original byte digest was supplied."
+  ],
+  "phase": "research",
+  "reasoning": "Finishing creation identifies the correct event. The activity may continue to do other work.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:14:02Z",
+    "execution": "01a2c592-5c30-7f10-a705-49d8cf128b03",
+    "harness": "Codex desktop, science_wording subagent, functions.exec web.run and PowerShell",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:10:40Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-fresh.jsonl",
+      "sha256": "c97e378b0b8cdc77685a24f9c375046858761f129bf2d7df7d5c22b8835654a2"
+    }
+  }
+}

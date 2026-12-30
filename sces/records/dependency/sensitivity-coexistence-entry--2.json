@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "lakens-2017",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "Printed page 356, discussion of Figure 1, scenario C",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "sensitivity-coexistence",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "sensitivity-coexistence-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 2
+}

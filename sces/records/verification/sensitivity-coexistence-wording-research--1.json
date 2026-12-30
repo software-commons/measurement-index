@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run turn810view5 turn816view2 turn816view3",
+      "dependency": {
+        "id": "sensitivity-coexistence-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://pure.tue.nl/ws/portalfiles/portal/80918653/lakeequi2017.pdf",
+      "retrieved_at": "2026-12-30T06:12:45Z",
+      "source": {
+        "id": "lakens-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-coexistence-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The TU Eindhoven repository identifies the publisher version of Lakens (2017), Social Psychological and Personality Science 8(4), 355–362, DOI 10.1177/1948550617697177. I matched the page footer and Figure 1 discussion. Page 356 explicitly identifies scenario C as jointly showing statistical equivalence and a difference from zero. The intervals answer separate questions about the margins and zero. Scenario D illustrates that a nonsignificant difference alone cannot establish equivalence."
+    }
+  ],
+  "claim": {
+    "id": "sensitivity-coexistence",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "e33c2b6f54e26cca48b414e41f0a3342eaa6dafa1836a1e7acd5e7f46bc25da6",
+  "conclusion": "supported",
+  "id": "sensitivity-coexistence-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "Only scenario C is at issue. I used the prose and did not infer numeric bounds from extracted symbols or recompute any test.",
+    "Only rendered text was available for inspection. No original byte digest was supplied."
+  ],
+  "phase": "research",
+  "reasoning": "The statement reports the illustrated joint result and restricts equivalence to the selected margins.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:14:02Z",
+    "execution": "01a2c592-5c30-7f10-a705-49d8cf128b03",
+    "harness": "Codex desktop, science_wording subagent, functions.exec web.run and PowerShell",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:10:40Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-fresh.jsonl",
+      "sha256": "c97e378b0b8cdc77685a24f9c375046858761f129bf2d7df7d5c22b8835654a2"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run turn805view5 turn809view0 turn809view1 https://researchcompliance.caltech.edu/documents/25314/25303.pdf#page=24",
+      "dependency": {
+        "id": "sampling-replicate-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.nationalacademies.org/read/25303/chapter/2",
+      "retrieved_at": "2026-12-30T06:12:05Z",
+      "source": {
+        "id": "nas-replication-2019",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sampling-replicate-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The National Academies front matter and Caltech-hosted National Academies Press PDF agree on Reproducibility and Replicability in Science, 2019, DOI 10.17226/25303. I read Executive Summary, printed page 1, third paragraph in that PDF. The mirror adds no independent evidence. The second definition compares outcomes for the same research question across studies obtaining their own data. The next sentence summarizes this as new data collection with similar methods. Applying one code path to the original data alone would address the other definition."
+    }
+  ],
+  "claim": {
+    "id": "sampling-replicate",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "ffd89e882b092385effb2d0a3dfb376964a0bf6596d64df4cb85f24bbbe3ed05",
+  "conclusion": "supported",
+  "id": "sampling-replicate-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "Own data does not establish statistical independence. The definition specifies no universal agreement test.",
+    "Only rendered text was available for inspection. No original byte digest was supplied.",
+    "The canonical URL identifies the cited work. Direct chapter access failed (web.run turn803view0 and turn806view2). NCBI Bookshelf NBK547535 returned a browser check (turn804view0). I used the complete publisher PDF at https://researchcompliance.caltech.edu/documents/25314/25303.pdf#page=24 for the passage, with the publisher front matter for identification."
+  ],
+  "phase": "research",
+  "reasoning": "The text preserves the question, separate acquisition and result consistency. It imposes no identical-code requirement.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:14:02Z",
+    "execution": "01a2c592-5c30-7f10-a705-49d8cf128b03",
+    "harness": "Codex desktop, science_wording subagent, functions.exec web.run and PowerShell",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:10:40Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-fresh.jsonl",
+      "sha256": "c97e378b0b8cdc77685a24f9c375046858761f129bf2d7df7d5c22b8835654a2"
+    }
+  }
+}

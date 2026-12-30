@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "commons-interpretation-1",
+    "kind": "source",
+    "revision": 2
+  },
+  "citation": {
+    "locator": "INTERPRETATION_1.md line 35 in the adopted Git blob",
+    "modality": "required"
+  },
+  "claim": {
+    "id": "guard-replay",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "guard-replay-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 2
+}

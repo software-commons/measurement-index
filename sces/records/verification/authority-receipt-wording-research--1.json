@@ -1,0 +1,67 @@
+{
+  "acquisitions": [
+    {
+      "capture": "exec_command:chunk_id:dee05a",
+      "dependency": {
+        "id": "authority-receipt-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md",
+      "retrieved_at": "2026-12-30T06:06:59Z",
+      "sha256": "05f84195ba676192d8f8932dfe0b6d80e96176a9313fb92b5f3261a883e4ba5b",
+      "source": {
+        "id": "commons-interpretation-1",
+        "kind": "source",
+        "revision": 2
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "authority-receipt-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The adopted Software Commons commit, document heading and registry locator agree for Common interpretation contract 1.0. The raw blob matched the registered SHA-256. The English governing source covers this edition. Line 35 makes raw receipt hashing mandatory for the host in current certification. The paraphrase retains the algorithm and independent, authenticated, current list. A self-issued digest fails the source condition. No conflicting provision found in the pinned texts."
+    }
+  ],
+  "claim": {
+    "id": "authority-receipt",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "09f0ea7aedea94629f401163bb933a1680d979b901344fc9287b08f0319e9b5e",
+  "conclusion": "supported",
+  "id": "authority-receipt-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "This is a necessary condition only. The receipt must be reviewed and the listed identity and digest checks still apply.",
+    "No assertion of implementation conformance, domain applicability, execution capability or current authorization."
+  ],
+  "phase": "research",
+  "reasoning": "Line 35 makes raw receipt hashing mandatory for the host in current certification. The paraphrase retains the algorithm and independent, authenticated, current list. A self-issued digest fails the source condition.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:08:04Z",
+    "execution": "01a2c58e-8a70-7360-b76c-d2433db5e52b",
+    "harness": "Codex desktop, functions.exec with exec_command chunk IDs, PowerShell, Python and git cat-file",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:06:30Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/mi-wording-fresh.jsonl",
+      "sha256": "e75262f655ff6d3a678647a0bbb03fc32a8543c5994a6155809ae9fc3ce4cc57"
+    }
+  }
+}

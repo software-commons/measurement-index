@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "commons-scirs-2",
+    "kind": "source",
+    "revision": 1
+  },
+  "citation": {
+    "locator": "Required publications, item 3",
+    "modality": "descriptive"
+  },
+  "claim": {
+    "id": "process-rebind",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "process-rebind-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 2
+}

@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn821view3",
+      "dependency": {
+        "id": "uncertainty-coverage-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-30T06:15:07Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-coverage-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The BIPM copy of JCGM 200:2012, third edition, English 2.36 and its first two notes connect containment of the set of true values to available information. The rewrite expresses centering geometrically and preserves the advice about terminology."
+    }
+  ],
+  "challenge": {
+    "method": "Try an interval asymmetric around the selected reading and a reading that treats confidence interval as interchangeable terminology.",
+    "results": "Note 1 allows the asymmetry. Note 2 advises against that label because the statistical usage could cause confusion.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "uncertainty-coverage",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "2f361b9654f4aa5203a2e52d0a2a3358f9eb250c9e65a241c266b68dc3accba4",
+  "conclusion": "supported",
+  "id": "uncertainty-coverage-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "Containment refers to the set of true values. No unconditional guarantee or statistical procedure is implied."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The text preserves the information-dependent probability and the advisory force of the naming caution.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

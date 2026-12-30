@@ -61,8 +61,9 @@ member. Preserve each separately with its recorded terms.
 
 ## Approval boundary
 
-Resolve the [policy wording and distribution conditions](source-use.md)
-before activation. The current checker binds the projected guide including
+Check the [wording corrections](wording.md) and
+[distribution conditions](source-use.md) before activation.
+The current checker binds the projected guide including
 its credit block. Use each earlier verifier only for its own rehearsal.
 
 The checker compares complete bytes, identities and recorded restrictions.

@@ -9,9 +9,11 @@ pending until an authorized decision covers the actual outputs,
 exceptions and retained third-party terms.
 
 The [first-edition review](../research/release/source-use.md) identifies
-policy wording retained in two claims and the research ledger. Preserve
-the policy credits and resolve the recorded paraphrase restriction before
-distribution. The counts below describe earlier inspection packages.
+policy wording retained in historical claims and the research ledger.
+The [wording corrections](../research/release/wording.md) preserve earlier
+records and introduce separately verified revisions. Preserve source
+credits and verify the actual selection before distribution. The counts
+below describe earlier inspection packages.
 
 ## Archive boundaries
 

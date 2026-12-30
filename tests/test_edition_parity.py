@@ -15,7 +15,7 @@ class Inspection(unittest.TestCase):
                 Session(inspection=Path("view"), **settings)
 
     def test_require_supplement_in_both_evaluations(self):
-        claim = parity.epochs.CLAIM
+        claim = parity.fifth.CLAIM
         ref = dict(zip(("kind", "id", "revision"), claim))
         correct = dict(claims=[ref] + [{}]*218)
         result = dict(eligible=[claim], builds=[correct, correct])

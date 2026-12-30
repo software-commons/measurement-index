@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Description limited to GAO-20-195G, March 2020."
+  ],
+  "corroboration_required": false,
+  "id": "resource-extrapolate",
+  "kind": "claim",
+  "limitations": [
+    "No prescription for other domains, verified implementation behavior, measured performance or downstream scientific qualification."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "gao",
+    "edition": "gao-cost-2020",
+    "language": "en",
+    "target": "extrapolate"
+  },
+  "statement": "In GAO’s extrapolation approach, a forecast for an item draws on expenditure already observed for that item, whether historical or current.",
+  "subject": "program-cost-estimates",
+  "value": "estimate-from-actual"
+}

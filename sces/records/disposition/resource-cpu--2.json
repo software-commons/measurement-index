@@ -1,0 +1,35 @@
+{
+  "evidence": "superseded",
+  "finding": "none",
+  "id": "resource-cpu",
+  "kind": "disposition",
+  "reason": "Retain the assessed original for historical reconstruction. Revision 2 expresses the same scoped obligation independently to respect the source use limits. No change in governing edition or scientific force.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "replaces": {
+    "id": "resource-cpu",
+    "kind": "disposition",
+    "revision": 1
+  },
+  "research": {
+    "id": "resource-cpu-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "resource-cpu-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 2,
+  "successor": {
+    "id": "resource-cpu",
+    "kind": "claim",
+    "revision": 2
+  },
+  "target": {
+    "id": "resource-cpu",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

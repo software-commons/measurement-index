@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Description limited to 2019, DOI 10.17226/25303, Executive Summary."
+  ],
+  "corroboration_required": false,
+  "id": "sampling-replay",
+  "kind": "claim",
+  "limitations": [
+    "No universal terminology, independence check or empirical replication finding."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "nasem",
+    "edition": "nas-replication-2019",
+    "language": "en",
+    "target": "replay"
+  },
+  "statement": "In the committee’s computational reproducibility test, results should agree when analysts hold the data, sequence of computations, methods, program code and analysis conditions fixed.",
+  "subject": "replication-terminology",
+  "value": "computational-reproducibility"
+}

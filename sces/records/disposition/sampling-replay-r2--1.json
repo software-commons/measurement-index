@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "sampling-replay-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. New data would change a controlled input. The report allows context-dependent tolerances, so agreement means computational consistency.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "sampling-replay-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "sampling-replay-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "sampling-replay",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

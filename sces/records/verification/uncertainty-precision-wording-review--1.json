@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn821view2",
+      "dependency": {
+        "id": "uncertainty-precision-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-30T06:15:07Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-precision-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The English 2.15 entry in BIPM's third edition JCGM 200:2012 addresses agreement of readings or measured values from replicates. The revision describes agreement in ordinary language while retaining the observation conditions and both object cases."
+    }
+  ],
+  "challenge": {
+    "method": "Test consistent but biased readings against the accuracy reading warned of in Note 4, and check whether all replicates must concern one physical instance.",
+    "results": "The readings can agree despite bias. The definition allows comparable objects as well as the very same one.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "uncertainty-precision",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "a920f4c1c267acd8ce7413af038c398044b8a31fe30e185ac5c119389a97fb64",
+  "conclusion": "supported",
+  "id": "uncertainty-precision-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "No inference of trueness or selection of a numerical dispersion measure."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Here repeated measurements refers to their observed values, consistent with the accompanying reference to indications.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn830view0",
+      "dependency": {
+        "id": "sensitivity-coexistence-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://pure.tue.nl/ws/portalfiles/portal/80918653/lakeequi2017.pdf",
+      "retrieved_at": "2026-12-30T06:15:52Z",
+      "source": {
+        "id": "lakens-2017",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sensitivity-coexistence-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The TU/e repository identifies the publisher version of Lakens, 2017, volume 8(4), DOI 10.1177/1948550617697177. Printed page 356 describes Figure 1 case C. The rewrite expresses the joint decision through its two tests without copying the interval description."
+    }
+  ],
+  "challenge": {
+    "method": "Contrast C with D and test whether rejecting zero forces rejection of equivalence.",
+    "results": "C places the 90% interval inside the margins while the 95% interval misses zero. D reaches neither conclusion. The two criteria in C can hold simultaneously.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sensitivity-coexistence",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "e33c2b6f54e26cca48b414e41f0a3342eaa6dafa1836a1e7acd5e7f46bc25da6",
+  "conclusion": "supported",
+  "id": "sensitivity-coexistence-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "Illustration only. I used the prose independent of ambiguous extracted signs and made no inference about an empirical sample."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Case C directly supports the qualitative example. The finding depends on the author's illustration and requires no numerical reconstruction.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

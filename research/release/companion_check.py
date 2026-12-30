@@ -137,6 +137,10 @@ def candidate_inputs(root, manifest, pin, tree=None):
             check(template.count(current.encode()) == 1, "example binding")
             template = template.replace(current.encode(), original.encode())
         template = template.replace(b'edition="1.0.0"', b'edition="1.0.0-rehearsal.4"')
+        if name.endswith("/owner_upgrade.py"):
+            target = b'    reject(bad, issue(bad, 4), "wrong target")\n    pin = issue(path, 5)'
+            check(template.count(target) == 1, "wrong publisher target")
+            template = template.replace(target, b"    pin = issue(path, 4)")
         check(digest(template) == expected, "example logic drift")
 
 

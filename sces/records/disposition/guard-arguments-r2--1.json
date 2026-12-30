@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "guard-arguments-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Both sets differ from the required union. The rejection of unknown fields in line 9 reinforces the extra-key case. Correct field names alone cannot guarantee valid types.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "guard-arguments-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "guard-arguments-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "guard-arguments",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

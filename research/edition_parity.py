@@ -5,7 +5,7 @@ import sys
 
 from commons_engine import digest, encode
 from .release import registry_epochs as epochs
-from .release import domain_reader
+from .release import domain_reader, fifth
 from .release.first_edition import Edition, require
 from .shadow_graph import inventory
 from .selection_parity import run
@@ -42,17 +42,17 @@ def reconcile(manifest, inspection):
     require(view == expected_view(manifest), "different inspection view")
     return view, dict(root=str(inspection), manifest=digest(encode(view)),
                       candidate=digest(encode(manifest)), discovery=epochs.INSPECTION,
-                      implementation=epochs.EXTENSION, registry=epochs.CURRENT)
+                      implementation=fifth.EXTENSION, registry=fifth.CURRENT)
 
 
 def supplement(result):
-    key = epochs.CLAIM
+    key = fifth.CLAIM
     require(key in result["eligible"] and len(result["builds"]) == 2, "structural eligibility")
     ref = dict(zip(("kind", "id", "revision"), key))
     for build in result["builds"]:
         require(len(build["claims"]) == 219 and build["claims"].count(ref) == 1,
                 "structural selection")
-    return dict(claim=ref, files=sorted(epochs.ADDITIONS), subject=epochs.SUBJECT,
+    return dict(claim=ref, files=sorted(fifth.SELECTED), subject=fifth.words.STRUCTURE,
                 scope="descriptive implementation supplement")
 
 

@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "authority-dependencies-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. A direct-neighbor answer misses B. B precedes A and R is omitted. Returning a partial list for the reachable cycle conflicts with the explicit rejection rule.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "authority-dependencies-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "authority-dependencies-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "authority-dependencies",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run turn810view0 turn812view0 turn812view1 turn812view2 turn812view3",
+      "dependency": {
+        "id": "uncertainty-coverage-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-30T06:12:24Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-coverage-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM serves the JCGM 200:2012 VIM. The cover identifies the corrected third edition. I checked the English column by entry number and adjacent notes. Entry 2.36 assigns the stated probability to coverage of the set of true quantity values given available information. Note 1 allows off-center measurements. Note 2 advises against confidence-interval terminology to prevent confusion with statistical usage."
+    }
+  ],
+  "claim": {
+    "id": "uncertainty-coverage",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "2f361b9654f4aa5203a2e52d0a2a3358f9eb250c9e65a241c266b68dc3accba4",
+  "conclusion": "supported",
+  "id": "uncertainty-coverage-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "True values here means the set for the measurand. No statistical confidence procedure was assessed.",
+    "Only rendered text was available for inspection. No original byte digest was supplied."
+  ],
+  "phase": "research",
+  "reasoning": "Both qualifications survive. A centered interval remains possible and the wording makes no coverage promise.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:14:02Z",
+    "execution": "01a2c592-5c30-7f10-a705-49d8cf128b03",
+    "harness": "Codex desktop, science_wording subagent, functions.exec web.run and PowerShell",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:10:40Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-fresh.jsonl",
+      "sha256": "c97e378b0b8cdc77685a24f9c375046858761f129bf2d7df7d5c22b8835654a2"
+    }
+  }
+}

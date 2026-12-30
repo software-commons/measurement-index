@@ -9,7 +9,7 @@ from commons_engine import digest, parse
 from ..check_eligibility import BUNDLE, EDITION_LIMIT, edition_report, load_policy, require_editions
 from ..obligation_review import read_bodies
 from ..selection_lab import REPO, REPOSITORY, SELECTION, git, require, stamp
-from .registry_epochs import CLAIM, MANIFEST, inventory, partition
+from .registry_epochs import CLAIM, MANIFEST, inventory, partition_four as partition
 from .structure_reconstruction import SOURCE as MAP_COMMIT, SUBJECT
 
 SOURCE = "4ad97537b5922c5293682274a81641e8ec163481"

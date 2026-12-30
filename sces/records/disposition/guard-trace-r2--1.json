@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "guard-trace-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. The receipt requirement depends on presence. The digest does not displace versions or unresolved fields. Scope is linked through document identity.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "guard-trace-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "guard-trace-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "guard-trace",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

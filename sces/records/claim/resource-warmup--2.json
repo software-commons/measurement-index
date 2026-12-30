@@ -1,0 +1,33 @@
+{
+  "category": "descriptive",
+  "conditions": [
+    "Description limited to arXiv:1911.03282v2, March 6, 2020."
+  ],
+  "corroboration_required": false,
+  "id": "resource-warmup",
+  "kind": "claim",
+  "limitations": [
+    "No prescription for other domains, verified implementation behavior, measured performance or downstream scientific qualification."
+  ],
+  "modality": "descriptive",
+  "polarity": "affirmative",
+  "predicate": "method",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Changed edition, access, correction or conflicting reading",
+      "Use beyond the stated setting or method"
+    ]
+  },
+  "revision": 2,
+  "risks": [],
+  "scope": {
+    "authority": "abel-reineke",
+    "edition": "abel-2020",
+    "language": "en",
+    "target": "warmup"
+  },
+  "statement": "The nanoBench authors describe a setting that lets the user omit the first several executions from the reported measurement, with the count chosen by the user.",
+  "subject": "measurement-overhead",
+  "value": "initial-exclusions"
+}

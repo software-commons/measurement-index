@@ -1,0 +1,35 @@
+{
+  "evidence": "superseded",
+  "finding": "none",
+  "id": "guard-arguments",
+  "kind": "disposition",
+  "reason": "Retain the assessed original for historical reconstruction. Revision 2 expresses the same scoped obligation independently to respect the source use limits. No change in governing edition or scientific force.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "replaces": {
+    "id": "guard-arguments",
+    "kind": "disposition",
+    "revision": 1
+  },
+  "research": {
+    "id": "guard-arguments-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "guard-arguments-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 2,
+  "successor": {
+    "id": "guard-arguments",
+    "kind": "claim",
+    "revision": 2
+  },
+  "target": {
+    "id": "guard-arguments",
+    "kind": "claim",
+    "revision": 1
+  },
+  "verification": "independently-reviewed"
+}

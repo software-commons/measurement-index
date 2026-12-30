@@ -9,7 +9,7 @@ import sys
 from commons_engine import digest, encode, parse
 from ..selection_lab import REPO, REPOSITORY, SELECTION, require, stamp
 from ..selection_projection import read
-from . import candidate_kit, combined_lab as lab, combined_projection as projection
+from . import candidate_kit, combined_lab as lab, combined_projection as projection, fifth
 from .. import scoped_review
 
 
@@ -27,7 +27,7 @@ class Edition:
 
     def choice(self, keys, evaluated):
         return dict(dataset="measurement-index", release=self.RELEASE, dataset_version=self.EDITION,
-                    schema_version="1.0", source_commit=self.SOURCE, research_cutoff=lab.STRUCTURE_LIMIT,
+                    schema_version="1.0", source_commit=self.SOURCE, research_cutoff=fifth.CUTOFF,
                     evaluated_at=evaluated,
                     scope="MI-1 measurement principles, specification, bounded reference methods and recorded structure.",
                     limitations=["Scientific discovery closed at " + lab.EDITION_LIMIT + ".",
@@ -99,7 +99,7 @@ def prepare(target, policy, archive):
     ancestor = archive.read_bytes()
     require(digest(ancestor) == scoped_review.ARCHIVE, "unexpected inspection input")
     sces = lab.load_policy(policy)
-    registry, choices = lab.population(REPO, sces, ancestor)
+    registry, choices = fifth.population(REPO, sces, ancestor)
     selection = target.choice(choices, stamp())
     registry.schema_check("selection", selection, SELECTION)
     with (REPO / SELECTION).open("xb") as stream:

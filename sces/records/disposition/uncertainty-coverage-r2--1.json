@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "uncertainty-coverage-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Note 1 allows the asymmetry. Note 2 advises against that label because the statistical usage could cause confusion.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "uncertainty-coverage-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "uncertainty-coverage-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "uncertainty-coverage",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

@@ -1,0 +1,20 @@
+{
+  "basis": {
+    "id": "commons-interpretation-1",
+    "kind": "source",
+    "revision": 2
+  },
+  "citation": {
+    "locator": "INTERPRETATION_1.md line 19 at the pinned Git blob",
+    "modality": "required"
+  },
+  "claim": {
+    "id": "authority-get",
+    "kind": "claim",
+    "revision": 2
+  },
+  "id": "authority-get-entry",
+  "kind": "dependency",
+  "relation": "support",
+  "revision": 2
+}

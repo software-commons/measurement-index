@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn825view0",
+      "dependency": {
+        "id": "sampling-replicate-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.nationalacademies.org/read/25303/chapter/2",
+      "retrieved_at": "2026-12-30T06:15:34Z",
+      "source": {
+        "id": "nas-replication-2019",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "sampling-replicate-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The canonical chapter URL was inaccessible in the web reader. I inspected https://researchcompliance.caltech.edu/documents/25314/25303.pdf#page=24 and matched National Academies Press, title, 2019 and DOI 10.17226/25303 on the front matter. This is the same report, with no independent corroboration from the host. The Executive Summary opening definitions on PDF page 24 tie results to a common question and study-specific data. The rewrite describes what the studies investigate and collect."
+    }
+  ],
+  "challenge": {
+    "method": "Compare separate teams using the very same data with new collections whose estimates differ within uncertainty. Check the fuller definitions on PDF page 29.",
+    "results": "Reusing one dataset fails the separate-data condition. Estimates can remain consistent in light of uncertainty. The summary also associates replication with similar methods.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "sampling-replicate",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "ffd89e882b092385effb2d0a3dfb376964a0bf6596d64df4cb85f24bbbe3ed05",
+  "conclusion": "supported",
+  "id": "sampling-replicate-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "No verification of statistical independence, equal estimates or a particular replication design."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The committee's criterion is preserved with agreement understood as compatible results and each study obtaining its own data.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

@@ -19,6 +19,10 @@ class CandidateKit(unittest.TestCase):
             self.assertEqual(bound.count(b"2"*64), 1)
             self.assertNotIn(kit.combined_lab.EDITION.encode(), bound)
             self.assertIn(b'edition="1.0.0"', bound)
+            if name.endswith("/owner_upgrade.py"):
+                for rev in (3, 4):
+                    self.assertIn(f'reject(bad, issue(bad, {rev}), "wrong target")'.encode(), bound)
+                self.assertEqual(bound.count(b"pin = issue(path, 5)"), 1)
             with self.assertRaisesRegex(ValueError, "publisher template"):
                 kit.specialize(name, raw + b"\n", "1"*64, "2"*64)
             for first, second in ((kit.ARCHIVE, "2"*64), ("1"*64, kit.DOC), ("1"*64, "not-a-digest")):

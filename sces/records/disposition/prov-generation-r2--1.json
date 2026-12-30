@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "prov-generation-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. The example allows separate generation events within one activity. An omitted identifier does not move the event to first usage or to termination of the activity.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "prov-generation-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "prov-generation-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "prov-generation",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

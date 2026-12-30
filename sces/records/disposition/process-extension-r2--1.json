@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "process-extension-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. Review does not waive the import prohibition. Separate installation concerns separation from the data package. The text does not prescribe an installer or a distinct environment for every extension.",
+  "recorded": "2026-12-30T06:10:38Z",
+  "research": {
+    "id": "process-extension-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "process-extension-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "process-extension",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

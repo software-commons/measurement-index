@@ -1,0 +1,66 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run turn810view0 turn812view0 turn812view1 turn812view2 turn812view3",
+      "dependency": {
+        "id": "uncertainty-precision-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
+      "retrieved_at": "2026-12-30T06:12:24Z",
+      "source": {
+        "id": "jcgm-200-2012",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "uncertainty-precision-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "BIPM serves the JCGM 200:2012 VIM. The cover identifies the corrected third edition. I checked the English column by entry number and adjacent notes. Entry 2.15 concerns agreement among indications or measured values from replicates on one object or similar objects in specified conditions. Note 2 allows more than repeatability conditions. Note 4 distinguishes accuracy."
+    }
+  ],
+  "claim": {
+    "id": "uncertainty-precision",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "a920f4c1c267acd8ce7413af038c398044b8a31fe30e185ac5c119389a97fb64",
+  "conclusion": "supported",
+  "id": "uncertainty-precision-wording-research",
+  "kind": "verification",
+  "limitations": [
+    "Even close agreement could accompany bias. No reference value comparison follows.",
+    "Only rendered text was available for inspection. No original byte digest was supplied."
+  ],
+  "phase": "research",
+  "reasoning": "Repeated measurements in this sentence denotes their results. The claim preserves agreement, object similarity and the role of conditions.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:14:02Z",
+    "execution": "01a2c592-5c30-7f10-a705-49d8cf128b03",
+    "harness": "Codex desktop, science_wording subagent, functions.exec web.run and PowerShell",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:10:40Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-fresh.jsonl",
+      "sha256": "c97e378b0b8cdc77685a24f9c375046858761f129bf2d7df7d5c22b8835654a2"
+    }
+  }
+}

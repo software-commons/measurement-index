@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "resource-cpu-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. The sibling contributes to process time while the caller's clock concerns its own consumption. Pre-kernel timer migration issues concern implementation reliability.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "resource-cpu-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "resource-cpu-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "resource-cpu",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

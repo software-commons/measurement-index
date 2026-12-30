@@ -1,0 +1,80 @@
+{
+  "acquisitions": [
+    {
+      "capture": "fifth-review-20261230t062324z",
+      "dependency": {
+        "id": "mi-structural-map-inventory",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "urn:sha256:562527ae0f017decd3edf8cca92d4776ca98fa0bac091860a600609b926712fb",
+      "retrieved_at": "2026-12-30T06:23:24Z",
+      "sha256": "562527ae0f017decd3edf8cca92d4776ca98fa0bac091860a600609b926712fb",
+      "source": {
+        "id": "mi-projection-five",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "mi-structural-map-inventory",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The frozen project restatement source pins this structure and resolution. The citation spans every byte and matches the source URN, claim value and independently encoded result. The implementation inventory directly describes local keys for the same owner, commit, edition and digest. Removing structural policy from field bindings and evidence lists from query descriptions preserves the stated scope. Ordered predecessor links, specification uses and reference closure sets disclosed no contrary entry."
+    }
+  ],
+  "challenge": {
+    "method": "Check for alias and ID collisions, stale revision pins after 29 successions, inconsistent body hashes, reordered or cyclic edges, policy leakage and extra or missing capabilities. Cross-check Git blobs, predecessor records and independently computed closures. Alter thirteen copies including comparison order, minimum operands, target, field revision and implementation digest.",
+    "results": "No conflict in the cited scope. All thirteen modified copies differed from the independent encoding. Shared prerequisites counted once. Both reference operations occur on exactly the 40 participants.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "3aa5af553f6b92c595cde388d5a7bd32f51a832933c7e98d06d37e45ab7d2b64",
+  "conclusion": "supported",
+  "id": "mi-structural-map-five-review",
+  "kind": "verification",
+  "limitations": [
+    "This is a descriptive comparison of project data with shared lineage. It provides no external corroboration, scientific assessment, compatibility result, execution guarantee, publication approval or reuse grant.",
+    "The reviewed record schema comes from the pinned predecessor archive. Its named path has no standalone blob in the frozen tree. Testing covered structural bytes only."
+  ],
+  "phase": "independent-review",
+  "reasoning": "Independent reconstruction matched all 351502 bytes. The 116 local identities have 115 distinct aliases and 510 ordered links. Grouping 2359 uses by selector and including all 218 claims on the specification reproduced 934 field maps with 3971 claim assignments. Seven reference targets reach 40 records inclusively. Seven common query descriptions matched the pinned predecessor after dropping evidence lists.",
+  "reproduction": {
+    "artifact": {
+      "path": "sces/artifacts/structural/mi-structural-map-five-replay.json",
+      "sha256": "a627c525c15b01fb4af8d299f83fca724f326373ea353d6d366dcb4c11f50aa7"
+    },
+    "reason": "Python standard library reconstruction from pinned third archive, frozen Git blobs, fifth foundation, resolution and library. Regenerated record facts, links, field bindings, query and routing commitments independently of producer execution.",
+    "result": "reproduced"
+  },
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:29:08Z",
+    "execution": "01a2c59d-4cab-7ee2-8289-59c469dabe58",
+    "harness": "Codex desktop (functions.exec, PowerShell, Git and Python)",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:22:35Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/fifth-review.jsonl",
+      "sha256": "1b4152cb79f9985687a39f3860eb4bafd08154e7d31b3e40c15b2b043a443ef9"
+    }
+  }
+}

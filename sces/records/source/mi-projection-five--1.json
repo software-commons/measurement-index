@@ -1,0 +1,33 @@
+{
+  "access": "public",
+  "artifact": {
+    "path": "sces/artifacts/structural/mi-projection-five.json",
+    "sha256": "562527ae0f017decd3edf8cca92d4776ca98fa0bac091860a600609b926712fb"
+  },
+  "captured_sha256": "562527ae0f017decd3edf8cca92d4776ca98fa0bac091860a600609b926712fb",
+  "id": "mi-projection-five",
+  "kind": "source",
+  "locator": "urn:sha256:562527ae0f017decd3edf8cca92d4776ca98fa0bac091860a600609b926712fb",
+  "origin": "measurement-index",
+  "published": "Unpublished development artifact",
+  "publisher": "Software Commons",
+  "release": "Fifth projection at 8523dbcdb303cbdc5560b31328c685b524479894",
+  "reuse": "First-party project records. Preserve exact bytes for review. No separate reuse license asserted.",
+  "revalidation": {
+    "due": "2027-12-29T00:00:00Z",
+    "triggers": [
+      "Change to scope, implementation, projection, input, schema, mapping, authority or access",
+      "Contradictory reconstruction, correction or different use"
+    ]
+  },
+  "revision": 1,
+  "role": "implementation",
+  "scope": {
+    "authority": "software-commons.measurement-index",
+    "commit": "8523dbcdb303cbdc5560b31328c685b524479894",
+    "edition": "mi-1-projection-five",
+    "target": "562527ae0f017decd3edf8cca92d4776ca98fa0bac091860a600609b926712fb"
+  },
+  "title": "Measurement Index fifth structural manifest",
+  "upstream": []
+}

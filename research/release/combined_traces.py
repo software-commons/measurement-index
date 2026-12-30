@@ -66,7 +66,7 @@ def check(folder, archive=ARCHIVE, document=DOCUMENT):
     require(digest(package.read_bytes()) == archive, "archive substitution")
     engine, _ = Engine.open_product(package, sha256=document)
     doc = read_package(package)
-    corpus = cases((lab.REPO / "research/third-cases.json").read_bytes())
+    corpus = cases((lab.REPO / "research/third-cases.json").read_bytes(), archive == ARCHIVE)
     require(corpus == (folder / "cases.json").read_bytes(), "case substitution")
     oracle = prior.pinned(lab.REPO / "research/trace-expected.json", prior.TRACES)
     library = digest((folder / "library.zip").read_bytes())

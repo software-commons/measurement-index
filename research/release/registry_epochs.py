@@ -50,7 +50,7 @@ def inventory(root):
     return result
 
 
-def partition(files):
+def partition_four(files):
     previous = {k: v for k, v in files.items() if k not in ADDITIONS}
     supplement = {k: v for k, v in files.items() if k in ADDITIONS}
     require(digest(encode(previous)) == INSPECTION, "historical registry drift")
@@ -60,9 +60,17 @@ def partition(files):
     return previous
 
 
+def partition(files):
+    from . import fifth
+    original = fifth.previous(files)
+    return partition_four(original)
+
+
 def coverage(root=BASE):
     files = inventory(root)
+    from . import fifth
     previous = partition(files)
+    files = fifth.previous(files)
     pointer = parse((root / "registry/coverage/current.json").read_bytes())
     require(pointer["path"] == "snapshots/985acbb16f2a78351218ae1d9638c12d14b22b4e10b4359b8130b7a0e6f0d9ec.json",
             "wrong predecessor path")
@@ -87,9 +95,13 @@ def verify_current(policy):
     module = load_policy(policy)
     now = datetime.now(timezone.utc)
     registry = module.Registry(BASE, BUNDLE, now, repository=OWNER)
-    registry.check_eligibility(CLAIM, now)
-    claim = registry.records[CLAIM]
-    require(claim["scope"]["target"] == claim["value"] == SUBJECT
+    from . import fifth
+    for name in (*fifth.words.NAMES, fifth.CLAIM[1]):
+        registry.check_eligibility(("claim", name, 2), now)
+        require(registry.dispositions[("claim", name, 1)]["evidence"] == "superseded",
+                "previous claim still active")
+    claim = registry.records[fifth.CLAIM]
+    require(claim["scope"]["target"] == claim["value"] == fifth.words.STRUCTURE
             and claim["predicate"] == "identity-boundary" and claim["category"] == "descriptive",
             "different structural claim")
     require(inventory(BASE) == before, "registry changed during validation")

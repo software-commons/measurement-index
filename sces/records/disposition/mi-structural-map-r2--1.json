@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "mi-structural-map-r2",
+  "kind": "disposition",
+  "reason": "The source inspection and separate reconstruction agree on the fifth inventory. This finding describes fields and associations only. No approval, scientific support for choices or downstream compatibility follows.",
+  "recorded": "2026-12-30T06:29:21Z",
+  "research": {
+    "id": "mi-structural-map-five-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "mi-structural-map-five-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "mi-structural-map",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

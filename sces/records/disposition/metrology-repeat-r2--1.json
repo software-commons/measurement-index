@@ -1,0 +1,25 @@
+{
+  "evidence": "supported",
+  "finding": "none",
+  "id": "metrology-repeat-r2",
+  "kind": "disposition",
+  "reason": "Independent inspection supports this restatement within the original citation and conditions. The similar objects are allowed. An extended series with recalibration can illustrate intermediate precision and falls outside the stated controls.",
+  "recorded": "2026-12-30T06:17:51Z",
+  "research": {
+    "id": "metrology-repeat-wording-research",
+    "kind": "verification",
+    "revision": 1
+  },
+  "review": {
+    "id": "metrology-repeat-wording-review",
+    "kind": "verification",
+    "revision": 1
+  },
+  "revision": 1,
+  "target": {
+    "id": "metrology-repeat",
+    "kind": "claim",
+    "revision": 2
+  },
+  "verification": "independently-reviewed"
+}

@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn826view1",
+      "dependency": {
+        "id": "prov-generation-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+      "retrieved_at": "2026-12-30T06:15:38Z",
+      "source": {
+        "id": "w3c-prov-dm-2013",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "prov-generation-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "The dated W3C English Recommendation of 30 April 2013, section 5.1.3, ties a point event to the new entity being ready for use. The rewrite expresses the completion in active language. The PROV-DM correction at https://www.w3.org/2011/prov/errata.html concerns the namespace in section 1.4."
+    }
+  ],
+  "challenge": {
+    "method": "Test an activity producing two outputs at different times, and a generation record omitting the activity identifier.",
+    "results": "The example allows separate generation events within one activity. An omitted identifier does not move the event to first usage or to termination of the activity.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "prov-generation",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "ef92325bc843f17de5caddf60a2de50a90b80f9e0233f86f20796c1c6c8f6d8a",
+  "conclusion": "supported",
+  "id": "prov-generation-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "No timestamp requirement or assurance about a provenance record."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The instant refers to finishing creation of the particular entity.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

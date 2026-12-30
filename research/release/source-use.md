@@ -7,7 +7,8 @@ Its distribution digest is
 e24d3d0ca1df83974aa9516e4475d592202d244c94a729e9ea25aa62b048f1e3
 and the corresponding materials digest is
 66bf0d6f3fc99051c648dab809c9b0608e79dcc56c45f93f1ad42b47a9a87989.
-The new credit block postdates that rehearsal. Use its original recipe
+The [wording corrections](wording.md) and credit block postdate that
+rehearsal. Use its original recipe
 for historical reconstruction. Never replace the historical guide in place.
 
 ## Specific conflict
@@ -83,10 +84,11 @@ against its cited policy passage even below ten words.
 |---|---|
 | Source tree, history and retained review inputs | Include claim records and [claim-links.psv](../claim-links.psv), historical decisions, inspection logs, source attachments and derived files. Apply custody limits separately. |
 | Inspection kits and earlier projections | Preserve exact historical bytes and withheld status. Carry any later credits separately with the matching hashes. |
-| Event kit and stable distribution | Verify both copies of selected wording, guide, reading tree, Engine credits and license. Preserve event identity separately. Check each detached extract with its credits before any separate transfer. |
+| Event kit and stable distribution | Inspect the selection, embedded evidence and use descriptions, guide, reading tree, Engine credits and license. Preserve event identity separately. Check each detached extract with its credits before any separate transfer. |
 | Public release, receipts and mirrors | Require the authorized index terms, exclusions, exact artifact digests, source-specific decisions and recipient conditions for each channel. No implied authorization from hosting or a successful check. |
 
-Withhold activation pending explicit resolution of the conflict. Record
+The authorized treatment is independent paraphrase without a policy
+exception. Verify the successor bindings before activation. Record
 who can decide, applicable grant, versions, uses and exceptions. If reuse
 basis, statement or support changes, append the necessary revisions,
 repeat independent scientific and rights review, update all affected

@@ -1,0 +1,70 @@
+{
+  "acquisitions": [
+    {
+      "capture": "web.run:01a2c595-e5da-7843-b931-cde63ebf627c:turn823view0",
+      "dependency": {
+        "id": "resource-extrapolate-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "locator": "https://www.gao.gov/assets/gao-20-195g.pdf",
+      "retrieved_at": "2026-12-30T06:15:25Z",
+      "source": {
+        "id": "gao-cost-2020",
+        "kind": "source",
+        "revision": 1
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "checks": {
+        "applicability": "pass",
+        "authenticity": "pass",
+        "contradiction": "pass",
+        "integrity": "pass",
+        "interpretation": "pass",
+        "relevance": "pass"
+      },
+      "dependency": {
+        "id": "resource-extrapolate-entry",
+        "kind": "dependency",
+        "revision": 2
+      },
+      "outcome": "supports",
+      "reasoning": "I matched GAO's English March 2020 guide GAO-20-195G to the extrapolation subsection on PDF page 130. The revision recasts the forecasting direction around the item and retains both time alternatives. Expenditure here means resources expended, including labor time and monetary costs."
+    }
+  ],
+  "challenge": {
+    "method": "Try labor hours without cash entries, expenses from a merely analogous product, and an unchanged projection after a major redesign. Check the limitations on PDF pages 130 and 131.",
+    "results": "The guide expressly permits labor hours, material dollars and aggregate costs. Another item's history cannot alone supply this same-item basis. Major changes call for adjustment or another approach.",
+    "targeted": true
+  },
+  "claim": {
+    "id": "resource-extrapolate",
+    "kind": "claim",
+    "revision": 2
+  },
+  "claim_sha256": "d71e28800eacc35d615a69c57b24df3839427cafed263825b59a66fc8303a6a8",
+  "conclusion": "supported",
+  "id": "resource-extrapolate-wording-review",
+  "kind": "verification",
+  "limitations": [
+    "Expenditure includes resources consumed in nonmonetary units. Valid use also depends on stability and suitably detailed, validated and normalized data."
+  ],
+  "phase": "independent-review",
+  "reasoning": "The claim describes the source of cost information. It does not make cash payment a prerequisite or imply that actuals alone justify a projection.",
+  "revision": 1,
+  "run": {
+    "agent": "codex",
+    "completed": "2026-12-30T06:17:36Z",
+    "execution": "01a2c595-e5da-7843-b931-cde63ebf627c",
+    "harness": "Codex Desktop 0.180.0-alpha.5.1",
+    "model": "GPT-6",
+    "started": "2026-12-30T06:14:31Z",
+    "trace": {
+      "path": "sces/artifacts/inspections/science-wording-repeat.jsonl",
+      "sha256": "cc0ba9a121cbb324a457175b4196ea4a367165fc4b16e87338c8875d7b7825d7"
+    }
+  }
+}

@@ -37,14 +37,14 @@ The selection adapts the Software Commons action evidence supplement 1.0,
 Common interpretation contract 1.0 and SCIRS 2.0 from
 [Software Commons](https://github.com/software-commons/.github/tree/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards).
 The [Apache 2.0 text](commons_engine/LICENSE) also matches that repository's
-license. These claims select, reorder and condense requirements. In
-particular, revision 1 of `authority-gaps` retains a sentence and revision
-1 of `guard-refresh` retains a clause, with capitalization changes, from
+license. The policy claims summarize individual requirements within
+their original scope. In particular, revision 2 of `authority-gaps` and
+`guard-refresh` paraphrases
 [lines 33 and 35](https://github.com/software-commons/.github/blob/efaa64cf272f219f03ea78433f0db3d05182d8a3/docs/standards/INTERPRETATION_1.md#L33-L35).
-Both cite revision 2 of `commons-interpretation-1`. Its recorded use is
-limited to links and paraphrases. Require a separate decision covering
-the retained wording before distribution. Preserve these credits with
-the claims and their embedded copies.
+Both cite revision 2 of `commons-interpretation-1`. Preserve the
+link and paraphrase limits and these credits with any extracts.
+Earlier statements remain in the historical registry. A separate decision
+on the exact materials and intended use is required before distribution.
 
 Provenance concepts draw on the World Wide Web Consortium's
 [PROV-DM](https://www.w3.org/TR/2013/REC-prov-dm-20130430/), Recommendation
@@ -66,8 +66,9 @@ python -I -B -S reading/research/release/owner_upgrade.py .
 The first checks a conditional 26/7 repeats and withholds reviewed use.
 The second checks 21 addresses and refuses a stale dependency and plan.
 The original rehearsal reports and commands in the reading tree describe
-their original inputs. These two copies change only the edition and the
-archive and knowledge digests. Expect new example identities. Neither
+their original inputs. These copies bind the edition and both digests.
+The publisher example rejects target revisions 3 and 4 before
+referencing revision 5. Expect new example identities. Neither
 exercise needs a network or approval. Further research links point to
 the source revision and are optional for these examples. Other commands
 in the research material may require a complete source checkout.
