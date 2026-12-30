@@ -15,6 +15,7 @@ Measurement Index’s original code, scientific definitions and documentation
 are licensed under the [Apache License, Version 2.0](LICENSE). Third-party
 materials retain their own terms and restrictions. See the
 [distribution inventory](docs/distribution.md) for credits and reuse limits.
+See [attribution and separate data terms](ATTRIBUTION.md).
 
 [Rebuild the offline inspection candidate](research/scoped-package.md)
 and follow its [reading rule](docs/reviewed-foundation.md). The product
