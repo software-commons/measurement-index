@@ -107,7 +107,7 @@ The [independent scope decision](scope-disposition.md) fixes the initial
 investigation at 584 obligations and 944 links. The reviewer reconstructed
 membership and adjacency separately at the stated commit. The eight
 reviewed repository inputs and the disposition itself are pinned in
-[the scope check](../tests/test_question.py). The ninth digest identifies
+[the scope check](../tests/inspection/test_question.py). The ninth digest identifies
 the external planning input. Keep that input with the project records.
 Preserve this baseline when amending scope. Record the change, its effect
 on the denominator and dependent work, and an independent decision on the
