@@ -166,6 +166,71 @@ def exercise(folder, examples, results, tmp, *, report=None, candidate=None):
     print("14 synthetic replays, 14 absent decisions and five adverse controls passed")
 
 
+def fixture_refs(value):
+    """Enumerate exact pins from the fixed request bytes independently of reader traversal."""
+    if type(value) is dict:
+        if set(value) == {"id", "revision", "sha256"}:
+            yield value
+        for child in value.values():
+            yield from fixture_refs(child)
+    elif type(value) is list:
+        for child in value:
+            yield from fixture_refs(child)
+
+
+def reference_scope(slot, body, definition, bindings):
+    """Tie each reviewed use to the text supplied to the actual reader."""
+    expected = {}
+    for path, row in bindings.items():
+        for use in row["uses"]:
+            if use.get("reference") == slot:
+                check(path not in expected, "duplicate reference use")
+                expected[path] = use
+    narrowed = 0
+    for item in definition["evidence"]:
+        ref = item["claim"]
+        path = f"sces/records/claim/{ref['id']}--{ref['revision']}.json"
+        use = expected.pop(path, None)
+        check(use and use["definition"] == body["sha256"] and use["use"] == item["use"]
+              and use["decision"] in ("accept", "narrow"), "unbound reference use")
+        if use["decision"] == "narrow":
+            check(item["use"] == use["reason"], "lost narrowed wording")
+            narrowed += 1
+    check(not expected, "unused reference binding")
+    return narrowed
+
+
+def single_gaps(trial, definition, packet, claims, support, compare, clock):
+    def without(ref, provider):
+        return lambda k, r: None if (k, r) == (ref["id"], ref["revision"]) else provider(k, r)
+
+    def expect(report, unresolved, missing):
+        if compare:
+            check(report["outcome"] == "insufficient-evidence", "comparison escaped evidence gap")
+        else:
+            check(report["status"] == "insufficient" and report["reason"] == "missing records"
+                  and not {"result", "value", "calculation", "lower_bound"}.intersection(report),
+                  "calculation escaped evidence gap")
+        check(report.get("unresolved", []) == unresolved and report["missing"] == missing,
+              "wrong gap identity")
+
+    for item in definition["evidence"]:
+        ref = item["claim"]
+        expect(trial(resolve=without(ref, claims)), [ref], [])
+    refs = {(ref["id"], ref["revision"]): ref for ref in fixture_refs(packet)}
+    for ref in refs.values():
+        if compare:
+            roles = dict(packet["pair"], evidence=packet["evidence"])
+            missing = sorted(k for k, v in roles.items() if v == ref)
+        elif clock:
+            missing = [k for k, v in packet["support"].items() if v == ref]
+        else:
+            missing = [ref]
+        check(missing, "unmapped support")
+        expect(trial(local=without(ref, support)), [], missing)
+    return len(definition["evidence"]), len(refs)
+
+
 def verify_combined(source, route, files, samples, baseline):
     """Separate public refusal from private method checks. Never mint a receipt."""
     from commons_engine import digest, encode, parse
@@ -183,10 +248,12 @@ def verify_combined(source, route, files, samples, baseline):
     def forbidden(*args):
         raise ValueError("accessed support before admission")
 
-    omissions = 0
+    omissions = claim_gaps = support_gaps = narrowed = 0
     for method, key in route["targets"].items():
         slot = "ref/" + method
         sample, body = samples[slot], bodies[key]
+        definition = parse(body["definition"].encode())
+        narrowed += reference_scope(slot, body, definition, spec["bindings"])
         check(body["selector"] == slot, "target mismatch")
         axes = {v["meaning"] for v in body["design"]["rule"]["conditions"].values()}
         for op, field in ((reader.CALCULATE, "calculation"), (reader.COMPARE, "comparison")):
@@ -225,6 +292,10 @@ def verify_combined(source, route, files, samples, baseline):
                                         resolve_support=local, understood=meanings, system=system)
 
             check(encode(trial()) == encode(baseline[slot][field]), slot + " result")
+            count, local = single_gaps(trial, definition, packet,
+                                       claims, support, compare, system is not None)
+            claim_gaps += count
+            support_gaps += local
             for missing in (trial(resolve=lambda *_: None), trial(local=lambda *_: None)):
                 check(missing["outcome"] == "insufficient-evidence" if compare
                       else missing["status"] == "insufficient", slot + " evidence")
@@ -234,6 +305,8 @@ def verify_combined(source, route, files, samples, baseline):
                     check(trial(meanings=axes - {axis})["outcome"] == "unsupported-interpretation",
                           axis)
     check(omissions == 37, "design scope")
+    check((claim_gaps, support_gaps, narrowed) == (74, 57, 20), "reference evidence scope")
+    print("74 individual claim omissions and 57 individual support omissions passed")
     print("14 public refusals, 14 private replays, 28 evidence gaps and all axis omissions passed")
 
 
