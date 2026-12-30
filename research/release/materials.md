@@ -61,15 +61,19 @@ member. Preserve each separately with its recorded terms.
 
 ## Project terms
 
-The first-edition builder reserves root LICENSE and optional NOTICE for
-Measurement Index. Keep upstream files under commons_engine unchanged.
-Before selection, obtain the owner's explicit grant and review its scope,
-exceptions, source-specific restrictions and any separate credits. Commit
-the exact approved files, their SHA-256 values in project_terms.PINS and
-the corresponding distribution guide and digest changes together. Review
-the source commit and repeat the two builds and independent checks.
-If the decision needs other files or different terms per channel, review
-that layout explicitly before proceeding.
+The project owner authorized Apache-2.0 for Measurement Index’s original
+code, scientific definitions and documentation. The [root LICENSE](../../LICENSE)
+has SHA-256
+`cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`.
+Its text matches the pinned Engine license. Keep the project file and the
+Engine’s separate LICENSE and NOTICE. No third-party source restriction
+is waived. See the [scope and credits](../../docs/distribution.md).
+
+The first-edition event kit and distribution include 253 members with this
+project file. Bind the file to the reviewed source, the checkout and both
+archives. Verify the projected guide against its independent digest.
+Review the actual use of each upstream work separately. Keep historical
+kits with their original checkers and digests.
 
 With no pins and no files, only a development rehearsal is supported.
 The selected-event workflow runs the following command against the

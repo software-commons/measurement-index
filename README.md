@@ -11,9 +11,10 @@ two standalone downstream exercises. It carries no release approval.
 The [coverage assessment](docs/coverage.md) distinguishes discovery,
 identity allocation, evidence history and research depth.
 
-The [distribution inventory](docs/distribution.md) records upstream
-notices and source restrictions. Licensing for Measurement Index's
-own material remains undecided.
+Measurement Index’s original code, scientific definitions and documentation
+are licensed under the [Apache License, Version 2.0](LICENSE). Third-party
+materials retain their own terms and restrictions. See the
+[distribution inventory](docs/distribution.md) for credits and reuse limits.
 
 [Rebuild the offline inspection candidate](research/scoped-package.md)
 and follow its [reading rule](docs/reviewed-foundation.md). The product
