@@ -11,7 +11,7 @@ SPEC = importlib.util.spec_from_file_location(
     "maintenance_event", ROOT / "research/release/maintenance_event.py")
 route = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(route)
-BASE, TIP, HEAD = route.SELECTED, "1"*40, "2"*40
+BASE, TIP, HEAD = route.MAINTAINED, "1"*40, "2"*40
 REF = "refs/heads/main"
 QUEUE = "refs/heads/gh-readonly-queue/main/pr-178-test"
 REPO = {"full_name": "software-commons/measurement-index"}
@@ -32,7 +32,7 @@ class Maintenance(unittest.TestCase):
         for name, ref, event in examples():
             with self.subTest(event=name):
                 self.assertEqual(route.event(name, event, ref, HEAD, [BASE, TIP]), TIP)
-                for parents in ([BASE], [TIP, BASE], [BASE, TIP, HEAD], [BASE, "0"*40]):
+                for parents in ([route.SELECTED, TIP], [BASE], [TIP, BASE], [BASE, TIP, HEAD], [BASE, "0"*40]):
                     with self.assertRaises(ValueError):
                         route.event(name, event, ref, HEAD, parents)
                 for bad in ("", "0"*40, HEAD[:-1], "other"):
@@ -87,8 +87,23 @@ class Maintenance(unittest.TestCase):
             with patch.object(route, "git", return_value=raw), self.assertRaises(ValueError):
                 route.inventory(BASE)
 
+    def test_separate_policy_transition(self):
+        permitted = {route.WORKFLOW, route.ROUTER, route.TESTS, route.AMENDMENT}
+        protected = (*route.DOCUMENTS, "research/boundary.md", "research/release/snapshot.py",
+                     "research/release/event_source.py", "sces/publication.json",
+                     ".github/workflows/sces-ci.yml", "docs/governance.md")
+        before = {k: "retained" for k in (*protected, route.WORKFLOW, route.ROUTER, route.TESTS)}
+        after = before | {k: "reviewed" for k in permitted}
+        route.changes(before, after, permitted)
+        for key in protected:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                route.changes(before, after | {key: "changed"}, permitted)
+        for key in permitted:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                route.changes(before, {k: v for k, v in after.items() if k != key}, permitted)
+
     def test_pinned_content(self):
-        names = (*route.DOCUMENTS, route.WORKFLOW, route.ROUTER, route.TESTS)
+        names = (*route.DOCUMENTS, route.AMENDMENT, route.WORKFLOW, route.ROUTER, route.TESTS)
         material = {name: (ROOT / name).read_bytes() for name in names}
         route.review(material)
         for name in names:

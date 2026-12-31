@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           if git --no-replace-objects merge-base --is-ancestor 9949d26bbcb8ceb02ae7940d37b80cc1e7b3e94c "$GITHUB_SHA"; then
-            router_sha256=56a94154fdc880b302ce1fa5eed28b641cb21959db3debd8e8b013a83c2f6783
+            router_sha256=361f7fb50d3a6bc5fe7ebcd253f40663226897c8689a6584f052d97127be7f98
             echo "$router_sha256  research/release/maintenance_event.py" | sha256sum -c -
             python -I -B -S research/release/maintenance_event.py
             python -I -B -S tests/test_maintenance_event.py -v
